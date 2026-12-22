@@ -1,0 +1,165 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = false
+  last_edited_time = 1766436000000
+  is_enabled = true
+  widget_identifier_revision = 2
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+menu_background {
+  background_type = slideshow
+  instance_identifier = fond
+  slideshow_name = accueil
+  show_background = true
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  source = [source:local]/config/fancymenu/assets/titre.png
+  element_type = image
+  instance_identifier = titre
+  appearance_delay = no_delay
+  anchor_point = mid-left
+  x = 28
+  y = -136
+  width = 170
+  height = 96
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = jouer
+  label = §lRejoindre la partie
+  anchor_point = mid-left
+  x = 28
+  y = -28
+  width = 150
+  height = 26
+  appearance_delay = no_delay
+  navigatable = true
+  button_element_executable_block_identifier = bloc_jouer
+  [executable_block:bloc_jouer][type:generic] = [executables:acte_jouer;]
+  [executable_action_instance:acte_jouer][action_type:joinserver] = mine-of-empire.duckdns.org
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  anchor_point = mid-left
+  x = 28
+  y = 4
+  width = 150
+  height = 20
+  appearance_delay = no_delay
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = mid-left
+  x = 28
+  y = 28
+  width = 150
+  height = 20
+  appearance_delay = no_delay
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = mid-left
+  x = 28
+  y = 52
+  width = 150
+  height = 20
+  appearance_delay = no_delay
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = titlescreen_mods_button
+  anchor_point = mid-left
+  x = 28
+  y = 76
+  width = 58
+  height = 20
+  appearance_delay = no_delay
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  anchor_point = mid-left
+  x = 90
+  y = 76
+  width = 88
+  height = 20
+  appearance_delay = no_delay
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_language_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_accessibility_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+deep_element {
+  element_type = title_screen_logo
+  instance_identifier = minecraft_logo_widget
+  is_hidden = true
+}
+
+deep_element {
+  element_type = title_screen_splash
+  instance_identifier = minecraft_splash_widget
+  is_hidden = true
+}
+
+deep_element {
+  element_type = title_screen_realms_notification
+  instance_identifier = minecraft_realms_notification_icons_widget
+  is_hidden = true
+}
+

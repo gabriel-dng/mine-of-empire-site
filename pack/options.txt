@@ -1,0 +1,24 @@
+version:3955
+lang:fr_fr
+renderDistance:16
+simulationDistance:8
+graphicsMode:1
+ao:true
+maxFps:144
+enableVsync:false
+guiScale:3
+fov:0.25
+gamma:0.5
+particles:0
+entityDistanceScaling:1.25
+biomeBlendRadius:3
+mipmapLevels:4
+fullscreen:false
+onboardAccessibility:false
+skipMultiplayerWarning:true
+narrator:0
+tutorialStep:none
+soundCategory_master:0.8
+soundCategory_music:0.6
+resourcePacks:["vanilla","mod_resources","file/Better-Leaves-9.6.zip","file/Fancy Crops v1.3.zip","file/FreshAnimations_v1.11.2_1.20+.zip","file/FA+All_Extensions-v1.10.3.zip","file/LowOnFire v26.2§8.zip","file/SodiumTranslations.zip"]
+incompatibleResourcePacks:[]

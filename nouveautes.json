@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-22",
+    "titre": "Un vrai visage pour le jeu",
+    "points": [
+      "Nouveau menu illustré, avec le serveur déjà dans la liste.",
+      "Lumières, eau et textures améliorées, réglées d’avance. La touche K les coupe si le jeu ralentit.",
+      "Le paysage se voit maintenant de très loin.",
+      "Charrettes, chevaux qui répondent au sifflet et nouvelles décorations.",
+      "La suite de l’aventure, après la première soirée."
+    ]
+  },
+  {
+    "date": "2026-12-22",
     "titre": "La première soirée est jouable",
     "points": [
       "La vallée de Port-Sec est ouverte : une vieille ville d’eau en ruine, et tout à rebâtir.",
