@@ -21,6 +21,11 @@ hash = "1d33b1bfdac3971c1e7ef15e8768cac5b56da3f145875428547adccca4899d3b"
 metafile = true
 
 [[files]]
+file = "mods/craftpresence-2-7-1-1-21-1-neoforge.pw.toml"
+hash = "16c3d684f492951f8b6b5b15afe75bd09049651d084fe441f8fa6d0c2b56e7eb"
+metafile = true
+
+[[files]]
 file = "mods/crashassistant-neoforge-1-20-6-1-21-4-1-11-12.pw.toml"
 hash = "f47a984455c8ddf7423387d2bb2b577326ab7e0b3cf4d8b8d90f0829fe0b2779"
 metafile = true
@@ -53,6 +58,11 @@ metafile = true
 [[files]]
 file = "mods/searchables-neoforge-1-21-1-1-0-2.pw.toml"
 hash = "f45dd0247e7ed564df8bf9260ce75f6c3dadade37d73855c073ab4ef746602bb"
+metafile = true
+
+[[files]]
+file = "mods/unilib-1-2-1-1-21-1-neoforge.pw.toml"
+hash = "0ce1d3d3dc926d9dade9c37da420c96041d2dc4d518aa51615f31b97a056024d"
 metafile = true
 
 [[files]]
@@ -627,6 +637,10 @@ hash = "17956e77216efddb8029d46662a0204d7a89efeb7e9e7020f70737fe037e617e"
 [[files]]
 file = "config/DistantHorizons.toml"
 hash = "51fe63290f17b44a7b1b5f029a62f43501481d43cb8e67489b81d0115f7b82d0"
+
+[[files]]
+file = "config/craftpresence.json"
+hash = "4feb7a7a7db1abdc4c5ce303c8e2c1e8658c9a4234c1e4683fed779bf51f23ad"
 
 [[files]]
 file = "config/create-client.toml"

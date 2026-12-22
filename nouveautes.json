@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-22",
+    "titre": "Port-Sec s’ouvre",
+    "points": [
+      "Une grande plaine s’étend maintenant au sud et à l’est de la vieille ville.",
+      "Un belvédère, des routes et des rochers visibles de très loin.",
+      "Discord affiche que vous jouez à Mine of Empire."
+    ]
+  },
+  {
+    "date": "2026-12-22",
     "titre": "Un vrai visage pour le jeu",
     "points": [
       "Nouveau menu illustré, avec le serveur déjà dans la liste.",
