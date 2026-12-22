@@ -71,11 +71,6 @@ hash = "82a03b60c21cafaa0f4f4196bbe3a2059242d7aebef02942be76e55b11ef76a7"
 metafile = true
 
 [[files]]
-file = "mods/better-clouds-1-13-11-1-21-1-neoforge.pw.toml"
-hash = "56c9539fdb59e42d1174cd40f8b6413251e35f3cffad3120d696cf5370f95dfb"
-metafile = true
-
-[[files]]
 file = "mods/chat-heads-0-15-7-neoforge-1-21.pw.toml"
 hash = "9508d6a8b3538b267e0697a55afef1ed45fa41e7319cdc56973d0bf672f7e5e5"
 metafile = true
@@ -88,11 +83,6 @@ metafile = true
 [[files]]
 file = "mods/cwb-5-0-1-1-21-0-neoforge.pw.toml"
 hash = "d1bc7ca87815a30597cfa431092bc1ac841b3df146651b1b586c024813fc407d"
-metafile = true
-
-[[files]]
-file = "mods/drippyloadingscreen-earlywindow-neoforge-3-2-1-mc-1-21-1.pw.toml"
-hash = "3f796c05d8de143705f4d5a0091c30bd6db274ad1571b115b676ab711e12ade9"
 metafile = true
 
 [[files]]
@@ -611,14 +601,6 @@ hash = "f5dd4232ec53ec500272c8db1e29580e1a012b1a15e637da26c9b2f3b51df87b"
 metafile = true
 
 [[files]]
-file = "config/corpse-server.toml"
-hash = "ccca6ca427eb813e81abe951caac1c37c8acc3fc55ba848eaef6bd2b303730c1"
-
-[[files]]
-file = "config/minecolonies-server.toml"
-hash = "55975f90ccc9097809101d6a9d7346bf20756132d848d981554d8fc9abe658e7"
-
-[[files]]
 file = "kubejs/assets/creux/lang/en_us.json"
 hash = "57626435cf21a629724756df7f5c8031b815ddf2bde93197f9601761c790ee51"
 
@@ -636,11 +618,15 @@ hash = "17956e77216efddb8029d46662a0204d7a89efeb7e9e7020f70737fe037e617e"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "51fe63290f17b44a7b1b5f029a62f43501481d43cb8e67489b81d0115f7b82d0"
+hash = "e4e241f83064ad7059e687fc09cf9025e5bb9f453206ebcd78af863dbd7ebda7"
 
 [[files]]
 file = "config/craftpresence.json"
 hash = "0973cde181e9e10a1d1555509d5257db5c27eb45d92d58f8f59f112e92fbb651"
+
+[[files]]
+file = "config/crash_assistant/config.toml"
+hash = "0fe813945b61599d60592a47b6781278c34428f3c594419ef35259cdcab6877d"
 
 [[files]]
 file = "config/create-client.toml"
@@ -695,8 +681,24 @@ file = "config/fancymenu/slideshows/accueil/properties.txt"
 hash = "6e09768675a303177bdbe947ec75cfbf7eae1a26ee7fa9ae4e0043cbe3f4f49f"
 
 [[files]]
+file = "config/fml.toml"
+hash = "ae54768733410adc27681c133e6879af43482b3e05dabd9ef25a13ed13ceb994"
+
+[[files]]
 file = "config/iris.properties"
 hash = "9e2f21fc5849f3bb8acbab92bf9a6646f01a12f90831a43636281231b25d4f09"
+
+[[files]]
+file = "config/modernfix-mixins.properties"
+hash = "c81b098e3ddf444e95cc6bbebaee49c59eab9e144b75aa7383d7b38b372a540e"
+
+[[files]]
+file = "config/particlerain/config.json"
+hash = "0d7959ac9a37ecec49199ad416f0d588fadca4fb5eae73ce92c355e58b6a2d6a"
+
+[[files]]
+file = "config/sound_physics_remastered/soundphysics.properties"
+hash = "ceb09e888ba017ab056d6697cc121de7d6e8bf7eca7d5b2a24731bb0890e0bea"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -708,8 +710,12 @@ hash = "7d8cf2b01d76aaeff65f2f06e40057fb82713275370a6bccd40c345a23940a54"
 
 [[files]]
 file = "options.txt"
-hash = "253c1ee88d51e293f8eedeb9efb25c24fdefaf2c2e1b4333bef563aedc0250af"
+hash = "c512e255a7fd3d7e8a8ccd5c7cca8d54e7664710aad161cf5429ae2a6deb2e0b"
 
 [[files]]
 file = "servers.dat"
 hash = "6ad109ddb48c887d79c121dc3d4465632f0945bbfe9370e804b7bd75ba687f75"
+
+[[files]]
+file = "shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt"
+hash = "e5355d907570a8869d5dc865dcef01d1535abd2463d8427b9cec550278b28360"
