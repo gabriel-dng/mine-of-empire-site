@@ -1,58 +1,67 @@
 [
-    {
-        "date": "2026-12-23",
-        "titre": "Des menus à nos couleurs, un jeu en français",
-        "points": [
-            "Le menu pause, l’écran de mort et les boutons ont le style de l’accueil.",
-            "MineColonies, Create et de nombreux autres mods sont mieux traduits.",
-            "Votre personnage retrouve son apparence et ses gestes d’origine. Les animaux et les monstres gardent leurs animations."
-        ]
-    },
-    {
-        "date": "2026-12-22",
-        "titre": "De nouveaux écrans de chargement",
-        "points": [
-            "Le chargement, la connexion et la déconnexion ont leur propre décor, avec des conseils.",
-            "Un bouton permet de se reconnecter en un clic.",
-            "L’écran de jeu est débarrassé de messages et d’icônes inutiles."
-        ]
-    },
-    {
-        "date": "2026-12-22",
-        "titre": "Un jeu plus fluide",
-        "points": [
-            "Les réglages graphiques sont préparés pour une image belle et fluide.",
-            "Chaque touche ne fait plus qu’une chose. Zoom : Y. Repère : H.",
-            "Un plantage possible au démarrage est corrigé.",
-            "Cette mise à jour remet les options à zéro, une seule fois. Ensuite, vos réglages sont conservés."
-        ]
-    },
-    {
-        "date": "2026-12-22",
-        "titre": "Port-Sec s’ouvre",
-        "points": [
-            "Une grande plaine s’étend maintenant au sud et à l’est de la vieille ville.",
-            "Un belvédère, des routes et des rochers visibles de très loin.",
-            "Discord affiche que vous jouez à Mine of Empire."
-        ]
-    },
-    {
-        "date": "2026-12-22",
-        "titre": "Un vrai visage pour le jeu",
-        "points": [
-            "Nouveau menu illustré, avec le serveur déjà dans la liste.",
-            "Lumières, eau et textures améliorées, réglées d’avance. La touche K les coupe si le jeu ralentit.",
-            "Le paysage se voit maintenant de très loin.",
-            "Charrettes, chevaux qui répondent au sifflet et nouvelles décorations.",
-            "La suite de l’aventure, après la première soirée."
-        ]
-    },
-    {
-        "date": "2026-12-22",
-        "titre": "La première soirée est jouable",
-        "points": [
-            "La vallée de Port-Sec est ouverte : une vieille ville d’eau en ruine, et tout à rebâtir.",
-            "Le jeu réunit une centaine de mods."
-        ]
-    }
+  {
+    "date": "2026-12-23",
+    "titre": "Des menus en bois et en laiton",
+    "points": [
+      "L’inventaire, les coffres, l’établi, le four et la plupart des fenêtres de MineColonies ont un nouveau style.",
+      "Les noms des bâtiments s’affichent en entier dans l’outil de construction.",
+      "Les textes trop longs sont raccourcis et le mot « ville » remplace « colonie »."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Des menus à nos couleurs, un jeu en français",
+    "points": [
+      "Le menu pause, l’écran de mort et les boutons ont le style de l’accueil.",
+      "MineColonies, Create et de nombreux autres mods sont mieux traduits.",
+      "Votre personnage retrouve son apparence et ses gestes d’origine. Les animaux et les monstres gardent leurs animations."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "De nouveaux écrans de chargement",
+    "points": [
+      "Le chargement, la connexion et la déconnexion ont leur propre décor, avec des conseils.",
+      "Un bouton permet de se reconnecter en un clic.",
+      "L’écran de jeu est débarrassé de messages et d’icônes inutiles."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "Un jeu plus fluide",
+    "points": [
+      "Les réglages graphiques sont préparés pour une image belle et fluide.",
+      "Chaque touche ne fait plus qu’une chose. Zoom : Y. Repère : H.",
+      "Un plantage possible au démarrage est corrigé.",
+      "Cette mise à jour remet les options à zéro, une seule fois. Ensuite, vos réglages sont conservés."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "Port-Sec s’ouvre",
+    "points": [
+      "Une grande plaine s’étend maintenant au sud et à l’est de la vieille ville.",
+      "Un belvédère, des routes et des rochers visibles de très loin.",
+      "Discord affiche que vous jouez à Mine of Empire."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "Un vrai visage pour le jeu",
+    "points": [
+      "Nouveau menu illustré, avec le serveur déjà dans la liste.",
+      "Lumières, eau et textures améliorées, réglées d’avance. La touche K les coupe si le jeu ralentit.",
+      "Le paysage se voit maintenant de très loin.",
+      "Charrettes, chevaux qui répondent au sifflet et nouvelles décorations.",
+      "La suite de l’aventure, après la première soirée."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "La première soirée est jouable",
+    "points": [
+      "La vallée de Port-Sec est ouverte : une vieille ville d’eau en ruine, et tout à rebâtir.",
+      "Le jeu réunit une centaine de mods."
+    ]
+  }
 ]

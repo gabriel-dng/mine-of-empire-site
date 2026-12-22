@@ -1,4 +1,5 @@
 <window size="524 243">
+    <!-- Mine of Empire (maquette) : libellés au-dessus des choix, boutons élargis pour le français. -->
 
     <layout source="minecolonies:gui/townhall/windowtownhall.xml"/>
     <text size="148 11" color="green" pos="100 24"
@@ -12,43 +13,43 @@
 
     <!-- todo search for "current pack" -->
 
-    <button id="build" size="129 17" pos="110 97"  color="black"
-            label="🔨🔨🔨🔨$(com.minecolonies.coremod.gui.townhall.build)" source="minecolonies:textures/gui/builderhut/builder_button_medium_large_build.png"/>
+    <button id="build" textoffset="9 0" size="129 17" pos="110 97"  color="black"
+            label="$(com.minecolonies.coremod.gui.townhall.build)" source="minecolonies:textures/gui/builderhut/builder_button_medium_large_build.png"/>
 
-    <button id="map" size="129 17" pos="110 116"  color="black"
+    <button id="map" textoffset="9 0" size="129 17" pos="110 116"  color="black"
                  label="$(com.minecolonies.coremod.gui.townHall.map)" source="minecolonies:textures/gui/builderhut/builder_button_medium_large_map.png"/>
 
-    <button id="mercenaries" size="129 17" pos="110 136"  color="black"
+    <button id="mercenaries" textoffset="9 0" size="129 17" pos="110 136"  color="black"
                  label="$(com.minecolonies.coremod.gui.townhall.mercenary)" source="minecolonies:textures/gui/builderhut/builder_button_medium_large_merc.png"/>
 
     <!-- Visual Changes, Right Side -->
 
-    <text label="$(com.minecolonies.coremod.gui.townhall.visual)" textalign="MIDDLE" pos="280 35" size="129 11" color="black"/>
+    <text label="$(com.minecolonies.coremod.gui.townhall.visual)" textalign="MIDDLE" pos="275 24" size="144 11" color="black"/>
 
-    <button id="bannerPicker" label="$(com.minecolonies.coremod.gui.townhall.edit_flag)" pos="280 57" size="129 17"
-                 source="minecolonies:textures/gui/builderhut/builder_button_medium_large_banner.png"  color="black"/>bu
+    <button id="bannerPicker" textoffset="9 0" label="$(com.minecolonies.coremod.gui.townhall.edit_flag)" pos="280 42" size="129 17"
+                 source="minecolonies:textures/gui/builderhut/builder_button_medium_large_banner.png"  color="black"/>
 
-    <text id="pickColor" label="$(com.minecolonies.coremod.gui.townhall.pickteamcolor)" pos="269 83" size="148 11" color="black"/>
+    <text id="pickColor" label="$(com.minecolonies.coremod.gui.townhall.pickteamcolor)" pos="280 76" size="138 11" color="black"/>
     <dropdown id="colorPicker"
-              size="86 17"
-              pos="337 80"
+              size="129 17"
+              pos="280 86"
               maxContentHeight="75"
-              dropDownSize="86 75"
-              source="minecolonies:textures/gui/builderhut/builder_button_medium.png"
+              dropDownSize="129 75"
+              source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png"
               color="black"
               scrollbarOffset="9 0"
               dropfixx="75">
         <view size="100% 15">
-            <button id="button" size="86 17" pos="0 0" source="minecolonies:textures/gui/builderhut/builder_button_medium.png" color="black"/>
+            <button id="button" size="129 17" pos="0 0" source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png" color="black"/>
         </view>
     </dropdown>
 
-    <text label="$(com.minecolonies.coremod.gui.townhall.pickcolonystyle)" pos="269 108" size="148 11"  color="black"/>
+    <text label="$(com.minecolonies.coremod.gui.townhall.pickcolonystyle)" pos="280 107" size="138 11"  color="black"/>
     <button id="colonyStylePicker"
-                 size="86 17"
-                 pos="337 105"
-                 source="minecolonies:textures/gui/builderhut/builder_button_medium.png"
-                 disabled="minecolonies:textures/gui/builderhut/builder_button_medium_disabled.png"
+                 size="129 17"
+                 pos="280 117"
+                 source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png"
+                 disabled="minecolonies:textures/gui/builderhut/builder_button_medium_large_disabled.png"
                  color="black"/>
 
     <!-- Mine of Empire : lien publicitaire masqué. Le code du mod cherche ce bouton et le réaffiche : il reste donc, dans une vue invisible. -->
@@ -58,39 +59,39 @@
     </view>
 
 
-    <text label="$(com.minecolonies.coremod.gui.townhall.picktexturestyle)" pos="269 168" size="148 11" color="black"/>
+    <text label="$(com.minecolonies.coremod.gui.townhall.picktexturestyle)" pos="280 138" size="138 11" color="black"/>
     <dropdown id="textureStylePicker"
-              size="86 17"
-              pos="337 165"
+              size="129 17"
+              pos="280 148"
               maxContentHeight="75"
-              dropDownSize="86 55"
-              source="minecolonies:textures/gui/builderhut/builder_button_medium.png"
-              disabled="minecolonies:textures/gui/builderhut/builder_button_medium_disabled.png"
+              dropDownSize="129 55"
+              source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png"
+              disabled="minecolonies:textures/gui/builderhut/builder_button_medium_large_disabled.png"
               color="black"
               scrollbarOffset="9 0"
               dropfixx="75"
               enabled="false">
         <view size="100% 15">
-            <button id="button" size="86 17" pos="0 0" source="minecolonies:textures/gui/builderhut/builder_button_medium.png" color="black"/>
+            <button id="button" size="129 17" pos="0 0" source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png" color="black"/>
         </view>
     </dropdown>
-    <button id="resettexture" size="86 17" pos="337 165" source="minecolonies:textures/gui/builderhut/builder_button_medium.png"
+    <button id="resettexture" size="129 17" pos="280 148" source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png"
                  visible="false" color="black" text="$(com.minecolonies.gui.reset)"/>
 
-    <text label="$(com.minecolonies.coremod.gui.townhall.picknamestyle)" pos="269 193" size="148 11" color="black"/>
+    <text label="$(com.minecolonies.coremod.gui.townhall.picknamestyle)" pos="280 169" size="138 11" color="black"/>
     <dropdown id="nameStylePicker"
-              size="86 17"
-              pos="337 190"
+              size="129 17"
+              pos="280 179"
               maxContentHeight="30"
-              dropDownSize="86 30"
-              source="minecolonies:textures/gui/builderhut/builder_button_medium.png"
-              disabled="minecolonies:textures/gui/builderhut/builder_button_medium_disabled.png"
+              dropDownSize="129 30"
+              source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png"
+              disabled="minecolonies:textures/gui/builderhut/builder_button_medium_large_disabled.png"
               color="black"
               scrollbarOffset="9 0"
               dropfixx="30"
               enabled="false">
         <view size="100% 15">
-            <button id="button" size="86 17" pos="0 0" source="minecolonies:textures/gui/builderhut/builder_button_medium.png" color="black"/>
+            <button id="button" size="129 17" pos="0 0" source="minecolonies:textures/gui/builderhut/builder_button_medium_large.png" color="black"/>
         </view>
     </dropdown>
 </window>

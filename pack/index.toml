@@ -843,11 +843,1059 @@ hash = "97d5fdcd1c648a5eade9d6c45dbe0f40fdac20bb800628f190f508d1b7850a27"
 
 [[files]]
 file = "kubejs/assets/minecolonies/gui/townhall/layoutactions.xml"
-hash = "7db5811b0ef572c3b53092c36c02bd25895cf0b81f26741c5282b3fa432cf3e6"
+hash = "ad754ded70d2497ac6d92cc81c513e4d57f2e4214240547ec87acd73f55596dd"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/fr_fr.json"
-hash = "cf7b9d06cdf3841ee9c3a1947c58e08c111b3ad40404426944d3049e8d137540"
+hash = "42b22325ee2a98e066c566917ed3bda90edb89372b3b9b5b16ea34a1b3893b70"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_medium_ribbon_01.png"
+hash = "5b02b9ecae6a8abfc0cffc8c4a9dd311d9f989a1cdaf74d71ee947882c1ad640"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_medium_ribbon_02.png"
+hash = "5b02b9ecae6a8abfc0cffc8c4a9dd311d9f989a1cdaf74d71ee947882c1ad640"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_medium_ribbon_03.png"
+hash = "5b02b9ecae6a8abfc0cffc8c4a9dd311d9f989a1cdaf74d71ee947882c1ad640"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_medium_ribbon_04.png"
+hash = "5b02b9ecae6a8abfc0cffc8c4a9dd311d9f989a1cdaf74d71ee947882c1ad640"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_medium_ribbon_05.png"
+hash = "5b02b9ecae6a8abfc0cffc8c4a9dd311d9f989a1cdaf74d71ee947882c1ad640"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_medium_ribbon_06.png"
+hash = "5b02b9ecae6a8abfc0cffc8c4a9dd311d9f989a1cdaf74d71ee947882c1ad640"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_ribbon_01.png"
+hash = "e540a1d37682ce76e2c06a383f700da1ab208103f7816e0b5f41f66fb97629c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_ribbon_02.png"
+hash = "e540a1d37682ce76e2c06a383f700da1ab208103f7816e0b5f41f66fb97629c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_ribbon_03.png"
+hash = "e540a1d37682ce76e2c06a383f700da1ab208103f7816e0b5f41f66fb97629c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_ribbon_04.png"
+hash = "e540a1d37682ce76e2c06a383f700da1ab208103f7816e0b5f41f66fb97629c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_ribbon_05.png"
+hash = "e540a1d37682ce76e2c06a383f700da1ab208103f7816e0b5f41f66fb97629c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_ribbon_06.png"
+hash = "e540a1d37682ce76e2c06a383f700da1ab208103f7816e0b5f41f66fb97629c6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_short_ribbon_01.png"
+hash = "72cfe7e29462db309d9baa6c769f15d5429c683989b901e05fa82f3861d531d7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_short_ribbon_02.png"
+hash = "72cfe7e29462db309d9baa6c769f15d5429c683989b901e05fa82f3861d531d7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_short_ribbon_03.png"
+hash = "0caaff3c6fedfae7240c90deae6095ce80853582152f4e1d547d4c5ce045ab79"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_short_ribbon_04.png"
+hash = "72cfe7e29462db309d9baa6c769f15d5429c683989b901e05fa82f3861d531d7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_short_ribbon_05.png"
+hash = "72cfe7e29462db309d9baa6c769f15d5429c683989b901e05fa82f3861d531d7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/bookmark_short_ribbon_06.png"
+hash = "72cfe7e29462db309d9baa6c769f15d5429c683989b901e05fa82f3861d531d7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_large.png"
+hash = "88d0639882e6f81cd30a9b54f0c60d01bf8daea952908fd5999852ca9a368f5f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_large_disabled.png"
+hash = "278d231572fcb6891a6d9e15ae71cda45cd4d8475531c3f3d9fc0bf8e8d7f5c8"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium.png"
+hash = "2384385565dfc5e04e71e97585d1f8d5daec2367ae9669921bd8a71208887975"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_disabled.png"
+hash = "cf134f609d6b5d40591f570642060efd4f65067ec344deffb26185d43903c267"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_large.png"
+hash = "bd1827fcee5b039b75d972b79b860f845d64f88f8b05f7e2fa13991bf80de243"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_large_banner.png"
+hash = "c7a9b596ca9072e7f1b0981e4247ab4b270e7f8d1bdc86ecdffcbe853cd26e58"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_large_build.png"
+hash = "cc38e7522cfc315dc019c3f838fd5a7953250f2d295fea884ffba2b41d38684b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_large_disabled.png"
+hash = "3d179da1ee62878b5e22cfc151b56ea17474c893aba0edbd3ac3f2f441f8f795"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_large_map.png"
+hash = "d30f0f2447b80efac6ddcc369665f2b142f0dd884193fe43b43a68c252110958"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_large_merc.png"
+hash = "8c4ad079148c224890b31745de4ab6454d4dbcc6ca73efda3713c4a562811d61"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_medium_small.png"
+hash = "82890717196cea8632bce2ea1168cadc707e96aa4076b6ef83e2e1243e7393e3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_mini.png"
+hash = "160eaeaaabc7a3dc236963ac7062397496244fd7d1b8e25c34c73b057774b6a3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_mini_check.png"
+hash = "61acccdbb0987eb548e3dde6160a11c718afa9c0d5cae6676bd9e98adef79ff8"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_mini_disabled.png"
+hash = "9571854adbc92be75e7659e8e4faf73ead50aebce98020f761760c2d1b9b2982"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_mini_disabled_check.png"
+hash = "a64aab5bb6edf2f7d5f9905d7d80fcb2e747a58bafd87f200600a72b40cbebdd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_modular_left.png"
+hash = "6ff69dfbd0d0a6ccd49a8cc3642c6684deff03cb3b9a501be4e6a2544d5ecbc9"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_modular_middle.png"
+hash = "376e983e7afd559ec8e70c6f779a6a45541a3d1bf3d56c8c5d914ff4aad94b53"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_modular_right.png"
+hash = "f7713ef4ebfeec7c8630b4baa7ec2ecf512423ff150fd960f4a195552bf35df7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_quite_small.png"
+hash = "48d9b785f14cd66482d92e6558ab2ec8b3a41f213edb9f700b4d165e7e04a653"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_quite_small_disabled.png"
+hash = "2e1e5305d67fb7f1bb91f858ee60ca0632ca7c220a621df28c5194a52135fee0"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_small.png"
+hash = "59e933abeb4bddc8e1dcaad160a095a85e961b896b5dacd427a18747f1697cd5"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_small_disabled.png"
+hash = "f4126b8f08a33199917965e01ea1f0c350cfbc35ad35359f7dee1cdbbf38006a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_thin.png"
+hash = "ded0d6a14d447faf309db769b00169cc4702ef31da2ff2704519736f828bb6a4"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_very_small.png"
+hash = "56e22eab4fb32078a5821a9d6a9e0e936f3f76bfb5ae41740ff8d67bf407f38b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_button_very_small_disabled.png"
+hash = "2983a985c5c4f8ee14c754ca56ceff051ee1ee0749853d1b60704ec5611a527c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_paper.png"
+hash = "38c35d1d65008c4c6527ea328073c967c460ce4b774d28c1c1cd00d1e7b40b1b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_paper_short.png"
+hash = "615dd3b221d8fc7d22de7cfa16d38968d927642fa254512268a3fd6f8e3429fb"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_paper_sketch.png"
+hash = "fbae7230c4e3c6da44bc795578c708ba4164ab44f96dfeb43b31b88c6a191b38"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_paper_wide.png"
+hash = "d128f9c9612b0228ce8a2f3e69e7fa2f12d4192643d6a5fb1408ab25654248fa"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_paper_wide2.png"
+hash = "d128f9c9612b0228ce8a2f3e69e7fa2f12d4192643d6a5fb1408ab25654248fa"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_paper_wide_structure.png"
+hash = "a1faa2407a82a4c734f3b2c8dc86d3efb9801bc34038c2ec866195959db8a25d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_sketch_center.png"
+hash = "ba3093ca6296504520e528e1f4705ac501af8cf8f240a6c272b2c5d92c16f334"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_sketch_left.png"
+hash = "39e449a911634fd7a3d73ec0e9d4afc82924e7ec199e8c7cd44478d8ba4de6df"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/builderhut/builder_sketch_right.png"
+hash = "bedc918319cb87c1151539b3ac9861632bb9e6057bebe5ff2d1515f6e2fc49b8"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/button_x.png"
+hash = "3c38e52e5087534d092eea8e20f78a989c3edbc956a5180fefdcb4c1ff3c049c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_button_big.png"
+hash = "5c1871dcf575bbd728dfcb011f1ee1f2787e2a2bec4169f623e1f0b876e98cfb"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_button_medium.png"
+hash = "7baaeed0b888a40dc660c131befadcb57964cfe6b2ed0ec2119453ce0a0a6d47"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_button_small.png"
+hash = "8726495e0266bfedc44dd6eedaf040143759c55f197c9db4456b56e059d7d93a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_card.png"
+hash = "91ff183e04cbbfff991b16bb62eece6bc3db32e9000bf1458f56df02b66921dd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_decor_up_ribbon.png"
+hash = "8a8a14f08aa2877d342ac7c410425c4cd283d3e25cdb472a30167d7ee81a842f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_decor_up_ribbon_smaller.png"
+hash = "31bac4c108983898497d2c95d6e45e975bc83e17a7805d1ac21fab226a9acd86"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_inventory_button.png"
+hash = "0515fb0e2f91774ca2d198ab43dcb1b0076d3fa0142af9204dd92802d57f05f6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_paper.png"
+hash = "fbae7230c4e3c6da44bc795578c708ba4164ab44f96dfeb43b31b88c6a191b38"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_request_button.png"
+hash = "d7040293d28c97d0caba3623ce7e10f0b251f431254a2f5f64713478a1043c37"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_request_button_dark.png"
+hash = "9f48a512158188073bf79581662aa779749954d315f77dce080a72b60856711a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen/colonist_request_button_light.png"
+hash = "d7040293d28c97d0caba3623ce7e10f0b251f431254a2f5f64713478a1043c37"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/citizen_container.png"
+hash = "44e601e3b26b32e30c0f109c62c078709841034075837035b73889da2b74ec1e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/clipboard.png"
+hash = "a74e3d8ad2421df5ecb7e91c09e9f6d728928787617d7754d3ad3fab02c285bd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/crafting2x2.png"
+hash = "aa233dd428f2806da66c8e594bc73406bd6e7d87de6e40f7532d35b4277e5703"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/crafting3x3.png"
+hash = "72d891a22f639b4f212391bc119daa5414672ab8ed156f8342249a0f05da6246"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/dialog.png"
+hash = "1e53ce44feee5b0620c414e4194c0f885d28b3e1439a0785bf3b9353ae65840d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/furnace.png"
+hash = "bf28e4fcbfcdfd87e7884a869058bb67c3af527b770dc64bab147ecf567b63c3"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/generic_108.png"
+hash = "b1f0beb20bf99b3576ab1c5c3f38a2492087b54fe70fbdd677fcd4fc0d56e2df"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/gui108.png"
+hash = "8e801cee9a1d45ccea0ed77663fcc6876691a13995d3413836ce7090ba18f0d2"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/gui81.png"
+hash = "689035daa36a4282506ee2513369037f09ad5cf10ab743df5912e84400db7b64"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/gui90.png"
+hash = "9dcbcb28da1aa5e04a3b1e16b0736239a7a2aee8e66ecd90f0c1359bc4702255"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/gui99.png"
+hash = "c715a95802ec1cba59fa1043bd95d78c36ecfd7c8edc2dc812dbb087830b2f54"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/guide/background.png"
+hash = "c0021ce2e05ef45260c6d28812a485f1c054623bdb0fc251132822c4a49226a6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_left_side1.png"
+hash = "05c79acec66798286f7e84c5b08b250bdaa69041cda62398c57bc11b6fafab73"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_left_side2.png"
+hash = "05c79acec66798286f7e84c5b08b250bdaa69041cda62398c57bc11b6fafab73"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_left_side3.png"
+hash = "05c79acec66798286f7e84c5b08b250bdaa69041cda62398c57bc11b6fafab73"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_left_side4.png"
+hash = "05c79acec66798286f7e84c5b08b250bdaa69041cda62398c57bc11b6fafab73"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_right_side1.png"
+hash = "7fafdba8313adcb3e61e7ea75746ceee49bda7172a249afd88fbc125d75b1b2b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_right_side2.png"
+hash = "7fafdba8313adcb3e61e7ea75746ceee49bda7172a249afd88fbc125d75b1b2b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_right_side3.png"
+hash = "7fafdba8313adcb3e61e7ea75746ceee49bda7172a249afd88fbc125d75b1b2b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/modules/tab_right_side4.png"
+hash = "7fafdba8313adcb3e61e7ea75746ceee49bda7172a249afd88fbc125d75b1b2b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_actions.png"
+hash = "6102b19070cb97ba8fb9136ecf96af321a28c8e30e0f0598df72d5c3eb27e3cd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_arrow_down.png"
+hash = "15595dc9f13670be5559f31035df713f5b7f6d1be16555258cabef05b60c1c1c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_arrow_left.png"
+hash = "2f5d1401e07a5c6f2cad6cfe0a7f73b6475bc7fd8051ec50787c72f372dfd43f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_arrow_right.png"
+hash = "90000096ba96ee88f70f7c11aa9c3156d8da548fd919ce94ef5e4584ce1bf61f"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_arrow_round.png"
+hash = "f6a911558016d610fc44373216f7e2ff6b5428b727aab6a89c103781e72a4119"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_arrow_up.png"
+hash = "c69abc785c3e2401112c681c3923531a398743e4bc758eb488e6e57a086acffb"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_blank.png"
+hash = "9db11aea8fc3340bc49e3a45b45b0038fa17895936bb388880d88c8b0110d263"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_blank_hollow.png"
+hash = "9db11aea8fc3340bc49e3a45b45b0038fa17895936bb388880d88c8b0110d263"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_citizens.png"
+hash = "2ad5e982579ebc2492fcffe7712d371459abcbd6de7f2774ff5834ea11b63365"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_home.png"
+hash = "bd974f793ed10b8e9bbf198a559d9f93f2821a261979a92ae60e50fa74f9bec6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_information.png"
+hash = "b5fa83816632f4e6b532ae93e2c37e454df92ed3014d78f4b2978cf7d1ec4581"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_permissions.png"
+hash = "a57afd226eea168919e3293a811d14cb349b2809e2a1acaf272dad307e6f8e0c"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_settings.png"
+hash = "edec9f818b772cfa9468863a521cbbd1369fb974669c24b569a510e27d536535"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_stats.png"
+hash = "5e09840342e23a10d9a41a93089debac77122ecc9f1dc2a8668b3c2a90b8155e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/red_wax_work_orders.png"
+hash = "c5467a96314dd45884fd816037cf7365e772cf8dbfa28cd5143cd6c99ce8737a"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_medium_blue.png"
+hash = "201bb811d94aa5870bbdb732a633ce6c3575cdce5c02998c304e63a4277849e1"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_medium_light_gray.png"
+hash = "4fc58998742c26ff5d8bd5a594d1e69b3972837ebb9b57fefea2239226c7264d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_medium_light_green.png"
+hash = "f67ee356a1d20350f7fb06b1481237f4877bfb6e66a06250989f127e40afe38b"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_medium_plain.png"
+hash = "39c3b716470fa809576ee69334242a5abb25ab767870653baa293cb65925421d"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_mini.png"
+hash = "22d845412b11c7beefe86f6225488a5b8ea94e9718553aeae2c4d713529f495e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_mini_blue.png"
+hash = "36aba97de589bb2466731eb68835d289018c720a06605523fe66d81f82b8d2ef"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_mini_light_gray.png"
+hash = "0d376863bb08a268df9a4fd87d20aaa573d7cab81709256b9481675016f702f9"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_mini_light_green.png"
+hash = "9ed4a0633dd2653145f68dfab407472c5da8eafbd7147828f71582b6b7d65221"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_sub_medium.png"
+hash = "45255ccffcee8d66f44e5b54c6ddc239ef0f9421afdc08247519e079f328f4fd"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/research/research_button_sub_thin.png"
+hash = "053bcf1b0e557b8344d65cbdc4a0d05b4a4dc168a200c79892e536fea8b79886"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/sprites/craftinglist.png"
+hash = "90b83b3f4f7b4f7e6cf3c5f6409eeae28575df47ef9a737bbec2af046bb9fc77"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/sprites/craftinglist_hover.png"
+hash = "fca59bf0c9741e73ec8300f76f1beb0c9c9d21dc8a62b2656d24e131ac690d54"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/sprites/craftingswitch.png"
+hash = "c3855bd79d753ac3507f369e4baa5382be193a13f38668301e7b3004725e3fb6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/sprites/craftingswitch_hover.png"
+hash = "07108fa1f8b5033e4c3a2be52dc28f65f76864ee331312226152367bf2f8fa0e"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/townhall_book.png"
+hash = "5f429f89b3eb49b807fb122f3e67bc425e5432718f5305a97db7f7cc63ac09d7"
+
+[[files]]
+file = "kubejs/assets/minecolonies/textures/gui/vertical_ribbon.png"
+hash = "723eac6a7b7670ece09a3e4d89b76e5663cd719125101c348cc9b6fe77f6bfd9"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/anvil.png"
+hash = "21da3b69c20ec5ebd7b4c48224ae510f9fc6cc83e211099c662fa797452fd10f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/beacon.png"
+hash = "b72426caa97e0aac1ec23d9d37d97fce94b477ec2dce73d25df4085f1182127a"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/blast_furnace.png"
+hash = "0ff6da06de4108a807281f39ea667c0c15389883b2508314f6f3aa602153848e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/brewing_stand.png"
+hash = "ed986adff02329a407ff02ac9ee2a263420b4eff7095b37199a61f13f333fa40"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/cartography_table.png"
+hash = "46c692b2140e4557b9f16f2a15c7be4f97e4f8ee96a32e201b4a210dad2288cd"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/crafter.png"
+hash = "f68a7004d4da579264661f338cefd01becc393c76f6b4961983a4aa7c43470f8"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/crafting_table.png"
+hash = "c600e9d8dffdbf833e2b7954939a2ecad196d8344580c833cc49ea15a2054459"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_inventory.png"
+hash = "1f761a663bb26b604089432ecee3249f50adc05b4f99c4f86acb73dba8cf49f8"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_item_search.png"
+hash = "ab13bb36b7dd6c812ec550c2c4c52abc66a56f79f891db2fe9abf0956f654e4b"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_items.png"
+hash = "85e7482b24e4f66823efc37427ea765e363306f1a412e7920577d8bf01fd43c6"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_minecolonies_background.png"
+hash = "ecd8481e15eabe06993ffd0476a6c6cb050dbd3d8200760fa894910e46e82047"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/dispenser.png"
+hash = "3370ec537c6a09c7aaad53542b065e74403832c2556a622f6f332776a6d22d8c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/enchanting_table.png"
+hash = "fb180bcb54d04f498249a94dd216744ecb96ed5b153ddfd566612902b038eb27"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/furnace.png"
+hash = "0ff6da06de4108a807281f39ea667c0c15389883b2508314f6f3aa602153848e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/generic_54.png"
+hash = "f0999175cbd2b47f785035479fcb89e4c224f6e100ae07cbd10b5bda7ffc569c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/grindstone.png"
+hash = "db47bdfa4affbddf1538a57075da5960ee065305055d5bb8aa8085c55239d4e7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/hopper.png"
+hash = "70f8cb7de373cb6325c9e0dded8d1e91a0c9c472b1bdbff3e7f180b380b6bec0"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/horse.png"
+hash = "e9fe5ca2974dc6a589a09ed8373b7cae281f6ba62fb3531869aa30c540f9a69b"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/inventory.png"
+hash = "391dff0eecb960c1183b3d63f4ed9e62dae54718c60742de138f952bced82aa6"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/loom.png"
+hash = "c831191aad8bac861c80eea86e268b9d12e581d977f44bfd96210f17dc294b23"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/shulker_box.png"
+hash = "54c983d6de0a7d42685c8f6f03b7469698ab032d417a0e2b26a27b36119b7d29"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/smithing.png"
+hash = "8c6b785a93f886177fd1e000996475e0c8c3d46fd0addc74f7328c606e8cd566"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/smoker.png"
+hash = "0ff6da06de4108a807281f39ea667c0c15389883b2508314f6f3aa602153848e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/stonecutter.png"
+hash = "0448fa5d94e2cf095dd70f5d6dd1f2fd76fed1f870f7937b56ccfd2e9eda4da4"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/container/villager.png"
+hash = "3dc6a12778a075ff9821d498feefed723196573ef6f2f63cf08ed95f59aebb54"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/recipe_book.png"
+hash = "7849212c3f848c6a43f030a69cbd357849e52814e426e47394f5e96afa9e6c80"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/anvil/error.png"
+hash = "86e7b2b9ff2f8788a574115a4218f93413c39fd40782ae6ff9316072be5fa75e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/anvil/text_field.png"
+hash = "7e24eecd96d90a074cc31201822c74651012c96fc508d2e9cf9ff5afa35ca3a8"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/anvil/text_field_disabled.png"
+hash = "d97ff6286978e463db6dcd166c045eaf07bae81f21e9cf851cbafc011cc38268"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/beacon/button.png"
+hash = "55f50e8a2a28b3b75b40ab244b27fd21c51071c319d0081ebc7cb9349e73a459"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/beacon/button_disabled.png"
+hash = "952fb7acbbaa314c78d7eeba70aa2bb80189668673973ae8f16a2d58aabe323d"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/beacon/button_highlighted.png"
+hash = "8c2634900c0547de1d00266ff951051074bd035037b31083e8ce01eccb569414"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/beacon/button_selected.png"
+hash = "c836761c8f818883885d563ed0940ace2e99bed45df4f4a0b021006a89aef5dc"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/beacon/cancel.png"
+hash = "0e6f90ded1d308e43fd73c2b0e9d1908dfe9c93ba8baf4ae92c2ae3e32f43a46"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/beacon/confirm.png"
+hash = "d1595e4619a468c6bf97564dbeb80494d96c0892e45d74d50aa6353b807806d9"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/blast_furnace/burn_progress.png"
+hash = "693af2fed4b81cd254780187d06b7738e3d04360c356959bb97c79e0bbcc377c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/brewing_stand/brew_progress.png"
+hash = "9d8ad4af37e88dba818001cdc27af450783f5c76b44dc423be40dc514eda34e8"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/brewing_stand/bubbles.png"
+hash = "e0d7065e395adfffc8d3e39797a077b71a17db6cc1fdf1257151be973cfa5804"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/bundle/background.png"
+hash = "8f884dea409ee4e2d9413ef0ccbbc792c6b1174ef18fa06b6834446841e33483"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/bundle/background.png.mcmeta"
+hash = "1d490688369c1bd7b79fcd6b38e9f8af3ac5d88abe226624c0e27569030c52f5"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/bundle/blocked_slot.png"
+hash = "9b96665d4c17a511c8da8d36b69fdb969f7019912cabf04c61f667f27a41bb34"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/bundle/slot.png"
+hash = "392246487224d958558a41f37371eb360fb709964fd87ff706412348e5338afe"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/cartography_table/error.png"
+hash = "86e7b2b9ff2f8788a574115a4218f93413c39fd40782ae6ff9316072be5fa75e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/cartography_table/locked.png"
+hash = "44b1bcb5f62c2e2c5aa410e6a5e8fef3243811535c711846c75867e159498764"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/crafter/disabled_slot.png"
+hash = "820a7743c362e6a196a03721f6ceb4037b058210bc7eb7bad005b4d4c3cf97ae"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/crafter/powered_redstone.png"
+hash = "de54d3af156de09d2967f059ae62a1d956354f4fd8ce3ba0f7c9bcc0c53430e1"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/crafter/unpowered_redstone.png"
+hash = "624040631aaa95b71d8935ef78facd1b121768a68acdffd362abcf658046778d"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/scroller.png"
+hash = "470b488f59b21803269cc09e17e9ef07e98b9b514f87f1ac062f0563fef4814c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/scroller_disabled.png"
+hash = "b942451ad0531df09bf2e7dd44133dadd06dad35ac8f3e70722a304d8ae6733f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_selected_1.png"
+hash = "d3b00bf4abf5ca64dbc468dafb36e4cb6a26b7854789c0b83a4e2b34218106c2"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_selected_2.png"
+hash = "bc9ef358d1e4721d5d2aa695728a763343dd1bc71698c759b773c9eb48bf7eac"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_selected_3.png"
+hash = "bc9ef358d1e4721d5d2aa695728a763343dd1bc71698c759b773c9eb48bf7eac"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_selected_4.png"
+hash = "bc9ef358d1e4721d5d2aa695728a763343dd1bc71698c759b773c9eb48bf7eac"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_selected_5.png"
+hash = "bc9ef358d1e4721d5d2aa695728a763343dd1bc71698c759b773c9eb48bf7eac"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_selected_6.png"
+hash = "bc9ef358d1e4721d5d2aa695728a763343dd1bc71698c759b773c9eb48bf7eac"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_selected_7.png"
+hash = "ed4653a948fbf2a7e28034fce24282608e5a0881740e3e5f310849ea176d4268"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_1.png"
+hash = "63c938391d3166233e12833282a636c69431f112bc2156756a1bc864d9b8125f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_2.png"
+hash = "63c938391d3166233e12833282a636c69431f112bc2156756a1bc864d9b8125f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_3.png"
+hash = "63c938391d3166233e12833282a636c69431f112bc2156756a1bc864d9b8125f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_4.png"
+hash = "63c938391d3166233e12833282a636c69431f112bc2156756a1bc864d9b8125f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_5.png"
+hash = "63c938391d3166233e12833282a636c69431f112bc2156756a1bc864d9b8125f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_6.png"
+hash = "63c938391d3166233e12833282a636c69431f112bc2156756a1bc864d9b8125f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_bottom_unselected_7.png"
+hash = "63c938391d3166233e12833282a636c69431f112bc2156756a1bc864d9b8125f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_selected_1.png"
+hash = "10f78c21fd2f3ea2030eb371034b6a9b10ba388dec5feaed6a0ca5b532854b6b"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_selected_2.png"
+hash = "230e5dce2ed236309b5fb1be93897612297ee3c51754fb5aa5891cc540e22b3f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_selected_3.png"
+hash = "230e5dce2ed236309b5fb1be93897612297ee3c51754fb5aa5891cc540e22b3f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_selected_4.png"
+hash = "230e5dce2ed236309b5fb1be93897612297ee3c51754fb5aa5891cc540e22b3f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_selected_5.png"
+hash = "230e5dce2ed236309b5fb1be93897612297ee3c51754fb5aa5891cc540e22b3f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_selected_6.png"
+hash = "230e5dce2ed236309b5fb1be93897612297ee3c51754fb5aa5891cc540e22b3f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_selected_7.png"
+hash = "f6e98cd62da7524f454b004e86150741574328ec26b1e765355251f4946a1cc7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_unselected_1.png"
+hash = "b8029f36d9a3e5598112dca8a1ad49277661526681a3c8a4068702d17bfe2e91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_unselected_2.png"
+hash = "b8029f36d9a3e5598112dca8a1ad49277661526681a3c8a4068702d17bfe2e91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_unselected_3.png"
+hash = "b8029f36d9a3e5598112dca8a1ad49277661526681a3c8a4068702d17bfe2e91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_unselected_4.png"
+hash = "b8029f36d9a3e5598112dca8a1ad49277661526681a3c8a4068702d17bfe2e91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_unselected_5.png"
+hash = "b8029f36d9a3e5598112dca8a1ad49277661526681a3c8a4068702d17bfe2e91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_unselected_6.png"
+hash = "b8029f36d9a3e5598112dca8a1ad49277661526681a3c8a4068702d17bfe2e91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/creative_inventory/tab_top_unselected_7.png"
+hash = "b8029f36d9a3e5598112dca8a1ad49277661526681a3c8a4068702d17bfe2e91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/enchanting_table/enchantment_slot.png"
+hash = "951257c29ca981d844a2d81e4a7256f4d8359e96092eb04e6895e9cc306f48a9"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/enchanting_table/enchantment_slot_disabled.png"
+hash = "25de9f7496aeb5cf54817c28117498c04f9783e60ce85b7a0f0e81440fb780ff"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/enchanting_table/enchantment_slot_highlighted.png"
+hash = "0580ddb45ae06bfe34bb7795376c3b7c89f8d2efe94f1f9ff0ac386433f7cec1"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/furnace/burn_progress.png"
+hash = "693af2fed4b81cd254780187d06b7738e3d04360c356959bb97c79e0bbcc377c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/grindstone/error.png"
+hash = "86e7b2b9ff2f8788a574115a4218f93413c39fd40782ae6ff9316072be5fa75e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/horse/armor_slot.png"
+hash = "1e00b9e9d2d39f709d3a495956e0ea070029614390337731617dd11b5b9ef7ef"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/horse/chest_slots.png"
+hash = "6ad25f9743fb818127cc28f02746927b360d54c2a4a09aa4c5cc14332dd16cca"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/horse/llama_armor_slot.png"
+hash = "c36d1ab74d94de9a648d31269bfd532ab8da2448f4bdaf7fde8d29fd46992827"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/horse/saddle_slot.png"
+hash = "e7b63f71977874f97ab642f49f92ca4cafaeddfb8d459a607939ab15364d9399"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/inventory/effect_background_large.png"
+hash = "881febe43e7fb6f8e00e48445943868f97578d7702c0bc37502a75b4969f2b93"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/inventory/effect_background_small.png"
+hash = "ba575edd19ea8d5bd3671fda1036431428bffa7ddbdcf131ab3179d476063717"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/banner_slot.png"
+hash = "de87e325e167b7e744b771180f2c09c4106e348710df7ccf9c1bef9074e07e38"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/dye_slot.png"
+hash = "94f1968fe30c2658880c3efa67bacb307be0e4b59118edf008497e121b733e2a"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/error.png"
+hash = "f70f125a51da5a1deafafb5d139293901869bb7b6fd1c97d16abcea850138f3f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/pattern.png"
+hash = "ad837cf3041024cf3ccbcde1ef528be69e0e140a0f3f34fac06b8d853de7b019"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/pattern_highlighted.png"
+hash = "edf2610da1aafca382c8889108df760ff86ac5fc18ae184a8528e9aa92d801ee"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/pattern_selected.png"
+hash = "3b662a1b7fe428864972717ff2cc88c83ceacb5fb071d9e546c47ec5176c7c28"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/pattern_slot.png"
+hash = "4eec2dba466d885bc9c41719823dec1b7d01202698981b3a83057211b3d7be6d"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/scroller.png"
+hash = "470b488f59b21803269cc09e17e9ef07e98b9b514f87f1ac062f0563fef4814c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/loom/scroller_disabled.png"
+hash = "b942451ad0531df09bf2e7dd44133dadd06dad35ac8f3e70722a304d8ae6733f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/slot.png"
+hash = "307b2b61d491f96e786d5b7b1557440107aa08bc88e0573834874215dff9d88d"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/smithing/error.png"
+hash = "86e7b2b9ff2f8788a574115a4218f93413c39fd40782ae6ff9316072be5fa75e"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/smoker/burn_progress.png"
+hash = "693af2fed4b81cd254780187d06b7738e3d04360c356959bb97c79e0bbcc377c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/stonecutter/recipe.png"
+hash = "592502726a5773eec2ebcef104b456bde6562aba3ebd6025fda0d08c90bf4415"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/stonecutter/recipe_highlighted.png"
+hash = "2c26378c8989d8d032e6967a5bcfde4ab9da9b66fe555239f4259bf980879de5"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/stonecutter/recipe_selected.png"
+hash = "f576c05f7a4927aa9f7a678179f7eb1c9088612c6ddd5ed4dc122d8e140d6959"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/stonecutter/scroller.png"
+hash = "470b488f59b21803269cc09e17e9ef07e98b9b514f87f1ac062f0563fef4814c"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/stonecutter/scroller_disabled.png"
+hash = "b942451ad0531df09bf2e7dd44133dadd06dad35ac8f3e70722a304d8ae6733f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/villager/discount_strikethrough.png"
+hash = "b16c2a43fd54dcceae797fc91355f9d2a2f7859e3d9616f287040bf67413e612"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/villager/out_of_stock.png"
+hash = "0b5acf38dcd29a35a6165ced3df4731a4751c21ba94bc314ce2e1348c5b64492"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/villager/scroller.png"
+hash = "e327f44961352a03f6b9078644b1577b689fc4464e57bf6553e765b7b36ce3be"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/villager/scroller_disabled.png"
+hash = "d0d80c735e8cf882ee3fa419c4151db167412252a487b9d57afdba6d7b0bf127"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/villager/trade_arrow.png"
+hash = "bb1a00e0ef40b03498029404be1a908be09dcf51b8276a38df638231f98bcc5a"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/container/villager/trade_arrow_out_of_stock.png"
+hash = "a476f5bdf1943fe96f77d77930a1215ac2af827a7add0206a1828deeb6a8e7db"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/effect_background.png"
+hash = "78d4294e9578e2a4371f6812a73740290f689030a2585005618b793ac6aa3e9f"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/effect_background_ambient.png"
+hash = "c646c82988fe7b17ec1c00ca2defffd8686bbe6b91fe061e967caf4bcd17c6ec"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar.png"
+hash = "93e440be5da95e42280a5f0c15c068f823f139efdbade2e3e38d6452fcc33072"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_offhand_left.png"
+hash = "eb5c4eeb8f6fb6feaee5f7e94d7500bf228f90f1b73ef41409c0f23456ff8491"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_offhand_right.png"
+hash = "9aa1c3dc4ac4f9da638657ca71f00bcee4a6f5b6af07f36b69b67c9de31c9c07"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/hud/hotbar_selection.png"
+hash = "be86b1ea0fea079b24d80da8944e4242a912bdd3a48327b1b0533ef76d153ba6"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/button.png"
+hash = "bb61f016344f2ffba7e3dfe5cc3d71a9003b903ac8efe294a09e15441cfe99e7"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/button_highlighted.png"
+hash = "9d6a3dc41d38490e234f703892359baec96732582831cbc1c0a0e4afd6e2e02a"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/crafting_overlay.png"
+hash = "a18a688e36604f3202065b2e85abddba3c94258c774635db5a0d3177244290eb"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/crafting_overlay_disabled.png"
+hash = "1e653217eacf00697d0fd2342a6413cb0aceddeb367340d31a116b368cc421f9"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/crafting_overlay_disabled_highlighted.png"
+hash = "ef06ad8bfdad6c5b9b2823f1a993c5a3179abdc17cd2e326671bd1a64c34fb99"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/crafting_overlay_highlighted.png"
+hash = "43a3a9aa537d961d8973dee90dd395d97529c695dddb9d500cd0c437684e38b9"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/filter_disabled.png"
+hash = "cd9c782c97cebd9de937e77cd7436d5fa0be7808db521de65d619708fd9c50bf"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/filter_disabled_highlighted.png"
+hash = "500c86a3ffe5a2a0d67add08a26b474acefb2841a04f5bb8c96233ecd9c3faf6"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/filter_enabled.png"
+hash = "2e082a55480fba85acb3b6a93bffc34c5e6bb320555017e574be6f72f66e6b79"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/filter_enabled_highlighted.png"
+hash = "06811e850f954d3645209fde719d332d4e028d3c1aed46cd8ab33ad6bd56392d"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_filter_disabled.png"
+hash = "a8b8a0307b1b37e31cbef96893e9759abea7a8ad2e61ca408d079a09c981a4a0"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_filter_disabled_highlighted.png"
+hash = "a75831b044c28db2e78d6c0cafa424643b2d6088f2efb06963f4ab5e124f3d41"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_filter_enabled.png"
+hash = "2d4743bc9e894a108b97bb73d1f73e9a563a56d0b2eb1e94c87c6ead63c445d5"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_filter_enabled_highlighted.png"
+hash = "89dfe62ba7cce466e4ec019279fce6ae6ef1ca34a6c614a9fcb403820b5b567a"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_overlay.png"
+hash = "bb2d1162e7b57a9e8689cd5f38472e91b899cb1247471a8e9f7bf710c8bd9ef0"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_overlay_disabled.png"
+hash = "6f0f3f56309eaa72a7acb6206059768328733d88d224a4e086dfe85f8033ff79"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_overlay_disabled_highlighted.png"
+hash = "73542ffcb2986ec0e849e84808c22e730c48bd3e3e9ba8f97d788356dcb45b91"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/furnace_overlay_highlighted.png"
+hash = "d66249473a1a630d079c302371e1edb07281fdd711372b753820c970c4c9a011"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/overlay_recipe.png"
+hash = "0b5cf838f8903556fa97e99ede254b54160729bd2e19dd635c1d788318d92fc1"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/overlay_recipe.png.mcmeta"
+hash = "1d490688369c1bd7b79fcd6b38e9f8af3ac5d88abe226624c0e27569030c52f5"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/page_backward.png"
+hash = "35616e31c99fc7d7805186ddae2b16a6150bcb2cf31d0584c980f5853c3cf687"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/page_backward_highlighted.png"
+hash = "49f0652097a864dd215abbfcbb7e28ed9151c5f7963c6a9f1a6f054dfbb5a136"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/page_forward.png"
+hash = "ff397c02dbe910c552481164ec53cc07c19c72c573f3c00d3721385d22b605d9"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/page_forward_highlighted.png"
+hash = "6182444062308058b61bfaf8f8696b20c8ef4123ded86e19f18112139020fc38"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/slot_craftable.png"
+hash = "3f5ebe6425673e4383ab5f10dab938e81542f236fb7d09cd8b8e3cca0a5aa463"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/slot_many_craftable.png"
+hash = "d6a3bd649ef085ff8a5b4472e98091d1f534eeb0a1b5523f7d18d880938f7419"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/slot_many_uncraftable.png"
+hash = "a5e6d748ac55c98715cf8c80dcd1db04145330303a04d4a57bab70efaabed722"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/slot_uncraftable.png"
+hash = "a5e6d748ac55c98715cf8c80dcd1db04145330303a04d4a57bab70efaabed722"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/tab.png"
+hash = "7485ea08ee2fe7df074e70c22f28f53b7cdb17e7a68f22e12b8f2f05e8b67f68"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/gui/sprites/recipe_book/tab_selected.png"
+hash = "1905dcc964d4a1a05606cd9cdf95a541161df7f2be5203808b8d997eebe11982"
 
 [[files]]
 file = "kubejs/assets/modernfix/lang/fr_fr.json"
@@ -926,8 +1974,164 @@ file = "kubejs/assets/spectrelib/lang/fr_fr.json"
 hash = "edaebab035d339e7c27f9d7a84d3b0619f13edd5fe50c29b95d8ea196bda0880"
 
 [[files]]
+file = "kubejs/assets/structurize/gui/windowbuildtool.xml"
+hash = "6a7297c80dffaea6b7ad7d4ec437a135ed4446a5a4d8e2b04550678804ded2da"
+
+[[files]]
 file = "kubejs/assets/structurize/lang/fr_fr.json"
 hash = "16ca74b1b96ed926021c22b7f99f578c54f0708500f010fdc6e0737c399b1f81"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_large.png"
+hash = "58797a9735ce125301053f146311b85ec5a49f34564619edfa2370fe00f56acd"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_large_sewn.png"
+hash = "89113e46065893c457bd6c27be0a542df1bfd641126e3725cc43b1aa3562a935"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_medium.png"
+hash = "2384385565dfc5e04e71e97585d1f8d5daec2367ae9669921bd8a71208887975"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_medium_large.png"
+hash = "bd1827fcee5b039b75d972b79b860f845d64f88f8b05f7e2fa13991bf80de243"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_medium_sewn.png"
+hash = "f0784562dc2e2cb92159ab830fb39ebeb515268766e1934bfd7aade43809c3ee"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_mini.png"
+hash = "160eaeaaabc7a3dc236963ac7062397496244fd7d1b8e25c34c73b057774b6a3"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_modular_left.png"
+hash = "6ff69dfbd0d0a6ccd49a8cc3642c6684deff03cb3b9a501be4e6a2544d5ecbc9"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_modular_left_sewn.png"
+hash = "a1006abb277c6a7d1135181ee78c661f4052c8acee154992645eadffc43d39e2"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_modular_middle.png"
+hash = "376e983e7afd559ec8e70c6f779a6a45541a3d1bf3d56c8c5d914ff4aad94b53"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_modular_right.png"
+hash = "f7713ef4ebfeec7c8630b4baa7ec2ecf512423ff150fd960f4a195552bf35df7"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_modular_right_sewn.png"
+hash = "c34f70691e5438bf263efb7201e07d0e88542e5b7d1ce575f264ab06e036f38d"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_small.png"
+hash = "59e933abeb4bddc8e1dcaad160a095a85e961b896b5dacd427a18747f1697cd5"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_button_very_small.png"
+hash = "f448822750480821e63272b29c0b7148a493536543fccafc34d6ef2643f1b912"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_papper.png"
+hash = "fbae7230c4e3c6da44bc795578c708ba4164ab44f96dfeb43b31b88c6a191b38"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_papper_sketch.png"
+hash = "fbae7230c4e3c6da44bc795578c708ba4164ab44f96dfeb43b31b88c6a191b38"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_sketch_center.png"
+hash = "ba3093ca6296504520e528e1f4705ac501af8cf8f240a6c272b2c5d92c16f334"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_sketch_left.png"
+hash = "39e449a911634fd7a3d73ec0e9d4afc82924e7ec199e8c7cd44478d8ba4de6df"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/builder_sketch_right.png"
+hash = "bedc918319cb87c1151539b3ac9861632bb9e6057bebe5ff2d1515f6e2fc49b8"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/builderhut/button_x.png"
+hash = "3c38e52e5087534d092eea8e20f78a989c3edbc956a5180fefdcb4c1ff3c049c"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/back_medium.png"
+hash = "49ab517d5b79dc1570477b6f0ce96f0f859919a9ba372a29ea2bbfffd55522e7"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/blueprint_medium.png"
+hash = "0c29c7aa0770566cd3000cc182a1ff39325b2e05204b76283e230fe73823c295"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint.png"
+hash = "0c29c7aa0770566cd3000cc182a1ff39325b2e05204b76283e230fe73823c295"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_back.png"
+hash = "ae9f8898e93833535c160a9cd859565d3fbf6fbd8d6f126a02b833c065768aa3"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_creative.png"
+hash = "e0c5262db5f00501c592fc36d1d39856e7562a6af3868d81cc0b328cb0d5b15f"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_creative_variant.png"
+hash = "30942e549ccd04433a75f765718eecdc869587fa88fbe1a895bf7e78db93cc38"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_disabled.png"
+hash = "185ebe28c06a30f2169c668ded756f7e9fd63933b73f1429fbd2190a7062689d"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_disabled_variant.png"
+hash = "80f30e6094ae57087ffbbd18834f0083c50e5d5cda51f9502acbae9aaca24068"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_selected.png"
+hash = "aa1e3dd8817f9c243bc11e30e94e0d39990c9ee47bd494f20342f36201f90a8c"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_selected_creative.png"
+hash = "5f191354285691c67b76ea38e8910d9120e2045fe492f861c4906b2bcacd4674"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_selected_creative_variant.png"
+hash = "1fd0850d7957bd41ea2ed5f450c011ba56f96d4f698c3bb6e053922a9e988b4b"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_selected_variant.png"
+hash = "b8ddb0757248b37a63469e405c00095031c2c029196ad708d18a4a10a43899a2"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_blueprint_variant.png"
+hash = "75b3db3c829abcc904cba76d4f98ded2f3db3f7c34d0b245efe9d20c9c86e6d9"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_medium.png"
+hash = "2384385565dfc5e04e71e97585d1f8d5daec2367ae9669921bd8a71208887975"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/button_medium_disabled.png"
+hash = "cf134f609d6b5d40591f570642060efd4f65067ec344deffb26185d43903c267"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/disabled_blueprint_medium.png"
+hash = "185ebe28c06a30f2169c668ded756f7e9fd63933b73f1429fbd2190a7062689d"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/leveled_blueprint_medium.png"
+hash = "f92553c075167d584fcc60efffb7cd6dae478bc2f725f5d964255761a78098eb"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/leveled_selected_blueprint_medium.png"
+hash = "5b71cbadeb6cdeb4c0823d462d96f5d3440ab20745e1aa83202151d53e2e9992"
+
+[[files]]
+file = "kubejs/assets/structurize/textures/gui/buildtool/selected_blueprint_medium.png"
+hash = "aa1e3dd8817f9c243bc11e30e94e0d39990c9ee47bd494f20342f36201f90a8c"
 
 [[files]]
 file = "kubejs/assets/supplementaries/lang/fr_fr.json"
@@ -952,6 +2156,10 @@ hash = "5f3dc2e3ddcc9f0b182e143fbacb9a8625f569a7b8c1d53828726c78327ed8ac"
 [[files]]
 file = "kubejs/assets/yet_another_config_lib_v3/lang/fr_fr.json"
 hash = "766f2c3f3d6ba96ca41f20aa98e6ce01d00127374185565ddc96b2b8f5805c55"
+
+[[files]]
+file = "kubejs/client_scripts/creux_infobulles.js"
+hash = "108edf6b29766fda2557ec2fdede918bd1319b8c2fe78797d40679a3a2d23cea"
 
 [[files]]
 file = "kubejs/startup_scripts/creux_objets.js"
