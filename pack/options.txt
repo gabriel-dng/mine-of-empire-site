@@ -34,3 +34,4 @@ key_key.journeymap.create_waypoint:key.keyboard.h
 key_key.journeymap.fullscreen_create_waypoint:key.keyboard.h
 key_key.journeymap.hold_entity_names:key.keyboard.unknown
 key_key.jade.config:key.keyboard.f9
+darkMojangStudiosBackground:true

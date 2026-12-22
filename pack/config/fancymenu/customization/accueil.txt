@@ -31,9 +31,9 @@ element {
   appearance_delay = no_delay
   anchor_point = mid-left
   x = 28
-  y = -136
-  width = 170
-  height = 96
+  y = -112
+  width = 136
+  height = 77
 }
 
 element {
@@ -163,3 +163,8 @@ deep_element {
   is_hidden = true
 }
 
+deep_element {
+  element_type = title_screen_branding
+  instance_identifier = minecraft_branding_widget
+  is_hidden = true
+}

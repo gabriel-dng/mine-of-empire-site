@@ -621,6 +621,10 @@ file = "config/DistantHorizons.toml"
 hash = "e4e241f83064ad7059e687fc09cf9025e5bb9f453206ebcd78af863dbd7ebda7"
 
 [[files]]
+file = "config/better-advanced-tooltips-client.toml"
+hash = "8c6cbacea81be19c772381c752132ff45f9fbf44d180dcf6583b433464816765"
+
+[[files]]
 file = "config/craftpresence.json"
 hash = "0973cde181e9e10a1d1555509d5257db5c27eb45d92d58f8f59f112e92fbb651"
 
@@ -630,7 +634,7 @@ hash = "0fe813945b61599d60592a47b6781278c34428f3c594419ef35259cdcab6877d"
 
 [[files]]
 file = "config/create-client.toml"
-hash = "eec64681017779e529ab998ca131d3c0532bd00509520cdaa19e1e0f9caa3b3c"
+hash = "a24ca52e9c93885f97f5cea636b5f34fc7be72d800b20aee21ad4e9bc10b97dc"
 
 [[files]]
 file = "config/fancymenu/assets/bouton.png"
@@ -639,6 +643,10 @@ hash = "b721f31602dc6ae4594782d4734b0f8d845d46986cab3f6bac55c2d460625807"
 [[files]]
 file = "config/fancymenu/assets/bouton_survol.png"
 hash = "14def36362ffce21819cf869965878c8dba2736180a8cbd1609f2790532c27f8"
+
+[[files]]
+file = "config/fancymenu/assets/conseils.txt"
+hash = "917dee17cd247e177c4ae14e592055d5980c45d4e9a1bec69843df1f677ab67a"
 
 [[files]]
 file = "config/fancymenu/assets/jouer.png"
@@ -654,27 +662,51 @@ hash = "9dcaaf1f6a61b8c4cef2feb81b9ff35b80703143634a554843acff80f8849cc7"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
+hash = "f066c93f451e982889d158016c9a675bc805197587b03b1eb6aa75149f7c7039"
 
 [[files]]
 file = "config/fancymenu/customization/accueil.txt"
-hash = "ec11d4d77e0a369010c279d1fe2fbb4ddc51ecf5039a0a5d8cb4d3852e732eaf"
+hash = "9acfb4b6eb997231a8b2080cdecd9c5e5446d0ce707987ae38c51fc0c31ea20f"
+
+[[files]]
+file = "config/fancymenu/customization/connect_screen.txt"
+hash = "17cfc3bef7f59084d99c5a17f7aa0e703545d1f1bef9908caaa37a9358567a18"
+
+[[files]]
+file = "config/fancymenu/customization/disconnected_screen.txt"
+hash = "9a9cc5c5992d02afee26baa52b9c2f329685bf718520b68d1739ddd43d835841"
+
+[[files]]
+file = "config/fancymenu/customization/drippy_loading_overlay.txt"
+hash = "8fc304c6dc156537bcd68f8d0c90e085bf6e2551d26b6e19793a2dc27e873b96"
+
+[[files]]
+file = "config/fancymenu/customization/generic_dirt_message_screen.txt"
+hash = "f609555124bbd0068ffcd9b58455bad037bf1d8d2df6d8f15938c72575020774"
+
+[[files]]
+file = "config/fancymenu/customization/join_multiplayer_screen.txt"
+hash = "ee8e6b9465a5d3f3c1a592a824a05954f032aa8ccc88e91ee34bba7a57f699e3"
+
+[[files]]
+file = "config/fancymenu/customization/level_loading_screen.txt"
+hash = "e6870162864a27221c6137a03361203644c12c761fb7f9883bed44b65cef2388"
+
+[[files]]
+file = "config/fancymenu/customization/progress_screen.txt"
+hash = "5b77778adf791fb43270a69d51bce7e6df46845e996cd3a247e6cbb270d5136a"
+
+[[files]]
+file = "config/fancymenu/customization/receiving_level_screen.txt"
+hash = "56f539ed2c0ad1b676093ab53d32a3889a4eb2e1b56f71138e3fe5476b29d5c3"
 
 [[files]]
 file = "config/fancymenu/options.txt"
-hash = "2af738a4f4f242f34b04978f898eb5a2618c5ebb903bbfab3efd0e2a4ef2d420"
-
-[[files]]
-file = "config/fancymenu/slideshows/accueil/images/1.jpg"
-hash = "13fa5c6844e52294f27c062c7071ab33b90d1e8d9706fe021bbf170c938433d8"
+hash = "2496cc05113a6ff3a197a92478eea209006f67a4714efeae01782905b95507d9"
 
 [[files]]
 file = "config/fancymenu/slideshows/accueil/images/2.jpg"
 hash = "f2cf27b3fa0424a380c75c9d5d3cf78b9ed9f4f67f58ff6984010f02b191be1f"
-
-[[files]]
-file = "config/fancymenu/slideshows/accueil/images/3.jpg"
-hash = "6f61eba0a353902128e8b93b7d2553fd07dc1420f9e85e8ec08a316b5a4df8bf"
 
 [[files]]
 file = "config/fancymenu/slideshows/accueil/properties.txt"
@@ -685,8 +717,20 @@ file = "config/fml.toml"
 hash = "ae54768733410adc27681c133e6879af43482b3e05dabd9ef25a13ed13ceb994"
 
 [[files]]
+file = "config/ftblibrary-client.snbt"
+hash = "430a21a5daa5cad12e675b4296d50d9dd9baf28686cb60251b0f3bccfc3cf53e"
+
+[[files]]
+file = "config/inventoryprofilesnext/inventoryprofiles.json"
+hash = "2dcd0076cf1508ea80a195f1468a8caa8a1c372f8d431055758595ebaec3480d"
+
+[[files]]
 file = "config/iris.properties"
 hash = "9e2f21fc5849f3bb8acbab92bf9a6646f01a12f90831a43636281231b25d4f09"
+
+[[files]]
+file = "config/minecolonies-client.toml"
+hash = "0df0e76ecf8d84cff6ca6d9055dc10ae62a06efd8ae5c9142ac8014fcd534b31"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -697,6 +741,10 @@ file = "config/particlerain/config.json"
 hash = "0d7959ac9a37ecec49199ad416f0d588fadca4fb5eae73ce92c355e58b6a2d6a"
 
 [[files]]
+file = "config/sodium-extra-options.json"
+hash = "1e7c302be67d84a9c7826ffbf5f3b3c6a225e81fb5a10577d4819c74c218dad4"
+
+[[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "ceb09e888ba017ab056d6697cc121de7d6e8bf7eca7d5b2a24731bb0890e0bea"
 
@@ -705,12 +753,16 @@ file = "config/supplementaries-client.toml"
 hash = "5e220651eaaf2571b6a3b8df181d9bbacf6cbea5331885b24930cf4eb5318188"
 
 [[files]]
+file = "journeymap/config/6.0/journeymap.core.config"
+hash = "513b05627610d62b3a23e28251e00a0dc3abed9b04e258e19cdbf7e663dea9cc"
+
+[[files]]
 file = "journeymap/config/6.0/journeymap.minimap.config"
 hash = "7d8cf2b01d76aaeff65f2f06e40057fb82713275370a6bccd40c345a23940a54"
 
 [[files]]
 file = "options.txt"
-hash = "c512e255a7fd3d7e8a8ccd5c7cca8d54e7664710aad161cf5429ae2a6deb2e0b"
+hash = "c9e64d4f7bdb6b0043cdc04a1ccda785fb89f840a6a354946a9c1ed0e03afd6f"
 
 [[files]]
 file = "servers.dat"
