@@ -1,0 +1,8 @@
+name = "minecolonies-1.1.1448-1.21.1.jar"
+filename = "minecolonies-1.1.1448-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://ldtteam.jfrog.io/artifactory/mods-maven/com/ldtteam/minecolonies/1.1.1448-1.21.1/minecolonies-1.1.1448-1.21.1.jar"
+hash-format = "sha512"
+hash = "84a707aa759e77ca5c98bd534778100e92b19b2cad18efe6a48970873ce554fca43e4637052cd232aec59f01b12ed0b5fd0f7e87febae087f899edceb7fae668"

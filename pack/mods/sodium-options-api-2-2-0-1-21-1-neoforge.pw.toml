@@ -1,0 +1,8 @@
+name = "sodium_options_api-2.2.0+1.21.1-neoforge.jar"
+filename = "sodium_options_api-2.2.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Es5v4eyq/versions/flCfuOlo/sodium_options_api-2.2.0%2B1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "b917b6dd8e997c8547eb1226b434665f0ebac6b7dbf0de8d05976fad7cfc8c2c0f5f44e8a294a11f93d8d24f169183811ab62fb486ac44fe27cdf339390b0688"

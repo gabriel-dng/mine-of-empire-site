@@ -1,0 +1,8 @@
+name = "novoatlas-neoforge-1.8.2+1.21.1.jar"
+filename = "novoatlas-neoforge-1.8.2+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yh3a3Yc8/versions/oHWwM5sN/novoatlas-neoforge-1.8.2%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "4b66bfaee7112705a34361845ee5244c9ae6b82ebd719ac2d5f1bc815d62a455991efb746b137c3c9135129d931b5b8b117fd05a0114965d15c2d956e1f27ea4"

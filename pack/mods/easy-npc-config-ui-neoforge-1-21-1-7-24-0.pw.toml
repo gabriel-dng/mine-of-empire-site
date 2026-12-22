@@ -1,0 +1,8 @@
+name = "easy_npc_config_ui-neoforge-1.21.1-7.24.0.jar"
+filename = "easy_npc_config_ui-neoforge-1.21.1-7.24.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/uTGjf7vA/versions/z6w73VeI/easy_npc_config_ui-neoforge-1.21.1-7.24.0.jar"
+hash-format = "sha512"
+hash = "d33f5d4980e92b85f16bc1ea69cda004f3c91580d827d20322c4f5756675eea254f32bf9d9029be700bd6ed6558f1d8b7d484661a6bc5341a010bed8243158d6"

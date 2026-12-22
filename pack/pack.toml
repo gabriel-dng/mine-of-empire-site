@@ -1,0 +1,13 @@
+name = "Mine of Empire"
+author = "Mine of Empire"
+version = "soiree-1"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "6b69303f035f510e6704ae61c7a7b1e9ebd1dccd68e83a6a55dff47c33bb35fd"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

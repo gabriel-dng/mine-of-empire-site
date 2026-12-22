@@ -1,0 +1,8 @@
+name = "ftb-library-neoforge-2101.1.41.jar"
+filename = "ftb-library-neoforge-2101.1.41.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.41/ftb-library-neoforge-2101.1.41.jar"
+hash-format = "sha512"
+hash = "aa924709204103a4bd60186e463d0172448c8f4806eb8799bf6facb80d98e9987581df50865033c9e7423d495836509e2b9ef7a9e5800480e0c02d3d4218820c"
