@@ -8,9 +8,9 @@
     "detectMCUpdaterInstance": false,
     "detectTechnicPack": false,
     "detectModrinthPack": false,
-    "detectBiomeData": true,
-    "detectDimensionData": true,
-    "detectWorldData": true,
+    "detectBiomeData": false,
+    "detectDimensionData": false,
+    "detectWorldData": false,
     "clientId": "450485984333660181",
     "defaultIcon": "grass",
     "enableJoinRequests": false,
@@ -22,7 +22,7 @@
     "fallbackBiomeIcon": "unknown",
     "biomeData": {
       "default": {
-        "textOverride": "Explore : {biome.name}"
+        "textOverride": "Chapitre 1 · Port-Sec"
       }
     }
   },
@@ -48,7 +48,7 @@
   },
   "statusMessages": {
     "mainMenuData": {
-      "textOverride": "Au menu"
+      "textOverride": "Au bivouac"
     },
     "loadingData": {
       "textOverride": "Chargement…"
@@ -118,9 +118,9 @@
       "activityType": 0,
       "statusDisplayType": 0,
       "partyPrivacy": 1,
-      "details": "{getFirst(menu.message, biome.message)}",
+      "details": "{getFirst(menu.message, server.message)}",
       "detailsUrl": "",
-      "gameState": "{getOrDefault(server.message)}",
+      "gameState": "Chapitre 1 · Port-Sec",
       "gameStateUrl": "",
       "appName": "Mine of Empire",
       "largeImageKey": "https://gabriel-dng.github.io/mine-of-empire-site/discord.jpg",
