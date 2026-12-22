@@ -1,0 +1,6 @@
+{
+  "justzoom.options.base_zoom_factor.desc": "Définit le niveau de zoom utilisé au début du zoom.\n0 % signifie un départ sans zoom ; 100 % signifie un départ au zoom complet, sauf si le zoom maximal le limite.\nDéplacez le curseur pour prévisualiser le zoom de départ en direct dans le monde.",
+  "justzoom.options.zoom_step_size.desc": "Règle la force de chaque commande de zoom avant ou arrière.\n100 % correspond au pas normal.\n50 % : pas deux fois plus faible ; 200 % : l'équivalent de deux pas normaux.",
+  "justzoom.options.smooth_zoom_scroll_speed.desc": "Règle la rapidité avec laquelle le zoom fluide réagit aux ajustements faits à la molette.\n100 % correspond à la vitesse normale.\n50 % : deux fois moins vite ; 200 % : deux fois plus vite.",
+  "justzoom.options.maximum_zoom_factor.desc": "Limite jusqu'où Just Zoom peut zoomer.\n0 % interdit tout zoom ; 100 % autorise toute la plage.\nDéplacez le curseur pour prévisualiser la limite en direct dans le monde."
+}

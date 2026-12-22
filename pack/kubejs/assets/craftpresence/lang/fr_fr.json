@@ -1,0 +1,5 @@
+{
+  "gui.config.comment.advanced.debug_mode": "Active ou désactive le mode développeur, qui affiche les fonctions de débogage et active la journalisation de débogage",
+  "gui.config.comment.advanced.verbose_mode": "Active ou désactive le mode détaillé, qui affiche une journalisation plus complète, les traces d'appels et des messages d'exception plus approfondis",
+  "craftpresence.command.reload.complete": "§2§lDonnées de CraftPresence rechargées !"
+}

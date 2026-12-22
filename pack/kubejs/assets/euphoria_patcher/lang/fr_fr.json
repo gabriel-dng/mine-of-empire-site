@@ -1,0 +1,23 @@
+{
+  "euphoria_patcher.button.support": "Soutenir EP",
+  "euphoria_patcher.button.update": "MàJ d'EP !",
+  "euphoria_patcher.tooltip.support": "Soutenez Euphoria Patches !",
+  "euphoria_patcher.tooltip.update": "Mettez à jour Euphoria Patches !",
+  "euphoria_patcher.tooltip.remove": "Retirer le bouton de soutien ?",
+  "euphoria_patcher.tooltip.remove.hint": "(Maj + clic pour le retirer)",
+  "euphoria_patcher.donation.line1": "Bonjour !",
+  "euphoria_patcher.donation.line2": "Ravi de voir que %s vous plaît !",
+  "euphoria_patcher.donation.line2.highlight": "Euphoria Patches",
+  "euphoria_patcher.donation.line3": "Ajouter des options, des effets et des fonctions demande %s de travail.",
+  "euphoria_patcher.donation.line3.highlight": "d'innombrables heures",
+  "euphoria_patcher.donation.line4": "Si vous aimez ce supplément d'atmosphère dans votre monde, pensez à %s.",
+  "euphoria_patcher.donation.line4.highlight": "soutenir le projet",
+  "euphoria_patcher.donation.line5": "Merci d'utiliser Euphoria Patches <3",
+  "euphoria_patcher.donation.button": "Soutenir le projet",
+  "euphoria_patcher.shader_error.failed": "La compilation du pack de shaders a échoué ! Signalez l'erreur au développeur du shader. %s",
+  "euphoria_patcher.shader_error.copy": "Copier les infos",
+  "euphoria_patcher.shader_error.report": "Signalez-la au développeur du shader ici : %s",
+  "euphoria_patcher.shader_error.report.link": "Signaler sur Discord",
+  "fml.menu.mods.info.description.euphoria_patcher": "Un mod qui applique l'extension Euphoria Patches à Complementary Shaders.\nActivez et réglez Euphoria Patches dans le menu d'options du pack de shaders\nSignalez les problèmes sur Discord !",
+  "modmenu.descriptionTranslation.euphoria_patcher": "Un mod qui applique l'extension Euphoria Patches à Complementary Shaders.\nActivez et réglez Euphoria Patches dans le menu d'options du pack de shaders\nSignalez les problèmes sur Discord !"
+}

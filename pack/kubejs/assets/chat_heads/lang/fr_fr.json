@@ -1,0 +1,20 @@
+{
+  "modmenu.descriptionTranslation.chat_heads": "Voyez avec qui vous discutez !\nCe mod ajoute la tête des joueurs à côté de leurs messages dans le tchat.",
+  "text.autoconfig.chat_heads.option.renderPosition": "Position de la tête",
+  "text.autoconfig.chat_heads.option.renderPosition.@Tooltip": "Endroit où afficher les têtes dans le tchat\n\nRemarque : « Avant le nom » peut être incompatible avec certains mods.\nAvec Caxton et Modern UI, « Avant la ligne » est utilisé automatiquement.",
+  "text.autoconfig.chat_heads.option.renderPosition.BEFORE_LINE": "Avant la ligne",
+  "text.autoconfig.chat_heads.option.renderPosition.BEFORE_NAME": "Avant le nom",
+  "text.autoconfig.chat_heads.option.threeDeeNess": "Relief",
+  "text.autoconfig.chat_heads.option.threeDeeNess.@Tooltip": "Affiche la couche du chapeau légèrement plus grande\npour que les têtes paraissent moins plates.\nCela peut causer quelques défauts d'affichage.",
+  "text.autoconfig.chat_heads.option.handleSystemMessages": "Traiter les messages système",
+  "text.autoconfig.chat_heads.option.handleSystemMessages.@Tooltip": "Permet d'ajouter des têtes aux « purs » messages du serveur.\nNotez que beaucoup de serveurs (par exemple avec le plugin FreedomChat)\ntransforment les messages des joueurs en messages du serveur !\nNe désactivez cette option que si vous savez ce que vous faites !",
+  "text.autoconfig.chat_heads.option.detectNameAliases": "Détecter les alias de noms",
+  "text.autoconfig.chat_heads.option.detectNameAliases.@Tooltip": "Repère les réponses aux commandes /realname sur les serveurs\nEssentialsX et ajoute automatiquement l'alias correspondant.",
+  "text.autoconfig.chat_heads.option.drawShadow": "Afficher l'ombre",
+  "text.autoconfig.chat_heads.option.offsetNonPlayerText": "Décaler le texte hors joueurs",
+  "text.autoconfig.chat_heads.option.offsetNonPlayerText.@Tooltip": "Si cette option est activée, tout le texte est aligné\nNe concerne que l'affichage « Avant la ligne »",
+  "text.chat_heads.config.error.no_cloth_config": "Cloth Config n'est pas installé !",
+  "text.autoconfig.chat_heads.option.explanation.@Tooltip": "Normalement, les serveurs nous disent qui a envoyé un message,\nc'est-à-dire l'UUID de l'expéditeur. Cependant, de nombreux serveurs ne le font pas.\nIls peuvent même envoyer de faux UUID. Dans ces cas, nous devons utiliser\nune heuristique, c'est-à-dire deviner d'après le contenu du message.\nCette heuristique n'est pas parfaite et peut se tromper de tête.",
+  "text.autoconfig.chat_heads.option.senderDetection.@Tooltip": "Pour la plupart des serveurs, « UUID et heuristique » fonctionne bien.\nSi le serveur envoie de faux UUID, il faut utiliser\n« Heuristique uniquement ».",
+  "text.autoconfig.chat_heads.option.nameAliases.@Tooltip": "Certains serveurs permettent de définir des surnoms qui ne peuvent pas être automatiquement mis en correspondance.\nIci, vous pouvez faire correspondre manuellement ces surnoms à leur nom de profil, comme :\nsurnom -> nom de profil"
+}

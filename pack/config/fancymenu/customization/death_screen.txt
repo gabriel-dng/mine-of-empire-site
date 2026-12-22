@@ -1,0 +1,122 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = death_screen
+  render_custom_elements_behind_vanilla = true
+  last_edited_time = 1766436000000
+  is_enabled = true
+  widget_identifier_revision = 2
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+element {
+  element_type = shape
+  instance_identifier = voile
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 4000
+  height = 4000
+  color = #14171C8C
+  appearance_delay = no_delay
+}
+
+element {
+  element_type = shape
+  instance_identifier = bande
+  anchor_point = top-centered
+  x = -170
+  y = 48
+  width = 340
+  height = 74
+  color = #14171CC8
+  appearance_delay = no_delay
+}
+
+element {
+  element_type = shape
+  instance_identifier = filet
+  anchor_point = top-centered
+  x = -170
+  y = 48
+  width = 2
+  height = 74
+  color = #F5C77E
+  appearance_delay = no_delay
+}
+
+element {
+  element_type = text_v2
+  markdown_style_text_color = #F3EFE6
+  instance_identifier = titre
+  anchor_point = top-centered
+  x = -160
+  y = 56
+  width = 320
+  height = 24
+  source = ^^^%n%# Relève-toi.%n%^^^
+  appearance_delay = no_delay
+  enable_scrolling = false
+  interactable = false
+}
+
+element {
+  element_type = text_v2
+  markdown_style_text_color = #F5C77E
+  instance_identifier = tombe
+  anchor_point = top-centered
+  x = -160
+  y = 102
+  width = 320
+  height = 14
+  source = ^^^%n%Tes affaires t'attendent dans ta tombe.%n%^^^
+  appearance_delay = no_delay
+  enable_scrolling = false
+  interactable = false
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_deathscreen_respawn_button
+  anchor_point = top-centered
+  x = -75
+  y = 134
+  width = 150
+  height = 26
+  appearance_delay = no_delay
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_deathscreen_titlemenu_button
+  anchor_point = top-centered
+  x = -75
+  y = 166
+  width = 150
+  height = 20
+  appearance_delay = no_delay
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = death_screen_title
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = death_screen_score
+  is_hidden = true
+  anchor_point = vanilla
+}
+

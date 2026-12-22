@@ -1,0 +1,13 @@
+{
+  "gui.true": "vrai",
+  "gui.false": "faux",
+  "gui.perm.open": "Ouvrir les permissions",
+  "gui.perm.add": "Ajouter un groupe",
+  "gui.content": "Contenu",
+  "gui.config.enabled": "Activé",
+  "gui.play": "lire",
+  "gui.ingredient.latest": "Ingrédients récents :",
+  "minecraft.blocks": "Blocs",
+  "minecraft.blocks.counting": "%s bloc(s)",
+  "dialog.button.ABORT": "Abandonner"
+}

@@ -1,0 +1,7 @@
+{
+  "betteradvancedtooltips.configuration.remove_creative_tab_tooltip": "Retirer l'infobulle d'onglet créatif",
+  "betteradvancedtooltips.configuration.remove_component_count_tooltip": "Retirer l'infobulle du nombre de composants",
+  "betteradvancedtooltips.configuration.fuel_tooltip": "Infobulle de combustible",
+  "betteradvancedtooltips.configuration.tag_tooltip": "Infobulle des tags",
+  "betteradvancedtooltips.configuration.component_tooltip": "Infobulle des composants"
+}

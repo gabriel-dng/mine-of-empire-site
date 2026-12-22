@@ -1,0 +1,21 @@
+{
+  "distanthorizons.config.client.advanced.graphics.model": "Modèles de LOD",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels": "Activer les modèles de LOD",
+  "distanthorizons.config.client.advanced.graphics.model.enableBlockModels.@tooltip": "Si activé, les LOD proches affichent les blocs avec leur forme réelle \nau lieu de cubes pleins. \nSinon, tous les LOD sont des cubes pleins. \n\nNe concerne que les LOD les plus détaillés.",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels": "Modèles des blocs sans collision",
+  "distanthorizons.config.client.advanced.graphics.model.enableNonCollidingBlockModels.@tooltip": "Si activé, les blocs sans collision (plantes, fleurs) \nsont aussi affichés avec leur modèle de bloc. \n\nDésactivé quand les modèles de LOD le sont.",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv": "Blocs affichés sans modèle",
+  "distanthorizons.config.client.advanced.graphics.model.blocksDontRenderModelCsv.@tooltip": "Liste, séparée par des virgules, d'identifiants de blocs \nque DH n'affichera pas avec leur modèle. \nUn identifiant partiel ou incomplet suffit. \n\nExemple : \"minecraft:oak_fence,stairs\" \n\nRedémarrage nécessaire.",
+  "distanthorizons.config.enum.EDhApiGrassSideRendering.GRASS_TOP_BLOCK": "Bloc à dessus d'herbe",
+  "distanthorizons.config.client.advanced.graphics.culling": "Masquage",
+  "distanthorizons.config.client.advanced.debugging.openGl": "OpenGL",
+  "distanthorizons.config.common.logging": "Journalisation",
+  "distanthorizons.config.enum.EDhApiMaxHorizontalResolution.CHUNK": "5. Tronçon",
+  "distanthorizons.config.enum.EDhApiDistantGeneratorProgressDisplayLocation.OVERLAY": "À l'écran",
+  "distanthorizons.config.enum.EDhApiDistantGeneratorProgressDisplayLocation.LOG": "Journal",
+  "distanthorizons.config.enum.EDhApiRendererMode.DEBUG_TRIANGLE": "Triangle de débogage",
+  "distanthorizons.config.enum.EDhApiGLErrorHandlingMode.LOG": "Journal",
+  "distanthorizons.config.client.advanced.graphics.quality.vanillaFadeMode.@tooltip": "Comment le rendu de Minecraft doit-il se fondre dans les LOD de Distant Horizons ? \n\nAucun : le plus rapide, bordure marquée entre le rendu de DH et celui de MC. \nSimple passe : fondu après la passe transparente de MC ; les blocs opaques sous l'eau ne sont pas estompés. \nDouble passe : le plus lent, fondu après les passes opaque et transparente de MC ; transition la plus douce.",
+  "distanthorizons.config.client.advanced.graphics.culling.blocksToIgnore.@tooltip": "Définit quels blocs sont affichés dans les LOD. \n\n§6Aucun :§r inclut tous les blocs dans les LOD\n§6Sans collisions :§r n'affiche que les blocs solides dans les LOD (hautes herbes, torches, etc. sont ignorées)\n\nLes blocs dessinés avec leur modèle de bloc ne sont pas ignorés ; \nles plantes dessinées en modèles dépendent de « Modèles des blocs sans collision ».",
+  "distanthorizons.config.common.worldGenerator.enableDistantGeneration.@tooltip": "§6Activé :§r en solo, les LOD sont créés au-delà de la distance d'affichage de Minecraft.\nSelon le mode du générateur, les tronçons existants sont importés et/ou\nles tronçons manquants sont générés.\nRemarque : cela peut solliciter fortement le processeur.\n\n§6Désactivé :§r les LOD ne sont générés que dans la distance d'affichage de Minecraft."
+}

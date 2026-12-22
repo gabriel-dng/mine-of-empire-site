@@ -1,0 +1,4 @@
+{
+  "text.entityculling.solidLeaves": "Feuilles opaques",
+  "text.entityculling.solidLeaves.tooltip": "Si activé, les feuilles sont considérées comme opaques pour le masquage. Cela peut améliorer les performances en forêt, mais aussi causer des défauts visuels. Utile quand « Feuilles transparentes » est sur Non, ou avec un pack de ressources à feuillage touffu."
+}

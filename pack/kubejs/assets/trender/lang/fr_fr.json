@@ -1,0 +1,13 @@
+{
+  "modmenu.descriptionTranslation.trender": "Bibliothèque de rendu multiversion fondée sur LibGui de CottonMC",
+  "text.trender.name": "Trender",
+  "text.trender.tab.general_options": "Options",
+  "text.trender.style": "Style d'interface",
+  "text.trender.style.tooltip": "Change le style d'interface de tous les mods de tr7zw.",
+  "text.trender.style.MODERN": "Moderne",
+  "text.trender.style.MODERN_DARK": "Moderne sombre",
+  "text.trender.style.VANILLA_OLD": "Minecraft ancien",
+  "text.trender.style.VANILLA_MODERN": "Minecraft moderne",
+  "text.trender.sendstacktraces": "Envoyer les traces d'erreur",
+  "text.trender.sendstacktraces.tooltip": "Si activé, les traces d'erreur du journal ou des plantages qui mentionnent des mods de tr7zw sont envoyées à l'auteur via Sentry (Sentry.io) pour corriger les bogues plus vite. Aucune donnée personnelle n'est collectée ni envoyée. (Redémarrez le jeu après l'activation)"
+}

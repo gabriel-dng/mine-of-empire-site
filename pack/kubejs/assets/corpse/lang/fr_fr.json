@@ -1,0 +1,14 @@
+{
+  "button.corpse.add_waypoint": "Ajouter un repère",
+  "waypoint.death.name": "Lieu de la mort",
+  "config.jade.plugin_corpse.corpse": "Corps",
+  "entity.corpse.corpse": "Corps",
+  "button.corpse.show_items": "Objets",
+  "gui.corpse.death_history.dimension": "Dimension",
+  "gui.corpse.death_history.location": "Lieu",
+  "tooltip.corpse.teleport": "Cliquer pour se téléporter",
+  "tooltip.corpse.item_count": "Contient %s pile(s)",
+  "button.corpse.transfer_items": "Transférer les objets",
+  "button.corpse.additional_items": "Objets en plus",
+  "message.corpse.no_death_history": "Aucun historique des morts"
+}

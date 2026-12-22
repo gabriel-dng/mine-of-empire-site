@@ -126,11 +126,6 @@ hash = "454736a417eca18ab7d99af6c75d1094fd70d1b8445a965adb947dd8bba38071"
 metafile = true
 
 [[files]]
-file = "mods/firstperson-neoforge-2-8-0-mc1-21-1.pw.toml"
-hash = "2d9cee83764621a6b06e8f14794d8316ee0d0e0c58dbb15ca20847efb011e76b"
-metafile = true
-
-[[files]]
 file = "mods/iris-neoforge-1-8-14-beta-1-mc1-21-1.pw.toml"
 hash = "3c2528e228611d93febef0dc96c467edd1c69c673bcb768f1f87fe650f48d742"
 metafile = true
@@ -166,11 +161,6 @@ hash = "034e0d984d1ebdaa70b2f918bbcbc3bddbdd6702f291399074da5a641c76d99c"
 metafile = true
 
 [[files]]
-file = "mods/notenoughanimations-neoforge-1-12-8-mc1-21-1.pw.toml"
-hash = "43386bb990d5227ea17c351319d64e98065cbe1de619fc0ef138d011969809f4"
-metafile = true
-
-[[files]]
 file = "mods/particlerain-4-0-5-1-21-1-neoforge.pw.toml"
 hash = "c41c5aed529e089ac72c58a6b5ae845f57685d804993c7601b219579bca13628"
 metafile = true
@@ -178,11 +168,6 @@ metafile = true
 [[files]]
 file = "mods/reactivemusic-neoforge-1-3-5-1-21-1.pw.toml"
 hash = "162cfc99cbaaa6af447d81f95e8d0d378ea4b38c45cd899535a4b26c7b350715"
-metafile = true
-
-[[files]]
-file = "mods/skinlayers3d-neoforge-1-12-0-mc1-21-1.pw.toml"
-hash = "ed691aaa06979b57a277cd5a2da4f4b0c74d4d921eab23c9ca21a0467f05bcfe"
 metafile = true
 
 [[files]]
@@ -601,6 +586,86 @@ hash = "f5dd4232ec53ec500272c8db1e29580e1a012b1a15e637da26c9b2f3b51df87b"
 metafile = true
 
 [[files]]
+file = "kubejs/assets/amendments/lang/fr_fr.json"
+hash = "49354f6ca275143d10d30440c5cfc19bb1f8852c810fc7cff193e68ab3b7cdf8"
+
+[[files]]
+file = "kubejs/assets/another_furniture/lang/fr_fr.json"
+hash = "8628aec13d3395a6998fa119e3040e882ac94087024fc0aec5986211ad0f0257"
+
+[[files]]
+file = "kubejs/assets/appleskin/lang/fr_fr.json"
+hash = "166f8d1711b9d4300679b5d46e8f0cb679dfedcca074b8f425a7bc026f8445eb"
+
+[[files]]
+file = "kubejs/assets/astikorcartsredux/lang/fr_fr.json"
+hash = "35c1dc0f3ffcbd55e65811054bb0680736f2d19cb73abe7eb0a126cf75ae8fd8"
+
+[[files]]
+file = "kubejs/assets/bellsandwhistles/lang/fr_fr.json"
+hash = "3cfafda749e34f3374dd8ce514e901b9ad5e2f897eca60542c66b6470c9ee72a"
+
+[[files]]
+file = "kubejs/assets/betteradvancedtooltips/lang/fr_fr.json"
+hash = "7622c6f3e1a9cf33a36bdb6ea2303f5f6ec1d67687deff99ab5a7dc6b2688c84"
+
+[[files]]
+file = "kubejs/assets/biomesoplenty/lang/fr_fr.json"
+hash = "1f60e023a1f105228bb3bef8d9c1fb36dcf2619f30af6309c905e3eab991efd8"
+
+[[files]]
+file = "kubejs/assets/biomeswevegone/lang/fr_fr.json"
+hash = "32686b5f7b00671c6c082dc940b00e91934982d1b768f6093079d2efbd399744"
+
+[[files]]
+file = "kubejs/assets/blockui/lang/fr_fr.json"
+hash = "21eb788fff576d627df711ebea4ba2c126ca33726a9bb246af9b472361057cb4"
+
+[[files]]
+file = "kubejs/assets/chat_heads/lang/fr_fr.json"
+hash = "0805f5c38cb1f66a52feede4f847db311fd8c7967d0d3a95e0dfe95aa47282ca"
+
+[[files]]
+file = "kubejs/assets/chipped/lang/fr_fr.json"
+hash = "3371269e9c03cee51a0d27adfe054e2c6e0c964d71ad8fa3e653823d255c0ee9"
+
+[[files]]
+file = "kubejs/assets/cloth-config2/lang/fr_fr.json"
+hash = "ad812df4fd5406c0749640a0a38cf92cb2dee980c1e24fabc24e71ca33c1517a"
+
+[[files]]
+file = "kubejs/assets/comforts/lang/fr_fr.json"
+hash = "8b0c9c7ebb6bf257e480bdaec84d746f033575d73d188b8f67b6fbb681424eb7"
+
+[[files]]
+file = "kubejs/assets/controlling/lang/fr_fr.json"
+hash = "9b3370af2097906f9320b4411620a286751ffa563d6d992001988f7af154d41d"
+
+[[files]]
+file = "kubejs/assets/copycats/lang/fr_fr.json"
+hash = "40db56920452c256907e4c1093dd3c63d359f5ddf0d37fd9b01f935fb04b9c40"
+
+[[files]]
+file = "kubejs/assets/corpse/lang/fr_fr.json"
+hash = "da9677e670040af5bb02ea2b50df58a3f4be9c890df9cdd312edb6080fa647da"
+
+[[files]]
+file = "kubejs/assets/craftpresence/lang/fr_fr.json"
+hash = "db4d51992a0e9e758955a96d1b274f06400c99a623aab36bb551d3dd31b309a8"
+
+[[files]]
+file = "kubejs/assets/create/lang/fr_fr.json"
+hash = "4c440908a69a6c7a1212160c66130ad5c8a3aeb92725791915b7aae4fcc7ae69"
+
+[[files]]
+file = "kubejs/assets/createdeco/lang/fr_fr.json"
+hash = "feb26763a34d54e66388d8ca1eb073c33a408dfca14abd028599c19db4517645"
+
+[[files]]
+file = "kubejs/assets/creativecore/lang/fr_fr.json"
+hash = "dd1d6e01cb35a9e9b6880f3cb76fd63ae43a1ddbe527fb66e3878634f2e005c6"
+
+[[files]]
 file = "kubejs/assets/creux/lang/en_us.json"
 hash = "57626435cf21a629724756df7f5c8031b815ddf2bde93197f9601761c790ee51"
 
@@ -613,12 +678,289 @@ file = "kubejs/assets/creux/textures/item/mereau.png"
 hash = "3d838d3893da8267bbcd6641b9b0588b4e3e33fd534591b1a35a67d4155f46a2"
 
 [[files]]
+file = "kubejs/assets/cwb/lang/fr_fr.json"
+hash = "1933fcd1c8dbbbc99ec667dffb025cf4ff2836af30f6b2140d1c57152c7038a3"
+
+[[files]]
+file = "kubejs/assets/distanthorizons/lang/fr_fr.json"
+hash = "61ebabbe2665e9795539f27ab6167a121fab4880973c724c1f0438d7133e608c"
+
+[[files]]
+file = "kubejs/assets/domum_ornamentum/lang/fr_fr.json"
+hash = "f5b5831061aee310d96ff11c7bea83f739ed3a700b4b4ca60c883877807ccb99"
+
+[[files]]
+file = "kubejs/assets/drippyloadingscreen/lang/fr_fr.json"
+hash = "a9740f87129922696b05f4a3926478738592e4529fd70118f6808d15970fbc37"
+
+[[files]]
+file = "kubejs/assets/dynamic_fps/lang/fr_fr.json"
+hash = "331f8bee12c604577c2291e38abe4f01d4fb643081e167a2fd94fcaa948c0f03"
+
+[[files]]
+file = "kubejs/assets/easy_npc/lang/fr_fr.json"
+hash = "5d8257a30143f25d0c1bc75dd76c1c89c342b0d17920f4764e4ade5fbc916ca5"
+
+[[files]]
+file = "kubejs/assets/easy_npc_example/lang/fr_fr.json"
+hash = "f1ca4faab1c65adec393a4a6e734e7fcc3ff47b84cd37971d77411ef66140e90"
+
+[[files]]
+file = "kubejs/assets/entity_model_features/lang/fr_fr.json"
+hash = "3683844455e6a4d241fcc0d1818937d6fd21e18c9ed78c85f332cd76741010ef"
+
+[[files]]
+file = "kubejs/assets/entity_texture_features/lang/fr_fr.json"
+hash = "cddbaef1a5ec1f399406e67f9dbcaae9727f54d68b2cdb3f9a6a6d7f702ca295"
+
+[[files]]
+file = "kubejs/assets/entityculling/lang/fr_fr.json"
+hash = "7f9672fa834f3388bbbcfce711c226d97fe25dfd3a154cd2852b537f77bdd1ec"
+
+[[files]]
+file = "kubejs/assets/euphoria_patcher/lang/fr_fr.json"
+hash = "6a4f75a744881a6ece036849b6d0842263c4135a4029d4baf4cecb8a89056a2e"
+
+[[files]]
+file = "kubejs/assets/fallingleaves/lang/fr_fr.json"
+hash = "afbd7766eb2e3d03381d6d29d248cd9f2df4aac9e6b1c8c6f81e6d0ecdfe5e4f"
+
+[[files]]
+file = "kubejs/assets/fancymenu/lang/fr_fr.json"
+hash = "9e2aa2f7b30ae8c1051997825d65c8c3f08d30641a91091779f8066d31ba2863"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/lang/fr_fr.json"
+hash = "7412b69b2b1fb6597c12abd9e6c71197d5bc036f7c954c3f35a7b1bdc30c818e"
+
+[[files]]
+file = "kubejs/assets/firstperson/lang/fr_fr.json"
+hash = "4776eb00d1a50a4fb54fba93a5157aff1188be86ac5334bdd9ea5d03002515c5"
+
+[[files]]
+file = "kubejs/assets/flywheel/lang/fr_fr.json"
+hash = "64e90b8b9134171c5c2feea1a68cc12250050e0aa6f9d867fef332ccd12f0c63"
+
+[[files]]
+file = "kubejs/assets/ftblibrary/lang/fr_fr.json"
+hash = "541634e7d3bbcce932e1030bc3260b438fdda4d0b1bf00a337e0e2a3acb87182"
+
+[[files]]
+file = "kubejs/assets/ftbquests/lang/fr_fr.json"
+hash = "45f1c3d98638aaa6761c7226353c0a08631f3e9f0f39bbc382f0a94db395a503"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/fr_fr.json"
+hash = "82a21ad92dfe77f843c8fa9def429670b07aed9023300491eef982fac20ada2f"
+
+[[files]]
+file = "kubejs/assets/fzzy_config/lang/fr_fr.json"
+hash = "a7a2259bffa7e66265171d665fee2bac66d7ad67bcabf898d08a58283bde835c"
+
+[[files]]
+file = "kubejs/assets/handcrafted/lang/fr_fr.json"
+hash = "5c44870fde12a2b3ffa6b61211b0c913fb7db0da80b2e8e7ee1286e42ae204f6"
+
+[[files]]
+file = "kubejs/assets/horseman/lang/fr_fr.json"
+hash = "0c81c17ac84b781f5ae2707cb378f5ee014590d65edb071441f5eb60c51eb176"
+
+[[files]]
+file = "kubejs/assets/immersive_paintings/lang/fr_fr.json"
+hash = "acdc74f1be4ba7508d04ed4c0e34e790ca97739ebed9179857c6b38892b8bbff"
+
+[[files]]
+file = "kubejs/assets/inventoryprofilesnext/lang/fr_fr.json"
+hash = "70ee9717dc641122ba0a530dcf536347ea7f468a362847a5d68f3a29e6635890"
+
+[[files]]
+file = "kubejs/assets/iris/lang/fr_fr.json"
+hash = "93a92de10202359d1dba6918ac31e8e6251295ae03a71d4251a8dbfb420293ab"
+
+[[files]]
+file = "kubejs/assets/jade/lang/fr_fr.json"
+hash = "f09894cf9bb339cc64131db603988d9d870280d4679c320261619cec82a15a48"
+
+[[files]]
+file = "kubejs/assets/jadeaddons/lang/fr_fr.json"
+hash = "a45e17cefde44b75a04753d8278bb5499987aaf7acca652a7ae6fa4ee0fae71f"
+
+[[files]]
+file = "kubejs/assets/jei/lang/fr_fr.json"
+hash = "5bf23ca8f659e14adaad5cb41488a721277597b2af766c2afb0ff7c14cfef2a8"
+
+[[files]]
+file = "kubejs/assets/journeymap/lang/fr_fr.json"
+hash = "ded2f283b0cee49d9ff8d8b92388703d916e951ef4adc4be15648b8a8b935014"
+
+[[files]]
+file = "kubejs/assets/justenoughprofessions/lang/fr_fr.json"
+hash = "acadd281580420ee24ef540121bbbe5bb13cb5e58b9b8213eee36b71a22d37ee"
+
+[[files]]
+file = "kubejs/assets/justzoom/lang/fr_fr.json"
+hash = "ac4e44c87352827c3b5d4418e0f89456813eabbfbf0f70a20c14d3350d6434d8"
+
+[[files]]
+file = "kubejs/assets/libipn/lang/fr_fr.json"
+hash = "0df279379c0decfd953bdd8f1be795500579d3ea936ea1221539f036def7dd0b"
+
+[[files]]
+file = "kubejs/assets/mcwbridges/lang/fr_fr.json"
+hash = "fa3726a232dc33ea4ed363361d0813a0cb08dd5302c8ea468fe81b89c3575d9c"
+
+[[files]]
+file = "kubejs/assets/mcwdoors/lang/fr_fr.json"
+hash = "d9751e9e55303ea4f8d5787d18933318bf5d07eaa6d44e0f453f453ced5670b9"
+
+[[files]]
+file = "kubejs/assets/mcwfences/lang/fr_fr.json"
+hash = "bf2e7aeb7832615b536186783d40ca74001e9fe4dd313b8e3b6bf726a3ab4ab3"
+
+[[files]]
+file = "kubejs/assets/mcwfurnitures/lang/fr_fr.json"
+hash = "9aeaa142e9841f433739d0097a20513469f9a674f630b8f362380466f4237ccb"
+
+[[files]]
+file = "kubejs/assets/mcwlights/lang/fr_fr.json"
+hash = "3030c9142c2bfaa2f9b54fab986a03318407961231878b06a1d7f40e022b0ba4"
+
+[[files]]
+file = "kubejs/assets/mcwpaths/lang/fr_fr.json"
+hash = "84ba6f9f28f3343974f4f83f154d4b65711d438a4d2cb1e20093b10d3a5f93ce"
+
+[[files]]
+file = "kubejs/assets/mcwroofs/lang/fr_fr.json"
+hash = "30cfe3469fe61ffeae4245a8ce653c19b48112cbd37dbb418375eee512d5375c"
+
+[[files]]
+file = "kubejs/assets/mcwwindows/lang/fr_fr.json"
+hash = "9c33ee4902430d7ecda507ecd40267574fb5a6318ae3e8a40bb3c9ac16c00cc5"
+
+[[files]]
+file = "kubejs/assets/mezz_config/lang/fr_fr.json"
+hash = "97d5fdcd1c648a5eade9d6c45dbe0f40fdac20bb800628f190f508d1b7850a27"
+
+[[files]]
+file = "kubejs/assets/minecolonies/gui/townhall/layoutactions.xml"
+hash = "7db5811b0ef572c3b53092c36c02bd25895cf0b81f26741c5282b3fa432cf3e6"
+
+[[files]]
+file = "kubejs/assets/minecolonies/lang/fr_fr.json"
+hash = "cf7b9d06cdf3841ee9c3a1947c58e08c111b3ad40404426944d3049e8d137540"
+
+[[files]]
+file = "kubejs/assets/modernfix/lang/fr_fr.json"
+hash = "5715fda32582f38ba4ab37e9618d708adfa563ed6aaf607b7e2ec85e716d47df"
+
+[[files]]
+file = "kubejs/assets/moonlight/lang/fr_fr.json"
+hash = "b19764420768d94167eb963485d0f7f190d5e0ff5898ea01e08f607bf3ae6bcc"
+
+[[files]]
+file = "kubejs/assets/moreculling/lang/fr_fr.json"
+hash = "4c3108a8959cd3fee463aa179d7308d85ee5c3c2abb8e30c39aad622e5cba5a8"
+
+[[files]]
+file = "kubejs/assets/multipiston/lang/fr_fr.json"
+hash = "9d4327cbffb4c5e1cfa6435c31c7a5a240faeaa9ed59b5ea2d9ab7905ca360f6"
+
+[[files]]
+file = "kubejs/assets/notenoughanimations/lang/fr_fr.json"
+hash = "0cd84622df092866e4031dd1cf3bc4c03b1adcd5b1e286d56da754fa84ef4611"
+
+[[files]]
+file = "kubejs/assets/particlerain/lang/fr_fr.json"
+hash = "8da15375a4db5cc32415edd99895f1fd2531aab6c7211960e14c352c9ae95b99"
+
+[[files]]
+file = "kubejs/assets/polymorph/lang/fr_fr.json"
+hash = "61ab53b43c1f926930130a1a4b86d466081fd45db2b83af7645fda74d4b5b77a"
+
+[[files]]
+file = "kubejs/assets/ponder/lang/fr_fr.json"
+hash = "c0b7b798eafa7291309ff8f320efafb57c88c7ede5205bfae7236ae25b73e9c5"
+
+[[files]]
+file = "kubejs/assets/reactivemusic/lang/fr_fr.json"
+hash = "2d911c926db90961ffb5624b89f431aed005c404c2a0ec3f775bb6cdadc52677"
+
+[[files]]
+file = "kubejs/assets/skinlayers3d/lang/fr_fr.json"
+hash = "26349c6d8ac9493d4a6f2fd72214225a153898b3f58cd3e965a59f5ce426e4b3"
+
+[[files]]
+file = "kubejs/assets/sodium/lang/fr_fr.json"
+hash = "d0c32a101628104f603e5c961e1d6cec5843a76698b423f26cc8d6a4003cca71"
+
+[[files]]
+file = "kubejs/assets/sodium-extra/lang/fr_fr.json"
+hash = "a8eea3614152740ab4d1beed0defe37bec56e54d62e0dd2a84aedcdd19e00d8c"
+
+[[files]]
+file = "kubejs/assets/sodium_dynamic_lights/lang/fr_fr.json"
+hash = "5a1c45adba50e8bb1bdccecc458f2b5aaa0766090737211cf636e2b7b8ca0bda"
+
+[[files]]
+file = "kubejs/assets/sodium_options_api/lang/fr_fr.json"
+hash = "92e725e1c2666d769ab377ee1fc3822b285e5960a11e35412bec4cc9f9cb94a0"
+
+[[files]]
+file = "kubejs/assets/sophisticatedbackpacks/lang/fr_fr.json"
+hash = "86680d4e1c82b4db07d97fbe9eac456ea0fdbbeffb9d70a579453b9387b19b5f"
+
+[[files]]
+file = "kubejs/assets/sophisticatedcore/lang/fr_fr.json"
+hash = "8719d39efa0c3f60e6511999432f86c47f35fd8ea8cbed51971255c5b8e5a7ec"
+
+[[files]]
+file = "kubejs/assets/sophisticatedstorage/lang/fr_fr.json"
+hash = "84a3aa6c389c253da3480daf3fae6ccfe52f0b7d1cdf69851e3ef407abee4b1b"
+
+[[files]]
+file = "kubejs/assets/sound_physics_remastered/lang/fr_fr.json"
+hash = "16f0e96c2e8ef000c756c4b2babb2097a99d24e6cb76a9939d19d899cf16d87d"
+
+[[files]]
+file = "kubejs/assets/spectrelib/lang/fr_fr.json"
+hash = "edaebab035d339e7c27f9d7a84d3b0619f13edd5fe50c29b95d8ea196bda0880"
+
+[[files]]
+file = "kubejs/assets/structurize/lang/fr_fr.json"
+hash = "16ca74b1b96ed926021c22b7f99f578c54f0708500f010fdc6e0737c399b1f81"
+
+[[files]]
+file = "kubejs/assets/supplementaries/lang/fr_fr.json"
+hash = "974a80dbb1638f19f82db3453482df8e92b83cbd04938a2d645437841859ac26"
+
+[[files]]
+file = "kubejs/assets/terrablender/lang/fr_fr.json"
+hash = "661d36127fa8cadeafe6431aae07de51d4d09f44b545942441198c05666ff51e"
+
+[[files]]
+file = "kubejs/assets/trender/lang/fr_fr.json"
+hash = "621b858a0ec68f9c057973434cc570d41680c5ad6475aebd25f806a7b8b9dcc7"
+
+[[files]]
+file = "kubejs/assets/txnilib/lang/fr_fr.json"
+hash = "f96ecf79b068f881c676fe0e2122ed39242be83983cea3daaa167a88e0673982"
+
+[[files]]
+file = "kubejs/assets/visualworkbench/lang/fr_fr.json"
+hash = "5f3dc2e3ddcc9f0b182e143fbacb9a8625f569a7b8c1d53828726c78327ed8ac"
+
+[[files]]
+file = "kubejs/assets/yet_another_config_lib_v3/lang/fr_fr.json"
+hash = "766f2c3f3d6ba96ca41f20aa98e6ce01d00127374185565ddc96b2b8f5805c55"
+
+[[files]]
 file = "kubejs/startup_scripts/creux_objets.js"
 hash = "17956e77216efddb8029d46662a0204d7a89efeb7e9e7020f70737fe037e617e"
 
 [[files]]
 file = "config/DistantHorizons.toml"
 hash = "e4e241f83064ad7059e687fc09cf9025e5bb9f453206ebcd78af863dbd7ebda7"
+preserve = true
 
 [[files]]
 file = "config/better-advanced-tooltips-client.toml"
@@ -635,26 +977,51 @@ hash = "0fe813945b61599d60592a47b6781278c34428f3c594419ef35259cdcab6877d"
 [[files]]
 file = "config/create-client.toml"
 hash = "a24ca52e9c93885f97f5cea636b5f34fc7be72d800b20aee21ad4e9bc10b97dc"
+preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/bouton.png"
-hash = "b721f31602dc6ae4594782d4734b0f8d845d46986cab3f6bac55c2d460625807"
+hash = "43454855d839104b4ae01ebd48a925d9c1bba9284226aad3376f893f804a902d"
 
 [[files]]
 file = "config/fancymenu/assets/bouton_survol.png"
-hash = "14def36362ffce21819cf869965878c8dba2736180a8cbd1609f2790532c27f8"
+hash = "f2f6cf3be91b8dc111462dcfc13d5383d83b3f20ecac892a93f0aeaa5119ce73"
 
 [[files]]
 file = "config/fancymenu/assets/conseils.txt"
 hash = "917dee17cd247e177c4ae14e592055d5980c45d4e9a1bec69843df1f677ab67a"
 
 [[files]]
+file = "config/fancymenu/assets/glissiere.png"
+hash = "ea83559fbaec3e1af438c22d15fdc6c4422573ffa2c4fccc91d82b7d242c4d6c"
+
+[[files]]
+file = "config/fancymenu/assets/global.png"
+hash = "2ffa55ad2517bd61794ed5e7436ebd173083ed97645111f692bd32196da937a1"
+
+[[files]]
+file = "config/fancymenu/assets/global_inactif.png"
+hash = "e693881be88a74ec65cd3f2690c31650d5a2e4f1c1614adc3e12311f9d036caf"
+
+[[files]]
+file = "config/fancymenu/assets/global_survol.png"
+hash = "84350277f057ec316134819f8abe4367678e6ce74497d47d3d7b988b95e7c1b1"
+
+[[files]]
 file = "config/fancymenu/assets/jouer.png"
-hash = "72381957b02a6daf3f4f4455652544380313ea1668111e119205fd92d7e3a081"
+hash = "bb5706abad29d53544c5dafefb51052334f6927e7d7b07f3e7d227b7d80d1566"
 
 [[files]]
 file = "config/fancymenu/assets/jouer_survol.png"
-hash = "9a79d0a0874bec9d6d84bbefd42d7e7d02281d74b7ecbdec2b7843e2738d83df"
+hash = "29993785992f03f985b64083f2ced6f6a68fbc02051f4823f07aa933992ad83d"
+
+[[files]]
+file = "config/fancymenu/assets/poignee.png"
+hash = "df1e2e8fdabb802503dea26da5254b9b9d4399c5073613ee0b05ddde8886c530"
+
+[[files]]
+file = "config/fancymenu/assets/poignee_survol.png"
+hash = "f26dc9052ea3573551d16eb01fa0d49314dfd73e47bd6f4f3f8f15173b083b2f"
 
 [[files]]
 file = "config/fancymenu/assets/titre.png"
@@ -662,7 +1029,7 @@ hash = "9dcaaf1f6a61b8c4cef2feb81b9ff35b80703143634a554843acff80f8849cc7"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "f066c93f451e982889d158016c9a675bc805197587b03b1eb6aa75149f7c7039"
+hash = "35cc3231edfbd6872e25041278f6ff1563066e3cfedfaaaacaed3cf48ab9d035"
 
 [[files]]
 file = "config/fancymenu/customization/accueil.txt"
@@ -671,6 +1038,10 @@ hash = "9acfb4b6eb997231a8b2080cdecd9c5e5446d0ce707987ae38c51fc0c31ea20f"
 [[files]]
 file = "config/fancymenu/customization/connect_screen.txt"
 hash = "17cfc3bef7f59084d99c5a17f7aa0e703545d1f1bef9908caaa37a9358567a18"
+
+[[files]]
+file = "config/fancymenu/customization/death_screen.txt"
+hash = "c90566db94f9278cc804bc557064eb22337adcdb072a7d427f6cfd6ced057152"
 
 [[files]]
 file = "config/fancymenu/customization/disconnected_screen.txt"
@@ -693,6 +1064,10 @@ file = "config/fancymenu/customization/level_loading_screen.txt"
 hash = "e6870162864a27221c6137a03361203644c12c761fb7f9883bed44b65cef2388"
 
 [[files]]
+file = "config/fancymenu/customization/pause_screen.txt"
+hash = "91300ea4b8dbd928aa5c7f01abaa4b23384006fc336e46c0d7356b0b879cecc5"
+
+[[files]]
 file = "config/fancymenu/customization/progress_screen.txt"
 hash = "5b77778adf791fb43270a69d51bce7e6df46845e996cd3a247e6cbb270d5136a"
 
@@ -702,7 +1077,7 @@ hash = "56f539ed2c0ad1b676093ab53d32a3889a4eb2e1b56f71138e3fe5476b29d5c3"
 
 [[files]]
 file = "config/fancymenu/options.txt"
-hash = "2496cc05113a6ff3a197a92478eea209006f67a4714efeae01782905b95507d9"
+hash = "0504bd1775077c5a0c34883929579edd6725fa4814e7daa3be34d96f5063fd53"
 
 [[files]]
 file = "config/fancymenu/slideshows/accueil/images/2.jpg"
@@ -719,18 +1094,22 @@ hash = "ae54768733410adc27681c133e6879af43482b3e05dabd9ef25a13ed13ceb994"
 [[files]]
 file = "config/ftblibrary-client.snbt"
 hash = "430a21a5daa5cad12e675b4296d50d9dd9baf28686cb60251b0f3bccfc3cf53e"
+preserve = true
 
 [[files]]
 file = "config/inventoryprofilesnext/inventoryprofiles.json"
 hash = "2dcd0076cf1508ea80a195f1468a8caa8a1c372f8d431055758595ebaec3480d"
+preserve = true
 
 [[files]]
 file = "config/iris.properties"
 hash = "9e2f21fc5849f3bb8acbab92bf9a6646f01a12f90831a43636281231b25d4f09"
+preserve = true
 
 [[files]]
 file = "config/minecolonies-client.toml"
 hash = "0df0e76ecf8d84cff6ca6d9055dc10ae62a06efd8ae5c9142ac8014fcd534b31"
+preserve = true
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -739,35 +1118,44 @@ hash = "c81b098e3ddf444e95cc6bbebaee49c59eab9e144b75aa7383d7b38b372a540e"
 [[files]]
 file = "config/particlerain/config.json"
 hash = "0d7959ac9a37ecec49199ad416f0d588fadca4fb5eae73ce92c355e58b6a2d6a"
+preserve = true
 
 [[files]]
 file = "config/sodium-extra-options.json"
 hash = "1e7c302be67d84a9c7826ffbf5f3b3c6a225e81fb5a10577d4819c74c218dad4"
+preserve = true
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "ceb09e888ba017ab056d6697cc121de7d6e8bf7eca7d5b2a24731bb0890e0bea"
+preserve = true
 
 [[files]]
 file = "config/supplementaries-client.toml"
 hash = "5e220651eaaf2571b6a3b8df181d9bbacf6cbea5331885b24930cf4eb5318188"
+preserve = true
 
 [[files]]
 file = "journeymap/config/6.0/journeymap.core.config"
 hash = "513b05627610d62b3a23e28251e00a0dc3abed9b04e258e19cdbf7e663dea9cc"
+preserve = true
 
 [[files]]
 file = "journeymap/config/6.0/journeymap.minimap.config"
 hash = "7d8cf2b01d76aaeff65f2f06e40057fb82713275370a6bccd40c345a23940a54"
+preserve = true
 
 [[files]]
 file = "options.txt"
 hash = "c9e64d4f7bdb6b0043cdc04a1ccda785fb89f840a6a354946a9c1ed0e03afd6f"
+preserve = true
 
 [[files]]
 file = "servers.dat"
 hash = "6ad109ddb48c887d79c121dc3d4465632f0945bbfe9370e804b7bd75ba687f75"
+preserve = true
 
 [[files]]
 file = "shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt"
 hash = "e5355d907570a8869d5dc865dcef01d1535abd2463d8427b9cec550278b28360"
+preserve = true

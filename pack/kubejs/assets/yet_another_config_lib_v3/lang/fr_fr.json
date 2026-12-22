@@ -1,0 +1,11 @@
+{
+  "yacl.control.color.color_picker_title": "Sélecteur de couleur",
+  "yacl.control.dropdown.dropdown_widget_title": "Liste déroulante",
+  "yacl.control.text.blank": "<vide>",
+  "yacl.gui.finished.tooltip": "Ferme l'écran.",
+  "yacl.gui.cancel.tooltip": "Abandonne les changements en cours et ferme l'écran.",
+  "yacl.gui.save_before_exit.tooltip": "Sauvegardez ou annulez pour quitter l'écran.",
+  "yacl.list.move_up": "Monter",
+  "yacl.list.move_down": "Descendre",
+  "yacl.control.action.execute": "EXÉCUTER"
+}

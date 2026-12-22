@@ -1,5 +1,14 @@
 [
     {
+        "date": "2026-12-23",
+        "titre": "Des menus à nos couleurs, un jeu en français",
+        "points": [
+            "Le menu pause, l’écran de mort et les boutons ont le style de l’accueil.",
+            "MineColonies, Create et de nombreux autres mods sont mieux traduits.",
+            "Votre personnage retrouve son apparence et ses gestes d’origine. Les animaux et les monstres gardent leurs animations."
+        ]
+    },
+    {
         "date": "2026-12-22",
         "titre": "De nouveaux écrans de chargement",
         "points": [

@@ -1,0 +1,10 @@
+{
+  "blockui.container_gui.client_side_only": "Le contenu du conteneur n'est visible qu'en partie solo (serveur intégré, sans réseau local).",
+  "blockui.container_gui.empty": "Ce conteneur est vide.",
+  "blockui.tooltip.item_additional_info": "Maintenez %s pour afficher plus d'informations",
+  "blockui.tooltip.properties": "Propriétés de l'état du bloc :",
+  "blockui.config.default.boolean": "[Par défaut : %s]",
+  "blockui.config.default.string": "[Par défaut : %s]",
+  "blockui.config.default.enum": "[Par défaut : %s, valeurs : %s]",
+  "blockui.config.default.number": "[Par défaut : %s, min : %s, max : %s]"
+}

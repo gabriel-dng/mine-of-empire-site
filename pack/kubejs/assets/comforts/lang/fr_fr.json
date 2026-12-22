@@ -1,0 +1,12 @@
+{
+  "gui.comforts.config.enableHammockRecipes.name": "Activer les recettes de hamac",
+  "gui.comforts.config.enableHammockRecipes.description": "Si activé, les recettes de hamac par défaut seront disponibles.",
+  "gui.comforts.config.enableSleepingBagRecipes.name": "Activer les recettes de sac de couchage",
+  "gui.comforts.config.enableSleepingBagRecipes.description": "Si activé, les recettes de sac de couchage par défaut seront disponibles.",
+  "comforts.networking.failed": "Erreur réseau de Comforts : %s",
+  "comforts.skipping_day": "Vous passez la journée",
+  "gui.comforts.config.restMultiplier.description": "Si « Limiter les couchages consécutifs » est activé, cette valeur détermine la durée de l'attente (plus le nombre est grand, plus l'attente est courte).",
+  "gui.comforts.config.sleepingBagBreakChanceLuckMultiplier.description": "Valeur multipliée par la chance du joueur, puis ajoutée à « Risque de casse du sac de couchage ».",
+  "gui.comforts.config.sleepingBagEffects.description": "Les effets à appliquer aux joueurs après l'utilisation du sac de couchage.\nFormat : effet;durée(s);puissance",
+  "block.comforts.hammock.no_rope": "Vous devez accrocher le hamac à une paire de cordes et clous"
+}

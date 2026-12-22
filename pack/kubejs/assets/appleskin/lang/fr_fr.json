@@ -1,0 +1,12 @@
+{
+  "appleskin.configuration.showFoodValuesInTooltip.tooltip": "Si activé, affiche les valeurs de faim et de saturation d'un aliment dans son infobulle quand Maj est maintenue",
+  "appleskin.configuration.showFoodValuesInTooltipAlways.tooltip": "Si activé, affiche automatiquement les valeurs de faim et de saturation d'un aliment dans son infobulle (sans maintenir Maj)",
+  "appleskin.configuration.showFoodValuesHudOverlay.tooltip": "Si activé, affiche la faim (et la saturation si showSaturationHudOverlay est activé) que rendrait l'aliment que vous tenez",
+  "appleskin.configuration.showFoodValuesHudOverlayWhenOffhand.tooltip": "Si activé, affiche aussi la faim, la saturation et la vie rendues par l'aliment tenu dans votre seconde main",
+  "appleskin.configuration.showFoodHealthHudOverlay.tooltip": "Si activé, affiche sur la barre de vie une estimation de la vie rendue par l'aliment",
+  "appleskin.configuration.showFoodExhaustionHudUnderlay.tooltip": "Si activé, affiche votre épuisement sous forme de barre de progression derrière la barre de faim",
+  "appleskin.configuration.showSaturationHudOverlay.tooltip": "Si activé, affiche votre niveau de saturation actuel par-dessus la barre de faim",
+  "appleskin.configuration.showFoodStatsInDebugOverlay.tooltip": "Si activé, affiche vos niveaux de faim, de saturation et d'épuisement dans l'écran de débogage",
+  "appleskin.configuration.showVanillaAnimationsOverlay.tooltip": "Si activé, les indications de vie et de faim tremblent en suivant l'animation des icônes de Minecraft",
+  "appleskin.configuration.maxHudOverlayFlashAlpha.tooltip": "Opacité des icônes clignotantes au plus fort de leur visibilité (1.0 = totalement opaque, 0.0 = totalement transparent)"
+}

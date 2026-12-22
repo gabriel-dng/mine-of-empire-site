@@ -1,0 +1,10 @@
+{
+  "config.entity_texture_features.property_explanation.resourcepack": "Packs de ressources\nTeste le nom de chacun des packs de ressources chargés\n§aresourcepack.<n>=<resourcepack_list|regex|pattern>",
+  "config.entity_texture_features.property_explanation.usingShaders": "Shaders utilisés\nIndique si des shaders Iris sont utilisés ou non\n§ausingShaders.<n>=<true/false>",
+  "config.entity_texture_features.render_layer.end": "L'End",
+  "config.entity_texture_features.Debug_log_mode.chat": "Tchat",
+  "config.entity_texture_features.player_skin_editor.cape.none": "D'origine",
+  "config.entity_texture_features.transparent_skins.vanilla": "Non",
+  "config.entity_texture_features.skin_features_enable_full_transparency.tooltip": "Permet aux skins des joueurs d'être transparents à 100 %\nATTENTION : cette option passe outre la limite de 60 % de transparence\n des skins de joueur, qui peuvent alors être totalement invisibles\n elle ne change que ce que vous voyez et\n ne vous rend pas invisible pour les autres ; elle est là pour s'amuser.\n//REDÉMARRAGE REQUIS\\\\",
+  "config.entity_texture_features.skin_features_try_transparency_for_all.tooltip": "cette option tente d'activer le rendu transparent\n pour TOUS les skins, pas seulement ceux qui utilisent ETF\n ATTENTION : elle contourne la limite de 100 % de transparence"
+}

@@ -1,0 +1,23 @@
+{
+  "sodium.dynamiclights.options.page": "Lumières dynamiques",
+  "sodium.dynamiclights.options.mode": "Mode de qualité",
+  "sodium.dynamiclights.options.mode.desc": "Règle la fréquence de mise à jour des sources de lumière dynamiques",
+  "sodium.dynamiclights.options.self": "Lumière tenue en main",
+  "sodium.dynamiclights.options.self.desc": "Active l'éclairage dynamique à la première personne. Il est conseillé de le désactiver si vos shaders ont leur propre éclairage dynamique.",
+  "sodium.dynamiclights.options.entities": "Lumière dynamique des entités",
+  "sodium.dynamiclights.options.entities.desc": "Si activé, les entités (comme les créatures et les objets au sol) émettent une lumière dynamique.",
+  "sodium.dynamiclights.options.blockentities": "Lumière dynamique des entités de bloc",
+  "sodium.dynamiclights.options.blockentities.desc": "Si activé, les entités de bloc émettent une lumière dynamique.",
+  "sodium.dynamiclights.options.underwater": "Éteindre sous l'eau",
+  "sodium.dynamiclights.options.underwater.desc": "Active la vérification des sources de lumière sensibles à l'eau : certains objets n'émettent plus de lumière une fois immergés.",
+  "sodium.dynamiclights.options.tnt": "Qualité de l'éclairage du TNT",
+  "sodium.dynamiclights.options.tnt.desc": "Règle la fréquence de mise à jour de l'éclairage du TNT.",
+  "sodium.dynamiclights.options.creeper": "Qualité de l'éclairage des creepers",
+  "sodium.dynamiclights.options.creeper.desc": "Règle la fréquence de mise à jour de l'éclairage des creepers.",
+  "sodium_dynamic_lights.menu.canvas.1": "La désactivation de l'éclairage dynamique provenant des entités est recommandée avec Canvas !",
+  "sodium_dynamic_lights.menu.canvas.2": "L'éclairage dynamique avec Canvas est actuellement très gourmand en ressources !",
+  "sodium_dynamic_lights.tooltip.creeper_lighting": "Détermine le mode d'éclairage dynamique des creepers.\n- %s : désactive la lumière dynamique pour les creepers.\n- %s : ajoute un niveau de lumière constant.\n- %s : ajoute un niveau de lumière dynamique.",
+  "sodium_dynamic_lights.tooltip.entities": "Active les lumières dynamiques provenant des entités. Note : toujours actives pour les joueurs.",
+  "sodium_dynamic_lights.tooltip.self_light_source": "Active les lumières dynamiques en vue à la première personne. Il est recommandé de désactiver cette option si vous utilisez des shaders ayant leur propre éclairage dynamique.",
+  "sodium_dynamic_lights.tooltip.tnt_lighting": "Détermine le mode d'éclairage dynamique de la TNT.\n- %s : désactive la lumière dynamique pour la TNT.\n- %s : ajoute un niveau de lumière constant.\n- %s : ajoute un niveau de lumière dynamique."
+}

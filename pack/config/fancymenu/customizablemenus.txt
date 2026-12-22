@@ -26,3 +26,9 @@ net.minecraft.client.gui.screens.ReceivingLevelScreen {
 
 net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen {
 }
+
+net.minecraft.client.gui.screens.PauseScreen {
+}
+
+net.minecraft.client.gui.screens.DeathScreen {
+}

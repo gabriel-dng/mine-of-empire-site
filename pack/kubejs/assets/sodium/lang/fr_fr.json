@@ -1,0 +1,9 @@
+{
+  "sodium.options.fullscreen.tooltip": "Si activé, le jeu s'affiche en plein écran (si pris en charge).",
+  "sodium.options.pages.performance": "Performances",
+  "sodium.options.cpu_render_ahead_limit.value": "%s image(s)",
+  "sodium.options.quad_splitting.off": "Basique",
+  "sodium.options.improved_fluid_shaping.default": "D'origine",
+  "sodium.console.corrupt_config.message.title": "Impossible de charger le fichier de configuration",
+  "sodium.console.corrupt_config.message.body": "Un problème est survenu pendant le chargement du fichier de configuration. Cela\npeut arriver quand le fichier a été corrompu sur le disque, ou après une\nmodification manuelle du fichier.\n\nSi vous continuez, le fichier de configuration sera réinitialisé à des valeurs par défaut\nsûres, et vous perdrez les changements apportés depuis à vos\noptions graphiques.\n\nVous trouverez plus d'informations sur l'erreur dans le fichier journal."
+}
