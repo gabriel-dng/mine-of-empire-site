@@ -1,4 +1,89 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mine of Empire</title>
-<body style="font:18px/1.6 system-ui;max-width:34rem;margin:12vh auto;padding:0 1rem;background:#17161a;color:#eee"><h1>Mine of Empire</h1>
-<p><a href="mine-of-empire.zip" style="display:inline-block;background:#f2b632;color:#111;padding:.8rem 1.4rem;border-radius:.5rem;font-weight:700;text-decoration:none">Télécharger le jeu</a></p>
-<ol><li>Installer <a style="color:#f2b632" href="https://prismlauncher.org/download/">Prism Launcher</a> et se connecter avec son compte Microsoft.</li><li>Dans Prism : Ajouter une instance, Importer, choisir le fichier téléchargé.</li><li>Lancer. Ensuite, le jeu se met à jour tout seul.</li></ol></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine of Empire : télécharger le jeu</title>
+<meta name="description" content="Une campagne Minecraft coopérative à trois. Téléchargement, installation et nouveautés.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171c">
+<meta property="og:title" content="Mine of Empire">
+<meta property="og:description" content="Une campagne Minecraft coopérative à trois.">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/Boldonse-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#installer">Aller à l’installation</a>
+
+<main>
+  <section class="accueil" aria-labelledby="titre">
+    <picture>
+      <source media="(max-aspect-ratio: 3/5)" srcset="images/vallee-mobile.png" width="195" height="422">
+      <source media="(max-aspect-ratio: 1/1)" srcset="images/vallee-tablette.png" width="410" height="590">
+      <img class="pixels" src="images/vallee.png" width="720" height="450" fetchpriority="high" alt="Au soleil bas, un aqueduc en ruine traverse une vallée verte. Une de ses arches manque. Derrière lui, une muraille noire immense ferme l’horizon.">
+    </picture>
+    <div class="cadre">
+      <h1 id="titre">Mine <br>of Empire</h1>
+      <p>Une campagne Minecraft coopérative à trois : bâtir une ville, survivre, et comprendre pourquoi le pays est fermé.</p>
+      <div class="actions">
+        <a class="bouton" href="mine-of-empire.zip" download>Télécharger le jeu</a>
+        <a class="lien" href="#installer">Voir l’installation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="installer" id="installer" tabindex="-1" aria-labelledby="t-installer">
+    <div class="texte">
+      <h2 id="t-installer">Installer le jeu</h2>
+      <p class="cle">Une seule installation. Ensuite, le jeu se met à jour tout seul à chaque lancement.</p>
+      <ol class="etapes">
+        <li><div><h3>Installer Prism Launcher</h3>
+          <p>Le prendre sur <a href="https://prismlauncher.org/download/" rel="noreferrer">prismlauncher.org</a>, puis se connecter avec son compte Microsoft, celui qui possède Minecraft Java.</p></div></li>
+        <li><div><h3>Télécharger le fichier</h3>
+          <p>Garder <a href="mine-of-empire.zip" download>mine-of-empire.zip</a> tel quel, sans le décompresser.</p></div></li>
+        <li><div><h3>L’importer dans Prism</h3>
+          <p>Choisir <b>Ajouter une instance</b>, puis <b>Importer</b>, et sélectionner le fichier.</p></div></li>
+        <li><div><h3>Lancer</h3>
+          <p>Le premier démarrage est long : les mods se téléchargent.</p></div></li>
+      </ol>
+    </div>
+    <div class="nuit"><img class="pixels" src="images/bivouac.png" width="360" height="450" loading="lazy" alt="La nuit, un feu et deux abris de toile sous une arche en ruine, au pied de la muraille."></div>
+  </section>
+
+  <section class="suite" aria-label="Rejoindre, nouveautés et aide">
+    <div class="cadre">
+      <div class="rejoindre">
+        <h2>Rejoindre la partie</h2>
+        <p>Dans le jeu, ouvrir <b>Multijoueur</b>, puis <b>Ajouter un serveur</b>. Saisir l’adresse donnée par l’hôte.</p>
+      </div>
+      <div class="nouveautes">
+        <h2>Nouveautés</h2>
+        <div id="liste">
+          <article>
+            <time datetime="2026-12-22">22 décembre 2026</time>
+            <h3>La première soirée est jouable</h3>
+            <ul>
+              <li>La vallée de Port-Sec est ouverte : une vieille ville d’eau en ruine, et tout à rebâtir.</li>
+              <li>Le jeu réunit 79 mods.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="aide">
+        <h2>Un souci ?</h2>
+        <dl>
+          <div><dt>Combien de mémoire ?</dt>
+          <dd>8&nbsp;192&nbsp;Mo, déjà réglés dans le fichier. Pour vérifier dans Prism : modifier l’instance, <b>Paramètres</b>, puis <b>Java</b>.</dd></div>
+          <div><dt>Le jeu plante</dt>
+          <dd>Envoyer le rapport à l’hôte. C’est le fichier le plus récent du dossier <b class="bloc">crash-reports</b>, dans le dossier de l’instance.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="cadre"><p>Projet privé entre amis. Non affilié à Mojang ni à Microsoft.</p></div></footer>
+<script src="nouveautes.js" defer></script>
+</body>
+</html>
