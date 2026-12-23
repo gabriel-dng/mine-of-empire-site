@@ -1107,7 +1107,7 @@ hash = "d7040293d28c97d0caba3623ce7e10f0b251f431254a2f5f64713478a1043c37"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/citizen_container.png"
-hash = "44e601e3b26b32e30c0f109c62c078709841034075837035b73889da2b74ec1e"
+hash = "7eef2089d60f77b8a8110066c983fae9db0cb5ba0bc0a3b5cc22436981b46da4"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/clipboard.png"
@@ -1115,11 +1115,11 @@ hash = "a74e3d8ad2421df5ecb7e91c09e9f6d728928787617d7754d3ad3fab02c285bd"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/crafting2x2.png"
-hash = "aa233dd428f2806da66c8e594bc73406bd6e7d87de6e40f7532d35b4277e5703"
+hash = "f435a842aa46698bc24641c9cf0af0fec3cb161d732e1f56bef42e1b2c35e435"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/crafting3x3.png"
-hash = "72d891a22f639b4f212391bc119daa5414672ab8ed156f8342249a0f05da6246"
+hash = "664543d536246c8b0906df094af14b5a9ac0a9e21c9fafc71e4503aa00aa2058"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/dialog.png"
@@ -1127,27 +1127,27 @@ hash = "1e53ce44feee5b0620c414e4194c0f885d28b3e1439a0785bf3b9353ae65840d"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/furnace.png"
-hash = "bf28e4fcbfcdfd87e7884a869058bb67c3af527b770dc64bab147ecf567b63c3"
+hash = "d725d3d9d2228ca74ad5d96b34075a1063688b5aa9e54302f8a711f2dcf4c843"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/generic_108.png"
-hash = "b1f0beb20bf99b3576ab1c5c3f38a2492087b54fe70fbdd677fcd4fc0d56e2df"
+hash = "1c7fc75ea4551a1e1e2dd2bc7dd67e20780baafad10341909c437de4beebe97a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/gui108.png"
-hash = "8e801cee9a1d45ccea0ed77663fcc6876691a13995d3413836ce7090ba18f0d2"
+hash = "00b054f9ce2d4f9bd7ca7463836b0dd25fe770bd1da30277fa13c7d4021b5000"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/gui81.png"
-hash = "689035daa36a4282506ee2513369037f09ad5cf10ab743df5912e84400db7b64"
+hash = "14e04e67b447927f4121015ec5fa72ca43517f4d3097416dab43cbee30a87d19"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/gui90.png"
-hash = "9dcbcb28da1aa5e04a3b1e16b0736239a7a2aee8e66ecd90f0c1359bc4702255"
+hash = "0167bd1a630214a410d92554e0e79aec0629ee122dcf2e6cbe5d7b59f8ee5d0a"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/gui99.png"
-hash = "c715a95802ec1cba59fa1043bd95d78c36ecfd7c8edc2dc812dbb087830b2f54"
+hash = "1cc98c80d8baef34a8e8fc3324817c5ee1008f0d115f241c92a5a586ecb3f3b9"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/guide/background.png"
@@ -1311,19 +1311,19 @@ hash = "723eac6a7b7670ece09a3e4d89b76e5663cd719125101c348cc9b6fe77f6bfd9"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/anvil.png"
-hash = "21da3b69c20ec5ebd7b4c48224ae510f9fc6cc83e211099c662fa797452fd10f"
+hash = "0ffcf97f98ef67b63dc06e001d0d590ee7d0b854256c4ca802a9591129eba408"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/beacon.png"
-hash = "b72426caa97e0aac1ec23d9d37d97fce94b477ec2dce73d25df4085f1182127a"
+hash = "35da429505703d25108d51451706cd15ed443ed461c4578634773fc0ca0eb999"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/blast_furnace.png"
-hash = "0ff6da06de4108a807281f39ea667c0c15389883b2508314f6f3aa602153848e"
+hash = "a953b487be08850d4b554833c04740261970edaed8f4cd23bd9871197b0028b9"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/brewing_stand.png"
-hash = "ed986adff02329a407ff02ac9ee2a263420b4eff7095b37199a61f13f333fa40"
+hash = "aabfddab12908a2b0062efdad75506ef6f48a958c58f9af723f60d3ec06f4a2b"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/cartography_table.png"
@@ -1331,59 +1331,59 @@ hash = "46c692b2140e4557b9f16f2a15c7be4f97e4f8ee96a32e201b4a210dad2288cd"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/crafter.png"
-hash = "f68a7004d4da579264661f338cefd01becc393c76f6b4961983a4aa7c43470f8"
+hash = "a13ed999f38fec8613259dccaebe027245e34a7d902dde51b1d4edadbb3ff7ee"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/crafting_table.png"
-hash = "c600e9d8dffdbf833e2b7954939a2ecad196d8344580c833cc49ea15a2054459"
+hash = "e5db7386c5e12ff56d764ed2197c48eaa60e334c75f7106a8a5abd69634b445f"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_inventory.png"
-hash = "1f761a663bb26b604089432ecee3249f50adc05b4f99c4f86acb73dba8cf49f8"
+hash = "f8f64ef1858e9616694a6d3815a3f1c21df3770c860cf66c6a8acab5ca039468"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_item_search.png"
-hash = "ab13bb36b7dd6c812ec550c2c4c52abc66a56f79f891db2fe9abf0956f654e4b"
+hash = "5f491138dc2bb12c51d4299b92fb09556990bb1d466d1e235bbdfc6780f9eb1f"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_items.png"
-hash = "85e7482b24e4f66823efc37427ea765e363306f1a412e7920577d8bf01fd43c6"
+hash = "2e6ae13dd916d22c042734de3b60d287ae68741dd93532a2da845480836398eb"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/creative_inventory/tab_minecolonies_background.png"
-hash = "ecd8481e15eabe06993ffd0476a6c6cb050dbd3d8200760fa894910e46e82047"
+hash = "16643487dc5ddf2a7931f1eb3cad994ff5aeac93047b16f6a192001f7d93f7f2"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/dispenser.png"
-hash = "3370ec537c6a09c7aaad53542b065e74403832c2556a622f6f332776a6d22d8c"
+hash = "2ec059f04eda3c0194d6020df12cb489f8419736911ef7e9dc9ba0408acb7963"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/enchanting_table.png"
-hash = "fb180bcb54d04f498249a94dd216744ecb96ed5b153ddfd566612902b038eb27"
+hash = "4e8b20635cd8fa7f8ca361cdd1aca074f4cda45fbc4930017a5145227d300016"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/furnace.png"
-hash = "0ff6da06de4108a807281f39ea667c0c15389883b2508314f6f3aa602153848e"
+hash = "a953b487be08850d4b554833c04740261970edaed8f4cd23bd9871197b0028b9"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/generic_54.png"
-hash = "f0999175cbd2b47f785035479fcb89e4c224f6e100ae07cbd10b5bda7ffc569c"
+hash = "d7b75abbc0ca3a146690d0c28853a5a56da03ac0e0c934de2763084f79a40983"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/grindstone.png"
-hash = "db47bdfa4affbddf1538a57075da5960ee065305055d5bb8aa8085c55239d4e7"
+hash = "965c4e7433f105ceb514f1f2e04cc2401959c344c11c9056bc7c5b95f8ac0b9d"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/hopper.png"
-hash = "70f8cb7de373cb6325c9e0dded8d1e91a0c9c472b1bdbff3e7f180b380b6bec0"
+hash = "90d72c06f166bc8e743a79f04f5b6b33006685925547861d20e33c0af239eed3"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/horse.png"
-hash = "e9fe5ca2974dc6a589a09ed8373b7cae281f6ba62fb3531869aa30c540f9a69b"
+hash = "126370d5e94343e9912b3c7335bb3dc4badcf97b85a4b10c56921ef8b3b36721"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/inventory.png"
-hash = "391dff0eecb960c1183b3d63f4ed9e62dae54718c60742de138f952bced82aa6"
+hash = "28e2c6c67bd83ffef7ef2407c2d7bb68179ed749dd6bb7b0e2727e7fdb2193c8"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/loom.png"
@@ -1391,15 +1391,15 @@ hash = "c831191aad8bac861c80eea86e268b9d12e581d977f44bfd96210f17dc294b23"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/shulker_box.png"
-hash = "54c983d6de0a7d42685c8f6f03b7469698ab032d417a0e2b26a27b36119b7d29"
+hash = "d0208c9c5e630d15f85d3eff5a6bc921ac3b3f240ebaf05908ad635fa2107a2c"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/smithing.png"
-hash = "8c6b785a93f886177fd1e000996475e0c8c3d46fd0addc74f7328c606e8cd566"
+hash = "598b6939dc3b67335abc704366fc7fb76f0c56759de635ca77fa81d379e3fe44"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/smoker.png"
-hash = "0ff6da06de4108a807281f39ea667c0c15389883b2508314f6f3aa602153848e"
+hash = "a953b487be08850d4b554833c04740261970edaed8f4cd23bd9871197b0028b9"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/stonecutter.png"
@@ -1407,11 +1407,11 @@ hash = "0448fa5d94e2cf095dd70f5d6dd1f2fd76fed1f870f7937b56ccfd2e9eda4da4"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/container/villager.png"
-hash = "3dc6a12778a075ff9821d498feefed723196573ef6f2f63cf08ed95f59aebb54"
+hash = "2871cee62654ffe8856a36485764873316228cf8c721620c6dcb5ccf8387951c"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/recipe_book.png"
-hash = "7849212c3f848c6a43f030a69cbd357849e52814e426e47394f5e96afa9e6c80"
+hash = "68f88bf88324321ecaddd03d647de684d42a1f1800e5916db2f7d18f3d469edc"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/sprites/container/anvil/error.png"
@@ -2158,6 +2158,10 @@ file = "kubejs/assets/yet_another_config_lib_v3/lang/fr_fr.json"
 hash = "766f2c3f3d6ba96ca41f20aa98e6ce01d00127374185565ddc96b2b8f5805c55"
 
 [[files]]
+file = "kubejs/client_scripts/creux_98_presence.js"
+hash = "4abe4b0c1c72a12782583cd2b37f95f77777a46a893aff11d6b275b26c4545d0"
+
+[[files]]
 file = "kubejs/client_scripts/creux_infobulles.js"
 hash = "108edf6b29766fda2557ec2fdede918bd1319b8c2fe78797d40679a3a2d23cea"
 
@@ -2327,6 +2331,26 @@ hash = "9e2f21fc5849f3bb8acbab92bf9a6646f01a12f90831a43636281231b25d4f09"
 preserve = true
 
 [[files]]
+file = "config/jade/jade.json"
+hash = "94e6aad19a510de6d7a3089cb6b27cf8f9613e48233f415a9e7f97da629fe56b"
+preserve = true
+
+[[files]]
+file = "config/jade/plugins.json"
+hash = "2ea17f07c1e0ac86f1e325a160a8503652fbe8a1f1c3226a29ae0bf7173032d8"
+preserve = true
+
+[[files]]
+file = "config/jei/client/default/jei-client.ini"
+hash = "2e06f466adf77c6d2a6096e1afb1cbb3c9b5bbcad3b56695e30e138484db9182"
+preserve = true
+
+[[files]]
+file = "config/jei/client/default/jei-mod-id-format.ini"
+hash = "36c892f7d1fa2971e7a9fb17f3de25e44fc07a6f2845390405d611f97895d4eb"
+preserve = true
+
+[[files]]
 file = "config/minecolonies-client.toml"
 hash = "0df0e76ecf8d84cff6ca6d9055dc10ae62a06efd8ae5c9142ac8014fcd534b31"
 preserve = true
@@ -2351,6 +2375,11 @@ hash = "ceb09e888ba017ab056d6697cc121de7d6e8bf7eca7d5b2a24731bb0890e0bea"
 preserve = true
 
 [[files]]
+file = "config/structurize-client.toml"
+hash = "eb14bab2994660995121341d2347a6cb795adcbf8fe7bc3d68923a1375508c64"
+preserve = true
+
+[[files]]
 file = "config/supplementaries-client.toml"
 hash = "5e220651eaaf2571b6a3b8df181d9bbacf6cbea5331885b24930cf4eb5318188"
 preserve = true
@@ -2367,7 +2396,7 @@ preserve = true
 
 [[files]]
 file = "options.txt"
-hash = "c9e64d4f7bdb6b0043cdc04a1ccda785fb89f840a6a354946a9c1ed0e03afd6f"
+hash = "29ca9c6baa4733c3556170f01974f665b6d8c78b75504b5a13fd9c80b39dce0d"
 preserve = true
 
 [[files]]

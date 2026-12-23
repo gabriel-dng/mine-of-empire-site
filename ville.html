@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine of Empire : le guide de la ville</title>
+<meta name="description" content="Les premiers bâtiments de MineColonies et les améliorations utiles pour faire grandir ta ville.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171c">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/Boldonse-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+  .table-ville { width: 100%; margin-top: 24px; border-collapse: collapse; table-layout: fixed; }
+  .table-ville th, .table-ville td { padding: 12px clamp(8px, 2vw, 22px); text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid #353b42; }
+  .table-ville th:first-child { width: 35%; }
+  .table-ville thead th { color: var(--lueur); }
+  .table-ville td { color: var(--clair-2); }
+  .grille-ville { list-style: none; padding: 0; }
+  .depannage-ville { padding-left: 1.2em; max-width: 48em; }
+  .depannage-ville li + li { margin-top: 8px; }
+  @media print {
+    .page-annexe, .page-annexe .entete-page, .page-annexe main section { background: white; }
+    .page-annexe * { color: #000 !important; }
+    .page-annexe .fil, .page-annexe .saut, .page-annexe footer { display: none; }
+    .page-annexe .cadre { width: 100%; max-width: none; padding: 0; }
+    .page-annexe .entete-page, .page-annexe main section { padding: 10px 0; }
+    .page-annexe h1 { font-size: 24pt; }
+    .page-annexe h2 { font-size: 16pt; break-after: avoid; }
+    .page-annexe .carte-aide h3 { font-size: 12pt; }
+    .page-annexe .grille-ville { display: block; margin-top: 10px; }
+    .page-annexe .carte-aide, .page-annexe .encart-note { background: white; padding: 8px; margin: 0 0 8px; gap: 4px; break-inside: avoid; }
+    .page-annexe p, .page-annexe .carte-aide p, .page-annexe li, .table-ville { font-size: 10pt; line-height: 1.35; }
+    .table-ville { margin-top: 8px; }
+    .table-ville tr { break-inside: avoid; }
+    .table-ville th, .table-ville td { padding: 4px 8px; border-color: #aaa; }
+  }
+</style>
+</head>
+<body class="page-annexe">
+<a class="saut" href="#contenu">Aller au guide de la ville</a>
+
+<header class="entete-page">
+  <div class="cadre">
+    <nav class="fil" aria-label="Navigation">
+      <a href="index.html">← Retour à l’accueil</a>
+      <a href="touches.html">Fiche des touches</a>
+      <a href="aide.html">Écrans d’erreur</a>
+    </nav>
+    <h1>La ville</h1>
+    <p class="chapeau"><b>Améliore la hutte du bâtisseur en premier.</b> Pour passer une habitation au niveau 2, il te faut un bâtisseur dont la hutte est déjà au niveau 2. Il peut lui-même améliorer sa propre hutte.</p>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <section class="bande-brume" aria-labelledby="t-etapes">
+    <div class="cadre">
+      <h2 id="t-etapes">Du premier soir à la grande ville</h2>
+      <p class="intro-bloc">Suis les étapes à ton rythme. Les nombres d’habitants sont des repères. Dans le carnet de quêtes, le chapitre <b>La ville</b> est facultatif.</p>
+      <ol class="grille-aide grille-ville" role="list">
+        <li class="carte-aide">
+          <div class="etape-tag">1 · 4 habitants au départ</div>
+          <h3>Premier soir</h3>
+          <p>Fonde ta ville depuis le bloc <b>Hôtel de Ville</b>. Place la <b>Hutte du bâtisseur</b> avec l’Outil de construction, puis ouvre son bloc et lance le chantier de niveau 1.</p>
+          <p>Vérifie qu’un habitant y travaille. Ouvre la liste des ressources du chantier et donne-lui les blocs et les outils demandés.</p>
+        </li>
+        <li class="carte-aide">
+          <div class="etape-tag">2 · 4 à 6 habitants</div>
+          <h3>Loger et recruter</h3>
+          <p>Une <b>Taverne niveau 1</b> loge jusqu’à 4 habitants. Ajoute une <b>Habitation niveau 1</b> pour une place de plus. Tu peux aussi loger tes gens dans plusieurs habitations.</p>
+          <p>Quand tu as une place libre, parle à un visiteur de la taverne et paie en objets pour le recruter. Donne de la nourriture aux ouvriers dès le début.</p>
+        </li>
+        <li class="carte-aide">
+          <div class="etape-tag">3 · 5 à 8 habitants</div>
+          <h3>Améliorer le bâtisseur</h3>
+          <p>Monte la <b>Hutte du bâtisseur au niveau 2</b>, puis une <b>Habitation au niveau 2</b> pour y loger deux personnes. Ajoute d’autres maisons si tu manques de place.</p>
+          <p>Commande l’Hôtel de Ville niveau 1 quand tu veux. Tu peux gérer les habitants et les chantiers depuis son bloc dès la fondation.</p>
+        </li>
+        <li class="carte-aide">
+          <div class="etape-tag">4 · 7 à 10 habitants</div>
+          <h3>Faire tourner les métiers</h3>
+          <p>Construis au <b>niveau 1</b> une Ferme, une Salle à manger, un Entrepôt, puis une Hutte du livreur. Place un bloc Champs et choisis les graines dans son menu. Fournis une houe, des graines et de quoi cuisiner.</p>
+          <p>Affecte un habitant à la livraison. Mets les matériaux dans l’entrepôt pour qu’il puisse les distribuer. Ajoute un bûcheron si le bois te manque.</p>
+        </li>
+        <li class="carte-aide">
+          <div class="etape-tag">5 · 10 à 15 habitants</div>
+          <h3>Ouvrir les recherches</h3>
+          <p>Monte la <b>Hutte du bâtisseur au niveau 3</b> pour tes prochains chantiers. Une <b>Université niveau 1</b> avec un chercheur suffit pour ouvrir les premières recherches.</p>
+          <p>Choisis un besoin dans l’onglet Recherche, puis apporte les objets demandés. Essaie <b>Endurance</b> pour ouvrir l’hôpital. Si tu veux un garde, une tour de garde niveau 1 et de l’équipement suffisent.</p>
+        </li>
+        <li class="carte-aide">
+          <div class="etape-tag">6 · 15 habitants et plus</div>
+          <h3>Développer une grande ville</h3>
+          <p>Monte la <b>Hutte du bâtisseur aux niveaux 4 puis 5</b> pour ouvrir ces niveaux aux autres chantiers. Améliore ensuite le bâtiment qui sature : logement, entrepôt, livreur ou université.</p>
+          <p>Pour une caserne, cherche <b>Entraînement Tactique</b> avec 3 blocs de fer et 3 niveaux de tours de garde au total. Garde des habitants libres pour occuper les nouveaux postes.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bande-sombre" aria-labelledby="t-choix">
+    <div class="cadre">
+      <h2 id="t-choix">Quel bâtiment choisir ?</h2>
+      <table class="table-ville">
+        <thead><tr><th scope="col">Je veux…</th><th scope="col">Je construis…</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fonder et gérer la ville</th><td><b>Hôtel de Ville.</b> Utilise son bloc pour fonder la ville, voir les habitants et suivre les chantiers. Niveau maximal 5.</td></tr>
+          <tr><th scope="row">Construire ou améliorer</th><td><b>Hutte du bâtisseur.</b> Les niveaux 1 à 5 ouvrent chacun les chantiers du niveau correspondant. Une deuxième hutte avec un autre bâtisseur permet deux chantiers en parallèle.</td></tr>
+          <tr><th scope="row">Loger plus de monde</th><td><b>Habitation.</b> Elle donne 1, 2, 3, 4 ou 5 places selon son niveau. <b>Taverne.</b> Elle donne 4 places dès le niveau 1. Les niveaux 2 et 3 améliorent les visites, avec toujours 4 places.</td></tr>
+          <tr><th scope="row">Nourrir les habitants</th><td><b>Ferme et Salle à manger.</b> La ferme cultive un champ par niveau, jusqu’à 5. La salle à manger cuisine et sert les repas. En attendant, donne de la nourriture directement aux ouvriers.</td></tr>
+          <tr><th scope="row">Stocker et livrer</th><td><b>Entrepôt et Hutte du livreur.</b> Dans le plan Medieval Oak standard, l’entrepôt a 12, 22, 30, 54 puis 82 casiers. Dès le niveau 3 il peut trier son stock. Le niveau 5 permet d’agrandir les casiers avec des blocs d’émeraude. Le livreur transporte davantage à mesure que sa propre hutte monte de niveau.</td></tr>
+          <tr><th scope="row">Produire du bois ou de la pierre</th><td><b>Hutte du bûcheron et Mine.</b> Fournis des haches et des pioches adaptées. La mine creuse plus bas avec ses améliorations. La <b>Scierie</b> fabrique des pièces en bois après la recherche Menuiserie, qui demande 64 planches et 3 niveaux de huttes du bûcheron au total.</td></tr>
+          <tr><th scope="row">Soigner les malades</th><td><b>Hôpital.</b> Cherche Endurance avec une carotte à l’Université, puis affecte un habitant à l’hôpital et fournis les remèdes demandés.</td></tr>
+          <tr><th scope="row">Poster un garde</th><td><b>Tour de garde.</b> Un seul garde à chacun des niveaux 1 à 5. La distance maximale de patrouille passe de 80 à 110, 140, 170 puis 200 blocs. Pour recruter plus de gardes, construis d’autres tours ou une <b>Caserne</b>. Chaque tour de caserne loge de 1 à 5 gardes selon son niveau. Les raids ordinaires de MineColonies sont désactivés dans le pack.</td></tr>
+          <tr><th scope="row">Débloquer des métiers et des bonus</th><td><b>Université.</b> Les niveaux 1 à 4 ouvrent chacun une colonne du menu Recherche. Le niveau 3 permet aussi d’avancer pendant les absences. Le niveau 5 ouvre les colonnes 5 et 6. La dernière colonne permet un choix par branche. Vérifie les recherches précédentes, les bâtiments et les objets demandés.</td></tr>
+        </tbody>
+      </table>
+      <div class="encart-note">
+        <h3>Si le chantier bloque</h3>
+        <ul class="depannage-ville">
+          <li><b>La cabane n’avance pas :</b> ouvre son bloc, lance la construction, vérifie l’ouvrier et relis la liste des matériaux. Dépose les quantités demandées dans la hutte ou livre-les directement au bâtisseur. Vérifie aussi qu’il peut atteindre le chantier.</li>
+          <li><b>L’amélioration attend :</b> compare le niveau demandé avec le niveau de la hutte du bâtisseur. S’il manque un niveau, améliore sa hutte en premier.</li>
+          <li><b>Personne au travail :</b> vérifie à l’Hôtel de Ville que tu as un adulte libre. Loge les habitants, laisse une place libre avant de recruter et donne-leur à manger.</li>
+          <li><b>Le livreur ne vient pas :</b> termine l’entrepôt et la hutte au niveau 1, affecte un livreur et dépose les matériaux dans l’entrepôt.</li>
+          <li><b>Le plan refuse de se placer :</b> utilise l’Outil de construction, vérifie les limites de ta ville et laisse assez de place pour tout le plan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cadre pied-liens">
+    <p>Projet privé entre amis. Non affilié à Mojang ni à Microsoft.</p>
+    <p><a href="index.html">Accueil</a> · <a href="touches.html">Fiche des touches</a></p>
+  </div>
+</footer>
+</body>
+</html>

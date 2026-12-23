@@ -1,0 +1,3 @@
+[blueprint.renderer]
+	share_previews = true
+	see_shared_previews = true

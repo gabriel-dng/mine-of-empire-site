@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-23",
+    "titre": "Un guide pour la ville",
+    "points": [
+      "Le site a un guide de la ville : quoi construire, quoi améliorer et dans quel ordre.",
+      "Les accents en haut des fenêtres ne sont plus coupés."
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "titre": "Des bâtiments posés au bon niveau",
     "points": [
       "Dans l’outil de construction, l’aperçu de la plupart des bâtiments se pose au niveau du sol. Ils ne s’enterrent plus.",
