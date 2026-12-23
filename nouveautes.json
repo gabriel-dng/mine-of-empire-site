@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-23",
+    "titre": "Moyen Âge retrouvé",
+    "points": [
+      "Outil de construction : les styles Moyen Âge portent leur vrai nom, en tête de liste.",
+      "Le jeu retient le dernier style choisi."
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "titre": "Une ville plus vivante",
     "points": [
       "Le livre de quêtes est rangé par catégories : exploration, combat, agriculture et bien d’autres.",

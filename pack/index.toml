@@ -121,8 +121,8 @@ hash = "9508d6a8b3538b267e0697a55afef1ed45fa41e7319cdc56973d0bf672f7e5e5"
 metafile = true
 
 [[files]]
-file = "mods/creux-maquettes-1-2-0.pw.toml"
-hash = "34bba81603949c4c7be6fb17348b1175321084930b5de7ee4a02d50325120d2a"
+file = "mods/creux-maquettes-1-2-1.pw.toml"
+hash = "dea8866cdef04653217b58d12540c661f06a6c785edfe91509de5afeb402fa52"
 metafile = true
 
 [[files]]
@@ -838,7 +838,7 @@ hash = "57626435cf21a629724756df7f5c8031b815ddf2bde93197f9601761c790ee51"
 
 [[files]]
 file = "kubejs/assets/creux/lang/fr_fr.json"
-hash = "75805209b738133eca67857af5673ce546b5593602c015489899926577f59e9d"
+hash = "df4fca06432b89e030de6630ee84e0b9d5acae41f8de9f809a86e680dcb63400"
 
 [[files]]
 file = "kubejs/assets/creux/sounds/disques/arche.ogg"
@@ -1450,7 +1450,7 @@ hash = "e5aba6366ca63080f88d437712ba7a0e54739d083cecb022421dfbc8fe0f9052"
 
 [[files]]
 file = "kubejs/assets/minecolonies/lang/fr_fr.json"
-hash = "ea574e435cb45240e2a594d6ff2b8f88797eda21af38186eb6bf3431c2e3f887"
+hash = "d84b93201b3b30719d192aee0a9033b43163c91e2c105764b94fb6a8e3a1c75e"
 
 [[files]]
 file = "kubejs/assets/minecolonies/textures/gui/bookmark_medium_ribbon_01.png"
@@ -3480,8 +3480,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "2293e0c4a7eb922a2cc02178e3fd5bf6c349e4ec534d465818f19de987058539"
+hash = "ffeb34ba6aff84b056a262e243f1af144a6bfce98c7d4e74b3e88099df9c7b07"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "0db81898eaa4563de8c2b104cceed260ab9cae513f24cc2537f0a860de3eee99"
+hash = "8efd78605e0ca2a9b0cc79fb5ffca40aa554fc35998d2e43399463e02d8a5674"

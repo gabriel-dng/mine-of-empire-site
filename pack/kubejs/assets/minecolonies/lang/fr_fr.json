@@ -605,7 +605,7 @@
   "advancements.minecolonies.root.production.title": "Production de la ville",
   "advancements.minecolonies.root.military.title": "Milice de la ville",
   "advancements.minecolonies.place_townhall.title": "Commencez votre ville",
-  "advancements.minecolonies.place_townhall.description": "Placez l'hôtel de ville avec l'outil de construction : il permet de choisir le style et la position.",
+  "advancements.minecolonies.place_townhall.description": "Fondez la ville dans la fenêtre de l'hôtel de ville.",
   "advancements.minecolonies.create_build_request_1_builder.title": "La construction commence",
   "advancements.minecolonies.create_build_request_1_builder.description": "Fabriquez et placez une hutte du bâtisseur avec l'outil de construction, embauchez un bâtisseur (automatique par défaut) et dites-lui de construire sa hutte !",
   "advancements.minecolonies.click_gui_button_fulfill.title": "Satisfaction à bon prix",
