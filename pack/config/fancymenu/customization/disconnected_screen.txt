@@ -27,56 +27,196 @@ customization {
 element {
   element_type = custom_button
   instance_identifier = jouer
-  label = §lSe reconnecter
   anchor_point = bottom-centered
   x = -75
   y = -34
   width = 150
   height = 26
   appearance_delay = no_delay
-  navigatable = true
-  button_element_executable_block_identifier = bloc_jouer
-  [executable_block:bloc_jouer][type:generic] = [executables:acte_jouer;]
-  [executable_action_instance:acte_jouer][action_type:joinserver] = mine-of-empire.duckdns.org
+  button_element_executable_block_identifier = bloc_1218
+  [executable_action_instance:acte_1219][action_type:joinserver] = mine-of-empire.duckdns.org
+  [executable_block:bloc_1218][type:generic] = [executables:acte_1219;]
   backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
   backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lSe reconnecter
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1220
+  [loading_requirement_container_meta:cond_1220] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = souci
+  anchor_point = bottom-centered
+  x = 81
+  y = -31
+  width = 80
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_1221
+  [executable_action_instance:acte_1222][action_type:openlink] = https://gabriel-dng.github.io/mine-of-empire-site/aide.html
+  [executable_block:bloc_1221][type:generic] = [executables:acte_1222;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = J’ai un souci
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1223
+  [loading_requirement_container_meta:cond_1223] = [groups:][instances:]
 }
 
 element {
   element_type = shape
-  instance_identifier = fond_conseil
+  instance_identifier = fond_ferme
   anchor_point = bottom-left
   x = 6
-  y = -53
+  y = -58
   width = 308
   height = 17
   color = #14171CDA
-  appearance_delay = no_delay
+  appearance_delay = every_time
+  appearance_delay_seconds = 4.0
+  element_loading_requirement_container_identifier = cond_1224
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if_not][req_id:req_1225] = mine-of-empire.duckdns.org
+  [loading_requirement:is_internet_connection_available][requirement_mode:if][req_id:req_1226] = 
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1227] = ["mode":"equals","text":"{"placeholder":"servermotd","values":{"ip":"mine-of-empire.duckdns.org","line":"1"}}","compare_with":"{"placeholder":"local","values":{"key":"multiplayer.status.cannot_connect"}}"]$
+  [loading_requirement_container_meta:cond_1224] = [groups:][instances:req_1225;req_1226;req_1227;]
 }
 
 element {
   element_type = shape
-  instance_identifier = filet_conseil
+  instance_identifier = filet_ferme
   anchor_point = bottom-left
   x = 6
-  y = -53
+  y = -58
   width = 2
   height = 17
   color = #F5C77E
-  appearance_delay = no_delay
+  appearance_delay = every_time
+  appearance_delay_seconds = 4.0
+  element_loading_requirement_container_identifier = cond_1228
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if_not][req_id:req_1229] = mine-of-empire.duckdns.org
+  [loading_requirement:is_internet_connection_available][requirement_mode:if][req_id:req_1230] = 
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1231] = ["mode":"equals","text":"{"placeholder":"servermotd","values":{"ip":"mine-of-empire.duckdns.org","line":"1"}}","compare_with":"{"placeholder":"local","values":{"key":"multiplayer.status.cannot_connect"}}"]$
+  [loading_requirement_container_meta:cond_1228] = [groups:][instances:req_1229;req_1230;req_1231;]
 }
 
 element {
   element_type = text_v2
-  markdown_style_text_color = #F3EFE6
-  instance_identifier = conseil
+  instance_identifier = ferme
   anchor_point = bottom-left
   x = 14
-  y = -49
+  y = -54
   width = 300
   height = 16
-  source = Vérifie ta connexion, puis réessaie.
-  appearance_delay = no_delay
+  markdown_style_text_color = #F3EFE6
+  source = Le feu est éteint. Prévenez l'hôte.
   enable_scrolling = false
   interactable = false
+  appearance_delay = every_time
+  appearance_delay_seconds = 4.0
+  element_loading_requirement_container_identifier = cond_1232
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if_not][req_id:req_1233] = mine-of-empire.duckdns.org
+  [loading_requirement:is_internet_connection_available][requirement_mode:if][req_id:req_1234] = 
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1235] = ["mode":"equals","text":"{"placeholder":"servermotd","values":{"ip":"mine-of-empire.duckdns.org","line":"1"}}","compare_with":"{"placeholder":"local","values":{"key":"multiplayer.status.cannot_connect"}}"]$
+  [loading_requirement_container_meta:cond_1232] = [groups:][instances:req_1233;req_1234;req_1235;]
 }
+
+element {
+  element_type = shape
+  instance_identifier = fond_ouvert
+  anchor_point = bottom-left
+  x = 6
+  y = -58
+  width = 308
+  height = 17
+  appearance_delay = no_delay
+  color = #14171CDA
+  element_loading_requirement_container_identifier = cond_1236
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_1237] = mine-of-empire.duckdns.org
+  [loading_requirement_container_meta:cond_1236] = [groups:][instances:req_1237;]
+}
+
+element {
+  element_type = shape
+  instance_identifier = filet_ouvert
+  anchor_point = bottom-left
+  x = 6
+  y = -58
+  width = 2
+  height = 17
+  appearance_delay = no_delay
+  color = #F5C77E
+  element_loading_requirement_container_identifier = cond_1238
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_1239] = mine-of-empire.duckdns.org
+  [loading_requirement_container_meta:cond_1238] = [groups:][instances:req_1239;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ouvert
+  anchor_point = bottom-left
+  x = 14
+  y = -54
+  width = 300
+  height = 16
+  appearance_delay = no_delay
+  markdown_style_text_color = #F3EFE6
+  source = Le feu brûle encore. Revenez.
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_1240
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_1241] = mine-of-empire.duckdns.org
+  [loading_requirement_container_meta:cond_1240] = [groups:][instances:req_1241;]
+}
+
+element {
+  element_type = shape
+  instance_identifier = fond_internet
+  anchor_point = bottom-left
+  x = 6
+  y = -58
+  width = 308
+  height = 17
+  color = #14171CDA
+  appearance_delay = every_time
+  appearance_delay_seconds = 4.0
+  element_loading_requirement_container_identifier = cond_1242
+  [loading_requirement:is_internet_connection_available][requirement_mode:if_not][req_id:req_1243] = 
+  [loading_requirement_container_meta:cond_1242] = [groups:][instances:req_1243;]
+}
+
+element {
+  element_type = shape
+  instance_identifier = filet_internet
+  anchor_point = bottom-left
+  x = 6
+  y = -58
+  width = 2
+  height = 17
+  color = #F5C77E
+  appearance_delay = every_time
+  appearance_delay_seconds = 4.0
+  element_loading_requirement_container_identifier = cond_1244
+  [loading_requirement:is_internet_connection_available][requirement_mode:if_not][req_id:req_1245] = 
+  [loading_requirement_container_meta:cond_1244] = [groups:][instances:req_1245;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = internet
+  anchor_point = bottom-left
+  x = 14
+  y = -54
+  width = 300
+  height = 16
+  markdown_style_text_color = #F3EFE6
+  source = Plus de réseau. Réessayez.
+  enable_scrolling = false
+  interactable = false
+  appearance_delay = every_time
+  appearance_delay_seconds = 4.0
+  element_loading_requirement_container_identifier = cond_1246
+  [loading_requirement:is_internet_connection_available][requirement_mode:if_not][req_id:req_1247] = 
+  [loading_requirement_container_meta:cond_1246] = [groups:][instances:req_1247;]
+}
+

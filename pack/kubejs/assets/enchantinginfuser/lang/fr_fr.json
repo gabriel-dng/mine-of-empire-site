@@ -1,0 +1,16 @@
+{
+  "block.enchantinginfuser.advanced_enchanting_infuser": "Infuseur d'enchantement avancé",
+  "block.enchantinginfuser.enchanting_infuser": "Infuseur d'enchantement",
+  "block.enchantinginfuser.description.choose": "Choisissez les enchantements de votre équipement.",
+  "block.enchantinginfuser.description.chooseAndModify": "Choisissez, modifiez et retirez les enchantements de votre équipement.",
+  "block.enchantinginfuser.description.repair": "Réparez votre équipement avec des niveaux.",
+  "gui.enchantinginfuser.tooltip.change": "%s -> %s",
+  "gui.enchantinginfuser.tooltip.current_enchanting_power": "Puissance actuelle : %s / %s",
+  "gui.enchantinginfuser.tooltip.durability": "Solidité : %s",
+  "gui.enchantinginfuser.tooltip.enchanting_power.hint": "Placez d'autres bibliothèques en carré autour de l'infuseur, sur deux étages au plus.",
+  "gui.enchantinginfuser.tooltip.incompatible": "Cet enchantement est incompatible avec : %s",
+  "gui.enchantinginfuser.tooltip.lowPower1": "Pour monter ce niveau, il faut un infuseur plus puissant.",
+  "gui.enchantinginfuser.tooltip.lowPower2": "Pour modifier ce niveau, il faut un infuseur plus puissant.",
+  "gui.enchantinginfuser.tooltip.points": "Gagner de l'expérience",
+  "gui.enchantinginfuser.tooltip.unknown_enchantment": "Cet enchantement est trop puissant pour un infuseur aussi faible."
+}

@@ -28,7 +28,7 @@ soundCategory_ambient:0.55
 resourcePacks:["vanilla","mod_resources","file/Better-Leaves-9.6.zip","file/Fancy Crops v1.3.zip","file/FreshAnimations_v1.11.2_1.20+.zip","file/FA+All_Extensions-v1.10.3.zip","file/LowOnFire v26.2§8.zip","file/SodiumTranslations.zip"]
 incompatibleResourcePacks:[]
 key_key.kubejs.kubedex:key.keyboard.unknown
-key_iris.keybind.reload:key.keyboard.unknown
+key_iris.keybind.reload:key.mouse.20
 key_key.astikorcartsredux.action:key.keyboard.f7
 key_key.astikorcartsredux.slow:key.keyboard.f8
 key_justzoom.keybinds.keybind.zoom:key.keyboard.y
@@ -37,4 +37,9 @@ key_key.journeymap.create_waypoint:key.keyboard.h
 key_key.journeymap.fullscreen_create_waypoint:key.keyboard.h
 key_key.journeymap.hold_entity_names:key.keyboard.unknown
 key_key.jade.config:key.keyboard.f9
+key_key.pingwheel.ping_location:key.keyboard.x
+key_key.pingwheel.open_settings:key.keyboard.unknown
+key_key.autohud.toggle-hud:key.keyboard.unknown
+key_key.journeymap.toggle_entity_names:key.keyboard.unknown
+key_key.craftpresence.config_keycode.name:key.keyboard.unknown
 darkMojangStudiosBackground:true

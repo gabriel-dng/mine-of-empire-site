@@ -315,5 +315,16 @@
   "gui.sophisticatedstorage.status.infinity_upgrade_only_admin_break": "Seuls les administrateurs peuvent casser un stockage doté de l'amélioration d'infini",
   "gui.sophisticatedstorage.status.too_many_item_entity_drops": "Impossible de casser « %s » : trop d'objets (%s) tomberaient au sol\nUtilisez %s, ou cassez-le en étant accroupi pour ignorer cette vérification",
   "gui.sophisticatedstorage.status.too_low_tier_upgrade_count": "Cette amélioration demande %s exemplaires de « %s »",
-  "gui.sophisticatedstorage.status.packing_tape_disabled": "La configuration fait toujours tomber les stockages emballés, sans ruban d'emballage"
+  "gui.sophisticatedstorage.status.packing_tape_disabled": "La configuration fait toujours tomber les stockages emballés, sans ruban d'emballage",
+  "block.sophisticatedstorage.acacia_storage_connector": "Raccord de stockage en acacia",
+  "block.sophisticatedstorage.bamboo_storage_connector": "Raccord de stockage en bambou",
+  "block.sophisticatedstorage.birch_storage_connector": "Raccord de stockage en bouleau",
+  "block.sophisticatedstorage.cherry_storage_connector": "Raccord de stockage en cerisier",
+  "block.sophisticatedstorage.crimson_storage_connector": "Raccord de stockage carmin",
+  "block.sophisticatedstorage.dark_oak_storage_connector": "Raccord de stockage en chêne noir",
+  "block.sophisticatedstorage.jungle_storage_connector": "Raccord de stockage en acajou",
+  "block.sophisticatedstorage.mangrove_storage_connector": "Raccord de stockage en palétuvier",
+  "block.sophisticatedstorage.oak_storage_connector": "Raccord de stockage en chêne",
+  "block.sophisticatedstorage.spruce_storage_connector": "Raccord de stockage en sapin",
+  "block.sophisticatedstorage.warped_storage_connector": "Raccord de stockage biscornu"
 }

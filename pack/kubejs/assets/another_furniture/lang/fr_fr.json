@@ -192,5 +192,21 @@
   "block.another_furniture.crimson_lattice": "Treillis carmin",
   "block.another_furniture.warped_lattice": "Treillis biscornu",
   "block.another_furniture.bamboo_lattice": "Treillis en bambou",
-  "block.another_furniture.cherry_lattice": "Treillis en cerisier"
+  "block.another_furniture.cherry_lattice": "Treillis en cerisier",
+  "block.another_furniture.black_lamp_connector": "Raccord de lampe noir",
+  "block.another_furniture.blue_lamp_connector": "Raccord de lampe bleu",
+  "block.another_furniture.brown_lamp_connector": "Raccord de lampe marron",
+  "block.another_furniture.cyan_lamp_connector": "Raccord de lampe cyan",
+  "block.another_furniture.gray_lamp_connector": "Raccord de lampe gris",
+  "block.another_furniture.green_lamp_connector": "Raccord de lampe vert",
+  "block.another_furniture.light_blue_lamp_connector": "Raccord de lampe bleu clair",
+  "block.another_furniture.light_gray_lamp_connector": "Raccord de lampe gris clair",
+  "block.another_furniture.lime_lamp_connector": "Raccord de lampe vert clair",
+  "block.another_furniture.magenta_lamp_connector": "Raccord de lampe magenta",
+  "block.another_furniture.orange_lamp_connector": "Raccord de lampe orange",
+  "block.another_furniture.pink_lamp_connector": "Raccord de lampe rose",
+  "block.another_furniture.purple_lamp_connector": "Raccord de lampe violet",
+  "block.another_furniture.red_lamp_connector": "Raccord de lampe rouge",
+  "block.another_furniture.white_lamp_connector": "Raccord de lampe blanc",
+  "block.another_furniture.yellow_lamp_connector": "Raccord de lampe jaune"
 }

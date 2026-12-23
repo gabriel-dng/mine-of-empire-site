@@ -7263,5 +7263,19 @@
   "text.chipped.preview": "Aperçu",
   "text.chipped.single": "Seul",
   "text.chipped.two_by_two": "Deux par deux",
-  "text.chipped.vertical": "Vertical"
+  "text.chipped.vertical": "Vertical",
+  "block.chipped.acacia_wall_torch": "Torche en acacia",
+  "block.chipped.birch_wall_torch": "Torche en bouleau",
+  "block.chipped.blue_redstone_wall_torch": "Torche de redstone bleue",
+  "block.chipped.crimson_redstone_wall_torch": "Torche de redstone carmin",
+  "block.chipped.crimson_wall_torch": "Torche carmin",
+  "block.chipped.dark_oak_wall_torch": "Torche en chêne noir",
+  "block.chipped.glow_wall_torch": "Torche luisante",
+  "block.chipped.green_redstone_wall_torch": "Torche de redstone verte",
+  "block.chipped.iron_wall_torch": "Torche en fer",
+  "block.chipped.jungle_wall_torch": "Torche en acajou",
+  "block.chipped.lightstick_redstone_wall_torch": "Torche de redstone en bâton lumineux",
+  "block.chipped.spruce_wall_torch": "Torche en sapin",
+  "block.chipped.warped_wall_torch": "Torche biscornue",
+  "block.chipped.yellow_redstone_wall_torch": "Torche de redstone jaune"
 }

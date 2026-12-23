@@ -1,0 +1,8 @@
+name = "Ping-Wheel-1.13.1-neoforge-1.21.1.jar"
+filename = "Ping-Wheel-1.13.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QQXAdCzh/versions/8rKASRVH/Ping-Wheel-1.13.1-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "79a819fdb532ce9a8a256431a6deec8d61737fd08dfea16847b78dd17d5775165848e3d08dbd26fa45e07ec0f92e42a858ca85ecca2bebc2c2314a20db0f461d"

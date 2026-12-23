@@ -1,0 +1,30 @@
+[
+  {
+    "type": "minecolonies:abandoned_name",
+    "content": [
+      "Clairbois",
+      "Hautefeuille",
+      "Pierrelongue",
+      "Valsombre",
+      "Roncevigne",
+      "Bellecombe",
+      "Vieux-Moulin",
+      "Noirétang",
+      "Aubépine",
+      "Grand-Chêne",
+      "Sèchecombe",
+      "Mornay",
+      "Brumeval",
+      "Froidmont",
+      "Terre-Neuve"
+    ]
+  },
+  {
+    "type": "minecolonies:abandoned",
+    "content": [
+      "An 3, été :\nNous fondons %s ici, dans ce paysage : %s. La terre est bonne, le bois ne manque pas.\n\nAn 5, automne :\nCinquante habitants. Les marchands s'arrêtent chaque semaine.\n\nAn 7, hiver :\nDes pillards, trois nuits de suite. Nous relevons les murs.\n\nAn 8, printemps :\nIls sont revenus. Nous partons.",
+      "An 2, printemps :\nPremière pierre de %s. Autour de nous : %s, et personne à la ronde.\n\nAn 4, été :\nLa mine donne bien. Nous creusons plus profond.\n\nAn 5, automne :\nQuelque chose remonte par les galeries, la nuit.\n\nAn 5, hiver :\nNous avons bouché le puits et pris la route.",
+      "An 1, automne :\n%s tient en six cabanes. Paysage : %s.\n\nAn 3, été :\nL'école est finie. On parle d'une taverne.\n\nAn 6, printemps :\nLa fièvre a pris une maison sur deux.\n\nAn 6, été :\nIl reste trop peu de bras. Que d'autres fassent mieux que nous."
+    ]
+  }
+]

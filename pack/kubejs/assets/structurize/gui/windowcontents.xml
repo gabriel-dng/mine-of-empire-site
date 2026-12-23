@@ -1,0 +1,38 @@
+<window xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/ldtteam/BlockUI/version/main/src/main/resources/assets/blockui/gui/block_ui.xsd"
+    size="420 240" pause="false" type="OVERSIZED_VANILLA" lightbox="true">
+    <!-- Mine of Empire : copie de assets/structurize/gui/windowcontents.xml (Structurize 1.0.840, GPL 3.0, LDT Team).
+         Mêmes listes, mêmes identifiants. La fenêtre passe de 630 × 480 à 420 × 240 : à l'origine, le texte était illisible. À recomparer à chaque mise à jour de Structurize. -->
+    <text size="200 10" pos="5 5" text="$(structurize.gui.content.blocks)"/>
+    <list id="blocks" size="200 219" pos="5 16" childspacing="-1">
+        <box size="100% 20" linewidth="1">
+            <itemicon id="icon" size="16 16" pos="2 2"/>
+            <text id="registry_key" size="166 9" pos="22 1" wrap="false"/>
+            <text id="amount" size="166 9" pos="22 11"/>
+        </box>
+    </list>
+    <text size="200 10" pos="215 5" text="$(structurize.gui.content.blocks_content)"/>
+    <list id="block_item_handlers" size="200 62" pos="215 16" childspacing="-1">
+        <box size="100% 20" linewidth="1">
+            <itemicon id="icon" size="16 16" pos="2 2"/>
+            <text id="registry_key" size="166 9" pos="22 1" wrap="false"/>
+            <text id="amount" size="166 9" pos="22 11"/>
+        </box>
+    </list>
+    <text size="200 10" pos="215 83" text="$(structurize.gui.content.entities)"/>
+    <list id="entities" size="200 62" pos="215 94" childspacing="-1">
+        <box size="100% 20" linewidth="1">
+            <itemicon id="icon" size="16 16" pos="2 2"/>
+            <text id="registry_key" size="166 9" pos="22 1" wrap="false"/>
+            <text id="amount" size="166 9" pos="22 11"/>
+        </box>
+    </list>
+    <text size="200 10" pos="215 161" text="$(structurize.gui.content.entities_content)"/>
+    <list id="entity_item_handlers" size="200 62" pos="215 172" childspacing="-1">
+        <box size="100% 20" linewidth="1">
+            <itemicon id="icon" size="16 16" pos="2 2"/>
+            <text id="registry_key" size="166 9" pos="22 1" wrap="false"/>
+            <text id="amount" size="166 9" pos="22 11"/>
+        </box>
+    </list>
+</window>

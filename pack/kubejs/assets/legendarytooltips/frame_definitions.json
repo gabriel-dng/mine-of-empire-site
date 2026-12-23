@@ -1,0 +1,33 @@
+{
+  "definitions": [
+    {
+      "image": "creux:textures/gui/cadre_or.png",
+      "index": 0,
+      "priority": 20,
+      "startColor": "#E2B23E",
+      "endColor": "#8C6218",
+      "bgStartColor": "#F01A1408",
+      "bgEndColor": "#F00C0904",
+      "selectors": [
+        "&creux=cle",
+        "!epic"
+      ]
+    },
+    {
+      "image": "creux:textures/gui/cadre_bronze.png",
+      "index": 0,
+      "priority": 10,
+      "startColor": "#B0743A",
+      "endColor": "#5C381C",
+      "bgStartColor": "#F0181008",
+      "bgEndColor": "#F00B0704",
+      "selectors": [
+        "creux:mereau",
+        "^Elle ne montre pas le nord",
+        "%Lanterne peinte",
+        "@trofers",
+        "!rare"
+      ]
+    }
+  ]
+}

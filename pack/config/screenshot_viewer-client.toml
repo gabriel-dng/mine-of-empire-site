@@ -1,0 +1,5 @@
+# Aucun bouton à l'accueil ni en pause : on ouvre une capture en cliquant son nom dans le tchat.
+[ingame]
+	showButtonInGamePauseMenu = false
+	showButtonOnTitleScreen = false
+	redirectScreenshotChatLinks = true

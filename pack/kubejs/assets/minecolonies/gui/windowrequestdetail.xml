@@ -1,0 +1,28 @@
+<!-- Mine of Empire : copie de assets/minecolonies/gui/windowrequestdetail.xml (minecolonies-1.1.1448-1.21.1.jar), sous GPL 3.0 (LDT Team).
+     Seule modification : boutons plus larges et demandeur sur deux lignes. -->
+<window xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" size="190 133"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/ldtteam/BlockUI/version/main/src/main/resources/assets/blockui/gui/block_ui.xsd">
+
+    <image source="minecolonies:textures/gui/citizen/colonist_paper.png" size="100% 100%"/>
+
+    <text size="190 11" pos="0 13" textalign="MIDDLE" color="black" label="$(com.minecolonies.coremod.gui.citizen.requests)"/>
+
+    <itemicon id="requestStack" size="24 24" pos="12 30"/>
+    <image id="deliveryImage" source="minecraft:textures/misc/shadow.png" size="24 24" pos="12 30" visible="false"/>
+
+    <text id="requester" size="140 18" pos="40 26" color="black"/>
+    <text id="targetLocation" size="140 9" pos="40 46" color="black"/>
+    <text id="resolver" size="140 9" pos="40 56" color="black"/>
+
+    <text id="shortDetail" size="170 34" pos="12 68" color="black"/>
+    <itemicon id="detailIcon" size="9 9" pos="80 75"/>
+
+    <button id="back" size="48 16" pos="18 105" color="black"
+                 label="$(com.minecolonies.coremod.gui.back)" source="minecolonies:textures/gui/citizen/colonist_button_small.png"/>
+
+    <button id="fulfill" size="48 16" pos="71 105" color="black"
+                 label="$(com.minecolonies.coremod.gui.citizen.requestsfulfill)" source="minecolonies:textures/gui/citizen/colonist_button_small.png"/>
+
+    <button id="cancel" size="48 16" pos="124 105" color="black"
+                 label="$(com.minecolonies.coremod.gui.citizen.requestscancel)" source="minecolonies:textures/gui/citizen/colonist_button_small.png"/>
+</window>

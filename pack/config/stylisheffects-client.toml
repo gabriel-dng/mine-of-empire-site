@@ -1,0 +1,3 @@
+# Pastilles d'effets à gauche : à droite, elles passent sous la mini-carte.
+[renderers.gui_renderer]
+	screen_side = "LEFT"

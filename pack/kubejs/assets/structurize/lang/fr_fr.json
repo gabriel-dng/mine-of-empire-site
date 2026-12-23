@@ -186,7 +186,7 @@
   "com.ldtteam.structurize.gui.scan.replace.pct": "% remplacé :",
   "structurize.gui.replaceblock.badpct": "Pourcentage incorrect, 100 est retenu.",
   "structurize.gui.buildtool.show": "Affiche les blocs réservés. Les blocs situés à ces positions ne seront pas modifiés lors du placement.",
-  "structurize.gui.buildtool.switchpack": "Autre pack",
+  "structurize.gui.buildtool.switchpack": "Autre style",
   "structurize.gui.buildtool.complete": "Plan brut",
   "structurize.gui.buildtool.pretty": "Bâtiment fini",
   "structurize.gui.buildtool.specialized": "Spécialisé",
@@ -194,7 +194,7 @@
   "structurize.gui.buildtool.cancel": "Annuler",
   "structurize.gui.switchpack.select": "Choisir",
   "structurize.gui.missing.pos": "Cliquez d'abord avec l'outil sur un bloc solide pour choisir une position de départ",
-  "structurize.gui.manipulation.info": "Déplacez l'aperçu avec les flèches à droite ou avec les touches configurées. Vous pouvez quitter avec Échap, puis faire un nouveau clic droit pour revenir et le repositionner.",
+  "structurize.gui.manipulation.info": "Placez l'aperçu avec les flèches.\nÉchap le garde.",
   "structurize.pack.missing.blueprint": "Le plan demandé n'existe pas dans le même pack côté serveur. Soit le pack du client a été modifié, soit celui du serveur n'est pas à jour.",
   "structurize.pack.equaluser.error": "Le serveur possède un pack portant votre nom de joueur, ce qui peut vous empêcher de placer vos scans personnels. Pour l'éviter, supprimez ce pack côté serveur.",
   "com.ldtteam.structurize.iterators.default": "Par défaut",
@@ -233,6 +233,7 @@
   "com.ldtteam.tag.tooltip.groundlevel": "Sert à l'outil de construction pour poser le plan au niveau du sol",
   "com.ldtteam.tag.tooltip.invisible": "Masque le plan dans l'outil de construction, comme les bâtiments intégrés ou les puits de mine",
   "com.ldtteam.structurize.gui.switchpack.authors": "Auteurs : %s",
-  "com.ldtteam.structurize.gui.switchpack.list.empty": "Aucun pack de structures trouvé, veuillez en installer",
-  "com.ldtteam.structurize.gui.switchpack.pack_disabled.hover_text": "Ce pack est désactivé car il n'existe que sur le client. Pour l'utiliser, le serveur doit activer l'option de configuration '%s'."
+  "com.ldtteam.structurize.gui.switchpack.list.empty": "Aucun style à ce nom.",
+  "com.ldtteam.structurize.gui.switchpack.pack_disabled.hover_text": "Ce pack est désactivé car il n'existe que sur le client. Pour l'utiliser, le serveur doit activer l'option de configuration '%s'.",
+  "block.structurize.multiblock": "Multipiston"
 }

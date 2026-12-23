@@ -1,0 +1,8 @@
+name = "beautify-3.7.5-neoforge+1.21.1.jar"
+filename = "beautify-3.7.5-neoforge+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZQCyyWBM/versions/VXbI7rcC/beautify-3.7.5-neoforge%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "27d9b47e82c802f2e0400d9c0f1b4d150d05d9d375deb9ff611e634e5fed1912a3d3653ccf82214ad2edf297ccc62f447ee3a614b0b2f5874e40839e0924a75d"

@@ -1,0 +1,15 @@
+<!-- Mine of Empire : copie de assets/minecolonies/gui/analyzer/windowanalyze.xml (minecolonies-1.1.1448-1.21.1.jar), sous GPL 3.0 (LDT Team).
+     Seule modification : le bouton Fermer, placé hors de la fenêtre, revient en haut au milieu. -->
+<window xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/ldtteam/BlockUI/version/main/src/main/resources/assets/blockui/gui/block_ui.xsd"
+        size="420 240">
+
+    <box id="left" size="140 220" pos="40 10" linewidth="0">
+        <layout source="minecolonies:gui/analyzer/analyzedisplay.xml"/>
+    </box>
+
+    <box id="right" size="140 220" pos="250 10" linewidth="0">
+        <layout source="minecolonies:gui/analyzer/analyzedisplay.xml"/>
+    </box>
+
+    <button id="cancel" source="minecolonies:textures/gui/button_x.png" size="14 15" pos="208 12"/>
+</window>

@@ -1,0 +1,8 @@
+name = "creux_ponder-1.0.0.jar"
+filename = "creux_ponder-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_ponder-1.0.0/creux_ponder-1.0.0.jar"
+hash-format = "sha512"
+hash = "2d9d8c4792084f18ad82dcac500676051baae7b0b22fb2c5d5bf9c7bb71324f701d8c67cc3e080f4c83f789fd579cd4fbd065396ea166f18ada2d99dec5b346b"

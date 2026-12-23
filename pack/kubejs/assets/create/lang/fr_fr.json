@@ -345,5 +345,8 @@
   "tag.item.create.chain_rideable": "Permet de voyager sur une chaîne",
   "create.ponder.brass_tunnel_modes.text_5": "« À tour de rôle » garde les piles complètes et alimente chaque sortie l'une après l'autre",
   "create.ponder.brass_tunnel_modes.text_7": "« À tour de rôle (forcé) » n'ignore jamais de sorties",
-  "create.ponder.mechanical_arm_modes.text_6": "Le mode « à tour de rôle » alimente simplement chaque sortie disponible l'une après l'autre"
+  "create.ponder.mechanical_arm_modes.text_6": "Le mode « à tour de rôle » alimente simplement chaque sortie disponible l'une après l'autre",
+  "create.gui.attribute_filter.add_reference_item": "Objet de référence",
+  "create.gui.sequenced_gearshift.title": "Inverseur séquencé",
+  "create.recipe.heat_requirement.none": "§8Pas de chauffage requis"
 }

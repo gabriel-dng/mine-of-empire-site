@@ -1,0 +1,8 @@
+name = "ftb-ultimine-neoforge-2101.1.17.jar"
+filename = "ftb-ultimine-neoforge-2101.1.17.jar"
+side = "both"
+
+[download]
+url = "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ultimine-neoforge/2101.1.17/ftb-ultimine-neoforge-2101.1.17.jar"
+hash-format = "sha512"
+hash = "821fe73d32417169eba29b85ec202e8198e526f0b95a8cd173ac843f48fc2db28e40e4602b7f044c4c7d38d4ba5acf35120703ded4eff29a44951b1aeffb542b"

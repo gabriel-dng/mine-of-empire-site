@@ -1,0 +1,8 @@
+name = "vbe-1.0.jar"
+filename = "vbe-1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/zCiqGsG1/versions/b2jP5uo6/vbe-1.0.jar"
+hash-format = "sha512"
+hash = "022ed4a99a52369e702a2c6613f90e21d4163dbb47d01fbededd06b1bfcb042b345f0b954882ae6022830419a3de9f24548f7fe86e682a35fef96b868a34f1d3"

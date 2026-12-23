@@ -114,5 +114,6 @@
   "subtitles.astikorcartsredux.cart.attached": "Charrette attelée",
   "subtitles.astikorcartsredux.cart.detached": "Charrette dételée",
   "subtitles.astikorcartsredux.cart.placed": "Charrette posée",
-  "tutorial.slow.message": "Appuyez sur %1$s pour activer ou désactiver l'allure lente"
+  "tutorial.slow.message": "Appuyez sur %1$s pour activer ou désactiver l'allure lente",
+  "subtitles.astikorcartsredux.cart.creak": "Charrette qui grince"
 }

@@ -20,8 +20,10 @@ element {
   y = 0
   width = 206
   height = 4000
-  color = #14171CC8
   appearance_delay = no_delay
+  color = #14171CC8
+  element_loading_requirement_container_identifier = cond_72
+  [loading_requirement_container_meta:cond_72] = [groups:][instances:]
 }
 
 element {
@@ -32,20 +34,24 @@ element {
   y = 0
   width = 1
   height = 4000
-  color = #968C7D90
   appearance_delay = no_delay
+  color = #968C7D90
+  element_loading_requirement_container_identifier = cond_73
+  [loading_requirement_container_meta:cond_73] = [groups:][instances:]
 }
 
 element {
-  source = [source:local]/config/fancymenu/assets/titre.png
   element_type = image
   instance_identifier = titre
-  appearance_delay = no_delay
   anchor_point = mid-left
   x = 28
   y = -112
   width = 136
   height = 77
+  appearance_delay = no_delay
+  source = [source:local]/config/fancymenu/assets/titre.png
+  element_loading_requirement_container_identifier = cond_74
+  [loading_requirement_container_meta:cond_74] = [groups:][instances:]
 }
 
 vanilla_button {
@@ -57,9 +63,11 @@ vanilla_button {
   width = 150
   height = 26
   appearance_delay = no_delay
-  is_hidden = false
   backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
   backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  is_hidden = false
+  element_loading_requirement_container_identifier = cond_75
+  [loading_requirement_container_meta:cond_75] = [groups:][instances:]
 }
 
 vanilla_button {
@@ -68,12 +76,34 @@ vanilla_button {
   anchor_point = mid-left
   x = 28
   y = 4
-  width = 150
+  width = 73
   height = 20
   appearance_delay = no_delay
-  is_hidden = false
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  is_hidden = false
+  element_loading_requirement_container_identifier = cond_76
+  [loading_requirement_container_meta:cond_76] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = affichage
+  anchor_point = mid-left
+  x = 105
+  y = 4
+  width = 73
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_77
+  [executable_action_instance:acte_78][action_type:opengui] = affichage
+  [executable_block:bloc_77][type:generic] = [executables:acte_78;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Affichage
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_79
+  [loading_requirement_container_meta:cond_79] = [groups:][instances:]
 }
 
 vanilla_button {
@@ -85,10 +115,109 @@ vanilla_button {
   width = 150
   height = 20
   appearance_delay = no_delay
-  is_hidden = false
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  is_hidden = false
   label = Quitter la partie
+  element_loading_requirement_container_identifier = cond_80
+  [loading_requirement_container_meta:cond_80] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = touches
+  anchor_point = mid-left
+  x = 28
+  y = 51
+  width = 65
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_81
+  [executable_action_instance:acte_82][action_type:openlink] = https://gabriel-dng.github.io/mine-of-empire-site/touches.html
+  [executable_block:bloc_81][type:generic] = [executables:acte_82;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Touches
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_83
+  [loading_requirement_container_meta:cond_83] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = souci
+  anchor_point = mid-left
+  x = 97
+  y = 51
+  width = 81
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_84
+  [executable_action_instance:acte_85][action_type:openlink] = https://gabriel-dng.github.io/mine-of-empire-site/aide.html
+  [executable_block:bloc_84][type:generic] = [executables:acte_85;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = J’ai un souci
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_86
+  [loading_requirement_container_meta:cond_86] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = lent
+  anchor_point = mid-left
+  x = 28
+  y = 78
+  width = 160
+  height = 26
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = {"placeholder":"fps"} images/s : essayez Léger, dans Affichage.
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_87
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_88] = ["mode":"bigger-than","number":"{"placeholder":"fps"}","compare_with":"0"]$
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_89] = ["mode":"smaller-than","number":"{"placeholder":"fps"}","compare_with":"40"]$
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_90] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"leger"]$
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_91] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_87] = [groups:][instances:req_88;req_89;req_90;req_91;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = rappel_travaux
+  anchor_point = mid-left
+  x = 28
+  y = 78
+  width = 156
+  height = 30
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = Grands travaux en cours.
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_92
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_93] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"travaux"]$
+  [loading_requirement_container_meta:cond_92] = [groups:][instances:req_93;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = rappel_photo
+  anchor_point = mid-left
+  x = 28
+  y = 78
+  width = 156
+  height = 30
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = Mode photo : F1 cache l'interface, F2 prend la photo.
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_94
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_95] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"photo"]$
+  [loading_requirement_container_meta:cond_94] = [groups:][instances:req_95;]
 }
 
 vanilla_button {

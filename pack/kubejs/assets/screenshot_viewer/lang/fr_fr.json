@@ -1,0 +1,6 @@
+{
+  "config.screenshot_viewer.pause_menu_button_vertical_offset": "Décalage vertical du bouton de pause",
+  "config.screenshot_viewer.pause_menu_button_vertical_offset.desc": "Décalage vertical, en pixels, du bouton des captures dans le menu pause.",
+  "config.screenshot_viewer.title_screen_button_horizontal_offset": "Décalage horizontal du bouton de l'accueil",
+  "config.screenshot_viewer.title_screen_button_horizontal_offset.desc": "Décalage horizontal, en pixels, du bouton des captures sur l'accueil."
+}

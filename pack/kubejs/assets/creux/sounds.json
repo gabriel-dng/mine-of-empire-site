@@ -1,0 +1,26 @@
+{
+  "music_disc.arche": {
+    "sounds": [
+      {
+        "name": "creux:disques/arche",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.vase": {
+    "sounds": [
+      {
+        "name": "creux:disques/vase",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.eau": {
+    "sounds": [
+      {
+        "name": "creux:disques/eau",
+        "stream": true
+      }
+    ]
+  }
+}

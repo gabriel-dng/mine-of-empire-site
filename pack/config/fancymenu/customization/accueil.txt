@@ -25,33 +25,149 @@ customization {
 }
 
 element {
-  source = [source:local]/config/fancymenu/assets/titre.png
   element_type = image
   instance_identifier = titre
-  appearance_delay = no_delay
   anchor_point = mid-left
   x = 28
-  y = -112
+  y = -117
   width = 136
   height = 77
+  appearance_delay = no_delay
+  source = [source:local]/config/fancymenu/assets/titre.png
+  element_loading_requirement_container_identifier = cond_4
+  [loading_requirement_container_meta:cond_4] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = chapitre
+  anchor_point = mid-left
+  x = 28
+  y = -39
+  width = 170
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = Chapitre I · Port-Sec
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_5
+  [loading_requirement_container_meta:cond_5] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = phrase
+  anchor_point = mid-left
+  x = 28
+  y = -27
+  width = 170
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #F3EFE6
+  source = Il manque une arche.
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_6
+  [loading_requirement_container_meta:cond_6] = [groups:][instances:]
 }
 
 element {
   element_type = custom_button
   instance_identifier = jouer
-  label = §lRejoindre la partie
   anchor_point = mid-left
   x = 28
-  y = -28
+  y = -11
   width = 150
   height = 26
   appearance_delay = no_delay
-  navigatable = true
-  button_element_executable_block_identifier = bloc_jouer
-  [executable_block:bloc_jouer][type:generic] = [executables:acte_jouer;]
-  [executable_action_instance:acte_jouer][action_type:joinserver] = mine-of-empire.duckdns.org
+  button_element_executable_block_identifier = bloc_7
+  [executable_action_instance:acte_8][action_type:joinserver] = mine-of-empire.duckdns.org
+  [executable_block:bloc_7][type:generic] = [executables:acte_8;]
   backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
   backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lEntrer à Port-Sec
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_9
+  [loading_requirement_container_meta:cond_9] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = etat_vide
+  anchor_point = mid-left
+  x = 29
+  y = 19
+  width = 160
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #9CCB86
+  source = Ouvert, personne ici
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_10
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_11] = mine-of-empire.duckdns.org
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_12] = ["mode":"equals","number":"{"placeholder":"split_text","values":{"input":"{"placeholder":"serverplayercount","values":{"ip":"mine-of-empire.duckdns.org"}}","regex":"/","max_parts":"2","split_index":"0"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_10] = [groups:][instances:req_11;req_12;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = etat_un
+  anchor_point = mid-left
+  x = 29
+  y = 19
+  width = 160
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #9CCB86
+  source = Ouvert, 1 joueur
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_13
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_14] = mine-of-empire.duckdns.org
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_15] = ["mode":"equals","number":"{"placeholder":"split_text","values":{"input":"{"placeholder":"serverplayercount","values":{"ip":"mine-of-empire.duckdns.org"}}","regex":"/","max_parts":"2","split_index":"0"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_13] = [groups:][instances:req_14;req_15;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = etat_plusieurs
+  anchor_point = mid-left
+  x = 29
+  y = 19
+  width = 160
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #9CCB86
+  source = Ouvert, {"placeholder":"split_text","values":{"input":"{"placeholder":"serverplayercount","values":{"ip":"mine-of-empire.duckdns.org"}}","regex":"/","max_parts":"2","split_index":"0"}} joueurs
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_16
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_17] = mine-of-empire.duckdns.org
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_18] = ["mode":"bigger-than","number":"{"placeholder":"split_text","values":{"input":"{"placeholder":"serverplayercount","values":{"ip":"mine-of-empire.duckdns.org"}}","regex":"/","max_parts":"2","split_index":"0"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_16] = [groups:][instances:req_17;req_18;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = etat_ferme
+  anchor_point = mid-left
+  x = 29
+  y = 19
+  width = 160
+  height = 12
+  markdown_style_text_color = #B9C0C2
+  source = Le serveur dort.
+  enable_scrolling = false
+  interactable = false
+  appearance_delay = every_time
+  appearance_delay_seconds = 4.0
+  element_loading_requirement_container_identifier = cond_19
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if_not][req_id:req_20] = mine-of-empire.duckdns.org
+  [loading_requirement:is_internet_connection_available][requirement_mode:if][req_id:req_21] = 
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_22] = ["mode":"equals","text":"{"placeholder":"servermotd","values":{"ip":"mine-of-empire.duckdns.org","line":"1"}}","compare_with":"{"placeholder":"local","values":{"key":"multiplayer.status.cannot_connect"}}"]$
+  [loading_requirement_container_meta:cond_19] = [groups:][instances:req_20;req_21;req_22;]
 }
 
 vanilla_button {
@@ -59,27 +175,15 @@ vanilla_button {
   instance_identifier = mc_titlescreen_multiplayer_button
   anchor_point = mid-left
   x = 28
-  y = 4
+  y = 32
   width = 150
   height = 20
   appearance_delay = no_delay
-  is_hidden = false
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
-}
-
-vanilla_button {
-  element_type = vanilla_button
-  instance_identifier = mc_titlescreen_singleplayer_button
-  anchor_point = mid-left
-  x = 28
-  y = 28
-  width = 150
-  height = 20
-  appearance_delay = no_delay
   is_hidden = false
-  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
-  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  element_loading_requirement_container_identifier = cond_23
+  [loading_requirement_container_meta:cond_23] = [groups:][instances:]
 }
 
 vanilla_button {
@@ -87,41 +191,320 @@ vanilla_button {
   instance_identifier = mc_titlescreen_options_button
   anchor_point = mid-left
   x = 28
-  y = 52
-  width = 150
+  y = 55
+  width = 73
   height = 20
   appearance_delay = no_delay
-  is_hidden = false
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  is_hidden = false
+  element_loading_requirement_container_identifier = cond_24
+  [loading_requirement_container_meta:cond_24] = [groups:][instances:]
 }
 
-vanilla_button {
-  element_type = vanilla_button
-  instance_identifier = titlescreen_mods_button
+element {
+  element_type = custom_button
+  instance_identifier = affichage
   anchor_point = mid-left
-  x = 28
-  y = 76
-  width = 58
+  x = 105
+  y = 55
+  width = 73
   height = 20
   appearance_delay = no_delay
-  is_hidden = false
+  button_element_executable_block_identifier = bloc_25
+  [executable_action_instance:acte_26][action_type:opengui] = affichage
+  [executable_block:bloc_25][type:generic] = [executables:acte_26;]
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Affichage
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_27
+  [loading_requirement_container_meta:cond_27] = [groups:][instances:]
 }
 
 vanilla_button {
   element_type = vanilla_button
   instance_identifier = mc_titlescreen_quit_button
   anchor_point = mid-left
-  x = 90
-  y = 76
-  width = 88
+  x = 28
+  y = 78
+  width = 150
   height = 20
   appearance_delay = no_delay
-  is_hidden = false
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  is_hidden = false
+  element_loading_requirement_container_identifier = cond_28
+  [loading_requirement_container_meta:cond_28] = [groups:][instances:]
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = mid-left
+  x = 184
+  y = 55
+  width = 58
+  height = 20
+  appearance_delay = no_delay
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  is_hidden = false
+  element_loading_requirement_container_identifier = cond_29
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_30] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"atelier"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_29] = [groups:][instances:req_30;]
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = titlescreen_mods_button
+  anchor_point = mid-left
+  x = 184
+  y = 78
+  width = 58
+  height = 20
+  appearance_delay = no_delay
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  is_hidden = false
+  element_loading_requirement_container_identifier = cond_31
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_32] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"atelier"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_31] = [groups:][instances:req_32;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = plus
+  anchor_point = bottom-left
+  x = 6
+  y = -16
+  width = 12
+  height = 12
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_33
+  [executable_action_instance:acte_35][action_type:set_variable] = atelier:0
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_37] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"atelier"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_36] = [groups:][instances:req_37;]
+  [if_executable_block_body:bloc_34] = cond_36
+  [executable_action_instance:acte_39][action_type:set_variable] = atelier:1
+  [executable_block:bloc_38][type:else] = [executables:acte_39;]
+  [executable_block:bloc_34][type:if] = [executables:acte_35;][appended:bloc_38]
+  [executable_block:bloc_33][type:generic] = [executables:bloc_34;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  description = Solo et Mods
+  label = +
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_40
+  [loading_requirement_container_meta:cond_40] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = version
+  anchor_point = bottom-left
+  x = 23
+  y = -13
+  width = 160
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #B9C0C2
+  source = Version {"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/version.txt","mode":"last","last_lines":"1"}}
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_41
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_42] = ["mode":"equals","text":"{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/version.txt","mode":"last","last_lines":"1"}}","compare_with":""]$
+  [loading_requirement_container_meta:cond_41] = [groups:][instances:req_42;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = souci
+  anchor_point = bottom-right
+  x = -184
+  y = -34
+  width = 80
+  height = 18
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_43
+  [executable_action_instance:acte_44][action_type:openlink] = https://gabriel-dng.github.io/mine-of-empire-site/aide.html
+  [executable_block:bloc_43][type:generic] = [executables:acte_44;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = J’ai un souci
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_45
+  [loading_requirement_container_meta:cond_45] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = infos
+  anchor_point = bottom-right
+  x = -100
+  y = -34
+  width = 94
+  height = 18
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_46
+  [executable_action_instance:acte_47][action_type:copytoclipboard] = Mine of Empire, version {"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/version.txt","mode":"last","last_lines":"1"}} | Carte graphique : {"placeholder":"gpuinfo"} | Processeur : {"placeholder":"cpuinfo"} | Système : {"placeholder":"osname"} | Mémoire du jeu : {"placeholder":"usedram"} / {"placeholder":"maxram"} Mo | Images par seconde : {"placeholder":"fps"} | Distance de vue : {"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}} | Niveau choisi : {"placeholder":"switch_case","values":{"value":"{"placeholder":"getvariable","values":{"name":"niveau"}}","cases":"leger:Léger,equilibre:Équilibré,beau:Beau","default":"aucun"}}
+  [executable_action_instance:acte_48][action_type:show_toast] = {"width":220,"durationMs":3500,"title":"§6Infos copiées","message":"§fColle-les sur Discord.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_block:bloc_46][type:generic] = [executables:acte_47;acte_48;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Copier mes infos
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_49
+  [loading_requirement_container_meta:cond_49] = [groups:][instances:]
+}
+
+element {
+  element_type = shape
+  instance_identifier = fond_nouveautes
+  anchor_point = top-right
+  x = -174
+  y = 6
+  width = 168
+  height = 92
+  appearance_delay = no_delay
+  color = #14171CDA
+  element_loading_requirement_container_identifier = cond_50
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_51] = ["mode":"equals","text":"{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/nouveautes.txt","mode":"all","last_lines":"1"}}","compare_with":""]$
+  [loading_requirement_container_meta:cond_50] = [groups:][instances:req_51;]
+}
+
+element {
+  element_type = shape
+  instance_identifier = filet_nouveautes
+  anchor_point = top-right
+  x = -174
+  y = 6
+  width = 2
+  height = 92
+  appearance_delay = no_delay
+  color = #F5C77E
+  element_loading_requirement_container_identifier = cond_52
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_53] = ["mode":"equals","text":"{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/nouveautes.txt","mode":"all","last_lines":"1"}}","compare_with":""]$
+  [loading_requirement_container_meta:cond_52] = [groups:][instances:req_53;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = titre_nouveautes
+  anchor_point = top-right
+  x = -166
+  y = 12
+  width = 154
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = Nouveautés
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_54
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_55] = ["mode":"equals","text":"{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/nouveautes.txt","mode":"all","last_lines":"1"}}","compare_with":""]$
+  [loading_requirement_container_meta:cond_54] = [groups:][instances:req_55;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = nouveautes
+  anchor_point = top-right
+  x = -166
+  y = 25
+  width = 156
+  height = 74
+  appearance_delay = no_delay
+  markdown_style_text_color = #F3EFE6
+  source = {"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/nouveautes.txt","mode":"all","last_lines":"1"}}
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_56
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_57] = ["mode":"equals","text":"{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/nouveautes.txt","mode":"all","last_lines":"1"}}","compare_with":""]$
+  [loading_requirement_container_meta:cond_56] = [groups:][instances:req_57;]
+}
+
+element {
+  element_type = fancymenu_customization_item_ticker
+  instance_identifier = rejoue
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 1
+  height = 1
+  appearance_delay = no_delay
+  ticker_element_executable_block_identifier = bloc_58
+  [executable_action_instance:acte_59][action_type:reset_element_animator] = glissade
+  [executable_block:bloc_58][type:generic] = [executables:acte_59;]
+  is_async = false
+  tick_mode = on_menu_load
+  tick_delay = 0
+  element_loading_requirement_container_identifier = cond_60
+  [loading_requirement_container_meta:cond_60] = [groups:][instances:]
+}
+
+element {
+  element_type = fancymenu_customization_item_ticker
+  instance_identifier = note_touche
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 1
+  height = 1
+  appearance_delay = no_delay
+  ticker_element_executable_block_identifier = bloc_61
+  [executable_action_instance:acte_63][action_type:set_variable] = touche:1
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_65] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"key_iris.keybind.reload"}}","compare_with":"key.mouse.20"]$
+  [loading_requirement_container_meta:cond_64] = [groups:][instances:req_65;]
+  [if_executable_block_body:bloc_62] = cond_64
+  [executable_action_instance:acte_67][action_type:set_variable] = touche:0
+  [executable_block:bloc_66][type:else] = [executables:acte_67;]
+  [executable_block:bloc_62][type:if] = [executables:acte_63;][appended:bloc_66]
+  [executable_block:bloc_61][type:generic] = [executables:bloc_62;]
+  is_async = false
+  tick_mode = once_per_session
+  tick_delay = 0
+  element_loading_requirement_container_identifier = cond_68
+  [loading_requirement_container_meta:cond_68] = [groups:][instances:]
+}
+
+element {
+  element_type = fancymenu_customization_item_ticker
+  instance_identifier = premiere_fois
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 1
+  height = 1
+  appearance_delay = no_delay
+  ticker_element_executable_block_identifier = bloc_1
+  [executable_action_instance:acte_2][action_type:set_variable] = bienvenue:1
+  [executable_action_instance:acte_3][action_type:opengui] = bienvenue
+  [executable_block:bloc_1][type:generic] = [executables:acte_2;acte_3;]
+  is_async = false
+  tick_mode = on_menu_load
+  tick_delay = 0
+  element_loading_requirement_container_identifier = cond_69
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_70] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"bienvenue"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_69] = [groups:][instances:req_70;]
+}
+
+element {
+  element_type = animation_controller
+  instance_identifier = glissade
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 1
+  height = 1
+  appearance_delay = no_delay
+  target_elements = [{"targetElementId":"titre","timingOffsetMs":0},{"targetElementId":"chapitre","timingOffsetMs":0},{"targetElementId":"phrase","timingOffsetMs":0},{"targetElementId":"jouer","timingOffsetMs":0},{"targetElementId":"mc_titlescreen_multiplayer_button","timingOffsetMs":0},{"targetElementId":"mc_titlescreen_options_button","timingOffsetMs":0},{"targetElementId":"affichage","timingOffsetMs":0},{"targetElementId":"mc_titlescreen_quit_button","timingOffsetMs":0}]
+  keyframes = [{"timestamp":0,"posOffsetX":-26,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_0"},{"timestamp":75,"posOffsetX":-15,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_75"},{"timestamp":150,"posOffsetX":-8,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_150"},{"timestamp":225,"posOffsetX":-3,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_225"},{"timestamp":300,"posOffsetX":-1,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_300"},{"timestamp":375,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_375"},{"timestamp":450,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_450"}]
+  loop = false
+  offset_mode = true
+  ignore_size = true
+  element_loading_requirement_container_identifier = cond_71
+  [loading_requirement_container_meta:cond_71] = [groups:][instances:]
 }
 
 vanilla_button {
@@ -168,3 +551,12 @@ deep_element {
   instance_identifier = minecraft_branding_widget
   is_hidden = true
 }
+
+decoration_overlay {
+  overlay_type = embers
+  instance_identifier = braises
+  show_decoration_overlay = true
+  ash_on_floor = false
+  ash_on_elements = false
+}
+

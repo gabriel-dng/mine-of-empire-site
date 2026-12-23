@@ -37,5 +37,7 @@
   "block.bellsandwhistles.polished_veridium_pilot": "Chasse-pierres en veridium poli",
   "itemGroup.bellsandwhistlestab": "Bells & Whistles",
   "creativetab.bellsandwhistlestab": "Bells & Whistles",
-  "creativetab.bellsandwhistles.bells_and_whistles": "Bells & Whistles"
+  "creativetab.bellsandwhistles.bells_and_whistles": "Bells & Whistles",
+  "block.bellsandwhistles.folding_metro_door": "Porte de métro pliante",
+  "block.bellsandwhistles.sliding_metro_door": "Porte de métro coulissante"
 }

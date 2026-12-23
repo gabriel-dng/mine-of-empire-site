@@ -416,5 +416,8 @@
   "key.journeymap.toggle_render_waypoints": "Afficher/masquer les repères",
   "key.journeymap.toggle_render_waypoints_map": "Afficher/masquer les repères sur la carte",
   "key.journeymap.toggle_render_waypoints_world": "Afficher/masquer les repères dans le monde",
-  "key.journeymap.toggle_waypoints": "Basculer tous les repères"
+  "key.journeymap.toggle_waypoints": "Basculer tous les repères",
+  "jm.common.ui_theme": "Thème",
+  "jm.common.download": "Téléchargements",
+  "jm.common.discord": "Discord"
 }

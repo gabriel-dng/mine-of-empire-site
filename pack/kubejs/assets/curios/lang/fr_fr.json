@@ -1,0 +1,16 @@
+{
+  "curios.modifiers.necklace": "Quand porté autour du cou :",
+  "curios.tooltip.slot": "Case :",
+  "curios.tooltip.inactive": "Emplacement inactif",
+  "commands.curios.drop.success": "Objets de l'emplacement %s lâchés pour %s",
+  "commands.curios.dropAll.success": "Objets de tous les emplacements lâchés pour %s",
+  "commands.curios.replace.success": "Emplacement %s remplacé pour %s par %s",
+  "argument.entity.options.curios.description": "Objets portés par la créature",
+  "curios.modifiers.slots.plus": "+%s emplacement %s",
+  "curios.modifiers.slots.plus.multiple": "+%s emplacements %s",
+  "curios.modifiers.slots.take": "%s emplacement %s",
+  "curios.modifiers.slots.take.multiple": "%s emplacements %s",
+  "gui.curios.toggle.cosmetics": "Afficher les apparences",
+  "gui.curios.page": "Page %d / %d",
+  "curios.networking.failed": "Erreur réseau de Curios"
+}

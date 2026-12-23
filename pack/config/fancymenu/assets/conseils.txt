@@ -1,20 +1,13 @@
-F5 change ton point de vue.
-F2 prend une photo de ton aventure.
-F1 masque l’interface pour tes photos.
-F3 + T recharge les ressources.
-La molette change l’objet en main.
-Maj + clic déplace une pile entière.
-Un clic droit partage une pile en deux.
-Accroupis-toi au bord des blocs.
-À Port-Sec, prends le temps de discuter.
-Fais un tour de Port-Sec avec tes amis.
+F2 prend une photo. F1 cache l'interface.
 Choisissez un point de rendez-vous à Port-Sec.
-Avant de partir, repère le chemin du retour.
-Garde du bois pour les premiers outils.
-Un lit par personne pour passer la nuit.
-Éclaire les chemins entre les maisons.
-Pense à nourrir les habitants de ta colonie.
-Consulte les demandes du bâtisseur.
-Laisse de la place autour des chantiers.
-Range les matériaux près du chantier.
-Prévois une pioche de rechange.
+Nourrissez les habitants de la ville.
+Ici, on ne demande pas d'où vient l'eau. Ni les gens.
+Le Rebord monte jusqu'en haut du ciel.
+Sept bassins de pierre, pleins d'herbe.
+Nine pose des questions sans attendre la réponse.
+On ne creuse pas le fond du monde.
+La ville bâtit les maisons. Vous réparez l'eau.
+Les méreaux se versent à la bourse : clic droit.
+Une charrette porte plus qu'un sac. Un cheval la tire.
+Dormez. Certaines choses n'arrivent qu'après une nuit.
+Pas d'engin près des vieux ouvrages.

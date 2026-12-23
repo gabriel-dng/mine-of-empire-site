@@ -1,0 +1,4 @@
+# En haut à gauche, sous les effets : le bas à droite est pris par les sous-titres.
+[display]
+	screen_corner = "TOP_LEFT"
+	offset_y = 40

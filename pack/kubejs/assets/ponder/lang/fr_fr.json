@@ -1,5 +1,5 @@
 {
-  "ponder.ui.hold_to_ponder": "Maintenez [%1$s] pour y réfléchir",
+  "ponder.ui.hold_to_ponder": "Maintenez [%1$s] pour voir en images",
   "ponder.ui.index_description": "Cliquez sur une des icônes ci-dessous pour en savoir plus sur les objets et blocs associés",
   "key.categories.ponder": "Ponder",
   "catnip.ui.client_config_button_label": "Config. client",
@@ -40,5 +40,7 @@
   "catnip.ui.search_hint": "Ctrl + F pour rechercher...",
   "catnip.ui.other_mods_config_unavailable": "Ce mod n'a enregistré aucune configuration ou n'utilise pas le système de configuration de Forge",
   "catnip.util.unable_to_find_config.message": "Configuration indiquée introuvable",
-  "catnip.util.fly_speed_set.message": "Vitesse de vol de %1$s réglée temporairement sur %2$s"
+  "catnip.util.fly_speed_set.message": "Vitesse de vol de %1$s réglée temporairement sur %2$s",
+  "ponder.ui.pondering": "En images",
+  "ponder.ui.pondering_tag": "En images"
 }

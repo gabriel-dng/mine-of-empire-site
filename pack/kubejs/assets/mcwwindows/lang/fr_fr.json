@@ -159,5 +159,11 @@
   "subtitle.mcwwindows.blinds_open": "Les stores s'ouvrent",
   "mcwwindows.hammer.desc": "Clic droit sur une fenêtre pour en modifier la forme",
   "mcwwindows.key.desc": "Clic droit sur une fenêtre pour la verrouiller.",
-  "block.mcwwindows.cobblestone_arrow_slit": "Fente d'archer en pierres"
+  "block.mcwwindows.cobblestone_arrow_slit": "Fente d'archer en pierres",
+  "block.mcwwindows.stripped_crimson_log_four_window": "Fenêtre à quatre carreaux en tige écorcée carmin",
+  "block.mcwwindows.stripped_crimson_log_window": "Fenêtre en tige écorcée carmin",
+  "block.mcwwindows.stripped_crimson_log_window2": "Fenêtre en tige écorcée carmin",
+  "block.mcwwindows.stripped_warped_log_four_window": "Fenêtre à quatre carreaux en tige écorcée biscornu",
+  "block.mcwwindows.stripped_warped_log_window": "Fenêtre en tige écorcée biscornu",
+  "block.mcwwindows.stripped_warped_log_window2": "Fenêtre en tige écorcée biscornu"
 }

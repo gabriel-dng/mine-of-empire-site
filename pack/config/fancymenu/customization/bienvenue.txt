@@ -1,0 +1,846 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = bienvenue
+  render_custom_elements_behind_vanilla = false
+  last_edited_time = 1766436000000
+  is_enabled = true
+  widget_identifier_revision = 2
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+menu_background {
+  background_type = slideshow
+  instance_identifier = fond
+  slideshow_name = accueil
+  show_background = true
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  element_type = shape
+  instance_identifier = voile
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 4000
+  height = 4000
+  appearance_delay = no_delay
+  color = #0D0F13B8
+  element_loading_requirement_container_identifier = cond_848
+  [loading_requirement_container_meta:cond_848] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = titre_bienvenue
+  anchor_point = mid-left
+  x = 28
+  y = -108
+  width = 300
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #F3EFE6
+  source = §lBienvenue
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_849
+  [loading_requirement_container_meta:cond_849] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = intro
+  anchor_point = mid-left
+  x = 28
+  y = -94
+  width = 370
+  height = 26
+  appearance_delay = no_delay
+  markdown_style_text_color = #B9C0C2
+  source = Trois réglages, puis en route. Tout se change plus tard.
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_850
+  [loading_requirement_container_meta:cond_850] = [groups:][instances:]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = q_volume
+  anchor_point = mid-left
+  x = 28
+  y = -68
+  width = 300
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = Volume
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_851
+  [loading_requirement_container_meta:cond_851] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = volume0_0
+  anchor_point = mid-left
+  x = 28
+  y = -54
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_852
+  [executable_action_instance:acte_853][action_type:edit_minecraft_option] = soundCategory_master:0.4
+  [executable_block:bloc_852][type:generic] = [executables:acte_853;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lDoux
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_854
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_855] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"soundCategory_master"}}","compare_with":"0.4"]$
+  [loading_requirement_container_meta:cond_854] = [groups:][instances:req_855;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = volume0_1
+  anchor_point = mid-left
+  x = 28
+  y = -54
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_856
+  [executable_action_instance:acte_857][action_type:edit_minecraft_option] = soundCategory_master:0.4
+  [executable_block:bloc_856][type:generic] = [executables:acte_857;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Doux
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_858
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_859] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"soundCategory_master"}}","compare_with":"0.4"]$
+  [loading_requirement_container_meta:cond_858] = [groups:][instances:req_859;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = volume1_0
+  anchor_point = mid-left
+  x = 150
+  y = -54
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_860
+  [executable_action_instance:acte_861][action_type:edit_minecraft_option] = soundCategory_master:0.8
+  [executable_block:bloc_860][type:generic] = [executables:acte_861;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lNormal
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_862
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_863] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"soundCategory_master"}}","compare_with":"0.8"]$
+  [loading_requirement_container_meta:cond_862] = [groups:][instances:req_863;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = volume1_1
+  anchor_point = mid-left
+  x = 150
+  y = -54
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_864
+  [executable_action_instance:acte_865][action_type:edit_minecraft_option] = soundCategory_master:0.8
+  [executable_block:bloc_864][type:generic] = [executables:acte_865;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Normal
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_866
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_867] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"soundCategory_master"}}","compare_with":"0.8"]$
+  [loading_requirement_container_meta:cond_866] = [groups:][instances:req_867;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = volume2_0
+  anchor_point = mid-left
+  x = 272
+  y = -54
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_868
+  [executable_action_instance:acte_869][action_type:edit_minecraft_option] = soundCategory_master:1.0
+  [executable_block:bloc_868][type:generic] = [executables:acte_869;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lFort
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_870
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_871] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"soundCategory_master"}}","compare_with":"1.0"]$
+  [loading_requirement_container_meta:cond_870] = [groups:][instances:req_871;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = volume2_1
+  anchor_point = mid-left
+  x = 272
+  y = -54
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_872
+  [executable_action_instance:acte_873][action_type:edit_minecraft_option] = soundCategory_master:1.0
+  [executable_block:bloc_872][type:generic] = [executables:acte_873;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Fort
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_874
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_875] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"soundCategory_master"}}","compare_with":"1.0"]$
+  [loading_requirement_container_meta:cond_874] = [groups:][instances:req_875;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = q_taille
+  anchor_point = mid-left
+  x = 28
+  y = -28
+  width = 300
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = Texte
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_876
+  [loading_requirement_container_meta:cond_876] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = taille0_0
+  anchor_point = mid-left
+  x = 28
+  y = -14
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_877
+  [executable_action_instance:acte_878][action_type:edit_minecraft_option] = guiScale:2
+  [executable_action_instance:acte_879][action_type:update_screen] = 
+  [executable_block:bloc_877][type:generic] = [executables:acte_878;acte_879;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lPetit
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_880
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_881] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"guiScale"}}","compare_with":"2"]$
+  [loading_requirement_container_meta:cond_880] = [groups:][instances:req_881;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = taille0_1
+  anchor_point = mid-left
+  x = 28
+  y = -14
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_882
+  [executable_action_instance:acte_883][action_type:edit_minecraft_option] = guiScale:2
+  [executable_action_instance:acte_884][action_type:update_screen] = 
+  [executable_block:bloc_882][type:generic] = [executables:acte_883;acte_884;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Petit
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_885
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_886] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"guiScale"}}","compare_with":"2"]$
+  [loading_requirement_container_meta:cond_885] = [groups:][instances:req_886;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = taille1_0
+  anchor_point = mid-left
+  x = 150
+  y = -14
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_887
+  [executable_action_instance:acte_888][action_type:edit_minecraft_option] = guiScale:3
+  [executable_action_instance:acte_889][action_type:update_screen] = 
+  [executable_block:bloc_887][type:generic] = [executables:acte_888;acte_889;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lNormal
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_890
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_891] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"guiScale"}}","compare_with":"3"]$
+  [loading_requirement_container_meta:cond_890] = [groups:][instances:req_891;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = taille1_1
+  anchor_point = mid-left
+  x = 150
+  y = -14
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_892
+  [executable_action_instance:acte_893][action_type:edit_minecraft_option] = guiScale:3
+  [executable_action_instance:acte_894][action_type:update_screen] = 
+  [executable_block:bloc_892][type:generic] = [executables:acte_893;acte_894;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Normal
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_895
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_896] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"guiScale"}}","compare_with":"3"]$
+  [loading_requirement_container_meta:cond_895] = [groups:][instances:req_896;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = taille2_0
+  anchor_point = mid-left
+  x = 272
+  y = -14
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_897
+  [executable_action_instance:acte_898][action_type:edit_minecraft_option] = guiScale:4
+  [executable_action_instance:acte_899][action_type:update_screen] = 
+  [executable_block:bloc_897][type:generic] = [executables:acte_898;acte_899;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lGrand
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_900
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_901] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"guiScale"}}","compare_with":"4"]$
+  [loading_requirement_container_meta:cond_900] = [groups:][instances:req_901;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = taille2_1
+  anchor_point = mid-left
+  x = 272
+  y = -14
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_902
+  [executable_action_instance:acte_903][action_type:edit_minecraft_option] = guiScale:4
+  [executable_action_instance:acte_904][action_type:update_screen] = 
+  [executable_block:bloc_902][type:generic] = [executables:acte_903;acte_904;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Grand
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_905
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_906] = ["mode":"equals","text":"{"placeholder":"minecraft_option_value","values":{"name":"guiScale"}}","compare_with":"4"]$
+  [loading_requirement_container_meta:cond_905] = [groups:][instances:req_906;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = q_ombres
+  anchor_point = mid-left
+  x = 28
+  y = 12
+  width = 300
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #F5C77E
+  source = Ombres
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_907
+  [loading_requirement_container_meta:cond_907] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ombres0_0
+  anchor_point = mid-left
+  x = 28
+  y = 26
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_908
+  [executable_action_instance:acte_910][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||vide|||false
+  [executable_action_instance:acte_911][action_type:delete_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_912][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/ombres.txt||/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_913][action_type:write_file_in_game_dir] = /config/iris.properties|||vide|||false
+  [executable_action_instance:acte_914][action_type:delete_file_in_game_dir] = /config/iris.properties
+  [executable_action_instance:acte_915][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/iris.properties||/config/iris.properties
+  [executable_action_instance:acte_916][action_type:edit_minecraft_option] = renderDistance:{"placeholder":"getvariable","values":{"name":"mode_renderDistance"}}
+  [executable_action_instance:acte_917][action_type:edit_minecraft_option] = simulationDistance:{"placeholder":"getvariable","values":{"name":"mode_simulationDistance"}}
+  [executable_action_instance:acte_918][action_type:edit_minecraft_option] = particles:{"placeholder":"getvariable","values":{"name":"mode_particles"}}
+  [executable_action_instance:acte_919][action_type:edit_minecraft_option] = entityDistanceScaling:{"placeholder":"getvariable","values":{"name":"mode_entityDistanceScaling"}}
+  [executable_action_instance:acte_920][action_type:edit_minecraft_option] = biomeBlendRadius:{"placeholder":"getvariable","values":{"name":"mode_biomeBlendRadius"}}
+  [executable_action_instance:acte_921][action_type:edit_minecraft_option] = graphicsMode:{"placeholder":"getvariable","values":{"name":"mode_graphicsMode"}}
+  [executable_action_instance:acte_922][action_type:set_variable] = mode:0
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_924] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_923] = [groups:][instances:req_924;]
+  [if_executable_block_body:bloc_909] = cond_923
+  [executable_block:bloc_909][type:if] = [executables:acte_910;acte_911;acte_912;acte_913;acte_914;acte_915;acte_916;acte_917;acte_918;acte_919;acte_920;acte_921;acte_922;]
+  [executable_action_instance:acte_926][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt|||vide|||false
+  [executable_action_instance:acte_927][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_928][action_type:copy_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt||/config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_929][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties|||vide|||false
+  [executable_action_instance:acte_930][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_931][action_type:copy_file_in_game_dir] = /config/iris.properties||/config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_932][action_type:set_variable] = avant_renderDistance:{"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}}
+  [executable_action_instance:acte_933][action_type:set_variable] = avant_simulationDistance:{"placeholder":"minecraft_option_value","values":{"name":"simulationDistance"}}
+  [executable_action_instance:acte_934][action_type:set_variable] = avant_particles:{"placeholder":"minecraft_option_value","values":{"name":"particles"}}
+  [executable_action_instance:acte_935][action_type:set_variable] = avant_entityDistanceScaling:{"placeholder":"minecraft_option_value","values":{"name":"entityDistanceScaling"}}
+  [executable_action_instance:acte_936][action_type:set_variable] = avant_biomeBlendRadius:{"placeholder":"minecraft_option_value","values":{"name":"biomeBlendRadius"}}
+  [executable_action_instance:acte_937][action_type:set_variable] = avant_graphicsMode:{"placeholder":"minecraft_option_value","values":{"name":"graphicsMode"}}
+  [executable_action_instance:acte_938][action_type:set_variable] = avant:1
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_940] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"avant"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_939] = [groups:][instances:req_940;]
+  [if_executable_block_body:bloc_925] = cond_939
+  [executable_block:bloc_925][type:if] = [executables:acte_926;acte_927;acte_928;acte_929;acte_930;acte_931;acte_932;acte_933;acte_934;acte_935;acte_936;acte_937;acte_938;]
+  [executable_action_instance:acte_941][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||BLOCK_REFLECT_QUALITY=1\nLIGHTSHAFT_QUALI_DEFINE=1\nshadowDistance=128.0\n|||false
+  [executable_action_instance:acte_942][action_type:write_file_in_game_dir] = /config/iris.properties|||shaderPack=ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8\nenableShaders=false\ndisableUpdateMessage=true\nmaxShadowRenderDistance=32\ncolorSpace=SRGB\nallowUnknownShaders=false\nenableDebugOptions=false\n|||false
+  [executable_action_instance:acte_943][action_type:edit_minecraft_option] = renderDistance:8
+  [executable_action_instance:acte_944][action_type:edit_minecraft_option] = simulationDistance:6
+  [executable_action_instance:acte_945][action_type:edit_minecraft_option] = particles:1
+  [executable_action_instance:acte_946][action_type:edit_minecraft_option] = entityDistanceScaling:0.75
+  [executable_action_instance:acte_947][action_type:edit_minecraft_option] = biomeBlendRadius:1
+  [executable_action_instance:acte_948][action_type:edit_minecraft_option] = graphicsMode:0
+  [executable_action_instance:acte_949][action_type:set_variable] = niveau:leger
+  [executable_action_instance:acte_951][action_type:mimic_keybind] = iris.keybind.reload
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_953] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"touche"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_952] = [groups:][instances:req_953;]
+  [if_executable_block_body:bloc_950] = cond_952
+  [executable_action_instance:acte_955][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
+  [executable_action_instance:acte_956][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_block:bloc_954][type:else] = [executables:acte_955;acte_956;]
+  [executable_block:bloc_950][type:if] = [executables:acte_951;][appended:bloc_954]
+  [executable_block:bloc_908][type:generic] = [executables:bloc_909;bloc_925;acte_941;acte_942;acte_943;acte_944;acte_945;acte_946;acte_947;acte_948;acte_949;bloc_950;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lSans
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_957
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_958] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"leger"]$
+  [loading_requirement_container_meta:cond_957] = [groups:][instances:req_958;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ombres0_1
+  anchor_point = mid-left
+  x = 28
+  y = 26
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_959
+  [executable_action_instance:acte_961][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||vide|||false
+  [executable_action_instance:acte_962][action_type:delete_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_963][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/ombres.txt||/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_964][action_type:write_file_in_game_dir] = /config/iris.properties|||vide|||false
+  [executable_action_instance:acte_965][action_type:delete_file_in_game_dir] = /config/iris.properties
+  [executable_action_instance:acte_966][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/iris.properties||/config/iris.properties
+  [executable_action_instance:acte_967][action_type:edit_minecraft_option] = renderDistance:{"placeholder":"getvariable","values":{"name":"mode_renderDistance"}}
+  [executable_action_instance:acte_968][action_type:edit_minecraft_option] = simulationDistance:{"placeholder":"getvariable","values":{"name":"mode_simulationDistance"}}
+  [executable_action_instance:acte_969][action_type:edit_minecraft_option] = particles:{"placeholder":"getvariable","values":{"name":"mode_particles"}}
+  [executable_action_instance:acte_970][action_type:edit_minecraft_option] = entityDistanceScaling:{"placeholder":"getvariable","values":{"name":"mode_entityDistanceScaling"}}
+  [executable_action_instance:acte_971][action_type:edit_minecraft_option] = biomeBlendRadius:{"placeholder":"getvariable","values":{"name":"mode_biomeBlendRadius"}}
+  [executable_action_instance:acte_972][action_type:edit_minecraft_option] = graphicsMode:{"placeholder":"getvariable","values":{"name":"mode_graphicsMode"}}
+  [executable_action_instance:acte_973][action_type:set_variable] = mode:0
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_975] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_974] = [groups:][instances:req_975;]
+  [if_executable_block_body:bloc_960] = cond_974
+  [executable_block:bloc_960][type:if] = [executables:acte_961;acte_962;acte_963;acte_964;acte_965;acte_966;acte_967;acte_968;acte_969;acte_970;acte_971;acte_972;acte_973;]
+  [executable_action_instance:acte_977][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt|||vide|||false
+  [executable_action_instance:acte_978][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_979][action_type:copy_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt||/config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_980][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties|||vide|||false
+  [executable_action_instance:acte_981][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_982][action_type:copy_file_in_game_dir] = /config/iris.properties||/config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_983][action_type:set_variable] = avant_renderDistance:{"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}}
+  [executable_action_instance:acte_984][action_type:set_variable] = avant_simulationDistance:{"placeholder":"minecraft_option_value","values":{"name":"simulationDistance"}}
+  [executable_action_instance:acte_985][action_type:set_variable] = avant_particles:{"placeholder":"minecraft_option_value","values":{"name":"particles"}}
+  [executable_action_instance:acte_986][action_type:set_variable] = avant_entityDistanceScaling:{"placeholder":"minecraft_option_value","values":{"name":"entityDistanceScaling"}}
+  [executable_action_instance:acte_987][action_type:set_variable] = avant_biomeBlendRadius:{"placeholder":"minecraft_option_value","values":{"name":"biomeBlendRadius"}}
+  [executable_action_instance:acte_988][action_type:set_variable] = avant_graphicsMode:{"placeholder":"minecraft_option_value","values":{"name":"graphicsMode"}}
+  [executable_action_instance:acte_989][action_type:set_variable] = avant:1
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_991] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"avant"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_990] = [groups:][instances:req_991;]
+  [if_executable_block_body:bloc_976] = cond_990
+  [executable_block:bloc_976][type:if] = [executables:acte_977;acte_978;acte_979;acte_980;acte_981;acte_982;acte_983;acte_984;acte_985;acte_986;acte_987;acte_988;acte_989;]
+  [executable_action_instance:acte_992][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||BLOCK_REFLECT_QUALITY=1\nLIGHTSHAFT_QUALI_DEFINE=1\nshadowDistance=128.0\n|||false
+  [executable_action_instance:acte_993][action_type:write_file_in_game_dir] = /config/iris.properties|||shaderPack=ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8\nenableShaders=false\ndisableUpdateMessage=true\nmaxShadowRenderDistance=32\ncolorSpace=SRGB\nallowUnknownShaders=false\nenableDebugOptions=false\n|||false
+  [executable_action_instance:acte_994][action_type:edit_minecraft_option] = renderDistance:8
+  [executable_action_instance:acte_995][action_type:edit_minecraft_option] = simulationDistance:6
+  [executable_action_instance:acte_996][action_type:edit_minecraft_option] = particles:1
+  [executable_action_instance:acte_997][action_type:edit_minecraft_option] = entityDistanceScaling:0.75
+  [executable_action_instance:acte_998][action_type:edit_minecraft_option] = biomeBlendRadius:1
+  [executable_action_instance:acte_999][action_type:edit_minecraft_option] = graphicsMode:0
+  [executable_action_instance:acte_1000][action_type:set_variable] = niveau:leger
+  [executable_action_instance:acte_1002][action_type:mimic_keybind] = iris.keybind.reload
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1004] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"touche"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1003] = [groups:][instances:req_1004;]
+  [if_executable_block_body:bloc_1001] = cond_1003
+  [executable_action_instance:acte_1006][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
+  [executable_action_instance:acte_1007][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_block:bloc_1005][type:else] = [executables:acte_1006;acte_1007;]
+  [executable_block:bloc_1001][type:if] = [executables:acte_1002;][appended:bloc_1005]
+  [executable_block:bloc_959][type:generic] = [executables:bloc_960;bloc_976;acte_992;acte_993;acte_994;acte_995;acte_996;acte_997;acte_998;acte_999;acte_1000;bloc_1001;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Sans
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1008
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1009] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"leger"]$
+  [loading_requirement_container_meta:cond_1008] = [groups:][instances:req_1009;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ombres1_0
+  anchor_point = mid-left
+  x = 150
+  y = 26
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_1010
+  [executable_action_instance:acte_1012][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||vide|||false
+  [executable_action_instance:acte_1013][action_type:delete_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1014][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/ombres.txt||/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1015][action_type:write_file_in_game_dir] = /config/iris.properties|||vide|||false
+  [executable_action_instance:acte_1016][action_type:delete_file_in_game_dir] = /config/iris.properties
+  [executable_action_instance:acte_1017][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/iris.properties||/config/iris.properties
+  [executable_action_instance:acte_1018][action_type:edit_minecraft_option] = renderDistance:{"placeholder":"getvariable","values":{"name":"mode_renderDistance"}}
+  [executable_action_instance:acte_1019][action_type:edit_minecraft_option] = simulationDistance:{"placeholder":"getvariable","values":{"name":"mode_simulationDistance"}}
+  [executable_action_instance:acte_1020][action_type:edit_minecraft_option] = particles:{"placeholder":"getvariable","values":{"name":"mode_particles"}}
+  [executable_action_instance:acte_1021][action_type:edit_minecraft_option] = entityDistanceScaling:{"placeholder":"getvariable","values":{"name":"mode_entityDistanceScaling"}}
+  [executable_action_instance:acte_1022][action_type:edit_minecraft_option] = biomeBlendRadius:{"placeholder":"getvariable","values":{"name":"mode_biomeBlendRadius"}}
+  [executable_action_instance:acte_1023][action_type:edit_minecraft_option] = graphicsMode:{"placeholder":"getvariable","values":{"name":"mode_graphicsMode"}}
+  [executable_action_instance:acte_1024][action_type:set_variable] = mode:0
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1026] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_1025] = [groups:][instances:req_1026;]
+  [if_executable_block_body:bloc_1011] = cond_1025
+  [executable_block:bloc_1011][type:if] = [executables:acte_1012;acte_1013;acte_1014;acte_1015;acte_1016;acte_1017;acte_1018;acte_1019;acte_1020;acte_1021;acte_1022;acte_1023;acte_1024;]
+  [executable_action_instance:acte_1028][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt|||vide|||false
+  [executable_action_instance:acte_1029][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1030][action_type:copy_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt||/config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1031][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties|||vide|||false
+  [executable_action_instance:acte_1032][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1033][action_type:copy_file_in_game_dir] = /config/iris.properties||/config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1034][action_type:set_variable] = avant_renderDistance:{"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}}
+  [executable_action_instance:acte_1035][action_type:set_variable] = avant_simulationDistance:{"placeholder":"minecraft_option_value","values":{"name":"simulationDistance"}}
+  [executable_action_instance:acte_1036][action_type:set_variable] = avant_particles:{"placeholder":"minecraft_option_value","values":{"name":"particles"}}
+  [executable_action_instance:acte_1037][action_type:set_variable] = avant_entityDistanceScaling:{"placeholder":"minecraft_option_value","values":{"name":"entityDistanceScaling"}}
+  [executable_action_instance:acte_1038][action_type:set_variable] = avant_biomeBlendRadius:{"placeholder":"minecraft_option_value","values":{"name":"biomeBlendRadius"}}
+  [executable_action_instance:acte_1039][action_type:set_variable] = avant_graphicsMode:{"placeholder":"minecraft_option_value","values":{"name":"graphicsMode"}}
+  [executable_action_instance:acte_1040][action_type:set_variable] = avant:1
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1042] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"avant"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1041] = [groups:][instances:req_1042;]
+  [if_executable_block_body:bloc_1027] = cond_1041
+  [executable_block:bloc_1027][type:if] = [executables:acte_1028;acte_1029;acte_1030;acte_1031;acte_1032;acte_1033;acte_1034;acte_1035;acte_1036;acte_1037;acte_1038;acte_1039;acte_1040;]
+  [executable_action_instance:acte_1043][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||BLOCK_REFLECT_QUALITY=1\nLIGHTSHAFT_QUALI_DEFINE=1\nshadowDistance=128.0\n|||false
+  [executable_action_instance:acte_1044][action_type:write_file_in_game_dir] = /config/iris.properties|||shaderPack=ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8\nenableShaders=true\ndisableUpdateMessage=true\nmaxShadowRenderDistance=32\ncolorSpace=SRGB\nallowUnknownShaders=false\nenableDebugOptions=false\n|||false
+  [executable_action_instance:acte_1045][action_type:edit_minecraft_option] = renderDistance:12
+  [executable_action_instance:acte_1046][action_type:edit_minecraft_option] = simulationDistance:8
+  [executable_action_instance:acte_1047][action_type:edit_minecraft_option] = particles:0
+  [executable_action_instance:acte_1048][action_type:edit_minecraft_option] = entityDistanceScaling:1.0
+  [executable_action_instance:acte_1049][action_type:edit_minecraft_option] = biomeBlendRadius:3
+  [executable_action_instance:acte_1050][action_type:edit_minecraft_option] = graphicsMode:1
+  [executable_action_instance:acte_1051][action_type:set_variable] = niveau:equilibre
+  [executable_action_instance:acte_1053][action_type:mimic_keybind] = iris.keybind.reload
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1055] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"touche"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1054] = [groups:][instances:req_1055;]
+  [if_executable_block_body:bloc_1052] = cond_1054
+  [executable_action_instance:acte_1057][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
+  [executable_action_instance:acte_1058][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_block:bloc_1056][type:else] = [executables:acte_1057;acte_1058;]
+  [executable_block:bloc_1052][type:if] = [executables:acte_1053;][appended:bloc_1056]
+  [executable_block:bloc_1010][type:generic] = [executables:bloc_1011;bloc_1027;acte_1043;acte_1044;acte_1045;acte_1046;acte_1047;acte_1048;acte_1049;acte_1050;acte_1051;bloc_1052;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lDouces
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1059
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1060] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"equilibre"]$
+  [loading_requirement_container_meta:cond_1059] = [groups:][instances:req_1060;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ombres1_1
+  anchor_point = mid-left
+  x = 150
+  y = 26
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_1061
+  [executable_action_instance:acte_1063][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||vide|||false
+  [executable_action_instance:acte_1064][action_type:delete_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1065][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/ombres.txt||/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1066][action_type:write_file_in_game_dir] = /config/iris.properties|||vide|||false
+  [executable_action_instance:acte_1067][action_type:delete_file_in_game_dir] = /config/iris.properties
+  [executable_action_instance:acte_1068][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/iris.properties||/config/iris.properties
+  [executable_action_instance:acte_1069][action_type:edit_minecraft_option] = renderDistance:{"placeholder":"getvariable","values":{"name":"mode_renderDistance"}}
+  [executable_action_instance:acte_1070][action_type:edit_minecraft_option] = simulationDistance:{"placeholder":"getvariable","values":{"name":"mode_simulationDistance"}}
+  [executable_action_instance:acte_1071][action_type:edit_minecraft_option] = particles:{"placeholder":"getvariable","values":{"name":"mode_particles"}}
+  [executable_action_instance:acte_1072][action_type:edit_minecraft_option] = entityDistanceScaling:{"placeholder":"getvariable","values":{"name":"mode_entityDistanceScaling"}}
+  [executable_action_instance:acte_1073][action_type:edit_minecraft_option] = biomeBlendRadius:{"placeholder":"getvariable","values":{"name":"mode_biomeBlendRadius"}}
+  [executable_action_instance:acte_1074][action_type:edit_minecraft_option] = graphicsMode:{"placeholder":"getvariable","values":{"name":"mode_graphicsMode"}}
+  [executable_action_instance:acte_1075][action_type:set_variable] = mode:0
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1077] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_1076] = [groups:][instances:req_1077;]
+  [if_executable_block_body:bloc_1062] = cond_1076
+  [executable_block:bloc_1062][type:if] = [executables:acte_1063;acte_1064;acte_1065;acte_1066;acte_1067;acte_1068;acte_1069;acte_1070;acte_1071;acte_1072;acte_1073;acte_1074;acte_1075;]
+  [executable_action_instance:acte_1079][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt|||vide|||false
+  [executable_action_instance:acte_1080][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1081][action_type:copy_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt||/config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1082][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties|||vide|||false
+  [executable_action_instance:acte_1083][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1084][action_type:copy_file_in_game_dir] = /config/iris.properties||/config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1085][action_type:set_variable] = avant_renderDistance:{"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}}
+  [executable_action_instance:acte_1086][action_type:set_variable] = avant_simulationDistance:{"placeholder":"minecraft_option_value","values":{"name":"simulationDistance"}}
+  [executable_action_instance:acte_1087][action_type:set_variable] = avant_particles:{"placeholder":"minecraft_option_value","values":{"name":"particles"}}
+  [executable_action_instance:acte_1088][action_type:set_variable] = avant_entityDistanceScaling:{"placeholder":"minecraft_option_value","values":{"name":"entityDistanceScaling"}}
+  [executable_action_instance:acte_1089][action_type:set_variable] = avant_biomeBlendRadius:{"placeholder":"minecraft_option_value","values":{"name":"biomeBlendRadius"}}
+  [executable_action_instance:acte_1090][action_type:set_variable] = avant_graphicsMode:{"placeholder":"minecraft_option_value","values":{"name":"graphicsMode"}}
+  [executable_action_instance:acte_1091][action_type:set_variable] = avant:1
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1093] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"avant"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1092] = [groups:][instances:req_1093;]
+  [if_executable_block_body:bloc_1078] = cond_1092
+  [executable_block:bloc_1078][type:if] = [executables:acte_1079;acte_1080;acte_1081;acte_1082;acte_1083;acte_1084;acte_1085;acte_1086;acte_1087;acte_1088;acte_1089;acte_1090;acte_1091;]
+  [executable_action_instance:acte_1094][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||BLOCK_REFLECT_QUALITY=1\nLIGHTSHAFT_QUALI_DEFINE=1\nshadowDistance=128.0\n|||false
+  [executable_action_instance:acte_1095][action_type:write_file_in_game_dir] = /config/iris.properties|||shaderPack=ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8\nenableShaders=true\ndisableUpdateMessage=true\nmaxShadowRenderDistance=32\ncolorSpace=SRGB\nallowUnknownShaders=false\nenableDebugOptions=false\n|||false
+  [executable_action_instance:acte_1096][action_type:edit_minecraft_option] = renderDistance:12
+  [executable_action_instance:acte_1097][action_type:edit_minecraft_option] = simulationDistance:8
+  [executable_action_instance:acte_1098][action_type:edit_minecraft_option] = particles:0
+  [executable_action_instance:acte_1099][action_type:edit_minecraft_option] = entityDistanceScaling:1.0
+  [executable_action_instance:acte_1100][action_type:edit_minecraft_option] = biomeBlendRadius:3
+  [executable_action_instance:acte_1101][action_type:edit_minecraft_option] = graphicsMode:1
+  [executable_action_instance:acte_1102][action_type:set_variable] = niveau:equilibre
+  [executable_action_instance:acte_1104][action_type:mimic_keybind] = iris.keybind.reload
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1106] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"touche"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1105] = [groups:][instances:req_1106;]
+  [if_executable_block_body:bloc_1103] = cond_1105
+  [executable_action_instance:acte_1108][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
+  [executable_action_instance:acte_1109][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_block:bloc_1107][type:else] = [executables:acte_1108;acte_1109;]
+  [executable_block:bloc_1103][type:if] = [executables:acte_1104;][appended:bloc_1107]
+  [executable_block:bloc_1061][type:generic] = [executables:bloc_1062;bloc_1078;acte_1094;acte_1095;acte_1096;acte_1097;acte_1098;acte_1099;acte_1100;acte_1101;acte_1102;bloc_1103;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Douces
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1110
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1111] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"equilibre"]$
+  [loading_requirement_container_meta:cond_1110] = [groups:][instances:req_1111;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ombres2_0
+  anchor_point = mid-left
+  x = 272
+  y = 26
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_1112
+  [executable_action_instance:acte_1114][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||vide|||false
+  [executable_action_instance:acte_1115][action_type:delete_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1116][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/ombres.txt||/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1117][action_type:write_file_in_game_dir] = /config/iris.properties|||vide|||false
+  [executable_action_instance:acte_1118][action_type:delete_file_in_game_dir] = /config/iris.properties
+  [executable_action_instance:acte_1119][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/iris.properties||/config/iris.properties
+  [executable_action_instance:acte_1120][action_type:edit_minecraft_option] = renderDistance:{"placeholder":"getvariable","values":{"name":"mode_renderDistance"}}
+  [executable_action_instance:acte_1121][action_type:edit_minecraft_option] = simulationDistance:{"placeholder":"getvariable","values":{"name":"mode_simulationDistance"}}
+  [executable_action_instance:acte_1122][action_type:edit_minecraft_option] = particles:{"placeholder":"getvariable","values":{"name":"mode_particles"}}
+  [executable_action_instance:acte_1123][action_type:edit_minecraft_option] = entityDistanceScaling:{"placeholder":"getvariable","values":{"name":"mode_entityDistanceScaling"}}
+  [executable_action_instance:acte_1124][action_type:edit_minecraft_option] = biomeBlendRadius:{"placeholder":"getvariable","values":{"name":"mode_biomeBlendRadius"}}
+  [executable_action_instance:acte_1125][action_type:edit_minecraft_option] = graphicsMode:{"placeholder":"getvariable","values":{"name":"mode_graphicsMode"}}
+  [executable_action_instance:acte_1126][action_type:set_variable] = mode:0
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1128] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_1127] = [groups:][instances:req_1128;]
+  [if_executable_block_body:bloc_1113] = cond_1127
+  [executable_block:bloc_1113][type:if] = [executables:acte_1114;acte_1115;acte_1116;acte_1117;acte_1118;acte_1119;acte_1120;acte_1121;acte_1122;acte_1123;acte_1124;acte_1125;acte_1126;]
+  [executable_action_instance:acte_1130][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt|||vide|||false
+  [executable_action_instance:acte_1131][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1132][action_type:copy_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt||/config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1133][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties|||vide|||false
+  [executable_action_instance:acte_1134][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1135][action_type:copy_file_in_game_dir] = /config/iris.properties||/config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1136][action_type:set_variable] = avant_renderDistance:{"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}}
+  [executable_action_instance:acte_1137][action_type:set_variable] = avant_simulationDistance:{"placeholder":"minecraft_option_value","values":{"name":"simulationDistance"}}
+  [executable_action_instance:acte_1138][action_type:set_variable] = avant_particles:{"placeholder":"minecraft_option_value","values":{"name":"particles"}}
+  [executable_action_instance:acte_1139][action_type:set_variable] = avant_entityDistanceScaling:{"placeholder":"minecraft_option_value","values":{"name":"entityDistanceScaling"}}
+  [executable_action_instance:acte_1140][action_type:set_variable] = avant_biomeBlendRadius:{"placeholder":"minecraft_option_value","values":{"name":"biomeBlendRadius"}}
+  [executable_action_instance:acte_1141][action_type:set_variable] = avant_graphicsMode:{"placeholder":"minecraft_option_value","values":{"name":"graphicsMode"}}
+  [executable_action_instance:acte_1142][action_type:set_variable] = avant:1
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1144] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"avant"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1143] = [groups:][instances:req_1144;]
+  [if_executable_block_body:bloc_1129] = cond_1143
+  [executable_block:bloc_1129][type:if] = [executables:acte_1130;acte_1131;acte_1132;acte_1133;acte_1134;acte_1135;acte_1136;acte_1137;acte_1138;acte_1139;acte_1140;acte_1141;acte_1142;]
+  [executable_action_instance:acte_1145][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||SHADOW_QUALITY=2\nshadowDistance=192.0\nBLOCK_REFLECT_QUALITY=3\nLIGHTSHAFT_QUALI_DEFINE=2\nENTITY_SHADOW=1\n|||false
+  [executable_action_instance:acte_1146][action_type:write_file_in_game_dir] = /config/iris.properties|||shaderPack=ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8\nenableShaders=true\ndisableUpdateMessage=true\nmaxShadowRenderDistance=32\ncolorSpace=SRGB\nallowUnknownShaders=false\nenableDebugOptions=false\n|||false
+  [executable_action_instance:acte_1147][action_type:edit_minecraft_option] = renderDistance:16
+  [executable_action_instance:acte_1148][action_type:edit_minecraft_option] = simulationDistance:8
+  [executable_action_instance:acte_1149][action_type:edit_minecraft_option] = particles:0
+  [executable_action_instance:acte_1150][action_type:edit_minecraft_option] = entityDistanceScaling:1.0
+  [executable_action_instance:acte_1151][action_type:edit_minecraft_option] = biomeBlendRadius:5
+  [executable_action_instance:acte_1152][action_type:edit_minecraft_option] = graphicsMode:1
+  [executable_action_instance:acte_1153][action_type:set_variable] = niveau:beau
+  [executable_action_instance:acte_1155][action_type:mimic_keybind] = iris.keybind.reload
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1157] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"touche"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1156] = [groups:][instances:req_1157;]
+  [if_executable_block_body:bloc_1154] = cond_1156
+  [executable_action_instance:acte_1159][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
+  [executable_action_instance:acte_1160][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_block:bloc_1158][type:else] = [executables:acte_1159;acte_1160;]
+  [executable_block:bloc_1154][type:if] = [executables:acte_1155;][appended:bloc_1158]
+  [executable_block:bloc_1112][type:generic] = [executables:bloc_1113;bloc_1129;acte_1145;acte_1146;acte_1147;acte_1148;acte_1149;acte_1150;acte_1151;acte_1152;acte_1153;bloc_1154;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lBelles
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1161
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1162] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"beau"]$
+  [loading_requirement_container_meta:cond_1161] = [groups:][instances:req_1162;]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ombres2_1
+  anchor_point = mid-left
+  x = 272
+  y = 26
+  width = 116
+  height = 20
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_1163
+  [executable_action_instance:acte_1165][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||vide|||false
+  [executable_action_instance:acte_1166][action_type:delete_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1167][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/ombres.txt||/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt
+  [executable_action_instance:acte_1168][action_type:write_file_in_game_dir] = /config/iris.properties|||vide|||false
+  [executable_action_instance:acte_1169][action_type:delete_file_in_game_dir] = /config/iris.properties
+  [executable_action_instance:acte_1170][action_type:copy_file_in_game_dir] = /config/fancymenu/reglages-gardes/mode/iris.properties||/config/iris.properties
+  [executable_action_instance:acte_1171][action_type:edit_minecraft_option] = renderDistance:{"placeholder":"getvariable","values":{"name":"mode_renderDistance"}}
+  [executable_action_instance:acte_1172][action_type:edit_minecraft_option] = simulationDistance:{"placeholder":"getvariable","values":{"name":"mode_simulationDistance"}}
+  [executable_action_instance:acte_1173][action_type:edit_minecraft_option] = particles:{"placeholder":"getvariable","values":{"name":"mode_particles"}}
+  [executable_action_instance:acte_1174][action_type:edit_minecraft_option] = entityDistanceScaling:{"placeholder":"getvariable","values":{"name":"mode_entityDistanceScaling"}}
+  [executable_action_instance:acte_1175][action_type:edit_minecraft_option] = biomeBlendRadius:{"placeholder":"getvariable","values":{"name":"mode_biomeBlendRadius"}}
+  [executable_action_instance:acte_1176][action_type:edit_minecraft_option] = graphicsMode:{"placeholder":"getvariable","values":{"name":"mode_graphicsMode"}}
+  [executable_action_instance:acte_1177][action_type:set_variable] = mode:0
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1179] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_1178] = [groups:][instances:req_1179;]
+  [if_executable_block_body:bloc_1164] = cond_1178
+  [executable_block:bloc_1164][type:if] = [executables:acte_1165;acte_1166;acte_1167;acte_1168;acte_1169;acte_1170;acte_1171;acte_1172;acte_1173;acte_1174;acte_1175;acte_1176;acte_1177;]
+  [executable_action_instance:acte_1181][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt|||vide|||false
+  [executable_action_instance:acte_1182][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1183][action_type:copy_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt||/config/fancymenu/reglages-gardes/avant/ombres.txt
+  [executable_action_instance:acte_1184][action_type:write_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties|||vide|||false
+  [executable_action_instance:acte_1185][action_type:delete_file_in_game_dir] = /config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1186][action_type:copy_file_in_game_dir] = /config/iris.properties||/config/fancymenu/reglages-gardes/avant/iris.properties
+  [executable_action_instance:acte_1187][action_type:set_variable] = avant_renderDistance:{"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}}
+  [executable_action_instance:acte_1188][action_type:set_variable] = avant_simulationDistance:{"placeholder":"minecraft_option_value","values":{"name":"simulationDistance"}}
+  [executable_action_instance:acte_1189][action_type:set_variable] = avant_particles:{"placeholder":"minecraft_option_value","values":{"name":"particles"}}
+  [executable_action_instance:acte_1190][action_type:set_variable] = avant_entityDistanceScaling:{"placeholder":"minecraft_option_value","values":{"name":"entityDistanceScaling"}}
+  [executable_action_instance:acte_1191][action_type:set_variable] = avant_biomeBlendRadius:{"placeholder":"minecraft_option_value","values":{"name":"biomeBlendRadius"}}
+  [executable_action_instance:acte_1192][action_type:set_variable] = avant_graphicsMode:{"placeholder":"minecraft_option_value","values":{"name":"graphicsMode"}}
+  [executable_action_instance:acte_1193][action_type:set_variable] = avant:1
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1195] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"avant"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1194] = [groups:][instances:req_1195;]
+  [if_executable_block_body:bloc_1180] = cond_1194
+  [executable_block:bloc_1180][type:if] = [executables:acte_1181;acte_1182;acte_1183;acte_1184;acte_1185;acte_1186;acte_1187;acte_1188;acte_1189;acte_1190;acte_1191;acte_1192;acte_1193;]
+  [executable_action_instance:acte_1196][action_type:write_file_in_game_dir] = /shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8.txt|||SHADOW_QUALITY=2\nshadowDistance=192.0\nBLOCK_REFLECT_QUALITY=3\nLIGHTSHAFT_QUALI_DEFINE=2\nENTITY_SHADOW=1\n|||false
+  [executable_action_instance:acte_1197][action_type:write_file_in_game_dir] = /config/iris.properties|||shaderPack=ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.8\nenableShaders=true\ndisableUpdateMessage=true\nmaxShadowRenderDistance=32\ncolorSpace=SRGB\nallowUnknownShaders=false\nenableDebugOptions=false\n|||false
+  [executable_action_instance:acte_1198][action_type:edit_minecraft_option] = renderDistance:16
+  [executable_action_instance:acte_1199][action_type:edit_minecraft_option] = simulationDistance:8
+  [executable_action_instance:acte_1200][action_type:edit_minecraft_option] = particles:0
+  [executable_action_instance:acte_1201][action_type:edit_minecraft_option] = entityDistanceScaling:1.0
+  [executable_action_instance:acte_1202][action_type:edit_minecraft_option] = biomeBlendRadius:5
+  [executable_action_instance:acte_1203][action_type:edit_minecraft_option] = graphicsMode:1
+  [executable_action_instance:acte_1204][action_type:set_variable] = niveau:beau
+  [executable_action_instance:acte_1206][action_type:mimic_keybind] = iris.keybind.reload
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_1208] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"touche"}}","compare_with":"1"]$
+  [loading_requirement_container_meta:cond_1207] = [groups:][instances:req_1208;]
+  [if_executable_block_body:bloc_1205] = cond_1207
+  [executable_action_instance:acte_1210][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
+  [executable_action_instance:acte_1211][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_block:bloc_1209][type:else] = [executables:acte_1210;acte_1211;]
+  [executable_block:bloc_1205][type:if] = [executables:acte_1206;][appended:bloc_1209]
+  [executable_block:bloc_1163][type:generic] = [executables:bloc_1164;bloc_1180;acte_1196;acte_1197;acte_1198;acte_1199;acte_1200;acte_1201;acte_1202;acte_1203;acte_1204;bloc_1205;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  label = Belles
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1212
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_1213] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"beau"]$
+  [loading_requirement_container_meta:cond_1212] = [groups:][instances:req_1213;]
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = note
+  anchor_point = mid-left
+  x = 28
+  y = 52
+  width = 300
+  height = 12
+  appearance_delay = no_delay
+  markdown_style_text_color = #B9C0C2
+  source = Sans réponse, rien ne change.
+  enable_scrolling = false
+  interactable = false
+  element_loading_requirement_container_identifier = cond_1214
+  [loading_requirement_container_meta:cond_1214] = [groups:][instances:]
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = partir
+  anchor_point = mid-left
+  x = 28
+  y = 72
+  width = 150
+  height = 26
+  appearance_delay = no_delay
+  button_element_executable_block_identifier = bloc_1215
+  [executable_action_instance:acte_1216][action_type:back_to_last_screen] = 
+  [executable_block:bloc_1215][type:generic] = [executables:acte_1216;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/jouer_survol.png
+  label = §lEn route
+  navigatable = true
+  element_loading_requirement_container_identifier = cond_1217
+  [loading_requirement_container_meta:cond_1217] = [groups:][instances:]
+}
+

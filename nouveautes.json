@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-23",
+    "titre": "Une ville plus vivante",
+    "points": [
+      "Le livre de quêtes est rangé par catégories : exploration, combat, agriculture et bien d’autres.",
+      "De courtes scènes en 3D montrent comment marche la ville, et chaque bâtiment se regarde en maquette.",
+      "L’outil de construction et les fenêtres de la ville sont plus lisibles et en français.",
+      "Miner un filon d’un coup, récolter d’un clic droit et choisir ses enchantements.",
+      "Des trophées, un appareil photo et un signal pour montrer un endroit à vos amis (touche X)."
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "titre": "Des musiques pour chaque région",
     "points": [
       "Seize morceaux : un thème à l’accueil, puis une musique selon la région, l’heure et le danger.",

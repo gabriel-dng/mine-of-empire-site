@@ -1,0 +1,17 @@
+<!-- Mine of Empire : copie de assets/minecolonies/gui/citizen/debug.xml (minecolonies-1.1.1448-1.21.1.jar), sous GPL 3.0 (LDT Team).
+     Seule modification : libellés anglais écrits en dur remplacés par le français (et leur place ajustée).
+     Produit par scripts/traductions.py : ne pas modifier à la main. -->
+<window size="400 244"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/ldtteam/BlockUI/version/1.20.1/src/main/resources/assets/blockui/gui/block_ui.xsd">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper_wide2.png" size="400 244"/>
+    <text id="citizenid" visible="true" size="70 13" pos="10 15" color="black"/>
+    <text id="colonyid" visible="true" size="70 13" pos="10 25" color="black"/>
+    <scrollgroup id="buttonlist" pos="10 45" size="155 30">
+        <button id="aihistory" size="100% 13" pos="0 0" label="Historique de l'IA"/>
+        <button id="pathfinding" size="100% 13" pos="0 0" label="Suivre les trajets"/>
+    </scrollgroup>
+    <scrollgroup size="380 150" pos="10 75" visible="true">
+        <text id="output" visible="true" size="100% 10000" pos="5 5" color="black" textalign="TOP_LEFT"/>
+    </scrollgroup>
+</window>

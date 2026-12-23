@@ -8,7 +8,8 @@
   "gui.corpse.death_history.location": "Lieu",
   "tooltip.corpse.teleport": "Cliquer pour se téléporter",
   "tooltip.corpse.item_count": "Contient %s pile(s)",
-  "button.corpse.transfer_items": "Transférer les objets",
+  "button.corpse.transfer_items": "Tout reprendre",
+  "entity.corpse.corpse_of": "Corps de %s",
   "button.corpse.additional_items": "Objets en plus",
   "message.corpse.no_death_history": "Aucun historique des morts"
 }

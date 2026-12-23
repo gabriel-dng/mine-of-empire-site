@@ -791,5 +791,6 @@
   "ftbquests.event.move_chapter_across": "Déplacement %s « %s » -> %s « %s »",
   "ftbquests.event.move_object": "Déplacement %s « %s » %s",
   "ftbquests.event.move_movable": "Déplacement %s « %s »",
-  "ftbquests.event.update_translation": "Mise à jour de la traduction %s %s « %s »"
+  "ftbquests.event.update_translation": "Mise à jour de la traduction %s %s « %s »",
+  "block.ftbquests.banner": "Bannière de quêtes"
 }
