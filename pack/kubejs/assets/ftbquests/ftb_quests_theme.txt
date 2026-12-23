@@ -1,0 +1,25 @@
+[*]
+background: creux:textures/gui/planches.png; color=#FFFFFFFF; tile_size=64
+chapter_panel_background: hollow_rectangle:#D3A152 + creux:textures/gui/planches.png; tile_size=64; padding=1
+key_reference_background: creux:textures/gui/planches.png; tile_size=64
+context_menu: hollow_rectangle:#D3A152 + creux:textures/gui/planches.png; tile_size=64; padding=1
+selected_chapter_highlight_1: #60D3A152
+selected_chapter_highlight_2: #28D3A152
+text_color: #F1E5CB
+hover_text_color: #F6D68C
+disabled_text_color: #B69A74
+widget_border: #8F602E
+widget_background: #1EF6D68C
+symbol_in: #F6D68C
+symbol_out: #8F602E
+tasks_text_color: #F6D68C
+rewards_text_color: #F6D68C
+quest_view_border: #D3A152
+quest_view_title: #F1E5CB
+quest_completed_color: #FFF6D68C
+quest_started_color: #FFD3A152
+quest_not_started_color: #FFD1BD9A
+quest_locked_color: #FF9A8468
+dependency_line_completed_color: #F6D68C
+dependency_line_uncompleted_color: #B4B69A74
+dependency_line_unavailable_color: #647C5038

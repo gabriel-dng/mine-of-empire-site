@@ -1,0 +1,8 @@
+name = "mine-of-empire-musiques.zip"
+filename = "mine-of-empire-musiques.zip"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/musiques-v1/mine-of-empire-musiques.zip"
+hash-format = "sha512"
+hash = "db97a63575326b0c5d34b370934ca8a56d339f50fd7dd7b5977b46080d72d6d4218d38ce8bff6513605c79a6e42ed1082d4305b2262f772744f05543c7674c6c"

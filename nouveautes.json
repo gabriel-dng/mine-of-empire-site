@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-23",
+    "titre": "Des musiques pour chaque région",
+    "points": [
+      "Seize morceaux : un thème à l’accueil, puis une musique selon la région, l’heure et le danger.",
+      "Les fenêtres des autres mods (sacs, tiroirs, marmite, charrettes) prennent le style papier et bois."
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "titre": "Un guide pour la ville",
     "points": [
       "Le site a un guide de la ville : quoi construire, quoi améliorer et dans quel ordre.",

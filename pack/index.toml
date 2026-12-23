@@ -586,6 +586,11 @@ hash = "f5dd4232ec53ec500272c8db1e29580e1a012b1a15e637da26c9b2f3b51df87b"
 metafile = true
 
 [[files]]
+file = "resourcepacks/mine-of-empire-musiques.pw.toml"
+hash = "6daf9bbed6642576a3f279b5a4be9cf69bbb221ede6f88c37d2c8e86112f112b"
+metafile = true
+
+[[files]]
 file = "kubejs/assets/amendments/lang/fr_fr.json"
 hash = "49354f6ca275143d10d30440c5cfc19bb1f8852c810fc7cff193e68ab3b7cdf8"
 
@@ -600,6 +605,14 @@ hash = "166f8d1711b9d4300679b5d46e8f0cb679dfedcca074b8f425a7bc026f8445eb"
 [[files]]
 file = "kubejs/assets/astikorcartsredux/lang/fr_fr.json"
 hash = "35c1dc0f3ffcbd55e65811054bb0680736f2d19cb73abe7eb0a126cf75ae8fd8"
+
+[[files]]
+file = "kubejs/assets/astikorcartsredux/textures/gui/container/plow.png"
+hash = "c5de53b4184b6b76237d450cb00ba3d30ab83ac899d5b53a5830c749c39aa12b"
+
+[[files]]
+file = "kubejs/assets/astikorcartsredux/textures/gui/container/seed_drill.png"
+hash = "27a5b7a2954fec3c7e677dd73164af2b937e7ee8b8f7f66dd20883f0aaf5774a"
 
 [[files]]
 file = "kubejs/assets/bellsandwhistles/lang/fr_fr.json"
@@ -650,6 +663,18 @@ file = "kubejs/assets/corpse/lang/fr_fr.json"
 hash = "da9677e670040af5bb02ea2b50df58a3f4be9c890df9cdd312edb6080fa647da"
 
 [[files]]
+file = "kubejs/assets/corpse/textures/gui/gui_corpse.png"
+hash = "c459afcc3981d19a6e11f35f11b13e68a8147e1ef5ba0be3f77aa24b1fc81ff3"
+
+[[files]]
+file = "kubejs/assets/corpse/textures/gui/gui_death_history.png"
+hash = "ea4c81fab79d156b0be15d64a97b44739df0e7ab9d3f29816f33ce8878c5afce"
+
+[[files]]
+file = "kubejs/assets/corpse/textures/gui/inventory_corpse.png"
+hash = "2ec38ae0fc85a62815c09abfc077fcd3a8cbdf83a9f05d1249b65ba80fe53ced"
+
+[[files]]
 file = "kubejs/assets/craftpresence/lang/fr_fr.json"
 hash = "db4d51992a0e9e758955a96d1b274f06400c99a623aab36bb551d3dd31b309a8"
 
@@ -674,6 +699,10 @@ file = "kubejs/assets/creux/lang/fr_fr.json"
 hash = "57626435cf21a629724756df7f5c8031b815ddf2bde93197f9601761c790ee51"
 
 [[files]]
+file = "kubejs/assets/creux/textures/gui/planches.png"
+hash = "e753a2a22ec14d52de801e95b271c87a7f52b60c23f5046741ba375116b7996d"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/mereau.png"
 hash = "3d838d3893da8267bbcd6641b9b0588b4e3e33fd534591b1a35a67d4155f46a2"
 
@@ -690,6 +719,14 @@ file = "kubejs/assets/domum_ornamentum/lang/fr_fr.json"
 hash = "f5b5831061aee310d96ff11c7bea83f739ed3a700b4b4ca60c883877807ccb99"
 
 [[files]]
+file = "kubejs/assets/domum_ornamentum/textures/gui/container/architectscutter.png"
+hash = "fc160f84f1a7c16079b6c71e225fc41a4797998cbda5f977b2cd547bb9b8a962"
+
+[[files]]
+file = "kubejs/assets/domum_ornamentum/textures/gui/container/architectscutter2.png"
+hash = "fc20dc8c2ec93b2dbb65df2e484f953e1e8af7b23477e01b869e1c549690cba8"
+
+[[files]]
 file = "kubejs/assets/drippyloadingscreen/lang/fr_fr.json"
 hash = "a9740f87129922696b05f4a3926478738592e4529fd70118f6808d15970fbc37"
 
@@ -700,6 +737,34 @@ hash = "331f8bee12c604577c2291e38abe4f01d4fb643081e167a2fd94fcaa948c0f03"
 [[files]]
 file = "kubejs/assets/easy_npc/lang/fr_fr.json"
 hash = "5d8257a30143f25d0c1bc75dd76c1c89c342b0d17920f4764e4ade5fbc916ca5"
+
+[[files]]
+file = "kubejs/assets/easy_npc/textures/gui/dialog/scene_large.png"
+hash = "b727f6cb41f275d170d4cf5f27d3184a316380d75396da3e118d3079b1e87229"
+
+[[files]]
+file = "kubejs/assets/easy_npc/textures/gui/dialog/scene_large_right.png"
+hash = "41c812d314536487e57d946939bfa0cbb864a7e5541c53d85fd765c9ef59202e"
+
+[[files]]
+file = "kubejs/assets/easy_npc/textures/gui/dialog/scene_medium.png"
+hash = "4d528a3ac3c3359df8edd7b5910febecf5c1dd9a7fc1a4dd2876f20e10223b84"
+
+[[files]]
+file = "kubejs/assets/easy_npc/textures/gui/dialog/scene_medium_right.png"
+hash = "d94c1bc607b69bc8a293e2845c39e97c47bd6f9fc83add054fe57b304cfcfccf"
+
+[[files]]
+file = "kubejs/assets/easy_npc/textures/gui/dialog/scene_small.png"
+hash = "059dd7a00d37b8e2d9d9c5ddb7098b5c9eb81ba40692ecbb4764f3c702c931a8"
+
+[[files]]
+file = "kubejs/assets/easy_npc/textures/gui/dialog/scene_small_right.png"
+hash = "71fd5a3abff5c1e1fc22b52794a961898ecbd151f6b4b03919f793263f50e066"
+
+[[files]]
+file = "kubejs/assets/easy_npc/textures/gui/speech_bubble.png"
+hash = "edaca8f79ff08f19db34d2f3ebcd444bd7dfb55d9df875f161c8d01513efaf37"
 
 [[files]]
 file = "kubejs/assets/easy_npc_example/lang/fr_fr.json"
@@ -734,6 +799,38 @@ file = "kubejs/assets/farmersdelight/lang/fr_fr.json"
 hash = "7412b69b2b1fb6597c12abd9e6c71197d5bc036f7c954c3f35a7b1bdc30c818e"
 
 [[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/cooking_pot.png"
+hash = "900f8d6e96c73a16dd2d95c22358df06be39826e632cc9f07248c866c173cd3d"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/jei/cooking_pot.png"
+hash = "27d01f173e4d06ca56b920beab75df01e4d8583756fb5988bb3786c5128eddd4"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/jei/cutting_board.png"
+hash = "497c93b27551d535ce2035d4487a58a83f6dd371273bde7b23b7a657362d673d"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/jei/decomposition.png"
+hash = "1bd2aa9d7c6c440461e82590d9137420b2b54c65d9fe869d36d20471b1fcba85"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/sprites/recipe_book/cooking_pot_disabled.png"
+hash = "7624be3e6e89e6e4d7b8f08bf7cac7ed291a0ae7e01ab1c5eb354f0d59049fb0"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/sprites/recipe_book/cooking_pot_disabled_highlighted.png"
+hash = "0a271b3a128a32e0e48a5508f986aa5915bea3b6a60183d5daf025ffffda4a43"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/sprites/recipe_book/cooking_pot_enabled.png"
+hash = "6c4a08ad8341705592541ecaed68777d9c850572efa290a0a6c3888faf2f99c7"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/textures/gui/sprites/recipe_book/cooking_pot_enabled_highlighted.png"
+hash = "bf8a3c622f2bea4385830d61bb339d343a3ecc07068991ce9ee3e89e1b55e829"
+
+[[files]]
 file = "kubejs/assets/firstperson/lang/fr_fr.json"
 hash = "4776eb00d1a50a4fb54fba93a5157aff1188be86ac5334bdd9ea5d03002515c5"
 
@@ -744,6 +841,10 @@ hash = "64e90b8b9134171c5c2feea1a68cc12250050e0aa6f9d867fef332ccd12f0c63"
 [[files]]
 file = "kubejs/assets/ftblibrary/lang/fr_fr.json"
 hash = "541634e7d3bbcce932e1030bc3260b438fdda4d0b1bf00a337e0e2a3acb87182"
+
+[[files]]
+file = "kubejs/assets/ftbquests/ftb_quests_theme.txt"
+hash = "f5f78205e4ae29e0f3a0d35e335467602d6b2253f743e6a00f357483abe08b90"
 
 [[files]]
 file = "kubejs/assets/ftbquests/lang/fr_fr.json"
@@ -766,6 +867,10 @@ file = "kubejs/assets/horseman/lang/fr_fr.json"
 hash = "0c81c17ac84b781f5ae2707cb378f5ee014590d65edb071441f5eb60c51eb176"
 
 [[files]]
+file = "kubejs/assets/horseman/textures/gui/lead_slot.png"
+hash = "4eef1021a694981278b2efa92d2da20befc1b8884d9e62b32bb84a72c15ebf1c"
+
+[[files]]
 file = "kubejs/assets/immersive_paintings/lang/fr_fr.json"
 hash = "acdc74f1be4ba7508d04ed4c0e34e790ca97739ebed9179857c6b38892b8bbff"
 
@@ -776,6 +881,10 @@ hash = "70ee9717dc641122ba0a530dcf536347ea7f468a362847a5d68f3a29e6635890"
 [[files]]
 file = "kubejs/assets/iris/lang/fr_fr.json"
 hash = "93a92de10202359d1dba6918ac31e8e6251295ae03a71d4251a8dbfb420293ab"
+
+[[files]]
+file = "kubejs/assets/jade/jade_themes/dark.json"
+hash = "e325c6bbba5e73d10249d8c56c1509e647d13e70d2382be4162e60dc21d9f726"
 
 [[files]]
 file = "kubejs/assets/jade/lang/fr_fr.json"
@@ -790,6 +899,190 @@ file = "kubejs/assets/jei/lang/fr_fr.json"
 hash = "5bf23ca8f659e14adaad5cb41488a721277597b2af766c2afb0ff7c14cfef2a8"
 
 [[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/bookmark_list_background_v2.png"
+hash = "3c7109f26f02176fa8382676f83fb2f95a2fbb67183c4b733f1025c6f7ec0ed9"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/bookmark_list_background_v2.png.mcmeta"
+hash = "a719ef1d22403f2aacb702f8f83940449db2d962781ea33e77060fccee15fb40"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/bookmark_list_slot_background_v2.png"
+hash = "307b2b61d491f96e786d5b7b1557440107aa08bc88e0573834874215dff9d88d"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/bookmark_list_slot_background_v2.png.mcmeta"
+hash = "8dedd1e4b3bbddbd3abb4ee389714e531102c2f98b835e90659505eb6d079bf4"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/brewing_stand_arrow.png"
+hash = "e62dffe6dec2eb4f7a4066bc955675b1d8717b50d1c1363e158de5ff79a8b6f3"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/brewing_stand_background_v2.png"
+hash = "b9ccc725cbb854fa78ae1cb6ddbc3f6c0f93a1775690843bf7563782a5bdcdb5"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/brewing_stand_bubbles.png"
+hash = "81271d12bb79e9a0b03e61fe2a9f9194b88a2efb84c2fb1b29ae96223895c3ab"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_disabled_v2.png"
+hash = "fd5d0cdf56813d6cf7b98eed596c1744e0739b31cefd17d4b5acd46b58beab39"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_disabled_v2.png.mcmeta"
+hash = "6ae39350e537a680c3aeb07a5eb680962519bb99a32202cae1d0e2cee8d41b9f"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_enabled_v2.png"
+hash = "ce64fe82768fa19ecdb8f64e89da8b619a88bb809d07dcdf52072f8cb1f06421"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_enabled_v2.png.mcmeta"
+hash = "6ae39350e537a680c3aeb07a5eb680962519bb99a32202cae1d0e2cee8d41b9f"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_highlight_v2.png"
+hash = "c3c74021ddd88f10618b86fb043e399d8a52e498ba83f2eb4a62a1eb34b6e75c"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_highlight_v2.png.mcmeta"
+hash = "6ae39350e537a680c3aeb07a5eb680962519bb99a32202cae1d0e2cee8d41b9f"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_pressed_highlight_v2.png"
+hash = "de9299c19ef454c97633f4ed9c32208d397e5cd5106e377244410cd27b7be996"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_pressed_highlight_v2.png.mcmeta"
+hash = "6ae39350e537a680c3aeb07a5eb680962519bb99a32202cae1d0e2cee8d41b9f"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_pressed_v2.png"
+hash = "931607821aeed853a5b1766f5a2b631d2d11ff14bae58b25c63d7b1dea2ce016"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/button_pressed_v2.png.mcmeta"
+hash = "6ae39350e537a680c3aeb07a5eb680962519bb99a32202cae1d0e2cee8d41b9f"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/catalyst_tab_v2.png"
+hash = "f93b09a51b0e7a2d658e3829cf092101a58a2ec0e90fe02e9c5b9e51880647f6"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/catalyst_tab_v2.png.mcmeta"
+hash = "2aec486cef3bdf01bd9e6487382c9e7ce5e4e8f33cae7002e430dae4b11f4795"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/gui_background_v2.png"
+hash = "3c7109f26f02176fa8382676f83fb2f95a2fbb67183c4b733f1025c6f7ec0ed9"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/gui_background_v2.png.mcmeta"
+hash = "a719ef1d22403f2aacb702f8f83940449db2d962781ea33e77060fccee15fb40"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/ingredient_list_background_v2.png"
+hash = "3c7109f26f02176fa8382676f83fb2f95a2fbb67183c4b733f1025c6f7ec0ed9"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/ingredient_list_background_v2.png.mcmeta"
+hash = "a719ef1d22403f2aacb702f8f83940449db2d962781ea33e77060fccee15fb40"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/ingredient_list_slot_background_v2.png"
+hash = "307b2b61d491f96e786d5b7b1557440107aa08bc88e0573834874215dff9d88d"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/ingredient_list_slot_background_v2.png.mcmeta"
+hash = "8dedd1e4b3bbddbd3abb4ee389714e531102c2f98b835e90659505eb6d079bf4"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/interactive_ingredient_tooltip_background.png"
+hash = "c76953246377864351785ad8b788426d929c7b384bcd94bf30aca0ff33d54f48"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/interactive_ingredient_tooltip_background.png.mcmeta"
+hash = "a719ef1d22403f2aacb702f8f83940449db2d962781ea33e77060fccee15fb40"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/output_slot.png"
+hash = "ce0b1e90f92de90626c8e88514a6a77fd81c0c653ddb942fce1e7701693b740b"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_arrow.png"
+hash = "d3cd9d8e5fd626e7fdb87e62018b1b4fbe22055c05382615f0b77ceda54eefa3"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_arrow_filled.png"
+hash = "e7646578c5d5bf6065dd1f0ca9699b4326621e4d896753c68d09f4f6da10e9ab"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_catalyst_slot_background_v2.png"
+hash = "307b2b61d491f96e786d5b7b1557440107aa08bc88e0573834874215dff9d88d"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_catalyst_slot_background_v2.png.mcmeta"
+hash = "8dedd1e4b3bbddbd3abb4ee389714e531102c2f98b835e90659505eb6d079bf4"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_options_tab_v2.png"
+hash = "205e562ee038de4b0165a2e69a4f76f06134f7260457f6d98513ae66cbc2c678"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_options_tab_v2.png.mcmeta"
+hash = "2aec486cef3bdf01bd9e6487382c9e7ce5e4e8f33cae7002e430dae4b11f4795"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_plus_sign.png"
+hash = "fe107f5ad4be3e9dcbb3e9ffaf320c780c12e2fa0d189854560f127508d309fd"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_preview_background_v2.png"
+hash = "8358791682f6a78fd557ce846c1845870e86e43c49bd4e50e742a1acf5574ac7"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/recipe_preview_background_v2.png.mcmeta"
+hash = "a719ef1d22403f2aacb702f8f83940449db2d962781ea33e77060fccee15fb40"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/scrollbar_background_v2.png"
+hash = "3eb7adcc75754f20d1d7b204f87dba2aeee694352724175882eece96d789df7c"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/scrollbar_background_v2.png.mcmeta"
+hash = "6405d2d3a2f31c7f14bccc9a2cf35a5d3b628940f927bc3001366b206f9e60b9"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/scrollbar_marker_v2.png"
+hash = "470b488f59b21803269cc09e17e9ef07e98b9b514f87f1ac062f0563fef4814c"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/scrollbar_marker_v2.png.mcmeta"
+hash = "5ea63fcfb409d77dc7fe480e2abacab76179b4f598f774652991107fd9804324"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/single_recipe_background_v2.png"
+hash = "c76953246377864351785ad8b788426d929c7b384bcd94bf30aca0ff33d54f48"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/single_recipe_background_v2.png.mcmeta"
+hash = "a719ef1d22403f2aacb702f8f83940449db2d962781ea33e77060fccee15fb40"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/slot.png"
+hash = "307b2b61d491f96e786d5b7b1557440107aa08bc88e0573834874215dff9d88d"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/tab_selected.png"
+hash = "ed6b11c3256eba3953b184bd2c0875d8e0380b6675631597da25f9a91d281119"
+
+[[files]]
+file = "kubejs/assets/jei/textures/gui/sprites/tab_unselected.png"
+hash = "ebedb2c7873447b1c56892a0bc2eaf449b562c6ca95c81185ebc646adcb8ac7e"
+
+[[files]]
 file = "kubejs/assets/journeymap/lang/fr_fr.json"
 hash = "ded2f283b0cee49d9ff8d8b92388703d916e951ef4adc4be15648b8a8b935014"
 
@@ -800,6 +1093,10 @@ hash = "acadd281580420ee24ef540121bbbe5bb13cb5e58b9b8213eee36b71a22d37ee"
 [[files]]
 file = "kubejs/assets/justzoom/lang/fr_fr.json"
 hash = "ac4e44c87352827c3b5d4418e0f89456813eabbfbf0f70a20c14d3350d6434d8"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/container/generic_background.png"
+hash = "2eb3bcfb25f0bbffeb70e2ed07b2f55f4d25a1d49e3a468cfc1d6c49649d591d"
 
 [[files]]
 file = "kubejs/assets/libipn/lang/fr_fr.json"
@@ -820,6 +1117,10 @@ hash = "bf2e7aeb7832615b536186783d40ca74001e9fe4dd313b8e3b6bf726a3ab4ab3"
 [[files]]
 file = "kubejs/assets/mcwfurnitures/lang/fr_fr.json"
 hash = "9aeaa142e9841f433739d0097a20513469f9a674f630b8f362380466f4237ccb"
+
+[[files]]
+file = "kubejs/assets/mcwfurnitures/textures/gui/generic_27.png"
+hash = "da9dd7a4544e2b83411fbe0579ad6d37d45dd9d46ad03c73be5e2ab44b6c0458"
 
 [[files]]
 file = "kubejs/assets/mcwlights/lang/fr_fr.json"
@@ -1906,6 +2207,22 @@ file = "kubejs/assets/moonlight/lang/fr_fr.json"
 hash = "b19764420768d94167eb963485d0f7f190d5e0ff5898ea01e08f607bf3ae6bcc"
 
 [[files]]
+file = "kubejs/assets/moonlight/textures/item/gui_slots/empty_slot_banner.png"
+hash = "de87e325e167b7e744b771180f2c09c4106e348710df7ccf9c1bef9074e07e38"
+
+[[files]]
+file = "kubejs/assets/moonlight/textures/item/gui_slots/empty_slot_filled_map.png"
+hash = "803d58c5633d9ae020f864aa90a7e6902ff6af9883f05eabb474bbd74b97e86a"
+
+[[files]]
+file = "kubejs/assets/moonlight/textures/item/gui_slots/empty_slot_glass_pane.png"
+hash = "f4f9ef0e6c8fefb3f94b374302a1483ef88a1ec435b203adf6a311d35ea76c00"
+
+[[files]]
+file = "kubejs/assets/moonlight/textures/item/gui_slots/empty_slot_paper.png"
+hash = "4e8633dd463232b2ece90d8ccd45ef6e6f2c8a53da623f806acb4520f06c7441"
+
+[[files]]
 file = "kubejs/assets/moreculling/lang/fr_fr.json"
 hash = "4c3108a8959cd3fee463aa179d7308d85ee5c3c2abb8e30c39aad622e5cba5a8"
 
@@ -1924,6 +2241,30 @@ hash = "8da15375a4db5cc32415edd99895f1fd2531aab6c7211960e14c352c9ae95b99"
 [[files]]
 file = "kubejs/assets/polymorph/lang/fr_fr.json"
 hash = "61ab53b43c1f926930130a1a4b86d466081fd45db2b83af7645fda74d4b5b77a"
+
+[[files]]
+file = "kubejs/assets/polymorph/textures/gui/sprites/current_output.png"
+hash = "39e10f3e3541287988d1e6a63af3b509bbbc391aad19fce3f63b9f2ca504caad"
+
+[[files]]
+file = "kubejs/assets/polymorph/textures/gui/sprites/current_output_highlighted.png"
+hash = "fe87e237ac5fe58850fef380b64ddb3a8d5a16f8d2e1b39808e362b69877c37b"
+
+[[files]]
+file = "kubejs/assets/polymorph/textures/gui/sprites/output_button.png"
+hash = "c43d32f3d2ad74dbaad1a663b8f6a150dde1fba13e0b66465aafab5c947c7dbd"
+
+[[files]]
+file = "kubejs/assets/polymorph/textures/gui/sprites/output_button_highlighted.png"
+hash = "37188085eb84704ec757e98280be866921b0a2a43df63785c209126209693145"
+
+[[files]]
+file = "kubejs/assets/polymorph/textures/gui/sprites/selector_button.png"
+hash = "bb337bcced3c11bdec04963ecb5d93efecad0a5f9f878c41eba225715543c10c"
+
+[[files]]
+file = "kubejs/assets/polymorph/textures/gui/sprites/selector_button_highlighted.png"
+hash = "102b48941a0af858d58e25a77ea267540c75080d4d30bb429b626d7350ccd43c"
 
 [[files]]
 file = "kubejs/assets/ponder/lang/fr_fr.json"
@@ -1962,8 +2303,32 @@ file = "kubejs/assets/sophisticatedcore/lang/fr_fr.json"
 hash = "8719d39efa0c3f60e6511999432f86c47f35fd8ea8cbed51971255c5b8e5a7ec"
 
 [[files]]
+file = "kubejs/assets/sophisticatedcore/textures/gui/slots_background.png"
+hash = "1e9f11669711ba5ea7bb25888d688d71b32cc39674fe64ace0c9c8f691db6188"
+
+[[files]]
+file = "kubejs/assets/sophisticatedcore/textures/gui/storage_background_12.png"
+hash = "4cc04a09105d4d0fcfe9349b73071f39353fa96f4ac57fa93636c833942f836c"
+
+[[files]]
+file = "kubejs/assets/sophisticatedcore/textures/gui/storage_background_12_wider.png"
+hash = "98747ec371d534034942b39320f19caa334ccc84c09b2aa825dcbd04d6bb5f31"
+
+[[files]]
+file = "kubejs/assets/sophisticatedcore/textures/gui/storage_background_9.png"
+hash = "6d17ce8390c928bdeb980bcc9a0becbb16e047f4fd1fc1d513cf1d33f7f9d6d3"
+
+[[files]]
+file = "kubejs/assets/sophisticatedcore/textures/gui/storage_background_9_wider.png"
+hash = "5300e64f3fc59394fc59d42d7521f0893f6f12afbc2232fbb8ef2e2a54ce7d49"
+
+[[files]]
 file = "kubejs/assets/sophisticatedstorage/lang/fr_fr.json"
 hash = "84a3aa6c389c253da3480daf3fae6ccfe52f0b7d1cdf69851e3ef407abee4b1b"
+
+[[files]]
+file = "kubejs/assets/sophisticatedstorage/textures/gui/decoration_table.png"
+hash = "e8d7c16cb7623875549f3a20351a70a1842eef7519d35da8e115f9ee9175703e"
 
 [[files]]
 file = "kubejs/assets/sound_physics_remastered/lang/fr_fr.json"
@@ -2138,6 +2503,210 @@ file = "kubejs/assets/supplementaries/lang/fr_fr.json"
 hash = "974a80dbb1638f19f82db3453482df8e92b83cbd04938a2d645437841859ac26"
 
 [[files]]
+file = "kubejs/assets/supplementaries/textures/gui/cannon_gui.png"
+hash = "690a4e7cae5d91e89c8c91294cc6813069e404b678a1fb27741d960bf40fbbbb"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/lunch_basket_gui.png"
+hash = "c6f6db375c387e139006c86064e5a164c2c321d87600f06e87d51aef0b80b8d8"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/notice_board_gui.png"
+hash = "0bc6ae85d6358c9d103947629a8db29dc157cf1a283b8356e963f3e4886f8db4"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/present_empty_gui.png"
+hash = "062a32185ab12f4b94d9a47e3890a32edd8d37ade73d9df5dc283fe533ce8653"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/present_gui.png"
+hash = "08508e3b129481f060ab82424b9435714b4eb36fdf76ce05af604398d22cb235"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/pulley_block_gui.png"
+hash = "415d15de92a4c60123b47bbb9ed66cf175a80401941ec86fe53069958c43029b"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/red_merchant.png"
+hash = "ab525d8cbe77927ab8535080ee543205eb0d591be6bc885ec992763c0debe26d"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sack_gui.png"
+hash = "c6f6db375c387e139006c86064e5a164c2c321d87600f06e87d51aef0b80b8d8"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/slots/key.png"
+hash = "eb3fab13ea7b779d55848eff9311a8527ce1e6e57afec4198e64bfd0c1224bbb"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/blackboard/dye_button.png"
+hash = "9461be48d8b7ef5d5ef61454ff83d7006d2bf4e3ba8c0135376b7e18878a9a8b"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/blackboard/dye_outline.png"
+hash = "b3849979aff4d921422eac0961cef75b76fbae525c334dafac6c1ff4599bbc42"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/blackboard/outline.png"
+hash = "19020680e27900163d1ea751fb7cfd2acf6f8bfc255562bc4adce32d3a3e3a87"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/book/page_backward.png"
+hash = "021eea3d52183d99106d27954dd1b7dfc09c7e1e6f746670112ce6dbec46f08c"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/book/page_backward_highlighted.png"
+hash = "78a95e52c400d65cc6c40e18a05aa610a4904e1b8b02176d48ff4a4bc4b6b36a"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/book/page_forward.png"
+hash = "534c6ce2716f195d460ff590a1fed25c52a7a238df38c3aaee913fc5b8c2e7eb"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/book/page_forward_highlighted.png"
+hash = "ad7c11b68c2b6b79d4dfa5a07f99cd089c0e4e0965bce473aa9713a363a8d565"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/depleted.png"
+hash = "e8afad5225c520fa0e007389a1eb8c8d75ebae09a93344216c5608b9a35967da"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/depleted_highlighted.png"
+hash = "9cb9e9dec06e044c560432fad8f9bfe1672ef81015bc66babc2d939a97b544e0"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/empty.png"
+hash = "e228e3eead53b27a66c7b34e0aecbe4e1ac4b21221083d37e1a04fd2a5632c0f"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/empty_highlighted.png"
+hash = "607219a489aad21f7f7137d853546978a576e762ab3088f09c3b23349cf4a3ad"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/maneuver.png"
+hash = "30bf8a9df0b80cf42995f0cafed9fe99bed0e8ac755477af658bf2b0f6406b61"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/maneuver_disabled.png"
+hash = "7b353012e6f8b2fb96a899819170de1dbde25a034042719e8341e559920644f8"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/maneuver_highlighted.png"
+hash = "a1ed73becec0893a2aa90f47deca262e16737cf167fcd95f3783864a18cd8867"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/power.png"
+hash = "2d7e5888d97a75781de27c06bf83dbdb2379e1733594e6f7ef47df6f0074c794"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/cannon/power_highlighted.png"
+hash = "6f8556b8314f9ced8666fa7df03150d1f72b34590dedf5e902bc12a5ebf7b631"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/config.png"
+hash = "23bf31e3ebe4a90ef069b08ac048b7801c2886469bd0d53424da9b91360b2f7c"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_charge_background.png"
+hash = "3d60475023e533d61ebe918d67a4dd91f8ed04f9aae21150061a051da0108645"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_charge_progress.png"
+hash = "20eebdb5f833eab384024787432ff143c24730639ae392e4f455f044ff22e26a"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_crosshair_aim.png"
+hash = "401a3832c23549b363888363516a4502dff4e71be6fb9aadb123e5e29eaddea8"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_crosshair_hit.png"
+hash = "13fe4c2fdd3989a0b19f12a91596a908d49de2cbe86cf435c20dc0c306ebf915"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_crosshair_miss.png"
+hash = "cd3026c0d991b919f57c44b1aeacb4ab93052dad7f03d1cf66e107cb50258265"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_hotbar.png"
+hash = "98be59eb67385ea91e0ab5a7ca32c7b08e053c5f85e38e9a9f8c57413999a844"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_trajectory_0.png"
+hash = "52f7ee1c21970fade8e96f150a26f99f945e1d0e3f904f189328307188d3c9a0"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_trajectory_1.png"
+hash = "a14a6d88484ee2fa399e05965c8e4cf98b6657896205aae77483e1edb6420358"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_trajectory_2.png"
+hash = "0782ec7488934a8b6f1cd325618232c2a555742420c3bbea0682bd93a7e3fc47"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_trajectory_hidden.png"
+hash = "482aeb3fbb5ede863e29638dc31065349525fd2595d1b3cc1de2721224b00bac"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/cannon_trajectory_shown.png"
+hash = "342737d382a029a8606aad76e7bb5e4cc48dabc13bc236141cc88387c6e8a103"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/selectable_item_bar.png"
+hash = "55c1d88a51ac62b7e57bd3dc875b915e915dcb10a531528cdbdda31c214da562"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/hud/selectable_item_overlay.png"
+hash = "db8f8206f0fabbbb6b93c66769db5704ab20d558cf8b9012da2f26a76359db9f"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/notice_board/paper.png"
+hash = "17cda39059e2a63ff75999ee37fb4c29609d89208ffc5117afaed058be738cca"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/present/button.png"
+hash = "a72a4486de5a78142cf47ef0489d5e794c3e7a068d8eb2bc3e60f5d448d605ed"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/present/button_disabled.png"
+hash = "b1081a666ec5d7f04fb4d1a530051319e0afab94dfad7549967e63fa226ca628"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/present/button_highlighted.png"
+hash = "d800b4e3befedbff6c16d960200b572653daae2ac9d35f3e86dddc2b6ae33a1d"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/present/button_selected.png"
+hash = "74255467e00237bd29a1ffc32e64f8e649593558e53a6c0421cc45bf206256aa"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/present/overlay.png"
+hash = "5233c040c167810f5c4aca84400cae5931db32b3244bc749ea217cc404a80c9d"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/slot.png"
+hash = "4b36896f53942e4fcf16941ae7c34ccd8f2711e9f80088b842afe07c86e461aa"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/trapped_present/button.png"
+hash = "1d84c6a5621e9f31468d348cafd207f3e8e0c1188d5d65392233b84b1f8d2287"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/trapped_present/button_disabled.png"
+hash = "2f47b34f6703e1973287618ead5507de501cef0706520031db5926fc7320d095"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/trapped_present/button_highlighted.png"
+hash = "271e71758871e1137e79858795af8cc1a7b7bc573242afb2daef52342155df5e"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/sprites/trapped_present/button_selected.png"
+hash = "6926878c568720e7cc8e63ff674b0f51f83f7942d8b5c76e391e5f4ea7732acc"
+
+[[files]]
+file = "kubejs/assets/supplementaries/textures/gui/trapped_present_gui.png"
+hash = "edcf650074d6ad1575f7d62a9df9697f13dabf3aa1e455d0c035928de3450c69"
+
+[[files]]
 file = "kubejs/assets/terrablender/lang/fr_fr.json"
 hash = "661d36127fa8cadeafe6431aae07de51d4d09f44b545942441198c05666ff51e"
 
@@ -2181,6 +2750,10 @@ hash = "17956e77216efddb8029d46662a0204d7a89efeb7e9e7020f70737fe037e617e"
 file = "config/DistantHorizons.toml"
 hash = "e4e241f83064ad7059e687fc09cf9025e5bb9f453206ebcd78af863dbd7ebda7"
 preserve = true
+
+[[files]]
+file = "config/ReactiveMusic.json5"
+hash = "6f09a3c402374e9f64a04d5ef264a368f4159c0ef69ce38922e3b7ad6a2b25ff"
 
 [[files]]
 file = "config/better-advanced-tooltips-client.toml"
