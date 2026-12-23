@@ -97,3 +97,82 @@ footer p { padding-block: 24px; border-top: 1px solid #353b42; }
   .accueil .cadre { animation: none; }
   .bouton { transition: none; }
 }
+
+/* Pages annexes (touches, aide) */
+.page-annexe { color: var(--clair); }
+.entete-page { background: var(--roche); padding-block: clamp(32px, 6vh, 64px) clamp(40px, 7vh, 72px); border-bottom: 1px solid #2b3138; }
+.fil { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 24px; font-size: 16px; color: var(--clair-2); }
+.fil a { display: inline-flex; align-items: center; min-height: 40px; }
+.fil a:hover { color: var(--lueur); }
+.page-annexe h1 { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.35; margin-left: 0; }
+.chapeau { max-width: 40em; margin-top: 14px; font-size: clamp(18px, 1.3vw, 21px); color: var(--clair-2); }
+.chapeau b { color: var(--clair); }
+.avis-schema { max-width: 44em; margin-top: 20px; padding: 14px 18px; background: #1d2229; border-left: 3px solid var(--lueur); color: var(--clair-2); font-size: 16px; }
+.avis-schema b { color: var(--clair); }
+
+.bande-brume { background: var(--brume); color: var(--encre); padding-block: clamp(44px, 7vh, 80px); }
+.bande-brume :focus-visible { outline-color: var(--encre); }
+.bande-sombre { background: var(--roche); color: var(--clair); padding-block: clamp(44px, 7vh, 80px); }
+.intro-bloc { max-width: 42em; margin-top: 8px; color: var(--encre-2); }
+.bande-sombre .intro-bloc { color: var(--clair-2); }
+.bande-sombre b { color: var(--clair); }
+
+kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 2px 9px; border-radius: 5px; background: #1c2128; color: var(--clair); border: 1px solid #48525c; box-shadow: inset 0 -2px 0 #0c0f13; font: 700 15px/1.35 "Instrument Sans", system-ui, sans-serif; vertical-align: baseline; }
+kbd.perso { background: #362916; color: var(--lueur); border-color: var(--lueur); box-shadow: inset 0 -2px 0 #1f160a; }
+kbd.perso::after { content: ""; width: 5px; height: 5px; margin-left: 6px; border-radius: 50%; background: var(--lueur); }
+
+/* Fiche des touches */
+.grille-essentiel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.carte-cle { padding: 20px 22px; background: #edf2f0; border: 1px solid #b4c0be; border-top: 3px solid var(--encre); }
+.touche-ligne { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.carte-cle h3 { font-size: 19px; color: var(--encre); }
+.carte-cle p { margin-top: 6px; font-size: 16px; color: var(--encre-2); }
+.carte-cle b { color: var(--encre); }
+
+.clavier-boite { margin-top: 36px; }
+.clavier-cadre { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+.clavier-svg { display: block; width: 100%; min-width: 680px; height: auto; font-family: "Instrument Sans", system-ui, sans-serif; font-size: 13px; text-anchor: middle; }
+.clavier-boite figcaption { margin-top: 10px; font-size: 15px; color: var(--encre-2); }
+.clavier-boite b { color: var(--encre); }
+
+.groupes-touches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(28px, 5vw, 72px); margin-top: 32px; }
+.groupe-touche h3 { font-family: var(--titre); font-weight: 400; font-size: 20px; line-height: 1.5; color: var(--lueur); padding-bottom: 10px; border-bottom: 1px solid #353b42; }
+.liste-touches { margin-top: 16px; display: grid; gap: 14px; }
+.liste-touches > div { display: grid; grid-template-columns: minmax(112px, auto) minmax(0, 1fr); gap: 8px 16px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid #22272e; }
+.liste-touches dt { font-weight: 400; white-space: nowrap; }
+.liste-touches dd { margin: 0; color: var(--clair-2); max-width: none; font-size: 17px; }
+
+.encart-note { margin-top: 40px; padding: 22px 26px; background: #1c2128; border-left: 3px solid var(--lueur); max-width: 48em; }
+.encart-note h3 { color: var(--clair); }
+.encart-note p { margin-top: 6px; color: var(--clair-2); }
+
+/* Page aide et écrans d'erreur */
+.grille-aide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
+.carte-aide { display: flex; flex-direction: column; gap: 14px; margin-top: 0; padding: 24px; background: #edf2f0; border: 1px solid #b4c0be; }
+.carte-aide.sombre { background: #1b2027; border-color: #323942; }
+.etape-tag { font-size: 14px; font-weight: 700; letter-spacing: .02em; color: #7a5118; text-transform: uppercase; }
+.carte-aide.sombre .etape-tag { color: var(--lueur); }
+.carte-aide h3 { margin-top: 0; font-size: 21px; line-height: 1.35; }
+.carte-aide p { font-size: 17px; color: var(--encre-2); }
+.carte-aide b { color: var(--encre); }
+.carte-aide.sombre p { color: var(--clair-2); }
+.carte-aide.sombre b { color: var(--clair); }
+.schema-boite svg { display: block; width: 100%; height: auto; font-family: "Instrument Sans", system-ui, sans-serif; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .14); }
+.carte-aide.sombre .schema-boite svg { border-color: #353b42; }
+.schema-boite figcaption { margin-top: 8px; font-size: 14px; color: var(--encre-2); }
+.carte-aide.sombre .schema-boite figcaption { color: var(--clair-2); }
+
+.pied-liens { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-block: 24px; border-top: 1px solid #353b42; }
+.pied-liens p { padding-block: 0; border-top: 0; }
+.liens-aide { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.liens-aide a { color: var(--lueur); font-weight: 700; }
+
+@media (max-width: 960px) {
+  .grille-essentiel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .groupes-touches, .grille-aide { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .grille-essentiel { grid-template-columns: minmax(0, 1fr); }
+  .liste-touches > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .carte-aide { padding: 18px; }
+}

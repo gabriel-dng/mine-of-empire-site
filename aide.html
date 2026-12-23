@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine of Empire : aide et écrans d’erreur d’installation</title>
+<meta name="description" content="Quel bouton cliquer si Windows, Prism Launcher ou la mise à jour affiche une erreur lors de l’installation de Mine of Empire.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171c">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/Boldonse-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-annexe">
+<a class="saut" href="#contenu">Aller aux écrans d’erreur</a>
+
+<header class="entete-page">
+  <div class="cadre">
+    <nav class="fil" aria-label="Navigation">
+      <a href="index.html">← Retour à l’accueil</a>
+      <a href="touches.html">Fiche des touches</a>
+    </nav>
+    <h1>Si l’installation bloque</h1>
+    <p class="chapeau">Quel bouton cliquer devant les alertes de <b>Windows</b>, <b>Prism Launcher</b> ou de la mise à jour. Aucun risque de casser ton jeu.</p>
+    <p class="avis-schema">Les images de cette page sont des <b>schémas explicatifs</b> (reconstitutions simplifiées, pas de vraies captures d’écran). L’aspect peut varier un peu chez toi, et le nom d’un bouton aussi selon ta version.</p>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <section class="bande-brume" aria-labelledby="t-prism">
+    <div class="cadre">
+      <h2 id="t-prism">Avant le premier lancement (Windows et Prism)</h2>
+
+      <div class="grille-aide">
+        <!-- 1. Windows SmartScreen -->
+        <article class="carte-aide">
+          <div class="etape-tag">1 · Installation de Prism</div>
+          <h3>Windows affiche « Windows a protégé votre ordinateur »</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif de l’écran Windows SmartScreen montrant où cliquer sur Informations complémentaires puis Exécuter quand même">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#0d4a8a"/>
+              <text x="24" y="42" fill="#ffffff" font-size="18" font-weight="700">Windows a protégé votre ordinateur</text>
+              <text x="24" y="68" fill="#d9eafc" font-size="12">Microsoft Defender SmartScreen a empêché le démarrage d’une</text>
+              <text x="24" y="85" fill="#d9eafc" font-size="12">application non reconnue.</text>
+
+              <!-- Étape 1 : lien Informations complémentaires -->
+              <rect x="18" y="102" width="214" height="30" rx="4" fill="#0b3b6e" stroke="#f5c77e" stroke-width="2" stroke-dasharray="5 3"/>
+              <text x="28" y="122" fill="#f5c77e" font-size="13" font-weight="700" text-decoration="underline">Informations complémentaires</text>
+              <circle cx="242" cy="117" r="11" fill="#f5c77e"/>
+              <text x="242" y="121" fill="#1b2023" font-size="12" font-weight="700" text-anchor="middle">1</text>
+
+              <text x="24" y="156" fill="#d9eafc" font-size="11">Application : PrismLauncher-Windows-MSVC-Setup.exe</text>
+
+              <!-- Étape 2 : boutons -->
+              <rect x="148" y="184" width="166" height="38" rx="4" fill="#f5c77e" stroke="#ffffff" stroke-width="2"/>
+              <text x="231" y="208" fill="#1b2023" font-size="13" font-weight="700" text-anchor="middle">Exécuter quand même</text>
+              <circle cx="148" cy="184" r="11" fill="#f5c77e" stroke="#1b2023" stroke-width="1.5"/>
+              <text x="148" y="188" fill="#1b2023" font-size="12" font-weight="700" text-anchor="middle">2</text>
+
+              <rect x="326" y="184" width="112" height="38" rx="4" fill="#1b5fa8" stroke="#7fb3e8"/>
+              <text x="382" y="208" fill="#d9eafc" font-size="12" text-anchor="middle">Ne pas exécuter</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · écran Windows SmartScreen.</figcaption>
+          </figure>
+          <p>Prism Launcher est un logiciel libre connu, mais Windows affiche parfois cet avertissement. Clique sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.</p>
+        </article>
+
+        <!-- 2. Import du fichier zip -->
+        <article class="carte-aide">
+          <div class="etape-tag">2 · Importer le jeu</div>
+          <h3>Ne pas décompresser le fichier téléchargé</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif de la fenêtre Ajouter une instance de Prism Launcher montrant l’onglet Importer, le fichier mine-of-empire.zip et le bouton OK">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#1f2329"/>
+              <rect x="0" y="0" width="460" height="32" rx="8" fill="#15181d"/>
+              <text x="16" y="21" fill="#f3efe6" font-size="13" font-weight="700">Ajouter une instance — Prism Launcher</text>
+
+              <!-- Colonne gauche Prism -->
+              <rect x="12" y="44" width="112" height="190" rx="5" fill="#181b20"/>
+              <text x="24" y="70" fill="#8b959e" font-size="12">Personnalisé</text>
+              <rect x="16" y="84" width="104" height="32" rx="4" fill="#3a2d19" stroke="#f5c77e" stroke-width="1.8"/>
+              <text x="26" y="105" fill="#f5c77e" font-size="13" font-weight="700">1. Importer</text>
+              <text x="24" y="140" fill="#8b959e" font-size="12">Modrinth</text>
+              <text x="24" y="166" fill="#8b959e" font-size="12">CurseForge</text>
+
+              <!-- Champ fichier -->
+              <text x="142" y="70" fill="#b9c0c2" font-size="12">Fichier local ou lien :</text>
+              <rect x="142" y="82" width="218" height="34" rx="4" fill="#14171c" stroke="#f5c77e" stroke-width="1.8"/>
+              <text x="152" y="104" fill="#f3efe6" font-size="12" font-weight="700">mine-of-empire.zip</text>
+              <rect x="366" y="82" width="80" height="34" rx="4" fill="#2d343e" stroke="#606c78"/>
+              <text x="406" y="104" fill="#f3efe6" font-size="12" text-anchor="middle">Parcourir</text>
+
+              <text x="142" y="138" fill="#cfe2cd" font-size="11">✓ Garder le fichier .zip entier</text>
+              <text x="142" y="156" fill="#f09c8a" font-size="11">✕ Ne pas l’ouvrir ni l’extraire avant</text>
+
+              <!-- Boutons bas -->
+              <rect x="278" y="196" width="76" height="34" rx="4" fill="#2a3038" stroke="#535d67"/>
+              <text x="316" y="217" fill="#b9c0c2" font-size="12" text-anchor="middle">Annuler</text>
+
+              <rect x="364" y="196" width="82" height="34" rx="4" fill="#f5c77e"/>
+              <text x="405" y="217" fill="#1b2023" font-size="13" font-weight="700" text-anchor="middle">2. OK</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · import dans Prism Launcher.</figcaption>
+          </figure>
+          <p>Si Prism refuse l’import, vérifie que tu sélectionnes bien le fichier <b>mine-of-empire.zip</b> entier, et pas un dossier décompressé.</p>
+        </article>
+
+        <!-- 3. Java 21 manquant -->
+        <article class="carte-aide">
+          <div class="etape-tag">3 · Premier lancement</div>
+          <h3>Prism signale que Java 21 manque</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif de la fenêtre Java 21 manquant dans Prism Launcher, mettant en évidence le téléchargement automatique">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#1f2329"/>
+              <rect x="0" y="0" width="460" height="32" rx="8" fill="#15181d"/>
+              <text x="16" y="21" fill="#f3efe6" font-size="13" font-weight="700">Java incompatible ou introuvable — Prism Launcher</text>
+
+              <text x="22" y="64" fill="#f3efe6" font-size="13" font-weight="700">Minecraft 1.21.1 demande Java 21.</text>
+              <text x="22" y="88" fill="#b9c0c2" font-size="12">Prism peut le télécharger tout seul, sans rien chercher sur Internet.</text>
+
+              <rect x="22" y="110" width="416" height="62" rx="6" fill="#14171c" stroke="#353b42"/>
+              <text x="36" y="134" fill="#b9c0c2" font-size="12">Si aucune fenêtre ne le propose :</text>
+              <text x="36" y="156" fill="#f5c77e" font-size="12" font-weight="700">Modifier l’instance → Paramètres → Java → Téléchargement auto</text>
+
+              <rect x="242" y="194" width="196" height="36" rx="4" fill="#f5c77e"/>
+              <text x="340" y="217" fill="#1b2023" font-size="13" font-weight="700" text-anchor="middle">Télécharger Java 21</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · installation de Java 21 par Prism.</figcaption>
+          </figure>
+          <p>Accepte que Prism installe <b>Java 21</b>. Une fois fait, relance l’instance : le téléchargement des mods démarre tout seul.</p>
+        </article>
+
+        <!-- 4. Compte Microsoft -->
+        <article class="carte-aide">
+          <div class="etape-tag">4 · Connexion au compte</div>
+          <h3>Le bouton « Lancer » est grisé</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif de la barre haute de Prism Launcher montrant le menu Comptes en haut à droite">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#1f2329"/>
+              <rect x="0" y="0" width="460" height="44" rx="8" fill="#15181d"/>
+              <rect x="14" y="10" width="128" height="24" rx="4" fill="#2a3038"/>
+              <text x="78" y="26" fill="#b9c0c2" font-size="11" text-anchor="middle">Ajouter une instance</text>
+
+              <!-- Menu Comptes mis en évidence -->
+              <rect x="306" y="8" width="140" height="28" rx="4" fill="#3a2d19" stroke="#f5c77e" stroke-width="2"/>
+              <text x="376" y="26" fill="#f5c77e" font-size="12" font-weight="700" text-anchor="middle">1. Comptes ▾</text>
+
+              <!-- Menu déroulant -->
+              <rect x="236" y="42" width="210" height="76" rx="6" fill="#14171c" stroke="#f5c77e" stroke-width="1.5"/>
+              <text x="252" y="68" fill="#b9c0c2" font-size="12">Gérer les comptes…</text>
+              <rect x="246" y="78" width="190" height="30" rx="4" fill="#f5c77e"/>
+              <text x="341" y="98" fill="#1b2023" font-size="12" font-weight="700" text-anchor="middle">2. Ajouter Microsoft</text>
+
+              <!-- Rappel liste blanche -->
+              <rect x="22" y="144" width="416" height="80" rx="6" fill="#181c22" stroke="#353b42"/>
+              <text x="38" y="170" fill="#f3efe6" font-size="13" font-weight="700">Et pense à donner ton pseudo à l’hôte</text>
+              <text x="38" y="194" fill="#b9c0c2" font-size="12">Le serveur n’accepte que les joueurs de la liste blanche.</text>
+              <text x="38" y="212" fill="#b9c0c2" font-size="12">C’est le compte Microsoft qui possède Minecraft Java.</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · ajout du compte Microsoft dans Prism.</figcaption>
+          </figure>
+          <p>En haut à droite de Prism, ouvre <b>Comptes</b> puis <b>Ajouter Microsoft</b>. Pense aussi à donner ton pseudo Minecraft exact à l’hôte.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande-sombre" aria-labelledby="t-packwiz">
+    <div class="cadre">
+      <h2 id="t-packwiz">Pendant la mise à jour ou au lancement</h2>
+      <p class="intro-bloc">À chaque lancement, une petite fenêtre en anglais nommée <b>packwiz-installer</b> vérifie les mods. Ses boutons peuvent tromper : voici les bons choix.</p>
+
+      <div class="grille-aide">
+        <!-- 5. Un fichier a échoué -->
+        <article class="carte-aide sombre">
+          <div class="etape-tag">Mise à jour · fenêtre en anglais</div>
+          <h3>Un fichier n’a pas pu être téléchargé</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif de la fenêtre packwiz-installer en cas d’échec : cliquer sur Cancel launch, ne pas cliquer sur Continue">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#eef1f4"/>
+              <rect x="0" y="0" width="460" height="32" rx="8" fill="#d5dce3"/>
+              <text x="16" y="21" fill="#1b2023" font-size="13" font-weight="700">packwiz-installer</text>
+
+              <text x="22" y="64" fill="#1b2023" font-size="13" font-weight="700">Failed to download modpack files</text>
+              <text x="22" y="88" fill="#465054" font-size="12">Un ou plusieurs fichiers n’ont pas répondu à temps.</text>
+
+              <!-- Badges conseil -->
+              <text x="72" y="138" fill="#9c2f24" font-size="11" font-weight="700" text-anchor="middle">✕ NE PAS CLIQUER</text>
+              <rect x="18" y="148" width="110" height="38" rx="4" fill="#f7dedb" stroke="#b93a2d" stroke-width="2"/>
+              <text x="73" y="172" fill="#7c2118" font-size="12" font-weight="700" text-anchor="middle" text-decoration="line-through">Continue</text>
+
+              <text x="222" y="138" fill="#1f6338" font-size="11" font-weight="700" text-anchor="middle">✓ CLIQUER ICI</text>
+              <rect x="148" y="148" width="148" height="38" rx="4" fill="#1f6338" stroke="#144024" stroke-width="2"/>
+              <text x="222" y="172" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Cancel launch</text>
+
+              <rect x="316" y="148" width="126" height="38" rx="4" fill="#e2e7ec" stroke="#9aa5af"/>
+              <text x="379" y="172" fill="#5a646b" font-size="12" text-anchor="middle">Ignore update</text>
+
+              <text x="22" y="218" fill="#465054" font-size="11">Puis attends quelques secondes et relance l’instance dans Prism.</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · fenêtre d’erreur de packwiz-installer.</figcaption>
+          </figure>
+          <p>Clique sur <b>Cancel launch</b> (ou <b>Quit</b>), puis relance le jeu. <b>Ne choisis jamais « Continue »</b> : il manquerait des mods et le serveur te refuserait.</p>
+        </article>
+
+        <!-- 6. Site injoignable ou hash invalide -->
+        <article class="carte-aide sombre">
+          <div class="etape-tag">Mise à jour · fenêtre en anglais</div>
+          <h3>« Your index file hash is invalid! » ou site injoignable</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif de la fenêtre packwiz-installer en cas de hash invalide ou de site injoignable : cliquer sur Quit et patienter 10 minutes">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#eef1f4"/>
+              <rect x="0" y="0" width="460" height="32" rx="8" fill="#d5dce3"/>
+              <text x="16" y="21" fill="#1b2023" font-size="13" font-weight="700">packwiz-installer</text>
+
+              <text x="22" y="64" fill="#1b2023" font-size="13" font-weight="700">Your index file hash is invalid! / Failed to update</text>
+              <text x="22" y="88" fill="#465054" font-size="12">Arrive parfois juste après la publication d’une mise à jour</text>
+              <text x="22" y="105" fill="#465054" font-size="12">(le temps que le site finisse de se rafraîchir) ou sans Internet.</text>
+
+              <text x="108" y="142" fill="#1f6338" font-size="11" font-weight="700" text-anchor="middle">✓ CONSEILLÉ</text>
+              <rect x="34" y="152" width="148" height="38" rx="4" fill="#1f6338" stroke="#144024" stroke-width="2"/>
+              <text x="108" y="176" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Quit</text>
+
+              <rect x="202" y="152" width="224" height="38" rx="4" fill="#e2e7ec" stroke="#9aa5af"/>
+              <text x="314" y="176" fill="#465054" font-size="12" text-anchor="middle">Continue without updating</text>
+
+              <text x="22" y="220" fill="#465054" font-size="11">Si une mise à jour vient de sortir, patiente 10 minutes puis relance.</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · cache de publication ou coupure réseau.</figcaption>
+          </figure>
+          <p>Clique sur <b>Quit</b>, attends 10 minutes si l’hôte vient de publier une mise à jour, puis relance. <b>Continue without updating</b> ne sert que si tu étais déjà à jour et que le site est coupé.</p>
+        </article>
+
+        <!-- 7. Mémoire et plantage -->
+        <article class="carte-aide sombre">
+          <div class="etape-tag">Mémoire · 8 192 Mo</div>
+          <h3>Vérifier la mémoire dans Prism</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif des paramètres Java dans Prism Launcher montrant la mémoire maximale à 8192 MiB">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#1f2329"/>
+              <rect x="0" y="0" width="460" height="32" rx="8" fill="#15181d"/>
+              <text x="16" y="21" fill="#f3efe6" font-size="13" font-weight="700">Modifier → Paramètres → Java</text>
+
+              <rect x="22" y="54" width="416" height="104" rx="6" fill="#14171c" stroke="#353b42"/>
+              <text x="38" y="80" fill="#f3efe6" font-size="13" font-weight="700">☑ Mémoire</text>
+
+              <text x="38" y="110" fill="#b9c0c2" font-size="12">Allocation minimale :</text>
+              <rect x="250" y="92" width="120" height="26" rx="4" fill="#1f252d" stroke="#465054"/>
+              <text x="310" y="110" fill="#f3efe6" font-size="12" text-anchor="middle">2048 MiB</text>
+
+              <text x="38" y="144" fill="#b9c0c2" font-size="12">Allocation maximale :</text>
+              <rect x="250" y="126" width="120" height="26" rx="4" fill="#3a2d19" stroke="#f5c77e" stroke-width="1.8"/>
+              <text x="310" y="144" fill="#f5c77e" font-size="12" font-weight="700" text-anchor="middle">8192 MiB</text>
+
+              <text x="22" y="190" fill="#b9c0c2" font-size="12">Déjà réglé dans le fichier importé. Si ton PC a 16 Go de RAM</text>
+              <text x="22" y="210" fill="#b9c0c2" font-size="12">et manque de souffle, tu peux essayer 6144 MiB.</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · réglages mémoire de Prism.</figcaption>
+          </figure>
+          <p>La mémoire est réglée à <b>8&nbsp;192&nbsp;Mo</b> dès l’import. Pour contrôler : clic droit sur l’instance, <b>Modifier</b>, <b>Paramètres</b>, puis <b>Java</b>.</p>
+        </article>
+
+        <!-- 8. Plantage du jeu -->
+        <article class="carte-aide sombre">
+          <div class="etape-tag">En cas de plantage</div>
+          <h3>Envoyer le rapport à l’hôte</h3>
+          <figure class="schema-boite">
+            <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif de la fenêtre Crash Assistant et du dossier crash-reports">
+              <rect x="0" y="0" width="460" height="248" rx="8" fill="#1f2329"/>
+              <rect x="0" y="0" width="460" height="32" rx="8" fill="#15181d"/>
+              <text x="16" y="21" fill="#f3efe6" font-size="13" font-weight="700">Crash Assistant — Mine of Empire</text>
+
+              <text x="22" y="64" fill="#f3efe6" font-size="13" font-weight="700">Le jeu s’est fermé de manière inattendue.</text>
+              <text x="22" y="88" fill="#b9c0c2" font-size="12">Cette fenêtre s’ouvre toute seule après un plantage.</text>
+
+              <rect x="22" y="108" width="416" height="38" rx="4" fill="#f5c77e"/>
+              <text x="230" y="132" fill="#1b2023" font-size="12" font-weight="700" text-anchor="middle">Le premier fichier de la liste : c’est celui à envoyer</text>
+
+              <rect x="22" y="166" width="416" height="60" rx="6" fill="#14171c" stroke="#353b42"/>
+              <text x="36" y="190" fill="#f3efe6" font-size="12" font-weight="700">Si aucune fenêtre ne s’ouvre :</text>
+              <text x="36" y="210" fill="#b9c0c2" font-size="12">Dans Prism : Dossier → crash-reports → envoyer le fichier le plus récent.</text>
+            </svg>
+            <figcaption>Schéma indicatif (pas une capture réelle) · récupération d’un rapport de plantage.</figcaption>
+          </figure>
+          <p>Relance d’abord le jeu. Si ça recommence, envoie à l’hôte, sur Discord, le premier fichier de la liste affichée par <b>Crash Assistant</b>. Si aucune fenêtre ne s’ouvre, ouvre le dossier de l’instance dans Prism et prends le fichier le plus récent de <b class="bloc">crash-reports</b>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cadre pied-liens">
+    <p>Projet privé entre amis. Non affilié à Mojang ni à Microsoft.</p>
+    <p><a href="index.html">Accueil</a> · <a href="touches.html">Fiche des touches</a></p>
+  </div>
+</footer>
+</body>
+</html>

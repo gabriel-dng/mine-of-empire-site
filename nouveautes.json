@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-23",
+    "titre": "Des bâtiments posés au bon niveau",
+    "points": [
+      "Dans l’outil de construction, l’aperçu de la plupart des bâtiments se pose au niveau du sol. Ils ne s’enterrent plus.",
+      "La fenêtre d’aide affichée après un plantage est en français.",
+      "Le site a une fiche des touches à imprimer et une page d’aide à l’installation."
+    ]
+  },
+  {
+    "date": "2026-12-23",
     "titre": "Des menus en bois et en laiton",
     "points": [
       "L’inventaire, les coffres, l’établi, le four et la plupart des fenêtres de MineColonies ont un nouveau style.",
@@ -41,7 +50,7 @@
     "titre": "Port-Sec s’ouvre",
     "points": [
       "Une grande plaine s’étend maintenant au sud et à l’est de la vieille ville.",
-      "Un belvédère, des routes et des rochers visibles de très loin.",
+      "Des routes et des rochers visibles de très loin.",
       "Discord affiche que vous jouez à Mine of Empire."
     ]
   },

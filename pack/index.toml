@@ -2162,6 +2162,14 @@ file = "kubejs/client_scripts/creux_infobulles.js"
 hash = "108edf6b29766fda2557ec2fdede918bd1319b8c2fe78797d40679a3a2d23cea"
 
 [[files]]
+file = "kubejs/client_scripts/hauteurs.js"
+hash = "cc3003b362d813331b987615fc951b8beb769b3efa4b5e96055e944754074e0f"
+
+[[files]]
+file = "kubejs/client_scripts/hauteurs_donnees.js"
+hash = "06ff805e09dade589a8ea895160064fcf93dd16500ef8ba896f0de550d3c6a90"
+
+[[files]]
 file = "kubejs/startup_scripts/creux_objets.js"
 hash = "17956e77216efddb8029d46662a0204d7a89efeb7e9e7020f70737fe037e617e"
 
@@ -2180,7 +2188,11 @@ hash = "0973cde181e9e10a1d1555509d5257db5c27eb45d92d58f8f59f112e92fbb651"
 
 [[files]]
 file = "config/crash_assistant/config.toml"
-hash = "0fe813945b61599d60592a47b6781278c34428f3c594419ef35259cdcab6877d"
+hash = "f80e892b6c50fcfd8e68688157e8cc64ac8310b6185c4d74b730cee11e76fa61"
+
+[[files]]
+file = "config/crash_assistant/crash_assistant_localization_overrides/fr_fr.json"
+hash = "45d4fe9ffcaec0dc128460c6782a0a3fd0bb22cf958d2e1c05894421d5f52004"
 
 [[files]]
 file = "config/create-client.toml"

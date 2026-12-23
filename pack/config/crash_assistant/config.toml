@@ -35,7 +35,7 @@
 	#   - GAME: Uses the language from the lang entry in the Minecraft options.txt file.
 	#   - A language key such as en_us or ru_ru: Forces that language and ignores both the system and Minecraft languages.
 	#If the selected source cannot provide an available language, general.default_lang is used.
-	language_source = "SYSTEM"
+	language_source = "fr_fr"
 	#Fallback interface language used when general.language_source cannot provide an available language.
 	#Use a language key such as en_us or ru_ru.
 	#If this language is also unavailable, Crash Assistant falls back to en_us.
@@ -116,7 +116,7 @@
 	piracy_notification = true
 	#If the modpack is created for a non-English-speaking audience, сhange this to the language the modpack is designed for.
 	#This lang will be used only for generating message by "Upload all..." button.Do not modify this value if there's a chance that the generated message will be sent to English-speaking communities.
-	generated_msg_lang = "en_us"
+	generated_msg_lang = "fr_fr"
 	#This text will be under "$CONFIG.text.modpack_name$ crashed!" in generated message by Upload all button.
 	#You can include:
 	#   * some form, which users should fill out.
@@ -305,9 +305,9 @@
 	#Look out our guide about theme support: https://github.com/KostromDan/Crash-Assistant/blob/pages/guides/Theme%20Support/Getting%20Started.md
 	theme_file_name = "FlatLightLaf"
 	#Will hide Upload All Button from GUI.
-	disable_upload_all_button = false
+	disable_upload_all_button = true
 	#Append comment text with notice about sending screenshot of this gui tells nothing to modpack creators.
-	show_dont_send_screenshot_of_gui_notice = true
+	show_dont_send_screenshot_of_gui_notice = false
 	#Animate border to request user attention even more.
 	screenshot_of_gui_notice_animated_border = true
 	#You can make Upload All Button bigger/smaller to request user attention.
