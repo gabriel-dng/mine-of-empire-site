@@ -546,6 +546,11 @@ hash = "3b82b1e55caf26df7134a21414750ae3d5ff0df746d781b41c15948cb06db8fe"
 metafile = true
 
 [[files]]
+file = "mods/icys-better-horses-2-1-8-neo-1-21-1.pw.toml"
+hash = "3b9ef666ca9e3ff5f03d0af043939e5f6d1cf3c348d54f57883b460ab5dce9c3"
+metafile = true
+
+[[files]]
 file = "mods/immersive-paintings-neoforge-1-21-1-0-8-2.pw.toml"
 hash = "b33ceda3e251f55b888e6c8db02a1c510326304652f3c2f44b6009135e38d8a1"
 metafile = true
@@ -636,6 +641,11 @@ hash = "1cfcfae9cbf1c6b5b4a4633df279d803b138fd3c2b5f9dd8d7abd793031669b0"
 metafile = true
 
 [[files]]
+file = "mods/modonomicon-1-21-1-neoforge-1-124-0.pw.toml"
+hash = "383ec7f9429e6e539315cb63228bb34c3c261b7a447d96fa514c0dbc6adcef6d"
+metafile = true
+
+[[files]]
 file = "mods/moonlight-1-21-1-3-9-6-neoforge.pw.toml"
 hash = "1733c740a94a732b4534c87fa93653968f049e08cb748f4bb620e742ef8e7562"
 metafile = true
@@ -716,8 +726,13 @@ hash = "f5dd4232ec53ec500272c8db1e29580e1a012b1a15e637da26c9b2f3b51df87b"
 metafile = true
 
 [[files]]
+file = "mods/variantsandventures-neoforge-1-0-31-mc1-21-1.pw.toml"
+hash = "2e9f32a99474b27eeceef556ac1d74873f5ee6675c36490d6be62cf6d4779d6e"
+metafile = true
+
+[[files]]
 file = "resourcepacks/mine-of-empire-musiques.pw.toml"
-hash = "6daf9bbed6642576a3f279b5a4be9cf69bbb221ede6f88c37d2c8e86112f112b"
+hash = "1698965fac65ff336b2339fb5bce15b46f3175cad96ab086090122a2fe721cda"
 metafile = true
 
 [[files]]
@@ -1103,6 +1118,10 @@ hash = "0c81c17ac84b781f5ae2707cb378f5ee014590d65edb071441f5eb60c51eb176"
 [[files]]
 file = "kubejs/assets/horseman/textures/gui/lead_slot.png"
 hash = "4eef1021a694981278b2efa92d2da20befc1b8884d9e62b32bb84a72c15ebf1c"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/lang/fr_fr.json"
+hash = "181342c5f40509596dc50b7f991467aba58e9731e65a92cce1f406a9d291d99e"
 
 [[files]]
 file = "kubejs/assets/immersive_paintings/lang/fr_fr.json"
@@ -3117,6 +3136,10 @@ file = "kubejs/assets/txnilib/lang/fr_fr.json"
 hash = "f96ecf79b068f881c676fe0e2122ed39242be83983cea3daaa167a88e0673982"
 
 [[files]]
+file = "kubejs/assets/variantsandventures/lang/fr_fr.json"
+hash = "ba8a153372911240cd0aa03abc7d690a0ffb65390fc42a29fad24d81614fe485"
+
+[[files]]
 file = "kubejs/assets/visualworkbench/lang/fr_fr.json"
 hash = "5f3dc2e3ddcc9f0b182e143fbacb9a8625f569a7b8c1d53828726c78327ed8ac"
 
@@ -3129,8 +3152,20 @@ file = "kubejs/assets/yet_another_config_lib_v3/lang/fr_fr.json"
 hash = "766f2c3f3d6ba96ca41f20aa98e6ce01d00127374185565ddc96b2b8f5805c55"
 
 [[files]]
+file = "kubejs/client_scripts/creux_193_attaque.js"
+hash = "49882437939242d57710e6f0139d7ac71a9f61d505a3720080338ae75494de45"
+
+[[files]]
 file = "kubejs/client_scripts/creux_210_confort.js"
 hash = "632a68171efc7158d9e01127a931aeadb73423bb74eddc8838cdbdbd1187d1cb"
+
+[[files]]
+file = "kubejs/client_scripts/creux_211_durees.js"
+hash = "02c790ce20d8b215a529ff54fa8d7ea0407327c933179c55082e1d6178f0548b"
+
+[[files]]
+file = "kubejs/client_scripts/creux_211_musique.js"
+hash = "165a8967619584015f236738f015dd1e644f9523e9fe42f372459ccaa96d61e2"
 
 [[files]]
 file = "kubejs/client_scripts/creux_71_reapparition.js"
@@ -3209,7 +3244,7 @@ preserve = true
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "00d4a8ecccadc7f54b2fddd74381919f995d64b848c2e024ebbf14f2ac656e77"
+hash = "d4bf60a062301073e1d39dd374e2ec3a3d1d34132dd9ff0fef9bc6f2b3672748"
 
 [[files]]
 file = "config/dynamiccrosshair.json5"
@@ -3480,8 +3515,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "ffeb34ba6aff84b056a262e243f1af144a6bfce98c7d4e74b3e88099df9c7b07"
+hash = "e33465dd56876baee8414806da735653b36d4cb79a6d520713d0b50c9cf1e6c7"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "8efd78605e0ca2a9b0cc79fb5ffca40aa554fc35998d2e43399463e02d8a5674"
+hash = "15222e846d929d74946d6ca28edadf58c788123043d00714350416516550b111"

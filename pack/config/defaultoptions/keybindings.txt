@@ -13,3 +13,12 @@ key_key.pingwheel.open_settings:key.keyboard.unknown
 key_key.autohud.toggle-hud:key.keyboard.unknown
 key_key.journeymap.toggle_entity_names:key.keyboard.unknown
 key_key.craftpresence.config_keycode.name:key.keyboard.unknown
+key_key.icys-better-horses.call:key.keyboard.semicolon
+key_key.icys-better-horses.radial:key.keyboard.r
+key_key.icys-better-horses.manage:key.keyboard.i
+key_key.icys-better-horses.gear:key.keyboard.unknown
+key_key.icys-better-horses.gear_down:key.keyboard.unknown
+key_key.icys-better-horses.rear:key.keyboard.unknown
+key_key.icys-better-horses.free_look:key.keyboard.unknown
+key_key.icys-better-horses.cart_menu:key.keyboard.left.alt
+key_key.icys-better-horses.charge:key.keyboard.comma

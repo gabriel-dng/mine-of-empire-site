@@ -1,0 +1,8 @@
+name = "variantsandventures-neoforge-1.0.31+mc1.21.1.jar"
+filename = "variantsandventures-neoforge-1.0.31+mc1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lNDRiXkY/versions/5RByYYYw/variantsandventures-neoforge-1.0.31%2Bmc1.21.1.jar"
+hash-format = "sha512"
+hash = "d7839439d76b2fb3fcda50d46972b8117f36ca1278a8542bb24cd254a104f74e721c2d4d0ba84b0b14039881db2be6aa30144810ac60286270f8d43af2fdda6a"

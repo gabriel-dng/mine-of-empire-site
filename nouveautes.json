@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-24",
+    "titre": "Chevaux, chefs et grands travaux",
+    "points": [
+      "Votre cheval accourt quand vous le sifflez (touche M), porte deux cavaliers, et devient plus rapide et plus solide avec le temps.",
+      "Pendant une attaque, un panneau montre la vague, les ennemis restants et leur direction. De nouveaux monstres, et parfois un chef.",
+      "Près de la mairie, un tableau : livrez pierre, bois, récoltes et métaux, jusqu’au million. À chaque palier, de l’argent, du fer et des diamants.",
+      "Fini la musique qui tourne en boucle : les morceaux du pays alternent avec ceux de Minecraft, avec du calme entre les deux.",
+      "Hors de la ville, les creepers font de vrais trous."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "La ville se défend",
+    "points": [
+      "La nuit, des monstres viennent jusqu’à la ville, et certaines nuits une bande l’attaque.",
+      "Une carrière effondrée au nord-est du bassin, et celui qui la garde.",
+      "Au loin, certaines ruines sont habitées."
+    ]
+  },
+  {
     "date": "2026-12-23",
     "titre": "Moyen Âge retrouvé",
     "points": [
