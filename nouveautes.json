@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-12-24",
+    "titre": "L’arbre de la ville et la conquête",
+    "points": [
+      "L’arbre de la ville : vos livraisons aux Grands travaux donnent des points, à dépenser ensemble en améliorations. Pour l’ouvrir : /projets.",
+      "La conquête : reprenez les environs de Port-Sec, zone par zone. Le menu s’ouvre avec la touche « , ».",
+      "Une zone reprise a des routes plus sûres la nuit.",
+      "Un marchand s’est installé à Port-Sec. Ses offres changent, et il se fait payer sur la bourse commune.",
+      "Un éboulement à dégager à l’est de la Carrière effondrée : prenez vos pioches, et une charrette.",
+      "Les chevaux offerts au début entrent dans l’écurie et viennent quand vous les sifflez.",
+      "Dans les grottes : moins de zombies, des monstres plus variés."
+    ]
+  },
+  {
+    "date": "2026-12-24",
     "titre": "Chevaux, chefs et grands travaux",
     "points": [
       "Votre cheval accourt quand vous le sifflez (touche M), porte deux cavaliers, et devient plus rapide et plus solide avec le temps.",

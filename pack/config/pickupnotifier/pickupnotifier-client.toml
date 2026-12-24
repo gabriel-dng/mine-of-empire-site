@@ -1,4 +1,4 @@
-# En haut à gauche, sous les effets : le bas à droite est pris par les sous-titres.
+# En haut à gauche, sous les effets, le panneau d’attaque (36 à 96) et la ligne de projet (102 à 118).
 [display]
 	screen_corner = "TOP_LEFT"
-	offset_y = 40
+	offset_y = 122

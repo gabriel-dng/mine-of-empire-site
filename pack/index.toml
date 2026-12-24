@@ -121,6 +121,11 @@ hash = "9508d6a8b3538b267e0697a55afef1ed45fa41e7319cdc56973d0bf672f7e5e5"
 metafile = true
 
 [[files]]
+file = "mods/creux-arbre-1-1-0.pw.toml"
+hash = "7d791738854893e37712712f2588c723831558bb8b234e28317b17c12c957dd1"
+metafile = true
+
+[[files]]
 file = "mods/creux-maquettes-1-2-1.pw.toml"
 hash = "dea8866cdef04653217b58d12540c661f06a6c785edfe91509de5afeb402fa52"
 metafile = true
@@ -884,6 +889,10 @@ file = "kubejs/assets/creux/textures/gui/cadre_or.png"
 hash = "a22ac00eaffcd0fc940bdd0ffa0027c25eafaa1b02cfeee854c91058edbb180b"
 
 [[files]]
+file = "kubejs/assets/creux/textures/gui/marches.png"
+hash = "46cf7cd287e39d53573980bda5eede240cc3d4f7775c23a34b468fce2c822396"
+
+[[files]]
 file = "kubejs/assets/creux/textures/gui/planches.png"
 hash = "e753a2a22ec14d52de801e95b271c87a7f52b60c23f5046741ba375116b7996d"
 
@@ -1358,6 +1367,14 @@ hash = "acadd281580420ee24ef540121bbbe5bb13cb5e58b9b8213eee36b71a22d37ee"
 [[files]]
 file = "kubejs/assets/justzoom/lang/fr_fr.json"
 hash = "ac4e44c87352827c3b5d4418e0f89456813eabbfbf0f70a20c14d3350d6434d8"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/en_us.json"
+hash = "b698869cc0adf80ea28185a0904b5e26e31f7a0315fa03020abfb0e6a2ba3c80"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/fr_fr.json"
+hash = "b698869cc0adf80ea28185a0904b5e26e31f7a0315fa03020abfb0e6a2ba3c80"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/container/generic_background.png"
@@ -3153,7 +3170,15 @@ hash = "766f2c3f3d6ba96ca41f20aa98e6ce01d00127374185565ddc96b2b8f5805c55"
 
 [[files]]
 file = "kubejs/client_scripts/creux_193_attaque.js"
-hash = "49882437939242d57710e6f0139d7ac71a9f61d505a3720080338ae75494de45"
+hash = "8736caad9bb7112a87f31baf13fb74889e9250adb4301ecb0cbf72b96f8db4e3"
+
+[[files]]
+file = "kubejs/client_scripts/creux_197_conquete.js"
+hash = "4eea0aec29a98e0e9eca13f09d6ac93e94efecd421dbb22cf2517157b52e4b29"
+
+[[files]]
+file = "kubejs/client_scripts/creux_197_projets.js"
+hash = "d96d3bf948699db1796f29bea70a0b99881470cc173dd26a540458567e205f8a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_210_confort.js"
@@ -3166,6 +3191,10 @@ hash = "02c790ce20d8b215a529ff54fa8d7ea0407327c933179c55082e1d6178f0548b"
 [[files]]
 file = "kubejs/client_scripts/creux_211_musique.js"
 hash = "165a8967619584015f236738f015dd1e644f9523e9fe42f372459ccaa96d61e2"
+
+[[files]]
+file = "kubejs/client_scripts/creux_212_marchand.js"
+hash = "8497e6d0e292d18d2987889956a03141597a3a761a13b4eedda13adb9829cc89"
 
 [[files]]
 file = "kubejs/client_scripts/creux_71_reapparition.js"
@@ -3206,6 +3235,10 @@ hash = "06ff805e09dade589a8ea895160064fcf93dd16500ef8ba896f0de550d3c6a90"
 [[files]]
 file = "kubejs/startup_scripts/creux_objets.js"
 hash = "17956e77216efddb8029d46662a0204d7a89efeb7e9e7020f70737fe037e617e"
+
+[[files]]
+file = "kubejs/startup_scripts/creux_touches.js"
+hash = "0a0d7a8b85bfb352d2db667898a5292d7b467d3aa7bd34113b2538aba606223f"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -3438,7 +3471,7 @@ preserve = true
 
 [[files]]
 file = "config/pickupnotifier/pickupnotifier-client.toml"
-hash = "ca96cad165977a4023502421298626c63d5877fa01c49d729c8eb5ae1b2ebf33"
+hash = "ccc019c1358ebce440c70289105d4d260ffce80a4dc880113a1c39d5e7218523"
 preserve = true
 
 [[files]]
@@ -3515,8 +3548,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "e33465dd56876baee8414806da735653b36d4cb79a6d520713d0b50c9cf1e6c7"
+hash = "4d833a546272b8b3aa07c1f21068fe4bb354cc9d6ee69883a25cd81916037b0a"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "15222e846d929d74946d6ca28edadf58c788123043d00714350416516550b111"
+hash = "ced52c6e7f213d9589dca53a370b428ea21c4c938e24dac8d4e2d3b5b6cbe245"

@@ -8,7 +8,7 @@ NetworkEvents.dataReceived('creux_assaut', event => {
   let d = event.data
   if (!d.getInt('phase')) { attaque = null; return }
   if (!attaque || attaque.vague != d.getInt('vague')) attaqueBarre = 1
-  attaque = { phase: d.getInt('phase'), vague: d.getInt('vague'), vagues: d.getInt('vagues'), attente: d.getInt('attente'), preavis: d.getInt('preavis'), reste: d.getInt('reste'),
+  attaque = { groupe: d.getInt('groupe'), phase: d.getInt('phase'), vague: d.getInt('vague'), vagues: d.getInt('vagues'), attente: d.getInt('attente'), preavis: d.getInt('preavis'), reste: d.getInt('reste'),
     taille: Math.max(1, d.getInt('taille')), x: d.getDouble('x'), z: d.getDouble('z'), chef: String(d.getString('chef')), chefPart: d.getDouble('chefVie') / Math.max(1, d.getDouble('chefMax')) }
   attaqueRecue = Date.now()
 })
@@ -30,7 +30,7 @@ function barreAttaque(g, x, y, l, h, part, clair, sombre) {
 }
 function ecrireAttaque(g, t, x, y, couleur) { g['drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](Client.font, t, x, y, couleur) }
 function dessinerAttaque(g) {
-  let p = Client.player, a = attaque, x = ATTAQUE.x, y = ATTAQUE.y, l = ATTAQUE.l, h = a.chef ? 60 : 40
+  let p = Client.player, a = attaque, x = ATTAQUE.x, y = ATTAQUE.y, l = ATTAQUE.l + (a.groupe ? 20 : 0), h = a.chef ? 60 : 40
   // Cadre : fond sombre, filet de cuivre, coins pleins.
   g.fill(x, y, x + l, y + h, 0xD0140E0A | 0)
   g.renderOutline(x, y, l, h, 0xFF8A5A2C | 0)
@@ -38,6 +38,7 @@ function dessinerAttaque(g) {
   ;[[x - 1, y - 1], [x + l - 2, y - 1], [x - 1, y + h - 2], [x + l - 2, y + h - 2]].forEach(c => g.fill(c[0], c[1], c[0] + 3, c[1] + 3, 0xFFE0A860 | 0))
   let arrive = a.phase == 1
   let titre = arrive ? 'Ils arrivent' : 'Vague ' + a.vague + ' sur ' + a.vagues, droite = arrive ? a.attente + ' s' : a.reste + (a.reste > 1 ? ' ennemis' : ' ennemi')
+  if (a.groupe) titre = 'V' + a.vague + '/' + a.vagues + ' · Groupe ' + a.groupe + '/2'
   ecrireAttaque(g, titre, x + 8, y + 8, 0xFFF0C878 | 0)
   flecheAttaque(g, p, x + l - 13, y + 12)
   ecrireAttaque(g, droite, x + l - 22 - Client.font['width(java.lang.String)'](droite), y + 8, 0xFFFFFFFF | 0)
