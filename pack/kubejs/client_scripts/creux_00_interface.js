@@ -99,6 +99,7 @@ const CREUX_UI = (function () {
     ouvrir: ['minecraft:item.book.page_turn', 0.35, 0.95],
     fermer: ['minecraft:item.book.page_turn', 0.25, 0.82],
     recompense: ['minecraft:block.amethyst_block.chime', 0.45, 1.15],
+    decouverte: ['minecraft:block.amethyst_block.resonate', 0.5, 0.8],
     victoire: ['minecraft:ui.toast.challenge_complete', 0.40, 1.0],
     alerte: ['minecraft:block.bell.use', 0.32, 0.85],
     refus: ['minecraft:block.note_block.bass', 0.30, 0.72]
@@ -277,6 +278,15 @@ const CREUX_UI = (function () {
       '.......',
       '...##..'
     ],
+    crane: [
+      '.#####.',
+      '#######',
+      '#..#..#',
+      '#######',
+      '.##.##.',
+      '.#####.',
+      '.#.#.#.'
+    ],
     coeur: [
       '.##.##.',
       '#######',
@@ -339,11 +349,49 @@ const CREUX_UI = (function () {
       let obj = JsonIO.read(FICHIER)
       let v = obj ? obj.get('animations_reduites') : null
       if (v !== null && v !== undefined) reduire = String(v) == 'true'
+      if (obj) obj.keySet().forEach(k => { if (String(k) != 'animations_reduites') reglages[String(k)] = String(obj.get(k)) })
     })
   }
   function sauverConfig() {
     if (typeof JsonIO == 'undefined') return
-    garde('config_ecrire', () => { JsonIO.write(FICHIER, { animations_reduites: !!reduire }) })
+    garde('config_ecrire', () => {
+      let tout = { animations_reduites: !!reduire }
+      Object.keys(reglages).forEach(k => { tout[k] = reglages[k] })
+      JsonIO.write(FICHIER, tout)
+    })
+  }
+  // Autres réglages du joueur, en texte, dans le même fichier.
+  const reglages = {}
+  function reglage(cle, defaut) {
+    if (!configChargee) chargerConfig()
+    return reglages[cle] === undefined ? defaut : reglages[cle]
+  }
+  function definirReglage(cle, valeur) {
+    if (!configChargee) chargerConfig()
+    if (reglages[cle] === String(valeur)) return
+    reglages[cle] = String(valeur)
+    sauverConfig()
+  }
+
+  // ---- Taille des indications à l'écran : la même part de l'écran partout, quelle que soit l'échelle d'interface ----
+  const TAILLES = ['petit', 'moyen', 'grand']
+  function taille() {
+    let t = TAILLES.indexOf(String(reglage('taille', 'moyen')))
+    return t < 0 ? 1 : t
+  }
+  function definirTaille(n) { definirReglage('taille', TAILLES[borner(n, 0, 2)]) }
+  // Points d'écran par point de dessin, au demi près pour des lettres nettes. Moyen : 1,5 en 768 lignes, 2 en 1080, 2,5 en 1440, 4 en 2160.
+  function pointsEcran(hauteurEcran) {
+    let base = borner(Math.round(hauteurEcran / 1080 * 1.9 * 2) / 2, 1, 5)
+    let pas = Math.max(0.5, Math.round(base * 0.25 * 2) / 2)
+    return Math.max(1, base + (taille() - 1) * pas)
+  }
+  // Facteur à donner à la pose pour dessiner à cette taille dans l'interface.
+  function echelleHud(guiH) {
+    let f = typeof Client != 'undefined' && Client ? Client.window : null
+    if (!f) return 1
+    let h = Number(f.getHeight())
+    return h > 0 ? pointsEcran(h) * guiH / h : 1
   }
   function estReduit() {
     if (!configChargee) chargerConfig()
@@ -1083,15 +1131,14 @@ const CREUX_UI = (function () {
     },
     // Position réservée pour les deux vignettes de groupe en combat (bord droit, sous la mini-carte et le badge lune rouge,
     // au-dessus des sous-titres ; ne touche ni attaque, ni effets, ni mini-carte, ni tchat).
+    // Sa taille ne suit pas l'échelle d'interface : `e` est le facteur de pose, `l` et `h` sont les mesures avant ce facteur.
     zoneGroupe: function (guiW, guiH) {
       let ecranOuvert = typeof Client != 'undefined' && Client && !!Client.screen
-      let compact = guiW < 450 || guiH < 250
-      let l = compact ? 120 : 126
-      let h = compact ? 24 : 26
-      let y = compact ? 124 : Math.min(146, Math.max(128, Math.floor(guiH * 0.40)))
+      let l = 112, h = 24, ecart = 4
+      let e = Math.min(echelleHud(guiH), guiW * 0.36 / l)
       // Jamais sous la mini-carte ; dans une fenêtre minuscule, au plus bas qui tienne.
-      y = Math.min(Math.max(y, this.basMiniCarte(guiH) + 5), guiH - 2 * h - 6)
-      return { visible: !ecranOuvert, x: guiW - l - M.BORD_ECRAN, y: y, l: l, h: h, ecart: 4, compact: compact }
+      let y = Math.min(Math.max(guiH * 0.36, this.basMiniCarte(guiH) + 5), guiH - (2 * h + ecart + 2) * e)
+      return { visible: !ecranOuvert, x: guiW - M.BORD_ECRAN, y: Math.round(y), e: e, l: l, h: h, ecart: ecart, largeur: Math.ceil(l * e) + M.BORD_ECRAN }
     },
     // Bas de la mini-carte et de ses deux lignes (lieu, région), en unités d'interface. JourneyMap la dessine en points
     // de fenêtre, sans suivre l'échelle : à l'échelle 2 elle descend bien plus bas qu'à l'échelle 4. 0 si elle est cachée.
@@ -1104,11 +1151,13 @@ const CREUX_UI = (function () {
         this.carteA = t
         this.carteVal = 0
         garde('minicarte', () => {
+          // Taille du texte de la carte, lue chez JourneyMap : ses deux lignes grandissent avec lui.
+          let mcTexte = () => Number(Java.loadClass('journeymap.client.JourneymapClient').getInstance().getActiveMiniMapProperties().infoSlotFontScale.get())
           if (!Platform.isLoaded('journeymap')) return
           let gestion = Java.loadClass('journeymap.client.ui.UIManager').INSTANCE
           if (!gestion.isMiniMapEnabled()) return
           let dv = gestion.getMiniMap().getDisplayVars()
-          if (dv) this.carteVal = (Number(dv.textureY) + Number(dv.minimapHeight) + 34) / Math.max(1, Number(Client.window.getScreenHeight()))
+          if (dv) this.carteVal = (Number(dv.textureY) + Number(dv.minimapHeight) + 10 + 24 * mcTexte()) / Math.max(1, Number(Client.window.getScreenHeight()))
         })
       }
       return this.carteVal < 0.8 ? Math.ceil(this.carteVal * guiH) : 0 // carte déplacée en bas par le joueur : on garde la place du haut
@@ -1132,11 +1181,17 @@ const CREUX_UI = (function () {
     for (let k in ongletsEtats) delete ongletsEtats[k]
   }
 
+  // Pages d'autres scripts ouvertes par le menu Port-Sec : entrees.carte, entrees.competences (fonctions sans argument).
+  const entrees = {}
+
   return {
+    entrees: entrees,
     C: C, T: T, M: M, SONS: SONS, ICONES: ICONES,
     garde: garde,
     temps: temps, fixerHorloge: fixerHorloge, dt: dt, duree: duree,
     estReduit: estReduit, definirReduit: definirReduit, basculerReduit: basculerReduit,
+    reglage: reglage, definirReglage: definirReglage, TAILLES: TAILLES, taille: taille, definirTaille: definirTaille,
+    pointsEcran: pointsEcran, echelleHud: echelleHud,
     borner: borner, lerp: lerp,
     easeOutCubic: easeOutCubic, easeInCubic: easeInCubic, easeInOutCubic: easeInOutCubic, easeOutBack: easeOutBack,
     lissage: lissage,

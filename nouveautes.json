@@ -1,6 +1,61 @@
 [
   {
     "date": "2026-12-25",
+    "titre": "La carte du pays et un seul menu",
+    "points": [
+      "Appuyez sur N : la carte du pays, ses dangers, vos amis et vos repères partagés.",
+      "Un seul menu, touche P : carte, quêtes, compagnons, compétences, Port-Sec et combats.",
+      "Régions : visibles sur la mini-carte. Le jeu prévient avant une région trop dure pour votre équipement. Il n’interdit rien.",
+      "Vie, faim et armure : toujours affichées, même au calme.",
+      "Avoir un vrai chien : une friandise à fabriquer → des os. Il fallait la deviner. Vos loups apprivoisés deviennent des chiens, tout seuls.",
+      "Compétences : 100 niveaux → 5, avec le gain écrit en clair. Avant, on n’y comprenait rien.",
+      "L’attaque de la ville ne s’annule plus en silence.",
+      "Les malades de la ville demandent enfin le bon remède.",
+      "Trouvailles : des chaussures qui ne servaient à rien → un tuba. Déjà pris le lot ? Cliquez sur [Prendre] dans la discussion."
+    ],
+    "numero": 18,
+    "accroche": "Fini de se perdre par accident. Maintenant, vous vous perdrez en connaissance de cause.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur N : la carte du pays, ses dangers, vos amis et vos repères partagés."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Un seul menu, touche P : carte, quêtes, compagnons, compétences, Port-Sec et combats.",
+          "Régions : visibles sur la mini-carte. Le jeu prévient avant une région trop dure pour votre équipement. Il n’interdit rien.",
+          "Vie, faim et armure : toujours affichées, même au calme."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Avoir un vrai chien : une friandise à fabriquer → des os. Il fallait la deviner. Vos loups apprivoisés deviennent des chiens, tout seuls.",
+          "Compétences : 100 niveaux → 5, avec le gain écrit en clair. Avant, on n’y comprenait rien."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "L’attaque de la ville ne s’annule plus en silence.",
+          "Les malades de la ville demandent enfin le bon remède.",
+          "Trouvailles : des chaussures qui ne servaient à rien → un tuba. Déjà pris le lot ? Cliquez sur [Prendre] dans la discussion."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu et relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Les loups n’ont pas été consultés."
+  },
+  {
+    "date": "2026-12-25",
     "titre": "Un nouveau pays, une garde et la pêche",
     "points": [
       "Autour de Port-Sec, le pays a changé : nouveaux paysages, nouvelles grottes, nouvelles mines, et des animaux jamais vus. La ville et tout ce que vous avez bâti sont restés en place.",

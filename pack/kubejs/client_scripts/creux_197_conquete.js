@@ -1,13 +1,15 @@
-// D-083 : le menu des zones à prendre et leurs couleurs sur la carte JourneyMap.
+// D-083 : le menu des zones à prendre. Leur place dans le pays est sur la grande carte (creux_234_carte.js), qui prête son fond à ce menu.
+// Elles ne sont plus coloriées sur JourneyMap : le rouge s'y lisait comme un danger.
 // Le serveur envoie tout (server_scripts/creux_197_conquete.js). Ici on dessine dans la grammaire CREUX_UI et on renvoie les clics.
 const CQ = {
   l: 300, h: 190,
   carte: [12, 12, 88, 166],                    // x, y, largeur, hauteur, dans le cadre
   monde: [-2560, -9700, 700, -3050],           // la part du pays qu'elle montre
-  zones: [0xcb4038, 0xef992e, 0x388fe3],       // rouge, orange, bleu
-  encres: [0xff9c2b22 | 0, 0xffa85a08 | 0, 0xff1f5f9e | 0],
+  zones: [0x7a4fb5, 0xd3a152, 0x388fe3],       // violet, laiton, bleu : jamais les couleurs du danger
+  encres: [0xff5f3a94 | 0, 0xff8a5a12 | 0, 0xff1f5f9e | 0],
   noir: 0xff291c15 | 0, gris: 0xff6b533b | 0, vert: 0xff385f3b | 0
 }
+const $CqImage = Java.loadClass('net.minecraft.resources.ResourceLocation'), cqImages = {}
 const $CqEcran = Java.loadClass('net.minecraft.client.gui.screens.AlertScreen')
 const $CqTexture = Java.loadClass('net.minecraft.resources.ResourceLocation').parse('creux:textures/gui/marches.png')
 let cqEcran = null, cqVue = null, cqPays = null, cqEtats = '', cqDemandeA = 0, cqNote = '', cqNoteFin = 0, cqBoutons = [], cqPieces = {}, cqErreurs = {}
@@ -21,40 +23,13 @@ function cqDemander(zone, action) {
   Client.player.sendData('creux_conquete_demande', { zone: zone, action: action })
 }
 
-// ---- JourneyMap ----
-let cqCalques = [], cqSignature = '', cqArrivee = 0
-function cqColorier() {
-  let signature = cqPays && cqEtats ? cqEtats + (Date.now() - cqArrivee > 12000) : ''
-  if (!signature || signature == cqSignature || cqErreurs['carte'] || !Platform.isLoaded('journeymap') || !Client.player) return
-  cqGarde('carte', () => {
-    let api = Java.loadClass('journeymap.api.client.impl.ClientAPI').INSTANCE
-    let Forme = Java.loadClass('journeymap.api.v2.client.model.ShapeProperties'), Polygone = Java.loadClass('journeymap.api.v2.client.model.MapPolygon')
-    let Calque = Java.loadClass('journeymap.api.v2.client.display.PolygonOverlay'), Pos = Java.loadClass('net.minecraft.core.BlockPos')
-    let monde = Java.loadClass('net.minecraft.world.level.Level').OVERWORLD
-    api['removeAll(java.lang.String)']('kubejs')
-    cqCalques = []
-    cqPays.contours.forEach((zone, i) => {
-      let points = new (Java.loadClass('java.util.ArrayList'))(), couleur = CQ.zones[Number(cqEtats.charAt(i))]
-      zone.forEach(v => points.add(new Pos(v[0], 80, v[1])))
-      let style = new Forme().setFillColor(couleur).setFillOpacity(0.19).setStrokeColor(couleur).setStrokeOpacity(0.8).setStrokeWidth(2)
-      let o = new Calque('kubejs', monde, style, new Polygone['(java.util.List)'](points))
-      o.setTitle(cqPays.noms[i])
-      api.show(o)
-      cqCalques.push(o)
-    })
-    cqSignature = signature
-  })
-}
 NetworkEvents.dataReceived('creux_conquete_pays', e => {
-  if (!cqPays) cqArrivee = Date.now()
   cqPays = JSON.parse(String(e.data.getString('vue')))
   cqPieces = {}
-  cqSignature = ''
 })
 NetworkEvents.dataReceived('creux_conquete', e => {
   cqEtats = String(e.data.getString('etats'))
-  if (!cqPays) { if (Date.now() - cqDemandeA > 3000) cqDemander(0, 'pays'); return }
-  cqColorier()
+  if (!cqPays && Date.now() - cqDemandeA > 3000) cqDemander(0, 'pays')
 })
 NetworkEvents.dataReceived('creux_conquete_menu', e => {
   cqVue = JSON.parse(String(e.data.getString('vue')))
@@ -79,18 +54,18 @@ function cqFermer() {
     Client.setScreen(null)
   }
 }
-function cqOuvrir() {
-  if (Client.screen || !cqPays) return false
+function cqOuvrir(zone, direct) { // sans zone : celle où l'on se trouve ; direct : depuis un autre écran, sans repasser par le jeu
+  if ((!psLibre() && direct !== true) || !cqPays) return false
   cqVue = null
   cqNote = ''
   cqEcran = new $CqEcran(() => Client.setScreen(null), Text.of(''), Text.of(''), Text.of(''), true)
   if (typeof CREUX_UI != 'undefined') { CREUX_UI.panneauOuvrir('conquete'); CREUX_UI.son('ouvrir') }
   Client.setScreen(cqEcran)
-  cqDemander(-1, '')
+  cqDemander(zone >= 0 ? zone : -1, '')
   return true
 }
 ClientEvents.tick(() => {
-  if (!Client.player) { cqPays = null; cqEtats = ''; cqSignature = ''; cqCalques = []; return }
+  if (!Client.player) { cqPays = null; cqEtats = ''; return }
   let touche = cqTouche(), appui = false
   while (touche && touche.consumeClick()) appui = true
   if (appui) cqGarde('menu', cqOuvrir)
@@ -124,6 +99,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
       if (!b.ok) { if (ui) ui.son('refus'); return }
       if (ui) ui.boutonClic(b.id || ('cq_' + i), b.action ? 'valider' : 'page')
       else Client.player.playSound('minecraft:ui.button.click', 0.4, 1)
+      if (b.pays) { gcOuvrir(true); return }
       if (b.action) cqDemander(cqVue.i, b.action)
       else { cqNote = ''; cqDemander(b.zone, '') }
       return
@@ -161,16 +137,34 @@ function cqBoutonSecours(g, x, y, l, h, texte, ok, dessus) {
   cqEcrire(g, texte, x + (l - cqLarge(texte)) / 2, y + (h - 8) / 2, ok ? CQ.noir : 0xff6b5c47 | 0)
 }
 
+function cqTerrain(g, x0, y0, ui, a) {
+  let c = CQ.carte, o = cqPoint(0, 0), k = cqPoint(1000, 0)[0] / 1000 - o[0] / 1000, bloc = CARTE_PAYS.cote / 4096, tuile = 1024 * bloc
+  let x1 = (c[0] - o[0]) / k, z1 = (c[1] - o[1]) / k, x2 = x1 + c[2] / k, z2 = z1 + (c[3] - 15) / k
+  let p = g.pose()
+  p.pushPose()
+  ui.poseTranslater(p, x0 + o[0], y0 + o[1], 0)
+  ui.poseEchelle(p, k * bloc, k * bloc, 1) // ici, une unité = un point de l'image
+  Java.loadClass('com.mojang.blaze3d.systems.RenderSystem').enableBlend()
+  g.setColor(1, 1, 1, a)
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    let X = CARTE_PAYS.x0 + i * tuile, Z = CARTE_PAYS.z0 + j * tuile
+    let ax = Math.max(X, x1), bx = Math.min(X + tuile, x2), az = Math.max(Z, z1), bz = Math.min(Z + tuile, z2)
+    if (ax >= bx || az >= bz) continue
+    let im = cqImages[i + '_' + j] || (cqImages[i + '_' + j] = $CqImage.parse('creux:textures/gui/pays/2_' + i + '_' + j + '.png'))
+    g['blit(net.minecraft.resources.ResourceLocation,int,int,float,float,int,int,int,int)'](im, Math.round(ax / bloc) | 0, Math.round(az / bloc) | 0, Math.round((ax - X) / bloc), Math.round((az - Z) / bloc), Math.round((bx - ax) / bloc) | 0, Math.round((bz - az) / bloc) | 0, 1024, 1024)
+  }
+  g.setColor(1, 1, 1, 1)
+  p.popPose()
+}
+
 function cqDessinerCarte(g, x0, y0, sx, sy, survol, ui, a) {
   let vue = cqVue, c = CQ.carte
-  // Quadrillage cartographique léger sur le parchemin
-  let grille = ui ? ui.alpha(ui.C.PAPIER_SOMBRE, a * 0.45) : (0x60c7ac7d | 0)
-  for (let gx = c[0] + 16; gx < c[0] + c[2]; gx += 16) g.fill((x0 + gx) | 0, (y0 + c[1]) | 0, (x0 + gx + 1) | 0, (y0 + c[1] + c[3] - 15) | 0, grille)
-  for (let gy = c[1] + 18; gy < c[1] + c[3] - 16; gy += 18) g.fill((x0 + c[0]) | 0, (y0 + gy) | 0, (x0 + c[0] + c[2]) | 0, (y0 + gy + 1) | 0, grille)
+  // Le même terrain que la grande carte ; à défaut, le parchemin nu.
+  if (typeof CARTE_PAYS != 'undefined' && ui) cqTerrain(g, x0, y0, ui, a)
 
   // Nord, en haut à gauche : seul coin sans zone
   let nx = x0 + c[0] + 4, ny = y0 + c[1] + 4
-  cqEcrire(g, 'N', nx, ny, ui ? ui.alpha(ui.C.ENCRE_DOUCE, a) : CQ.gris)
+  cqEcrire(g, 'N', nx, ny, ui ? ui.alpha(ui.C.CRAIE, a) : CQ.gris)
   g.fill((nx + 2) | 0, (ny + 9) | 0, (nx + 3) | 0, (ny + 14) | 0, ui ? ui.alpha(ui.C.LAITON_SOMBRE, a) : CQ.gris)
 
   for (let i = 0; i < 3; i++) {
@@ -252,6 +246,11 @@ function cqDessinerContenu(g, x0, y0, sx, sy, ui, a) {
     if (vue.bas && dans(x, y0 + 130, l, 34)) survol = vue.lignes.length
   }
   cqDessinerCarte(g, x0, y0, sx, sy, survol, ui, a)
+  if (ui && typeof gcOuvrir == 'function') { // vers la grande carte
+    let bx = x0 + 12, by = y0 + 163
+    ui.bouton(g, 'cq_pays', bx, by, 38, 14, 'Pays', { survol: dans(bx, by, 38, 14), alpha: a, style: 'laiton' })
+    cqBoutons.push({ id: 'cq_pays', x: bx, y: by, l: 38, h: 14, ok: true, pays: true })
+  }
   for (let i = 0; i < 3; i++) if (cqDansZone(i, sx - x0, sy - y0)) cqBoutons.push({ id: 'cq_carte_' + i, x: sx - 1, y: sy - 1, l: 3, h: 3, ok: true, zone: i })
   if (!vue) return
 

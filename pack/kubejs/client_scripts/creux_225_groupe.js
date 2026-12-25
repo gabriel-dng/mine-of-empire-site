@@ -153,12 +153,29 @@ function dessinerGroupe(g) {
   let liste = actif ? groupeDonnees : groupeDernier
   let vis = ui.easeOutCubic(groupeVis)
   let decalX = ui.estReduit() ? 0 : Math.round((1 - vis) * 14)
-  let baseX = z.x + decalX, baseY = z.y, l = z.l, h = z.h
-  let tailleFace = z.compact ? 14 : 16
+  let pose = g.pose()
+  pose.pushPose()
+  try {
+    ui.poseTranslater(pose, z.x, z.y, 0)
+    ui.poseEchelle(pose, z.e, z.e, 1)
+    grpVignettes(g, ui, z, liste, vis, decalX, dt, maintenant, p)
+  } finally { pose.popPose() }
+}
 
+// Dessine depuis le coin haut droit de la zone. Au calme, une vignette se réduit : visage, mètres, flèche et vie.
+let groupePlein = {}
+function grpVignettes(g, ui, z, liste, vis, decalX, dt, maintenant, p) {
+  let cy = 0
   for (let i = 0; i < liste.length; i++) {
     let c = liste[i]
-    let cy = baseY + i * (h + z.ecart)
+    let danger = groupeCombat || c.tombe || c.vie / c.max <= GROUPE_HUD.critique
+    let plein = groupePlein[c.uuid]
+    plein = plein === undefined || ui.estReduit() ? (danger ? 1 : 0) : ui.lissage(plein, danger ? 1 : 0, 55, dt)
+    if (Math.abs(plein - (danger ? 1 : 0)) < 0.01) plein = danger ? 1 : 0
+    groupePlein[c.uuid] = plein
+    let l = Math.round(ui.lerp(66, z.l, plein)), h = Math.round(ui.lerp(17, z.h, plein))
+    let baseX = decalX - l
+    let tailleFace = Math.round(ui.lerp(9, 16, plein))
     let ratio = c.tombe ? 0 : ui.borner(c.vie / c.max, 0, 1)
     let critique = c.tombe || ratio <= GROUPE_HUD.critique
     // Pulsation douce pour signaler un compagnon presque mort ou tombé (statique en mode réduit)
@@ -181,8 +198,8 @@ function dessinerGroupe(g) {
     grpDessinerVisage(g, c, fx, fy, tailleFace, vis, ui)
 
     // Colonne droite : nom + distance + flèche en haut, barre de vie fluide (ou « Tombé ») en bas
-    let tx = fx + tailleFace + 5
-    let colonne = c.tombe ? 0 : 15 // la flèche a sa colonne, sur toute la hauteur
+    let tx = fx + tailleFace + (plein > 0.5 ? 5 : 4)
+    let colonne = c.tombe ? 0 : 14 // la flèche a sa colonne, sur toute la hauteur
     let tw = baseX + l - tx - 5 - colonne
     let live = grpPositionLive(c)
     let px = live ? live.x : c.x, pz = live ? live.z : c.z
@@ -195,27 +212,29 @@ function dessinerGroupe(g) {
     } else {
       let distTxt = dist >= 0 ? (dist + ' m') : ''
       let distW = distTxt ? ui.largeurTexte(distTxt) : 0
-      let maxNom = Math.max(24, tw - distW - 3)
-      ui.ecrire(g, ui.tronquer(c.nom, maxNom), tx, cy + 4, ui.alpha(critique ? ui.C.OR_VIF : ui.C.CRAIE, vis), true)
+      let maxNom = tw - distW - 3, visNom = vis * ui.borner(plein * 3 - 2, 0, 1)
+      if (visNom > 0.05) ui.ecrire(g, ui.tronquer(c.nom, maxNom), tx, cy + 4, ui.alpha(critique ? ui.C.OR_VIF : ui.C.CRAIE, visNom), true)
       if (distTxt) {
-        ui.ecrire(g, distTxt, tx + tw - distW, cy + 4, ui.alpha(ui.C.CRAIE_DOUCE, vis), false)
+        ui.ecrire(g, distTxt, Math.round(ui.lerp(tx, tx + tw - distW, plein)), cy + Math.round(ui.lerp(3, 4, plein)), ui.alpha(plein > 0.5 ? ui.C.CRAIE_DOUCE : ui.C.CRAIE, vis), false)
       }
       if (dist >= 3) {
         let angle = Math.atan2(pz - p.z, px - p.x) * 180 / Math.PI - 90 - p.yaw
-        ui.fleche(g, baseX + l - 12, cy + h / 2, angle, 5.5, ui.alpha(critique ? ui.C.ROUGE_CLAIR : ui.C.LAITON_CLAIR, vis))
+        ui.fleche(g, baseX + l - 12, cy + h / 2, angle, ui.lerp(4, 5.5, plein), ui.alpha(critique ? ui.C.ROUGE_CLAIR : ui.C.LAITON_CLAIR, vis))
       }
 
       // Barre de vie fluide (avec traînée dorée de CREUX_UI.barre)
       let cClair = critique ? ui.melanger(ui.C.ROUGE_CLAIR, ui.C.OR_VIF, bat * 0.4) : ratio < 0.65 ? ui.C.AMBRE_CLAIR : ui.C.VERT_CLAIR
       let cSombre = critique ? ui.C.ROUGE_SOMBRE : ratio < 0.65 ? ui.C.AMBRE_SOMBRE : ui.C.VERT
-      ui.barre(g, 'grp_hp_' + c.uuid, tx, cy + h - 9, tw, 5, ratio, {
+      let hBarre = plein > 0.5 ? 4 : 2, yBarre = cy + h - Math.round(ui.lerp(5, 9, plein))
+      ui.barre(g, 'grp_hp_' + c.uuid, tx, yBarre, tw, hBarre, ratio, {
         alpha: vis, clair: cClair, sombre: cSombre, fond: ui.C.HUD_CREUX
       })
       if (c.abs > 0.2) {
         let partAbs = ui.borner(c.abs / c.max, 0, 1)
-        ui.remp(g, tx, cy + h - 9, tx + Math.round(tw * partAbs), cy + h - 8, ui.alpha(ui.C.OR_VIF, vis * 0.9))
+        ui.remp(g, tx, yBarre, tx + Math.round(tw * partAbs), yBarre + 1, ui.alpha(ui.C.OR_VIF, vis * 0.9))
       }
     }
+    cy += h + z.ecart
   }
 }
 
@@ -229,6 +248,7 @@ ClientEvents.tick(() => {
     groupeDonnees = []
     groupeDernier = []
     groupeVis = 0
+    groupePlein = {}
     groupeCombat = false
   }
 })

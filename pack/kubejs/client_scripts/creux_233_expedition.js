@@ -40,8 +40,8 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
   if (Date.now() > exChoix.fin) { exChoix = null; return }
   if (Client.options.hideGui || Client.screen) return
   let g = ev.getGuiGraphics(), l = Client.font['width(java.lang.String)'](exChoix.texte), x = Math.floor((g.guiWidth() - l) / 2), y = Math.floor(g.guiHeight() / 2) + 24
-  x = Math.max(14, Math.min(x, g.guiWidth() - 149 - l)) // fenêtre étroite : à gauche des vignettes du groupe
   if (typeof CREUX_UI == 'undefined') { g['drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](Client.font, exChoix.texte, x, y + 6, -1); return }
+  x = Math.max(14, Math.min(x, g.guiWidth() - CREUX_UI.hud.zoneGroupe(g.guiWidth(), g.guiHeight()).largeur - 15 - l)) // fenêtre étroite : à gauche des vignettes du groupe
   let ui = CREUX_UI, c = [ui.C.LAITON_CLAIR, ui.C.VERT_CLAIR, ui.C.OR_VIF][exChoix.etat]
   ui.cadreHud(g, x - 9, y, l + 18, 20, { alpha: 1, accent: c })
   ui.ecrire(g, exChoix.texte, x, y + 6, c, true)
