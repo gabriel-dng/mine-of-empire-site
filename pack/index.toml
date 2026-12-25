@@ -136,8 +136,8 @@ hash = "41a4ed1b2e60e90130e694c5063580ac0f81eac20864d826cdc9739a1c571cdc"
 metafile = true
 
 [[files]]
-file = "mods/creux-hud-0-5-3.pw.toml"
-hash = "776763553389d0d85c03951da2f2e356ce90907cb1da40fe02ecdd09255a6d34"
+file = "mods/creux-hud-0-5-3-1.pw.toml"
+hash = "2854668eba3a10e6f6feb6a2b2842da7f5be6e93b90c91c959e3c2183f70de3e"
 metafile = true
 
 [[files]]
@@ -4458,7 +4458,7 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "0d0abdedabff06b7a0695db6dc7cb0b7984dbec51457d1c7e73e25ca0862375b"
+hash = "c7b60dcfd47af1c0022b55fcd682ebf86e91cb77245e8162abb805db2e73e79c"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
