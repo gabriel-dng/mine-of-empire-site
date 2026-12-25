@@ -1,5 +1,6 @@
 // Touches du pack (D-083, menu unique Port-Sec). Réglables dans Options, Contrôles.
-// « m » est la virgule d'un clavier français ; « p » ouvre le menu unique de Port-Sec ; « n », la grande carte.
+// « m » est la virgule d'un clavier français ; « p » ouvre l'accueil de l'application ; « n », la carte.
+// Les autres pages ont leur touche dans creux_ecrans (Touches.java). Aucun autre script n'en déclare.
 // JourneyMap a aussi un « n » (liste des repères) : creux_234_carte.js le limite à ses propres écrans.
 if (Platform.isClientEnvironment()) KeyBindEvents.registry(event => {
   event.register('marches').defaultKey('KEY_M').inGame().category('key.categories.creux')

@@ -5,4 +5,14 @@ StartupEvents.registry('item', event => {
     .displayName('Méreau')
     .texture('creux:item/mereau')
     .maxStackSize(64)
+  // Un second retour au feu de camp (server_scripts/creux_244_halte.js). Inutile tant que ce palier est fermé.
+  event.create('creux:provision')
+    .displayName('Provision de camp')
+    .texture('creux:item/provision')
+    .maxStackSize(4)
+  // Matériau de la région des Abords, pour la forge de la ville (creux_236, creux_237).
+  event.create('creux:coeur_de_chene')
+    .displayName('Cœur de chêne')
+    .texture('creux:item/coeur_de_chene')
+    .maxStackSize(64)
 })

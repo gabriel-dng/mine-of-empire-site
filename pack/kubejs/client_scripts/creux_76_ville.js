@@ -103,6 +103,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
     let a = ui.easeOutCubic(villeVis)
     let av = villeAvis
     if (!av) return
+    if (ui.hud.blocs()) { ui.hud.blocs().avisVille(g, String(av.titre), String(av.detail || ''), a); return }
     let wTitre = ui.largeurTexte(av.titre)
     let wDetail = av.detail ? ui.largeurTexte(av.detail) : 0
     let w = Math.min(z.maxL, Math.max(118, Math.max(wTitre, wDetail) + 28))

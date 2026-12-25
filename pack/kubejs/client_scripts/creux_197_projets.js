@@ -1,7 +1,8 @@
 // Suivi de projet personnel dans la grammaire commune (D-089, D-090).
 // Au calme, se replie après quelques secondes sur son icône et son chiffre ;
 // pendant un combat ou un menu ouvert, s'efface proprement pour garder l'écran dégagé.
-let projetTexte = '', projetPropre = '', projetCourt = '', projetPart = -1, projetPret = false
+let projetTexte = '', projetPropre = '', projetLong = '', projetCourt = '', projetPart = -1, projetPret = false
+if (typeof CREUX_UI != 'undefined') CREUX_UI.ligneProjet = true // le menu montre alors son interrupteur
 let projetRecuA = 0, projetChangeA = 0, projetVis = 0, projetDeplie = 1, projetErreur = false
 
 function projetAnalyser(ligne) {
@@ -14,7 +15,7 @@ function projetAnalyser(ligne) {
   if (m) {
     let a = Number(m[1]), b = Math.max(1, Number(m[2]))
     part = Math.max(0, Math.min(1, a / b))
-    court = a + '/' + b
+    court = !pret && a < b && /il manque/.test(propre) ? 'Manque ' + (b - a) : a + '/' + b
     pret = a >= b
   } else if (/(^|\s)(à poser|à prendre|achat|lot|prêt)(\s|$)/i.test(propre)) {
     pret = true
@@ -25,6 +26,7 @@ function projetAnalyser(ligne) {
   }
   if (propre != projetPropre) projetChangeA = Date.now()
   projetPropre = propre
+  projetLong = /il manque/.test(propre) ? propre.replace(/ · \d+\/\d+$/, '') : propre // la barre montre déjà le compte
   projetCourt = court
   projetPart = part
   projetPret = pret
@@ -42,7 +44,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
   try {
     let ui = typeof CREUX_UI != 'undefined' ? CREUX_UI : null
     let maintenant = ui ? ui.temps() : Date.now()
-    let actif = !!projetPropre && (maintenant - projetRecuA <= 5200)
+    let actif = !!projetPropre && (maintenant - projetRecuA <= 5200) && (!ui || ui.reglage('ligne_projet', 'non') == 'oui') // éteinte d'origine, page Affichage
     let g = event.getGuiGraphics()
 
     if (!ui) {
@@ -67,7 +69,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
 
     let a = ui.easeOutCubic(projetVis)
     let decalX = ui.estReduit() ? 0 : Math.round((1 - a) * -14)
-    let texteLong = ui.tronquer(projetPropre, z.maxL - 26)
+    let texteLong = ui.tronquer(projetLong, z.maxL - 26)
     let wLong = Math.min(z.maxL, Math.max(88, ui.largeurTexte(texteLong) + 24))
     let wCourt = Math.max(46, ui.largeurTexte(projetCourt) + 22)
     let w = Math.round(ui.lerp(wCourt, wLong, projetDeplie))
@@ -78,7 +80,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
 
     ui.cadreHud(g, x, y, w, h, { alpha: a, accent: accent, fond: ui.C.HUD_FOND_DOUX })
     ui.icone(g, projetPret ? 'coche' : 'marteau', x + 7, y + 5, ui.alpha(projetPret ? ui.C.VERT_CLAIR : ui.C.LAITON_CLAIR, a))
-    let affiche = projetDeplie > 0.45 ? ui.tronquer(projetPropre, w - 22) : projetCourt
+    let affiche = projetDeplie > 0.45 ? ui.tronquer(projetLong, w - 22) : projetCourt
     ui.ecrire(g, affiche, x + 17, y + 4, ui.alpha(projetPret ? ui.C.OR_VIF : ui.C.CRAIE, a), true)
 
     if (aBarre) {
@@ -95,7 +97,8 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
 // L'écran ne calcule aucun droit. Les actions repassent par les commandes du serveur.
 NetworkEvents.dataReceived('creux_arbre', event => {
   let d = event.data
-  if (Platform.isLoaded('creux_arbre')) {
+  if (Platform.isLoaded('creux_ecrans')) avRecevoir(String(d.getString('json')), d.getBoolean('ouvrir')) // creux_237_arbre.js
+  else if (Platform.isLoaded('creux_arbre')) {
     Java.loadClass('creux.arbre.Arbre').afficher(String(d.getString('json')), d.getBoolean('ouvrir'))
   } else if (d.getBoolean('ouvrir')) {
     Client.player.tell(Text.of('Arbre absent du pack. Ouvrez le livre de quêtes ou le menu Port-Sec.').yellow())

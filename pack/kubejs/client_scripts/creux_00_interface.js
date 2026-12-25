@@ -1071,7 +1071,17 @@ const CREUX_UI = (function () {
   // ============================================================================
   // PLAN D'AFFICHAGE HUD COORDONNÉ (zéro chevauchement, écran dégagé en combat)
   // ============================================================================
+  // creux_hud place ses blocs lui-même (coin choisi par le joueur) et dit ce qui reste libre. Sans lui, les places d'avant.
+  let hudJava = null, hudCherche = false
+  function blocs() {
+    if (!hudCherche) {
+      hudCherche = true
+      garde('creux_hud', () => { if (typeof Platform != 'undefined' && Platform.isLoaded('creux_hud')) hudJava = Java.loadClass('fr.creux.hud.Hud') })
+    }
+    return hudJava
+  }
   const hud = {
+    blocs: blocs,
     combatJusqua: 0,
     combatHauteur: 0,
     banniereActive: false,
@@ -1090,6 +1100,7 @@ const CREUX_UI = (function () {
     effetsA: -1000,
     hauteurEffets: function () {
       if (typeof Client == 'undefined' || !Client || !Client.player) return 0
+      if (blocs()) return 0 // les effets sont dans notre bloc
       let t = temps()
       if (t - this.effetsA < 250 && t >= this.effetsA) return this.effetsVal
       let nb = 0
@@ -1104,25 +1115,28 @@ const CREUX_UI = (function () {
     // Position réservée pour le panneau d'attaque (haut-gauche, juste sous les effets actifs).
     zoneAttaque: function (guiW, guiH) {
       let compact = guiW < 480 || guiH < 240
-      let y = Math.max(M.BORD_ECRAN, this.hauteurEffets() + 6)
-      return { x: M.BORD_ECRAN, y: y, l: compact ? 144 : 178, compact: compact }
+      let l = compact ? 144 : 178
+      if (blocs()) return { x: Math.round(blocs().panneauX(l)), y: Math.round(blocs().panneauY()), l: l, compact: compact }
+      return { x: M.BORD_ECRAN, y: Math.max(M.BORD_ECRAN, this.hauteurEffets() + 6), l: l, compact: compact }
     },
     // Position réservée pour le suivi de projet (garde sa place pendant le fondu de sortie).
     zoneProjet: function (guiW, guiH) {
       let ecranOuvert = typeof Client != 'undefined' && Client && !!Client.screen
-      let y = Math.max(M.BORD_ECRAN, this.hauteurEffets() + 6)
+      let y = blocs() ? Math.round(blocs().panneauY()) : Math.max(M.BORD_ECRAN, this.hauteurEffets() + 6)
       let maxL = Math.max(120, Math.min(220, Math.floor(guiW * 0.42)))
       // La place reste donnée même masquée : la ligne s'efface sur place au lieu de sauter en haut.
-      return { visible: !this.enCombat() && !ecranOuvert, x: M.BORD_ECRAN, y: y, maxL: maxL }
+      return { visible: !this.enCombat() && !ecranOuvert, x: blocs() ? Math.round(blocs().panneauX(maxL)) : M.BORD_ECRAN, y: y, maxL: maxL }
     },
     // Position réservée pour les bannières de victoire / palier / territoire (haut-centre, sous Jade, jamais sur le viseur).
     // Sur fenêtre étroite ou échelle 4 en plein combat, passe sous le viseur (au-dessus des barres) pour ne jamais toucher le panneau d'attaque.
     zoneBanniere: function (guiW, guiH) {
       let compact = guiH < 230 || guiW < 420
       let enCombatEtroit = this.enCombat() && guiW < 540
-      let y = enCombatEtroit ? Math.min(guiH - 84, Math.floor(guiH / 2) + 18) : (compact ? 30 : 42)
+      let y = enCombatEtroit ? Math.min((blocs() ? Math.min(guiH - 52, Number(blocs().basCentre())) : guiH - 52) - 40, Math.floor(guiH / 2) + 18) : (compact ? 30 : 42)
       let maxL = enCombatEtroit ? Math.min(240, guiW - 40) : Math.min(280, Math.max(150, guiW - 160))
-      return { x: Math.floor(guiW / 2), y: y, maxL: maxL, compact: enCombatEtroit ? guiH < 230 : compact }
+      // Se resserre entre nos blocs, sans descendre sous une largeur lisible. haut : place libre dessous, pour plusieurs lignes.
+      if (blocs() && !enCombatEtroit) maxL = Math.min(maxL, Math.max(200, Math.floor(blocs().largeurCentre(y, 80))))
+      return { x: Math.floor(guiW / 2), y: y, maxL: maxL, haut: enCombatEtroit ? 36 : Math.max(36, Math.floor(guiH / 2) - 24 - y), compact: enCombatEtroit ? guiH < 230 : compact }
     },
     // Position réservée pour les alertes/messages discrets de la ville (garde sa place pendant le fondu).
     zoneToastVille: function (guiW, guiH) {
@@ -1150,6 +1164,7 @@ const CREUX_UI = (function () {
       if (t - this.carteA >= 500 || t < this.carteA) {
         this.carteA = t
         this.carteVal = 0
+        let boite = null
         garde('minicarte', () => {
           // Taille du texte de la carte, lue chez JourneyMap : ses deux lignes grandissent avec lui.
           let mcTexte = () => Number(Java.loadClass('journeymap.client.JourneymapClient').getInstance().getActiveMiniMapProperties().infoSlotFontScale.get())
@@ -1157,8 +1172,12 @@ const CREUX_UI = (function () {
           let gestion = Java.loadClass('journeymap.client.ui.UIManager').INSTANCE
           if (!gestion.isMiniMapEnabled()) return
           let dv = gestion.getMiniMap().getDisplayVars()
-          if (dv) this.carteVal = (Number(dv.textureY) + Number(dv.minimapHeight) + 10 + 24 * mcTexte()) / Math.max(1, Number(Client.window.getScreenHeight()))
+          if (!dv) return
+          let bas = Number(dv.minimapHeight) + 10 + 24 * mcTexte(), sw = Math.max(1, Number(Client.window.getScreenWidth())), sh = Math.max(1, Number(Client.window.getScreenHeight()))
+          this.carteVal = (Number(dv.textureY) + bas) / sh
+          boite = [Number(dv.textureX) / sw, Number(dv.textureY) / sh, Number(dv.minimapWidth) / sw, bas / sh]
         })
+        if (blocs()) { if (boite) blocs().carte(boite[0], boite[1], boite[2], boite[3]); else blocs().carte(0, 0, 0, 0) }
       }
       return this.carteVal < 0.8 ? Math.ceil(this.carteVal * guiH) : 0 // carte déplacée en bas par le joueur : on garde la place du haut
     }

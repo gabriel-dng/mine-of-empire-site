@@ -16,6 +16,9 @@ let $GrpFaceRenderer = null
 let $GrpUUID = null
 try { $GrpFaceRenderer = Java.loadClass('net.minecraft.client.gui.components.PlayerFaceRenderer') } catch (e) {}
 try { $GrpUUID = Java.loadClass('java.util.UUID') } catch (e) {}
+// creux_hud dessine alors les vignettes, du même trait que le reste ; ce fichier ne fait que lui passer les données.
+let $GrpHud = null
+if (Platform.isLoaded('creux_hud')) try { $GrpHud = Java.loadClass('fr.creux.hud.Groupe') } catch (e) {}
 
 function grpGarde(nom, fn) {
   try { return fn() } catch (err) { if (!groupeErreur[nom]) { groupeErreur[nom] = true; console.error('[Groupe] ' + nom + ' : ' + err) } }
@@ -38,6 +41,12 @@ NetworkEvents.dataReceived('creux_groupe', event => {
         z: Number(d.getDouble('z' + i)),
         tombe: !!d.getBoolean('tombe' + i)
       })
+    }
+    if ($GrpHud) {
+      $GrpHud.debut()
+      liste.forEach(c => $GrpHud.membre(c.uuid, c.nom, c.vie, c.max, c.abs, c.dist, c.x, c.z, c.tombe))
+      $GrpHud.fin()
+      return
     }
     groupeDonnees = liste
     if (liste.length) {
@@ -142,6 +151,9 @@ function dessinerGroupe(g) {
   }
 
   let z = ui.hud.zoneGroupe(g.guiWidth(), g.guiHeight())
+  if (actif) {
+    groupeDernier = groupeDonnees
+  }
   let montrer = actif && z.visible
   let dt = ui.dt('hud_groupe')
   groupeVis = ui.lissage(groupeVis, montrer ? 1 : 0, montrer ? 62 : 52, dt)
@@ -150,7 +162,7 @@ function dessinerGroupe(g) {
     return
   }
 
-  let liste = actif ? groupeDonnees : groupeDernier
+  let liste = groupeDernier
   let vis = ui.easeOutCubic(groupeVis)
   let decalX = ui.estReduit() ? 0 : Math.round((1 - vis) * 14)
   let pose = g.pose()
@@ -239,7 +251,7 @@ function grpVignettes(g, ui, z, liste, vis, decalX, dt, maintenant, p) {
 }
 
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderGuiLayerEvent$Post'), event => {
-  if (String(event.getName()) != 'minecraft:hotbar' || !Client.player) return
+  if ($GrpHud || String(event.getName()) != 'minecraft:hotbar' || !Client.player) return
   grpGarde('rendu', () => dessinerGroupe(event.getGuiGraphics()))
 })
 

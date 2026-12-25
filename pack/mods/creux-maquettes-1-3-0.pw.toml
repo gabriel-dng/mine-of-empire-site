@@ -1,0 +1,8 @@
+name = "creux_maquettes-1.3.0.jar"
+filename = "creux_maquettes-1.3.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_maquettes-1.3.0/creux_maquettes-1.3.0.jar"
+hash-format = "sha512"
+hash = "ed672a6733901a81fb5f040df0796a5d2dbd84feb156d1576e36b871684dc4819405fb855f1dafc1df9f3ce66c94491ae2766b534d664c0c69812eceaaf4c8ca"

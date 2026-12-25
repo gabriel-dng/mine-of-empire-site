@@ -449,6 +449,7 @@
   "item.supplychestdeployer.missing": "Essayez-vous de me duper en ramassant de nouveau ce bateau (ou ce camp) de ravitaillement ?",
   "com.minecolonies.coremod.citizen.rename.notallowed": "Le changement de nom a échoué : vous n'êtes pas autorisé à renommer votre citoyen !",
   "com.minecolonies.coremod.request.smeltableore": "Minerai à fondre",
+  "com.minecolonies.coremod.enteringcolony": "Vous entrez à %s.",
   "com.minecolonies.coremod.enteringcolonynotify": "Attention, %s vient d'entrer dans la ville.",
   "com.minecolonies.coremod.leavingcolonynotify": "Adieu, %s vient de quitter la ville.",
   "event.minecolonies.raidmessage1": "De mystérieux guerriers ont été aperçus côté %s de %s !",

@@ -1,6 +1,109 @@
 [
   {
     "date": "2026-12-25",
+    "titre": "Timber !",
+    "points": [
+      "Coupez une bûche à la hache : tout l’arbre tombe. Accroupi, une seule bûche.",
+      "Filons : avec la bonne pioche, un minerai emmène son filon, 32 blocs au plus.",
+      "Nouvel écran de jeu : votre portrait, vos coéquipiers, votre chien et votre cheval d’un coup d’œil. Tout se déplace dans P, page Affichage, « Modifier ».",
+      "Au-dessus des têtes : la vie des monstres en combat, et ce qui tracasse un habitant.",
+      "Chien : un clic bref compte, et ses réglages s’expliquent au survol.",
+      "Cheval : ses jauges ne passent plus sous la barre d’objets."
+    ],
+    "numero": 20,
+    "accroche": "Un coup de hache, un arbre. Vos poignets vous remercient déjà.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Coupez une bûche à la hache : tout l’arbre tombe. Accroupi, une seule bûche."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Filons : avec la bonne pioche, un minerai emmène son filon, 32 blocs au plus.",
+          "Nouvel écran de jeu : votre portrait, vos coéquipiers, votre chien et votre cheval d’un coup d’œil. Tout se déplace dans P, page Affichage, « Modifier ».",
+          "Au-dessus des têtes : la vie des monstres en combat, et ce qui tracasse un habitant."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Chien : un clic bref compte, et ses réglages s’expliquent au survol.",
+          "Cheval : ses jauges ne passent plus sous la barre d’objets."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Votre maison en bois ne risque rien : seuls les arbres naturels tombent.",
+          "Dans un coin déjà visité, un arbre peut encore se couper bûche par bûche.",
+          "Fermez le jeu et relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Les arbres demandent un syndicat."
+  },
+  {
+    "date": "2026-12-25",
+    "titre": "Tout le monde a entendu",
+    "points": [
+      "Appuyez sur L : vos quêtes, ce qu’il vous manque, et quoi faire ensuite.",
+      "Messages communs : victoires et grandes étapes s’affichent chez tout le monde. Un personnage parle à tous ceux qui l’entourent.",
+      "Port-Sec, dans P : quoi faire pour la ville. Devant le tableau, vos dons partent en un clic.",
+      "Compétences et chiens : des pages plus claires.",
+      "Compétences, au dernier niveau : épée et arc +15 % → +28 %, chasse +20 % → +40 %, endurance +2 cœurs → +4 cœurs.",
+      "Minage : premier gain +8 % → +5 %, dernier inchangé à +20 %. Personne ne perd de niveau.",
+      "Deux compétences de plus : 5 → 7, avec Cultures et Bâtir.",
+      "Votre cheval ne perd plus de vie à chaque redémarrage. S’il lui en manque encore, il se soigne seul.",
+      "Les blocs introuvables demandés par la ville se fabriquent.",
+      "Un ennemi coincé pendant un assaut finit par vous rejoindre."
+    ],
+    "numero": 19,
+    "accroche": "Fini les « Attends, il t’a dit quoi ? ». Vous n’aurez plus d’excuse.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur L : vos quêtes, ce qu’il vous manque, et quoi faire ensuite."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Messages communs : victoires et grandes étapes s’affichent chez tout le monde. Un personnage parle à tous ceux qui l’entourent.",
+          "Port-Sec, dans P : quoi faire pour la ville. Devant le tableau, vos dons partent en un clic.",
+          "Compétences et chiens : des pages plus claires."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Compétences, au dernier niveau : épée et arc +15 % → +28 %, chasse +20 % → +40 %, endurance +2 cœurs → +4 cœurs.",
+          "Minage : premier gain +8 % → +5 %, dernier inchangé à +20 %. Personne ne perd de niveau.",
+          "Deux compétences de plus : 5 → 7, avec Cultures et Bâtir."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Votre cheval ne perd plus de vie à chaque redémarrage. S’il lui en manque encore, il se soigne seul.",
+          "Les blocs introuvables demandés par la ville se fabriquent.",
+          "Un ennemi coincé pendant un assaut finit par vous rejoindre."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu et relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Dorade demande qu’on arrête de lui faire répéter."
+  },
+  {
+    "date": "2026-12-25",
     "titre": "La carte du pays et un seul menu",
     "points": [
       "Appuyez sur N : la carte du pays, ses dangers, vos amis et vos repères partagés.",

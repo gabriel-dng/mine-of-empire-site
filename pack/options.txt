@@ -18,7 +18,7 @@ onboardAccessibility:false
 skipMultiplayerWarning:true
 narrator:0
 tutorialStep:none
-showSubtitles:true
+showSubtitles:false
 toggleSprint:true
 textBackgroundOpacity:0.0
 soundCategory_master:0.8

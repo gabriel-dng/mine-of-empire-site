@@ -56,6 +56,12 @@ function cqFermer() {
 }
 function cqOuvrir(zone, direct) { // sans zone : celle où l'on se trouve ; direct : depuis un autre écran, sans repasser par le jeu
   if ((!psLibre() && direct !== true) || !cqPays) return false
+  if (typeof $CnAppli != 'undefined' && $CnAppli && $CnAppli.visible('conquete')) { // la page a remplacé cet écran
+    if (zone >= 0) cnRegion(zone)
+    if (Client.screen instanceof $CnAppli) Client.screen.detour('conquete')
+    else $CnAppli.ouvrir('conquete')
+    return true
+  }
   cqVue = null
   cqNote = ''
   cqEcran = new $CqEcran(() => Client.setScreen(null), Text.of(''), Text.of(''), Text.of(''), true)
@@ -66,9 +72,11 @@ function cqOuvrir(zone, direct) { // sans zone : celle où l'on se trouve ; dire
 }
 ClientEvents.tick(() => {
   if (!Client.player) { cqPays = null; cqEtats = ''; return }
-  let touche = cqTouche(), appui = false
-  while (touche && touche.consumeClick()) appui = true
-  if (appui) cqGarde('menu', cqOuvrir)
+  if (typeof $CnAppli == 'undefined' || !$CnAppli) { // sinon la touche est lue par creux_ecrans, qui ouvre la page (creux_248)
+    let touche = cqTouche(), appui = false
+    while (touche && touche.consumeClick()) appui = true
+    if (appui) cqGarde('menu', cqOuvrir)
+  }
   if (cqOuvert() && cqVue && Date.now() - cqDemandeA > 900) cqDemander(cqVue.i, '')
 })
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Init$Post'), e => {

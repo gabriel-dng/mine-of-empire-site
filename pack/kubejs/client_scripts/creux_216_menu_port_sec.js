@@ -26,7 +26,7 @@ NetworkEvents.dataReceived('creux_chasse', event => {
     let boss = [], nb = Math.max(0, Math.min(12, d.getInt('boss')))
     for (let i = 0; i < nb; i++) {
       let etat = d.getInt('be' + i)
-      boss.push({ etat: etat, nom: etat > 0 ? String(d.getString('bn' + i)) : '', fois: etat >= 2 ? Math.max(1, d.getInt('bf' + i)) : 0 })
+      boss.push({ etat: etat, nom: etat > 0 ? String(d.getString('bn' + i)) : '', fois: etat >= 2 ? Math.max(1, d.getInt('bf' + i)) : 0, ico: etat > 0 ? String(d.getString('bi' + i)) : '' })
     }
     psChasse = { recu: true, attaques: Math.max(0, d.getInt('attaques')), zones: zones, boss: boss }
   })
@@ -80,10 +80,10 @@ let psArrivee = 0
 ClientEvents.tick(() => {
   if (!Client.player) { psArrivee = 0; return }
   // Demandé une fois à l'arrivée : la première ouverture a déjà sa phrase et sa bourse.
-  if (++psArrivee == 60) psGarde('arrivee', psDemander)
-  let touche = psTouche(), appui = false
-  while (touche && touche.consumeClick()) appui = true
-  if (appui && !Client.screen) psGarde('ouvrir', psOuvrir)
+  psArrivee++
+  // Avant le premier appui : creux_ecrans écoute lui-même les touches des pages, et n'ouvre que celles qu'il connaît.
+  if (psArrivee == 1) psGarde('brancher', psBrancher)
+  if (psArrivee == 60) psGarde('arrivee', psDemander)
 })
 function psOuvrir() {
   psBrancher()
@@ -109,10 +109,12 @@ function psBrancher() {
   if (e.competences) $PsAppli.entree('competences', e.competences)
   if (ui) $PsAppli.affichage(ui.taille(), n => ui.definirTaille(n), oui => ui.definirReduit(oui, true))
   if (psBranche) return
+  // creux_pratiques retire les touches de Project MMO : son glossaire complet ne s'ouvre plus que d'ici.
+  if (Platform.isLoaded('pmmo')) $PsAppli.action('glossaire', 'Expérience, dans le détail', 'Ouvrir', () => psGarde('glossaire', () => Client.setScreen(new (Java.loadClass('harmonised.pmmo.client.gui.glossary.GlossaryLoadingScreen'))(null))))
   // Montré seulement si un script dessine cette ligne et l'a dit : CREUX_UI.ligneProjet = true.
   if (ui && ui.ligneProjet) $PsAppli.interrupteur('ligne_projet', 'Ligne de projet', () => ui.reglage('ligne_projet', 'non') == 'oui', oui => ui.definirReglage('ligne_projet', oui ? 'oui' : 'non'))
   psBranche = true
-  $PsAppli.demande(psDemander)
+  $PsAppli.demande(() => { psBrancher(); psDemander() })
   if (Platform.isLoaded('ftbquests')) $PsAppli.entree('quetes', psQuetes)
   $PsAppli.entree('ville', psProjets)
   $PsAppli.page('combats', psPageCombats)
@@ -120,6 +122,11 @@ function psBrancher() {
 }
 
 // ---- La page des combats ----
+/** Une icône de sept points de CREUX_UI, dans l'application. */
+function psIcone(p, nom, x, y, couleur) {
+  let grille = typeof CREUX_UI != 'undefined' && CREUX_UI.ICONES[nom]
+  if (grille) grille.forEach((ligne, j) => { for (let i = 0; i < ligne.length; i++) if (ligne.charAt(i) == '#') p.aplat(x + i * 1.34, y + j * 1.34, 1.34, 1.34, couleur) })
+}
 const PS_PALIERS = [1, 3, 5, 8, 12]
 const psPageCombats = (a, p) => {
   let A = $PsAppli, l = a.l, x = a.x, y = a.y, w = (l - 9.3) / 2, c = psChasse
@@ -139,20 +146,24 @@ const psPageCombats = (a, p) => {
   for (let i = 0; i < nz; i++) {
     let z = c.zones[i] || { etat: 0, nom: '' }, bx = zx + 15 + i * (zl + 5)
     p.pave(bx, y + 34, zl, 43, 4, z.etat == 2 ? A.BRUN : z.etat == 1 ? A.BOIS : A.CASE)
-    let lignes = p.lignes(1, 9, z.etat ? z.nom : '?', zl - 8, 2)
+    let lignes = p.lignes(1, 9, z.nom || (typeof cqPays != 'undefined' && cqPays && cqPays.noms[i]) || '?', zl - 8, 2) // la carte les nomme déjà : rien à cacher
     for (let j = 0; j < lignes.size(); j++) p.centrer(1, 9, lignes.get(j), bx + zl / 2, y + 55.5 + (j - (lignes.size() - 1) / 2) * 11, z.etat ? A.CRAIE : A.ENCRE_DOUCE)
   }
   // Boss
-  let by = y + 101.3, bh = a.h - 101.3 - 37, n = c.boss.length, col = n > 4 ? Math.ceil(n / 2) : Math.max(1, n), rangs = n > 4 ? 2 : 1
+  // Le volet « Zones à prendre » est juste à côté : le bouton ne sert que sans lui.
+  let bouton = !A.visible('conquete') && typeof cqOuvrir == 'function' && typeof cqPays != 'undefined' && !!cqPays
+  let by = y + 101.3, bh = a.h - 101.3 - (bouton ? 37 : 0), n = c.boss.length, col = n > 4 ? Math.ceil(n / 2) : Math.max(1, n), rangs = n > 4 ? 2 : 1
   let bw = (l - (col - 1) * 6) / col, hh = (bh - (rangs - 1) * 6) / rangs
   if (!n) p.centrer(0, 10.7, c.recu ? 'Aucune piste pour l’instant' : '…', x + l / 2, by + bh / 2, A.DOUX)
   c.boss.forEach((b, i) => {
     let X = x + (i % col) * (bw + 6), Y = by + Math.floor(i / col) * (hh + 6)
     a.bois(X, Y, bw, hh, b.etat >= 2)
-    if (b.etat == 0) { p.centrer(3, 24, '?', X + bw / 2, Y + hh / 2, 0xff7d6a52 | 0); return }
+    if (b.etat == 0) { p.centrer(3, 24, '?', X + bw / 2, Y + hh / 2 - 6, 0xff7d6a52 | 0); p.centrer(0, 10, 'À découvrir', X + bw / 2, Y + hh / 2 + 16, $PsAppli.DOUX); return }
     let lignes = p.lignes(2, 10.7, b.nom, bw - 14, 2)
     for (let j = 0; j < lignes.size(); j++) p.centrer(2, 10.7, lignes.get(j), X + bw / 2, Y + hh / 2 - 8 + (j - (lignes.size() - 1) / 2) * 13, b.etat >= 2 ? A.OR : A.CRAIE)
-    p.centrer(0, 9, b.etat < 2 ? 'Rencontré' : b.fois > 1 ? 'Vaincu ' + b.fois + ' fois' : 'Vaincu', X + bw / 2, Y + hh - 14, A.DOUX)
+    let mot = b.etat < 2 ? 'Rencontré' : b.fois > 1 ? 'Vaincu ' + b.fois + ' fois' : 'Vaincu', mx = X + (bw - p.largeur(0, 9, mot) + 13) / 2
+    psIcone(p, b.ico, mx - 13, Y + hh - 18.7, b.etat >= 2 ? A.OR : A.DOUX)
+    p.ecrire(0, 9, mot, mx, Y + hh - 11.3, A.DOUX)
   })
-  if (typeof cqOuvrir == 'function' && typeof cqPays != 'undefined' && cqPays) a.bouton('conquete', x + (l - 160) / 2, y + a.h - 26, 160, 26, 'Reprendre le pays', A.STYLE_LAITON, null, true, () => cqOuvrir())
+  if (bouton) a.bouton('conquete', x + (l - 160) / 2, y + a.h - 26, 160, 26, 'Reprendre le pays', A.STYLE_LAITON, null, true, () => cqOuvrir())
 }

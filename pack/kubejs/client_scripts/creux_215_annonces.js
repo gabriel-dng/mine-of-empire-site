@@ -13,18 +13,58 @@ function annonceStyleAuto(titre, sous) {
   return 'lieu'
 }
 
-function annonceAfficher(titre, sous, style, dureeMs) {
+// Image d'un passage de niveau : donnée par l'appelant, sinon reconnue au nom de la compétence (« Épée · niveau 3 »).
+const ANNONCE_OBJETS = { 'Épée': 'minecraft:iron_sword', 'Arc': 'minecraft:bow', 'Minage': 'minecraft:iron_pickaxe', 'Chasse': 'minecraft:beef', 'Endurance': 'minecraft:leather_boots' }
+let annonceSuite = [], annoncePiles = {} // annonces en attente, chacune avec ses lignes
+const ANNONCE_ENSEMBLE = 1000, ANNONCE_LIGNES = 4, ANNONCE_ATTENTE = 3
+function annonceObjet(titre) {
+  let m = titre.match(/^(.+) · niveau \d+$/)
+  return m && ANNONCE_OBJETS[m[1]] || ''
+}
+function annonceTemps() { return typeof CREUX_UI != 'undefined' ? CREUX_UI.temps() : Date.now() }
+
+// Vrai si le gain a rejoint cette annonce : même style, arrivé dans la seconde, et encore de la place.
+function annonceJoindre(a, ligne, maintenant) {
+  if (!a || a.style != 'palier' || a.genre || maintenant - a.recu > ANNONCE_ENSEMBLE) return false
+  if (a.lignes.some(q => q.titre == ligne.titre && q.sous == ligne.sous)) return true
+  if (a.lignes.length >= ANNONCE_LIGNES) return false
+  a.lignes.push(ligne)
+  a.duree = Math.min(8000, a.duree + 900) // le temps de lire une ligne de plus
+  return true
+}
+
+function annonceMontrer(a) {
+  a.debut = annonceTemps()
+  annonce = a
+  if (typeof CREUX_UI == 'undefined') return
+  if (a.style == 'victoire') CREUX_UI.son('victoire')
+  else if (a.style == 'palier') CREUX_UI.son('recompense')
+  else if (a.style == 'danger') CREUX_UI.son('alerte')
+}
+
+// Les gains (style « palier » : compétence, niveau, palier, argent) reçus dans la même seconde font une seule annonce, avec un seul son.
+// Un gain attend la fin de ce qui est affiché. Danger, victoire et lieu passent tout de suite, comme avant.
+function annonceAfficher(titre, sous, style, dureeMs, objet) {
   let t = String(titre || '').trim(), s = String(sous || '').trim()
   if (!t && !s) return
   if (!t) { t = s; s = '' }
-  let st = style || annonceStyleAuto(t, s)
-  let maintenant = typeof CREUX_UI != 'undefined' ? CREUX_UI.temps() : Date.now()
-  annonce = { titre: t, sous: s, style: st, debut: maintenant, duree: Math.max(1800, dureeMs || 3400) }
-  if (typeof CREUX_UI != 'undefined') {
-    if (st == 'victoire') CREUX_UI.son('victoire')
-    else if (st == 'palier') CREUX_UI.son('recompense')
-    else if (st == 'danger') CREUX_UI.son('alerte')
-  }
+  let st = style || annonceStyleAuto(t, s), maintenant = annonceTemps(), image = objet || annonceObjet(t)
+  let ligne = { titre: t, sous: s, objet: image }
+  let a = { titre: t, sous: s, style: st, recu: maintenant, debut: maintenant, duree: Math.max(1800, dureeMs || 3400), objet: image, lignes: [ligne] }
+  let enCours = annonce && maintenant - annonce.debut < annonce.duree
+  if (st == 'palier') {
+    if (enCours && annonceJoindre(annonce, ligne, maintenant)) return
+    if (annonceJoindre(annonceSuite[annonceSuite.length - 1], ligne, maintenant)) return
+    if (enCours) { if (annonceSuite.length < ANNONCE_ATTENTE) annonceSuite.push(a); return }
+  } else if (enCours && annonce.style == 'palier' && maintenant - annonce.debut < 1500) annonceSuite.unshift(annonce) // pas eu le temps d'être lue
+  annonceMontrer(a)
+}
+
+function annonceSuivante() {
+  annonce = null
+  if (typeof CREUX_UI != 'undefined') CREUX_UI.hud.banniereActive = false
+  let n = annonceSuite.shift()
+  if (n) annonceMontrer(n)
 }
 
 // Exposé sur CREUX_UI pour que d'autres scripts (territoires, lune rouge, boss, menu) l'appellent directement.
@@ -34,7 +74,7 @@ NetworkEvents.dataReceived('creux_annonce', event => {
   let d = event.data, genre = String(d.getString('genre')), terre = String(d.getString('terre')), nom = String(d.getString('titre'))
   annonceAfficher(nom, String(d.getString('sous')), String(d.getString('style')), d.getInt('duree'))
   if (terre && typeof gcNoms != 'undefined') gcNoms[terre] = nom // un nom scellé se dévoile aussitôt, sous la mini-carte aussi
-  if (!annonce || (genre != 'premiere' && genre != 'risque' && genre != 'avant')) return
+  if (!annonce || annonce.titre != nom.trim() || (genre != 'premiere' && genre != 'risque' && genre != 'avant')) return
   annonce.genre = genre
   annonce.manque = String(d.getString('manque'))
   let t = genre == 'premiere' && !annonce.manque && typeof CARTE_PAYS != 'undefined' ? CARTE_PAYS.terres[Number(terre)] : null
@@ -45,7 +85,7 @@ NetworkEvents.dataReceived('creux_annonce', event => {
 // Territoire : grand titre à la première visite ; en rouge, avec ce qui manque, quand l'équipement ne suffit pas (creux_235_pret.js).
 function annonceTerritoire(g, ui, a, maintenant) {
   let ecoule = maintenant - a.debut
-  if (ecoule >= a.duree) { annonce = null; ui.hud.banniereActive = false; return }
+  if (ecoule >= a.duree) { annonceSuivante(); return }
   ui.hud.banniereActive = true
   let grand = a.genre == 'premiere', C = ui.C, z = ui.hud.zoneBanniere(g.guiWidth(), g.guiHeight())
   let entree = Math.max(1, ui.duree(grand ? 700 : ui.T.BANNIERE_ENTREE)), sortie = Math.max(1, ui.duree(grand ? 700 : ui.T.BANNIERE_SORTIE))
@@ -90,9 +130,75 @@ function annonceTerritoire(g, ui, a, maintenant) {
 let $AnnonceArbre = null
 try { $AnnonceArbre = Java.loadClass('creux.arbre.Arbre') } catch (e) {}
 
+// Passage d'un niveau : l'image à gauche, le nom, puis ce qu'on gagne. Le gain reste lisible même en petite fenêtre.
+function annonceNiveau(g, ui, a, z, vis, pIn, accent, cTitre, maintenant) {
+  let texte = Math.max(ui.largeurTexte(a.titre), a.sous ? ui.largeurTexte(a.sous) : 0)
+  let w = Math.min(z.maxL, texte + 42), h = 28
+  let x = Math.floor(z.x - w / 2), y = z.y + (ui.estReduit() ? 0 : Math.round((1 - pIn) * -7))
+  ui.cadreHud(g, x, y, w, h, { alpha: vis, accent: accent })
+  if (!annoncePiles[a.objet]) annoncePiles[a.objet] = Item.of(a.objet)
+  if (vis > 0.5) g['renderItem(net.minecraft.world.item.ItemStack,int,int)'](annoncePiles[a.objet], (x + 9) | 0, (y + 6) | 0)
+  let ecoule = maintenant - a.debut
+  if (!ui.estReduit() && ecoule < 360) ui.remp(g, x + 3, y + 2, x + w - 3, y + h - 2, ui.alpha(ui.C.OR_VIF, (1 - ecoule / 360) * 0.28))
+  ui.ecrire(g, ui.tronquer(a.titre, w - 38), x + 31, a.sous ? y + 5 : y + 10, ui.alpha(cTitre, vis), true)
+  if (a.sous) ui.ecrire(g, ui.tronquer(a.sous, w - 38), x + 31, y + 16, ui.alpha(ui.C.CRAIE, vis), true)
+}
+
+// En combat et en fenêtre étroite la bannière est en bas : seules les lignes qui tiennent dans `haut` passent, les autres font l'annonce suivante.
+function annonceCouper(a, haut) {
+  let place = haut ? Math.max(1, Math.floor((haut - 8) / 18)) : ANNONCE_LIGNES
+  if (a.lignes.length <= place) return
+  let reste = a.lignes.splice(place), n = annonceSuite[0]
+  a.duree = Math.max(1800, a.duree - 900 * reste.length)
+  if (n && n.reste == a.recu) { reste.forEach(q => { n.lignes.push(q) }); n.duree = Math.min(8000, n.duree + 900 * reste.length); return }
+  let q = reste[0]
+  annonceSuite.unshift({ titre: q.titre, sous: q.sous, style: a.style, recu: a.recu, reste: a.recu, debut: 0, duree: 2500 + 900 * reste.length, objet: q.objet, lignes: reste })
+}
+
+// Plusieurs gains ensemble : une ligne chacun, image, nom, puis ce qu'on gagne.
+function annonceGroupe(g, ui, a, z, vis, pIn, accent, cTitre, maintenant) {
+  let n = a.lignes.length, pas = 18, h = n * pas + 8, texte = 0
+  let gauche = 0
+  a.lignes.forEach(q => { gauche = Math.max(gauche, ui.largeurTexte(q.titre)) })
+  a.lignes.forEach(q => { texte = Math.max(texte, q.sous ? gauche + 10 + ui.largeurTexte(q.sous) : gauche) })
+  let w = Math.min(z.maxL, texte + 42), x = Math.floor(z.x - w / 2), y = z.y + (ui.estReduit() ? 0 : Math.round((1 - pIn) * -7))
+  ui.cadreHud(g, x, y, w, h, { alpha: vis, accent: accent })
+  let ecoule = maintenant - a.debut
+  if (!ui.estReduit() && ecoule < 360) ui.remp(g, x + 3, y + 2, x + w - 3, y + h - 2, ui.alpha(ui.C.OR_VIF, (1 - ecoule / 360) * 0.28))
+  a.lignes.forEach((q, i) => {
+    let ly = y + 4 + i * pas, reste = w - 42
+    if (q.objet) {
+      if (!annoncePiles[q.objet]) annoncePiles[q.objet] = Item.of(q.objet)
+      if (vis > 0.5) g['renderItem(net.minecraft.world.item.ItemStack,int,int)'](annoncePiles[q.objet], (x + 9) | 0, (ly + 1) | 0)
+    } else ui.icone(g, 'trophee', x + 14, ly + 5, ui.alpha(accent, vis))
+    let titre = ui.tronquer(q.titre, reste), fin = ui.largeurTexte(titre)
+    ui.ecrire(g, titre, x + 31, ly + 5, ui.alpha(cTitre, vis), true)
+    let col = Math.min(gauche, Math.max(fin, reste * 0.5)) + 10
+    if (q.sous && reste - col > 24) ui.ecrire(g, ui.tronquer(q.sous, reste - col), x + 31 + col, ly + 5, ui.alpha(ui.C.CRAIE, vis), true)
+  })
+}
+
+// Un gain dans notre direction artistique : seul le dessin change. Sans creux_hud, ou s'il échoue, le cadre d'avant revient.
+let $AnnonceHud = null
+try { $AnnonceHud = Java.loadClass('fr.creux.hud.Hud') } catch (e) {}
+function annonceAtelier(g, ui, a, z, vis, pIn, maintenant) {
+  if (!$AnnonceHud) return false
+  try {
+    $AnnonceHud.gainDebut()
+    a.lignes.forEach(q => {
+      let o = q.objet || 'minecraft:air'
+      if (!annoncePiles[o]) annoncePiles[o] = Item.of(o)
+      $AnnonceHud.gain(q.titre, q.sous, annoncePiles[o])
+    })
+    let ecoule = maintenant - a.debut, calme = ui.estReduit()
+    $AnnonceHud.gains(g, z.x, z.y + (calme ? 0 : (1 - pIn) * -7), z.maxL, vis, calme ? 1 : pIn, calme ? 0 : Math.max(0, 1 - ecoule / 700))
+    return true
+  } catch (e) { $AnnonceHud = null; console.error('[creux] annonce d’un gain, retour au cadre d’avant : ' + e); return false }
+}
+
 function annonceDessiner(g, ui, a, maintenant) {
   let ecoule = maintenant - a.debut
-  if (ecoule >= a.duree) { annonce = null; ui.hud.banniereActive = false; return }
+  if (ecoule >= a.duree) { annonceSuivante(); return }
   ui.hud.banniereActive = true
 
   let entree = Math.max(1, ui.duree(ui.T.BANNIERE_ENTREE))
@@ -114,6 +220,10 @@ function annonceDessiner(g, ui, a, maintenant) {
   let titre = ui.tronquer(a.titre, z.maxL - 28 - 8 * nIco)
   let sous = a.sous ? ui.tronquer(a.sous, z.maxL - 28) : ''
   let wTexte = Math.max(ui.largeurTexte(titre) + 14 + 8 * nIco, sous ? ui.largeurTexte(sous) + 16 : 0)
+  annonceCouper(a, z.haut)
+  if (estPal && annonceAtelier(g, ui, a, z, vis, pIn, maintenant)) return
+  if (a.lignes.length > 1) { annonceGroupe(g, ui, a, z, vis, pIn, accent, cTitre, maintenant); return }
+  if (a.objet) { annonceNiveau(g, ui, a, z, vis, pIn, accent, cTitre, maintenant); return }
   let w = Math.min(z.maxL, Math.max(132, wTexte + 20))
   let h = (sous && !z.compact) ? 34 : 22
   let dy = ui.estReduit() ? 0 : Math.round((1 - pIn) * -7)

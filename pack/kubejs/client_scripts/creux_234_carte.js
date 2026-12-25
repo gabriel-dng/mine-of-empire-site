@@ -1,6 +1,7 @@
 // Grande carte du pays (touche N ou menu P) : 40 territoires, leur danger, les amis en direct, les repères et les zones de conquête.
 // Fond et données : scripts/carte_pays.py. Amis et états : server_scripts/creux_234_carte.js.
-// Tout se dessine en vrais points d'écran (la pose annule l'échelle d'interface) : net à toutes les échelles.
+// Le pays se dessine en vrais points d'écran (la pose annule l'échelle d'interface) : net à toutes les échelles.
+// C'est un onglet de l'application (creux_ecrans, docs/technical/ecrans.md) : barre, pied, panneaux et boutons sont les siens.
 const GC = {
   zoomDepart: 4, zoomMax: 7,             // 1 = tout le pays ; on ouvre de près, sur le joueur
   cheval: 9.5,                           // blocs par seconde, mesuré en jeu avec un cheval ordinaire (vitesse 0,225)
@@ -12,16 +13,18 @@ const GC = {
   zones: [0xffc39bff | 0, 0xfffff3c4 | 0, 0xff7fc4ff | 0], // bandes, affaiblie, à nous : jamais les couleurs du danger
   etats: ['Aux mains des bandes', 'Affaiblie', 'À nous'],
   fond: 0xff1e130e | 0, encre: 0xff1e130e | 0, craie: 0xfffffaee | 0,
-  ville: [-43, -8922], bandeau: 21, volet: 150
+  ville: [-43, -8922], bandeau: 35.4, pied: 33, volet: 178, // en unités de l'application
+  fonds: [0xff5d9148 | 0, 0xffe8be46 | 0, 0xffdb7028 | 0, 0xff9e262c | 0] // pastille du danger, sur le papier
 }
-const $GcEcran = Java.loadClass('net.minecraft.client.gui.screens.AlertScreen')
+const $GcAppli = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
 const $GcImage = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const $GcAxe = Java.loadClass('com.mojang.math.Axis')
 const GC_ICONES = $GcImage.parse('creux:textures/gui/pays/icones.png')
 const GC_BLIT = 'blit(net.minecraft.resources.ResourceLocation,int,int,float,float,int,int,int,int)'
 
-let gcDuMenu = false // ouverte depuis le menu P : on y revient
-let gcEcran = null, gcToucheVue = null, gcErreurs = {}
+let gcVivante = false, gcDessus = -1, gcClavier = null // gcClavier : la souris au moment où l'on est passé au clavier ; on vise alors le centre
+let gcToucheVue = null, gcErreurs = {}
+let gcPoint = null, gcFige = null       // le point qu'une autre page a demandé ; la souris à ce moment : tant qu'elle ne bouge pas, elle ne vise rien
 let gcVue = null, gcBut = null           // { x, z, zoom } : au centre de la carte ; gcBut est la cible de l'animation
 let gcAmis = [], gcAmisVus = {}, gcNoms = {}, gcZones = '', gcDemandeA = 0
 let gcChoix = -1, gcPrise = null, gcBoutons = [], gcZoneDessus = -1
@@ -99,54 +102,40 @@ function gcTouche() {
   })
   return gcToucheVue
 }
-function gcOuvert() { return !!gcEcran && Client.screen == gcEcran }
-// direct : depuis un autre écran, qu'elle remplace sans repasser par le jeu.
-function gcOuvrir(direct, menu) {
-  if ((Client.screen && direct !== true) || !Client.player || typeof CREUX_UI == 'undefined' || typeof CARTE_PAYS == 'undefined') return false
+function gcOuvert() { return !!$GcAppli && $GcAppli.montre('carte') }
+// direct : depuis un autre écran, d'où l'on revient dans l'application.
+function gcOuvrir(direct) {
+  if (!$GcAppli || (Client.screen && direct !== true) || !Client.player) return false
+  $GcAppli.ouvrir('carte')
+  return true
+}
+// À chaque arrivée sur l'onglet : de près, sur le joueur.
+function gcArriver() {
   let p = gcJoueur(), x = p ? Number(p.x) : GC.ville[0], z = p ? Number(p.z) : GC.ville[1]
   gcBut = gcSur(x, z, GC.zoomDepart)
   gcVue = { x: gcBut.x, z: gcBut.z, zoom: CREUX_UI.estReduit() ? GC.zoomDepart : GC.zoomDepart * 0.8 }
-  gcDuMenu = menu === true && typeof psOuvrir == 'function'
-  gcChoix = -1; gcPrise = null; gcPlaces = null; gcBoutons = []; gcZoneDessus = -1
+  gcVivante = true; gcClavier = null; gcPoint = null; gcFige = null
+  gcChoix = -1; gcPrise = null; gcPlaces = null; gcBoutons = []; gcZoneDessus = -1; gcDessus = -1
   gcLireReperes()
-  gcEcran = new $GcEcran(() => Client.setScreen(null), Text.of(''), Text.of(''), Text.of(''), true)
-  Client.setScreen(gcEcran)
-  CREUX_UI.son('ouvrir')
   gcDemander()
-  return true
 }
-function gcFermer() {
-  if (!gcOuvert()) return
-  CREUX_UI.son('fermer')
-  Client.setScreen(null)
-}
-// Un pas en arrière (Échap, bouton Retour). Avec le mod creux_ecrans, c'est lui qui ramène à l'écran d'avant et dessine le bouton.
-const GC_MOD_RETOUR = Platform.isLoaded('creux_ecrans')
-function gcRevenir() {
-  let menu = gcDuMenu && !GC_MOD_RETOUR
-  gcFermer()
-  if (menu) psOuvrir()
-}
-// Le menu P ouvre la carte par CREUX_UI.entrees.carte().
-if (typeof CREUX_UI != 'undefined') { CREUX_UI.entrees = CREUX_UI.entrees || {}; CREUX_UI.entrees.carte = () => gcOuvrir(true, true) }
 function gcDemander() { gcDemandeA = Date.now(); Client.player.sendData('creux_carte_demande', {}) }
-// Fermée, la carte rend la mémoire de ses images les plus fines.
+// Quittée, la carte rend la mémoire de ses images les plus fines.
 function gcRanger() {
-  gcEcran = null; gcPlaces = null; gcTextes = {}
+  gcVivante = false; gcPlaces = null; gcTextes = {}
   Object.keys(gcImages).forEach(cle => { if (cle.charAt(0) == '2') { gcGarde('ranger', () => Client.textureManager.release(gcImages[cle])); delete gcImages[cle] } })
 }
 ClientEvents.tick(() => {
-  if (!Client.player) { gcEcran = null; gcAmis = []; gcAmisVus = {}; gcNoms = {}; gcCalquesFaits = ''; gcArrivee = 0; gcMiniLieu = null; return }
+  if (!Client.player) { gcVivante = false; gcAmis = []; gcAmisVus = {}; gcNoms = {}; gcCalquesFaits = ''; gcArrivee = 0; gcMiniLieu = null; return }
   if (!gcArrivee) gcArrivee = Date.now()
   gcCalques()
   gcMiniSuivre()
-  let touche = gcTouche(), appui = false
-  while (touche && touche.consumeClick()) appui = true
-  if (appui) gcGarde('ouvrir', gcOuvrir)
+  gcTouche() // N ouvre par creux_ecrans ; ici, on écarte seulement JourneyMap
   if (gcOuvert()) {
+    gcVivante = true
     if (Date.now() - gcDemandeA > 500) gcDemander()
     if (Date.now() - gcReperesA > 2000) gcLireReperes()
-  } else if (gcEcran) gcRanger()
+  } else if (gcVivante) gcRanger()
 })
 
 // Vue de près sur un point. Au bord du pays, il est décalé vers le bord de l'écran : l'espace sert au pays, pas au vide.
@@ -159,15 +148,32 @@ function gcSur(x, z, zoom) {
 // ---- Géométrie : points d'écran ----
 function gcCadre() {
   let f = Client.window, L = Number(f.getWidth()), H = Number(f.getHeight()), ech = Number(f.getGuiScale())
-  let u = Math.max(1, Math.min(ech, Math.floor(L / 560), Math.floor(H / 250)))
-  let gauche = (GC.volet + 14) * u, haut = GC.bandeau * u
+  let u = Math.max(1, Math.min(L / 640, H / 360)) // l'unité de l'application
+  let gauche = Math.max(0, (L / u - 760) / 2) * u + (GC.volet + 28) * u, haut = GC.bandeau * u, bas = H - GC.pied * u
   // Tout le pays tient entre le volet et le bord ; les textes de la carte suivent la taille de la fenêtre.
-  return { L: L, H: H, ech: ech, u: u, cx: (gauche + L) / 2, cz: (haut + H) / 2, base: Math.min(H - haut, L - gauche) * 0.985 / 50000, k: H < 600 ? 1 : Math.max(2, Math.round(H / 500)) }
+  return { L: L, H: H, ech: ech, u: u, cx: (gauche + L) / 2, cz: (haut + bas) / 2, base: Math.min(bas - haut, L - gauche) * 0.985 / 50000, k: H < 600 ? 1 : Math.max(2, Math.round(H / 500)) }
 }
 function gcEchelle(c, v) { return c.base * v.zoom }
 function gcX(c, e, x) { return c.cx + (x - gcVue.x) * e }
 function gcZ(c, e, z) { return c.cz + (z - gcVue.z) * e }
-function gcSouris(c) { let m = Client.mouseHandler, r = c.L / Math.max(1, Number(Client.window.getScreenWidth())); return [Number(m.xpos()) * r, Number(m.ypos()) * r] }
+function gcPointeur(c) { let m = Client.mouseHandler, r = c.L / Math.max(1, Number(Client.window.getScreenWidth())); return [Number(m.xpos()) * r, Number(m.ypos()) * r] }
+// Au clavier, on vise le centre de la carte, jusqu'à ce que la souris bouge.
+function gcSouris(c) {
+  let m = gcPointeur(c)
+  if (gcClavier && Math.abs(m[0] - gcClavier[0]) + Math.abs(m[1] - gcClavier[1]) > 2 * c.u) gcClavier = null
+  return gcClavier ? [c.cx, c.cz] : m
+}
+/** Pour les autres pages, la carte ouverte : va sur ce point, le marque et montre la fiche de sa terre. */
+function gcMontrer(x, z) {
+  gcBut = gcSur(x, z, GC.zoomDepart); gcChoix = gcTerritoire(x, z)
+  gcPoint = { x: x, z: z }; gcFige = gcPointeur(gcCadre())
+}
+function gcImmobile(c) {
+  if (!gcFige) return false
+  let m = gcPointeur(c)
+  if (gcClavier || Math.abs(m[0] - gcFige[0]) + Math.abs(m[1] - gcFige[1]) > 2 * c.u) gcFige = null
+  return !!gcFige
+}
 function gcBorner(b) {
   b.zoom = Math.max(1, Math.min(GC.zoomMax, b.zoom))
   let cz = CARTE_PAYS.z0 + CARTE_PAYS.cote / 2, d = Math.hypot(b.x, b.z - cz)
@@ -175,12 +181,12 @@ function gcBorner(b) {
   let libre = 25000 * Math.min(1, (b.zoom - 1) / 0.6)
   if (d > libre) { b.x *= libre / d; b.z = cz + (b.z - cz) * libre / d }
 }
-function gcSurVolet(c, m) { return m[1] < GC.bandeau * c.u || (m[0] < (GC.volet + 8) * c.u && gcBoutons.some(b => b.plein && m[1] >= b.y * c.u && m[1] < (b.y + b.h) * c.u)) }
+function gcSurVolet(c, m) { return m[1] < GC.bandeau * c.u || m[1] > c.H - GC.pied * c.u || gcBoutons.some(b => m[0] >= b.x * c.u && m[0] < (b.x + b.l) * c.u && m[1] >= b.y * c.u && m[1] < (b.y + b.h) * c.u) }
 
 // Une étiquette qui toucherait le bandeau, une fiche ou un bouton ne se dessine pas.
 function gcCachee(c, x1, y1, x2, y2) {
-  if (y1 < GC.bandeau * c.u) return true
-  return gcBoutons.some(b => b.plein && x1 < (b.x + b.l + 2) * c.u && x2 > (b.x - 2) * c.u && y1 < (b.y + b.h + 2) * c.u && y2 > (b.y - 2) * c.u)
+  if (y1 < GC.bandeau * c.u || y2 > c.H - GC.pied * c.u) return true
+  return gcBoutons.some(b => x1 < (b.x + b.l + 2) * c.u && x2 > (b.x - 2) * c.u && y1 < (b.y + b.h + 2) * c.u && y2 > (b.y - 2) * c.u)
 }
 
 // ---- Dessin de base ----
@@ -262,15 +268,16 @@ function gcDecoupes(nom) {
 // Places en points, relatives au bloc (0, 0) : se déplacer sur la carte ne change rien, seul le zoom les refait.
 function gcPlacer(c, e) {
   let pris = [], o = { e: e, a: Date.now(), k: c.k + (gcVue.zoom >= 3 && (c.H < 600 || c.H > 900) ? 1 : 0), terres: [], joueurs: [], zones: [], reperes: [] }, k = o.k, M = CREUX_UI.largeurTexte
-  let libre = (x1, y1, x2, y2) => { for (let i = 0; i < pris.length; i++) { let b = pris[i]; if (x1 < b[2] && x2 > b[0] && y1 < b[3] && y2 > b[1]) return false } return true }
-  let autour = (x, y, r, l, h) => [[x - l / 2, y + r], [x - l / 2, y - r - h], [x + r, y - h / 2], [x - r - l, y - h / 2]]
+  let libre = (x1, y1, x2, y2) => { for (let i = 0; i < pris.length; i++) { let b = pris[i]; if (x1 < b[2] + 2 * k && x2 > b[0] - 2 * k && y1 < b[3] + k && y2 > b[1] - k) return false } return true }
+  let autour = (x, y, r, l, h) => [[x - l / 2, y + r], [x - l / 2, y - r - h], [x + r, y - h / 2], [x - r - l, y - h / 2], [x + r, y + r], [x - r - l, y + r], [x + r, y - r - h], [x - r - l, y - r - h]]
   pris.push([GC.ville[0] * e - 6 * k, GC.ville[1] * e - 6 * k, GC.ville[0] * e + 6 * k, GC.ville[1] * e + 6 * k])
   let gens = [], p = gcJoueur()
-  if (p) gens.push({ n: 'Vous', x: Number(p.x), z: Number(p.z) })
-  gcAmis.forEach(a => { if (!a.loin && gcAmisVus[a.n]) gens.push({ n: a.n, x: gcAmisVus[a.n].x, z: gcAmisVus[a.n].z }) })
-  gens.forEach(a => pris.push([a.x * e - 5 * k, a.z * e - 5 * k, a.x * e + 5 * k, a.z * e + 5 * k]))
+  if (p) gens.push({ n: 'Vous', x: Number(p.x), z: Number(p.z), r: 5.5 * (k + 1) }) // r : la demi-flèche, telle qu'elle est dessinée
+  gcAmis.forEach(a => { if (!a.loin && gcAmisVus[a.n]) gens.push({ n: a.n, x: gcAmisVus[a.n].x, z: gcAmisVus[a.n].z, r: 5.5 * k }) })
+  gens.forEach(a => pris.push([a.x * e - a.r, a.z * e - a.r, a.x * e + a.r, a.z * e + a.r]))
+  gcReperes.forEach(r => { if (r.commun || gcVue.zoom >= 2.5) pris.push([r.x * e - 4.5 * k, r.z * e - 4.5 * k, r.x * e + 4.5 * k, r.z * e + 4.5 * k]) })
   gens.forEach(a => {
-    let l = M(a.n) * k, h = 9 * k, q = autour(a.x * e, a.z * e, 6 * k, l, h), ici = q.filter(v => libre(v[0], v[1], v[0] + l, v[1] + h))[0] || q[0]
+    let l = M(a.n) * k, h = 9 * k, q = [1, 10, 19].reduce((t, n) => t.concat(autour(a.x * e, a.z * e, a.r + n * k, l, h)), []), ici = q.filter(v => libre(v[0], v[1], v[0] + l, v[1] + h))[0] || q[0]
     o.joueurs.push({ n: a.n, dx: ici[0] - a.x * e, dy: ici[1] - a.z * e })
     pris.push([ici[0] - k, ici[1], ici[0] + l + k, ici[1] + h])
   })
@@ -278,9 +285,9 @@ function gcPlacer(c, e) {
     let sx = 0, sz = 0
     t.forEach(v => { sx += v[0]; sz += v[1] })
     let nom = cqPays.noms[i], l = (M(nom) + 13) * k, h = 11 * k, X = sx / t.length * e, Y = sz / t.length * e, mieux = null
-    for (let dy = 0; dy < 9 && !mieux; dy++) [0, 1, -1, 2, -2].forEach(dx => {
+    for (let dy = 0; dy < 17 && !mieux; dy++) [0, 1, -1, 2, -2, 4, -4].forEach(dx => {
       let y = Y - h / 2 + (dy % 2 ? 1 : -1) * Math.ceil(dy / 2) * 6 * k, x = X - l / 2 + dx * 12 * k
-      if (!mieux && libre(x, y, x + l, y + h)) mieux = [x, y]
+      if (!mieux && libre(x - 2 * k, y - k, x + l + 2 * k, y + h + k)) mieux = [x, y]
     })
     if (!mieux) mieux = [X - l / 2, Y - h / 2]
     o.zones.push({ i: i, nom: nom, x: mieux[0], y: mieux[1], l: l, h: h })
@@ -315,7 +322,7 @@ function gcPlacer(c, e) {
   })
   gcReperes.forEach((r, i) => {
     let X = r.x * e, Y = r.z * e, l = M(r.nom) * k, h = 9 * k
-    let ici = autour(X, Y, 5 * k, l, h).filter(v => libre(v[0], v[1], v[0] + l, v[1] + h))[0]
+    let ici = autour(X, Y, 6.5 * k, l, h).filter(v => libre(v[0], v[1], v[0] + l, v[1] + h))[0]
     if (!ici || (!r.commun && gcVue.zoom < 2.5)) return
     o.reperes.push({ i: i, dx: ici[0] - X, dy: ici[1] - Y })
     pris.push([ici[0], ici[1], ici[0] + l, ici[1] + h])
@@ -338,8 +345,19 @@ function gcHachurer(i, t, e) {
   gcHachures[i] = { e: e, l: l }
   return l
 }
+function gcZonesVisibles() { return typeof cqPays != 'undefined' && !!cqPays && !!gcZones && gcVue.zoom >= 2 }
+/** La zone de conquête dont la surface contient ce point du monde, ou -1. */
+function gcZoneEn(x, z) {
+  if (!gcZonesVisibles()) return -1
+  for (let i = 0; i < cqPays.contours.length; i++) {
+    let t = cqPays.contours[i], dans = false
+    for (let a = 0, b = t.length - 1; a < t.length; b = a++) if ((t[a][1] > z) != (t[b][1] > z) && x < t[a][0] + (z - t[a][1]) * (t[b][0] - t[a][0]) / (t[b][1] - t[a][1])) dans = !dans
+    if (dans) return i
+  }
+  return -1
+}
 function gcDessinerZones(g, c, e) {
-  if (typeof cqPays == 'undefined' || !cqPays || !gcZones || gcVue.zoom < 2) return
+  if (!gcZonesVisibles()) return
   let p = g.pose()
   cqPays.contours.forEach((t, i) => {
     let coul = GC.zones[Number(gcZones.charAt(i)) || 0], pale = CREUX_UI.alpha(coul, gcZoneDessus == i ? 0.95 : 0.7)
@@ -355,7 +373,7 @@ function gcDessinerZones(g, c, e) {
 
 // ---- La carte ----
 function gcDessinerCarte(g, c, m) {
-  let ui = CREUX_UI, dt = ui.dt('gc'), survol = !gcSurVolet(c, m)
+  let ui = CREUX_UI, dt = ui.dt('gc'), survol = !gcImmobile(c) && !gcSurVolet(c, m)
   gcCharge = false
   if (gcPrise) {
     let e = gcEchelle(c, gcVue)
@@ -390,6 +408,8 @@ function gcDessinerCarte(g, c, m) {
   // De (points relatifs au bloc 0,0) vers l'écran ; r suit un zoom en cours.
   let X = x => gcX(c, e, 0) + x * r, Y = y => gcZ(c, e, 0) + y * r
   if (survol && !(gcPrise && gcPrise.bouge)) P.zones.forEach(z => { let x = X(z.x), y = Y(z.y); if (m[0] >= x && m[1] >= y && m[0] < x + z.l && m[1] < y + z.h) gcZoneDessus = z.i })
+  // Toute la surface hachurée répond, pas seulement l'étiquette.
+  if (survol && gcZoneDessus < 0 && !(gcPrise && gcPrise.bouge)) gcZoneDessus = gcZoneEn(gcVue.x + (m[0] - c.cx) / e, gcVue.z + (m[1] - c.cz) / e)
   let dessus = survol && gcZoneDessus < 0 ? gcTerritoire(gcVue.x + (m[0] - c.cx) / e, gcVue.z + (m[1] - c.cz) / e) : -1
   gcDessinerZones(g, c, e)
   if (dessus >= 0 && dessus != gcChoix) gcTour(g, c, e, CARTE_PAYS.terres[dessus].t, c.k + 1, 0xb0fff6dc | 0)
@@ -410,6 +430,7 @@ function gcDessinerCarte(g, c, m) {
     gcEcrire(g, z.nom, x + 13 * k, y + 1.5 * k, k, coul)
   })
   gcReperes.forEach(w => { let x = gcX(c, e, w.x), y = gcZ(c, e, w.z); if (x > -20 && y > -20 && x < c.L + 20 && y < c.H + 20) gcIcone(g, 96, 0, 9, 9, x, y, w.commun ? k : Math.max(1, k - 1), w.c) })
+  if (gcPoint) gcIcone(g, 96, 0, 9, 9, gcX(c, e, gcPoint.x), gcZ(c, e, gcPoint.z), k + 1 + Math.round((1 + Math.sin(Date.now() / 260)) / 2 * k) / 2, 0xffffc83c | 0)
   P.reperes.forEach(q => { let w = gcReperes[q.i]; if (w) gcNommer(g, c, w.nom, gcX(c, e, w.x) + q.dx, gcZ(c, e, w.z) + q.dy, k, w.mort ? w.c : undefined) })
   gcIcone(g, 48, 0, 11, 10, gcX(c, e, GC.ville[0]), gcZ(c, e, GC.ville[1]), k + 1, 0xffffeba8 | 0)
   let nomDe = {}
@@ -430,98 +451,96 @@ function gcDessinerCarte(g, c, m) {
   return dessus
 }
 
-// ---- Bandeau et volet, en unités de c.u points ----
-function gcBouton(g, m, id, x, y, l, h, texte, agir, style) {
-  let sur = m[0] >= x && m[1] >= y && m[0] < x + l && m[1] < y + h
-  CREUX_UI.bouton(g, id, x, y, l, h, texte, { survol: sur, alpha: 1, style: style || 'sombre' })
-  gcBoutons.push({ id: id, x: x, y: y, l: l, h: h, agir: agir, plein: true })
+// ---- Volet, légende et boutons : la page de l'application, en unités ----
+function gcPlein(x, y, l, h) { gcBoutons.push({ x: x, y: y, l: l, h: h }) } // rien de la carte ne se vise ni ne s'écrit dessous
+// Des crânes, ou l'écu vert des terres faciles. x : bord gauche ; rend la largeur prise.
+function gcDanger(p, d, x, cy) {
+  let l = d ? 1 + 8 * d : 9
+  p.pixels(GC_ICONES, x + l / 2, cy, 9, d ? 0 : 32, d ? 16 * (d - 1) : 0, l, 9, 128, 64, d ? -1 : GC.couleurs[0])
+  return l
 }
-function gcPanneau(g, x, y, l, h, accent) { CREUX_UI.cadreHud(g, x, y, l, h, { accent: accent, fond: 0xf01a130e | 0, lisere: false }); gcBoutons.push({ x: x, y: y, l: l, h: h, plein: true }) }
-function gcDessinerHabillage(g, c, m0, dessus) {
-  let ui = CREUX_UI, C = ui.C, L = c.L / c.u, H = c.H / c.u, m = [m0[0] / c.u, m0[1] / c.u], vol = GC.volet, p = gcJoueur()
+const gcPage = (a, p) => {
+  let A = $GcAppli, vol = GC.volet, x = a.x, l = vol - 24, j = gcJoueur()
   gcBoutons = []
-  // Bandeau : titre, légende, fermer
-  ui.relief(g, 0, 0, L + 1, GC.bandeau, C.BOIS, C.BOIS_CLAIR, C.BOIS_SOMBRE, C.NOIR)
-  ui.ecrire(g, 'Le pays', 10, 7, C.PAPIER_CLAIR, true)
-  let larg = 0
-  for (let i = 0; i < 4; i++) larg += 34 + 8 * Math.max(1, i) + ui.largeurTexte(GC.mots[i])
-  let x = Math.max(60, Math.min((vol + 14 + L - larg) / 2, L - 24 - larg))
-  for (let i = 0; i < 4; i++) {
-    ui.relief(g, x, 5, 14, 11, [0xff68a658 | 0, 0xffe8be46 | 0, 0xffdb7028 | 0, 0xff9e262c | 0][i], GC.couleurs[i], C.NOIR, C.NOIR)
-    let n = 8 * Math.max(1, i)
-    gcCranes(g, i, x + 18 + n / 2, 10, 1, i ? 0xffffffff | 0 : undefined)
-    ui.ecrire(g, GC.mots[i], x + 22 + n, 7, C.CRAIE, true)
-    x += 34 + n + ui.largeurTexte(GC.mots[i])
-  }
-  gcBouton(g, m, 'gc_fermer', L - 20, 3, 15, 15, '×', () => gcFermer())
+  // Légende, dans le pied : elle ne cache rien du pays
+  let larg = 10
+  GC.mots.forEach((t, i) => { larg += (i ? 1 + 8 * i : 9) + p.largeur(0, 9, t) + 24 })
+  let gy = p.h - GC.pied / 2, gx = a.x + a.l * 0.44 - larg / 2 + 10
+  GC.mots.forEach((t, i) => {
+    p.pave(gx, gy - 4, 8, 8, 2, GC.fonds[i])
+    gx += 11 + gcDanger(p, i, gx + 11, gy) + 3
+    gx = p.ecrire(0, 9, t, gx, gy + 2.9, A.CRAIE) + 10
+  })
 
-  // Fiche : la zone ou le territoire survolé, sinon le choisi, sinon celui où l'on est
-  let k = dessus >= 0 ? dessus : gcChoix >= 0 ? gcChoix : p ? gcTerritoire(Number(p.x), Number(p.z)) : -1, y = GC.bandeau + 7
-  let lignes = [], accent = C.LAITON, titre = '', dit = -1
-  let ajouter = (t, coul, saut) => ui.decouperLignes(t, vol - 18, 3).forEach((s, i) => lignes.push({ t: s, c: coul, s: i ? 0 : saut || 0 }))
+  // Fiche : la zone ou le territoire visé, sinon le choisi, sinon celui où l'on est
+  let k = gcDessus >= 0 ? gcDessus : gcChoix >= 0 ? gcChoix : j ? gcTerritoire(Number(j.x), Number(j.z)) : -1
+  let titre = '', dit = -1, etat = -1, lignes = []
+  let ajouter = (police, t, coul, saut) => { let n = 0; p.lignes(police, 9.7, t, l, 3).forEach(s => { lignes.push({ f: police, t: s, c: coul, s: n++ ? 0 : saut }) }) }
   if (gcZoneDessus >= 0) {
-    let etat = Number(gcZones.charAt(gcZoneDessus)) || 0
-    titre = cqPays.noms[gcZoneDessus]; accent = GC.zones[etat]
-    ajouter('Zone à prendre', C.CRAIE, 0); ajouter(GC.etats[etat], accent, 0); ajouter('Cliquez pour voir les objectifs.', C.CRAIE_DOUCE, 4)
+    etat = Number(gcZones.charAt(gcZoneDessus)) || 0
+    titre = cqPays.noms[gcZoneDessus]
+    ajouter(1, 'Zone à prendre', A.ENCRE, 0)
+    ajouter(0, gcClavier ? 'Entrée pour voir les objectifs.' : 'Cliquez pour voir les objectifs.', A.ENCRE_DOUCE, 0)
   } else if (k >= 0) {
     let t = CARTE_PAYS.terres[k]
-    titre = gcNom(k); accent = GC.couleurs[t.d]; dit = t.d
-    if (p) {
-      if (gcTerritoire(Number(p.x), Number(p.z)) == k) ajouter('Vous y êtes', C.CRAIE, 0)
+    titre = gcNom(k); dit = t.d
+    if (j) {
+      if (gcTerritoire(Number(j.x), Number(j.z)) == k) ajouter(1, 'Vous y êtes', A.ENCRE, 0)
       else {
-        if (!gcLoin || gcLoin.k != k || Date.now() - gcLoin.a > 400) { let v = gcVers(p, k); gcLoin = { k: k, a: Date.now(), l: gcDistance(v[1], v[2]) } }
-        ajouter(gcLoin.l[0], C.CRAIE, 0); ajouter(gcLoin.l[1], C.CRAIE_DOUCE, 0)
+        if (!gcLoin || gcLoin.k != k || Date.now() - gcLoin.a > 400) { let v = gcVers(j, k); gcLoin = { k: k, a: Date.now(), l: gcDistance(v[1], v[2]) } }
+        ajouter(1, gcLoin.l[0], A.ENCRE, 0); ajouter(0, gcLoin.l[1], A.ENCRE_DOUCE, 0)
       }
     }
-    ajouter(t.p || 'Personne n’en est revenu pour le raconter.', C.CRAIE, 4)
-    ajouter(GC.dits[t.d], C.CRAIE_DOUCE, 4)
-  } else { titre = 'Hors du pays'; ajouter('Votre position n’est pas sur cette carte.', C.CRAIE_DOUCE, 0) }
-  let titres = ui.decouperLignes(titre, vol - 18, 2), h = 12 + titres.length * 10 + (dit >= 0 ? 13 : 2)
-  lignes.forEach(l => { h += 10 + l.s })
-  gcPanneau(g, 7, y, vol, h, accent)
-  let ty = y + 8
-  titres.forEach(s => { ui.ecrire(g, s, 16, ty, C.OR_VIF, true); ty += 10 })
-  if (dit >= 0) {
-    let n = 8 * Math.max(1, dit)
-    gcCranes(g, dit, 16 + n / 2, ty + 4, 1, accent)
-    ui.ecrire(g, GC.mots[dit], 21 + n, ty + 1, accent, true)
-    ty += 13
-  } else ty += 2
-  lignes.forEach(l => { ty += l.s; ui.ecrire(g, l.t, 16, ty, l.c, false); ty += 10 })
-  y += h + 6
+    ajouter(0, t.p || 'Personne n’en est revenu pour le raconter.', A.ENCRE, 5)
+    ajouter(0, GC.dits[t.d], A.ENCRE_DOUCE, 5)
+  } else { titre = 'Hors du pays'; ajouter(0, 'Votre position n’est pas sur cette carte.', A.ENCRE_DOUCE, 0) }
+  let titres = []
+  p.lignes(3, 15, titre, l, 2).forEach(s => { titres.push(s) })
+  let pastille = dit >= 0 || etat >= 0, h = 21 + titres.length * 17 + (pastille ? 21 : 0)
+  lignes.forEach(q => { h += 12 + q.s })
+  let y = a.y, ty = y + 21
+  a.papier(x, y, vol, h)
+  gcPlein(x, y, vol, h)
+  titres.forEach(s => { p.ecrire(3, 15, s, x + 12, ty, A.ENCRE); ty += 17 })
+  if (pastille) {
+    let mot = dit >= 0 ? GC.mots[dit] : GC.etats[etat], n = dit >= 0 ? (dit ? 1 + 8 * dit : 9) + 5 : 0, py = ty - 10
+    p.pave(x + 12, py, 14 + n + p.largeur(1, 9.7, mot), 16, 4, dit >= 0 ? GC.fonds[dit] : GC.zones[etat])
+    if (dit >= 0) gcDanger(p, dit, x + 19, py + 8)
+    p.ecrire(1, 9.7, mot, x + 19 + n, py + 11.3, dit == 0 || dit == 3 ? A.CLAIR : 0xff24170f | 0)
+    ty += 21
+  }
+  lignes.forEach(q => { ty += q.s; p.ecrire(q.f, 9.7, q.t, x + 12, ty, q.c); ty += 12 })
+  y += h + 8
+
+  // Boutons, en bas. Leur touche est écrite dessus.
+  let aJm = Platform.isLoaded('journeymap'), aCq = typeof cqOuvrir == 'function' && typeof cqPays != 'undefined' && !!cqPays
+  let by = a.y + a.h - 22, moitie = (vol - 6) / 2, tout = gcBut.zoom > 1.3
+  let sombre = (id, bx, l, mot, agir) => { a.bouton(id, bx, by, l, 22, mot, A.STYLE_SOMBRE, null, true, agir); p.contour(bx, by, l, 22, 4, 0.7, A.BORD); gcPlein(bx, by, l, 22) }
+  if (aCq) sombre('gc_cq', x, aJm ? moitie : vol, 'Zones à prendre', () => cqOuvrir(-1, true))
+  if (aJm) sombre('gc_jm', aCq ? x + moitie + 6 : x, aCq ? moitie : vol, 'Lieux explorés', gcOuvrirExploree)
+  if (aCq || aJm) by -= 28
+  a.bouton('gc_tout', x, by, vol, 22, tout ? 'Voir tout le pays' : 'Revenir sur moi', A.STYLE_LAITON, null, true, gcBasculer)
+  gcPlein(x, by, vol, 22)
+  let te = p.largeur(1, 7.7, 'Espace') + 7
+  p.contour(x + vol - te - 6, by + 5, te, 12, 2.5, 0.7, A.BRUN_FONCE)
+  p.centrer(1, 7.7, 'Espace', x + vol - te / 2 - 6, by + 11, 0xff24170f | 0)
 
   // Amis : un clic centre la carte sur eux
-  if (gcAmis.length) {
-    let nb = Math.min(gcAmis.length, 4)
-    gcPanneau(g, 7, y, vol, 10 + nb * 13, C.LAITON)
-    for (let i = 0; i < nb; i++) {
-      let a = gcAmis[i], ly = y + 6 + i * 13, coul = GC.amis[i % GC.amis.length], sur = !a.loin && m[0] >= 10 && m[0] < vol + 4 && m[1] >= ly - 2 && m[1] < ly + 11
-      if (sur) ui.remp(g, 10, ly - 2, vol + 4, ly + 11, 0x40ffeba8 | 0)
-      gcIcone(g, 64, 0, 11, 11, 19, ly + 4, 1, coul, 0)
-      let droite = a.loin ? 'ailleurs' : p ? ui.formatNombre(Math.round(Math.hypot(a.x - Number(p.x), a.z - Number(p.z)) / 10) * 10) + ' blocs' : ''
-      ui.ecrire(g, ui.tronquer(a.n, vol - 34 - ui.largeurTexte(droite)), 28, ly, coul, true)
-      ui.ecrire(g, droite, vol + 1 - ui.largeurTexte(droite), ly, C.CRAIE_DOUCE, false)
-      if (!a.loin) gcBoutons.push({ id: 'gc_ami' + i, x: 10, y: ly - 2, l: vol - 6, h: 13, agir: () => { gcBut = gcSur(a.x, a.z, Math.max(gcBut.zoom, GC.zoomDepart)); gcBorner(gcBut) } })
-    }
+  let nb = Math.min(gcAmis.length, 4, Math.floor((by - 8 - y - 8) / 18))
+  if (nb > 0) {
+    a.bois(x, y, vol, 8 + nb * 18, false)
+    gcPlein(x, y, vol, 8 + nb * 18)
+    for (let i = 0; i < nb; i++) gcAmi(a, p, A, gcAmis[i], i, x, y + 4 + i * 18, vol, j)
   }
-
-  // Retour, au même endroit et du même dessin que celui de creux_ecrans (style « L'atelier ») ; U est son unité.
-  let U = Math.min(c.L / 640, c.H / 360) / c.u, rx = 18 * U, rh = 18, ry = H - 30 * U + (20 * U - rh) / 2
-  let mot = gcDuMenu ? 'Retour au menu' : 'Fermer', tl = ui.largeurTexte('Échap') + 8, rl = tl + ui.largeurTexte(mot) + 17
-  let sur = m[0] >= rx && m[1] >= ry && m[0] < rx + rl && m[1] < ry + rh
-  if (!GC_MOD_RETOUR) {
-    ui.remp(g, rx, ry, rx + rl, ry + rh, sur ? 0xfff1e5cb | 0 : 0xf21c130e | 0)
-    ui.contour(g, rx + 4, ry + 3, tl, rh - 6, sur ? 0xff6b4826 | 0 : 0xff8a6a43 | 0)
-    ui.ecrire(g, 'Échap', rx + 8, ry + 5, sur ? 0xff291c15 | 0 : 0xffe3cda4 | 0, false)
-    ui.ecrire(g, mot, rx + tl + 10, ry + 5, sur ? 0xff291c15 | 0 : 0xffd8c5a2 | 0, false)
-  }
-  gcBoutons.push({ id: 'gc_retour', x: rx, y: ry, l: rl, h: rh, agir: GC_MOD_RETOUR ? null : gcRevenir, plein: true })
-  // Boutons, au-dessus du Retour
-  let by = H - 34 * U - 18, tout = gcBut.zoom > 1.3
-  let aJm = Platform.isLoaded('journeymap'), aCq = typeof cqOuvrir == 'function' && typeof cqPays != 'undefined' && !!cqPays
-  if (aJm) { gcBouton(g, m, 'gc_jm', 7, by, vol, 18, 'Carte des lieux explorés', gcOuvrirExploree); by -= 22 }
-  if (aCq) { gcBouton(g, m, 'gc_cq', 7, by, vol, 18, 'Zones à prendre', () => cqOuvrir(-1, true)); by -= 22 }
-  gcBouton(g, m, 'gc_tout', 7, by, vol, 18, tout ? 'Voir tout le pays' : 'Revenir sur moi', gcBasculer, 'laiton')
+  // Au clavier, ce qui est visé est au centre de la carte.
+  if (gcClavier) { let c = gcCadre(), vx = c.cx / c.u, vy = c.cz / c.u; p.contour(vx - 7, vy - 7, 14, 14, 7, 2.4, GC.encre); p.contour(vx - 6.4, vy - 6.4, 12.8, 12.8, 6.4, 1.2, A.CLAIR) }
+}
+function gcAmi(a, p, A, ami, i, x, y, l, j) {
+  let coul = GC.amis[i % GC.amis.length], droite = ami.loin ? 'Ailleurs' : j ? CREUX_UI.formatNombre(Math.round(Math.hypot(ami.x - Number(j.x), ami.z - Number(j.z)) / 10) * 10) + ' blocs' : ''
+  if (!ami.loin && a.zone('gc_ami' + i, x + 4, y, l - 8, 18, () => { gcBut = gcSur(ami.x, ami.z, Math.max(gcBut.zoom, GC.zoomDepart)); gcBorner(gcBut) })) p.pave(x + 4, y, l - 8, 18, 3, A.BOIS_VISE)
+  p.pixels(GC_ICONES, x + 16, y + 9, 11, 64, 0, 11, 11, 128, 64, coul)
+  p.ecrire(1, 9.7, p.court(1, 9.7, ami.n, l - 46 - p.largeur(0, 9, droite)), x + 26, y + 12.2, coul)
+  p.droite(0, 9, droite, x + l - 11, y + 12.2, A.DOUX)
 }
 function gcBasculer() {
   let p = gcJoueur(), tout = gcBut.zoom > 1.3
@@ -531,72 +550,58 @@ function gcBasculer() {
 // getOrOpenFullscreenMap refuse de s'ouvrir par-dessus un autre écran.
 function gcOuvrirExploree() { Java.loadClass('journeymap.client.ui.UIManager').INSTANCE.open(Java.loadClass('journeymap.client.ui.fullscreen.Fullscreen')) }
 
-function gcDessiner(g) {
-  let c = gcCadre(), m = gcSouris(c), dessus = -1
-  gcAvec(g, 0, 0, 1 / c.ech, () => {
-    dessus = gcDessinerCarte(g, c, m)
-    g.flush() // les textes cernés de la carte passent avant le volet
-    gcAvec(g, 0, 0, c.u, () => gcDessinerHabillage(g, c, m, dessus))
-  })
+// Le pays, sur tout l'écran, derrière la barre et la page.
+function gcFondEcran(g) {
+  if (!gcVue || typeof CARTE_PAYS == 'undefined') return
+  let c = gcCadre(), m = gcSouris(c)
+  gcAvec(g, 0, 0, 1 / c.ech, () => { gcDessus = gcDessinerCarte(g, c, m); g.flush() })
 }
 
-// ---- Souris et clavier ----
-function gcSien(e) { return gcEcran && e.getScreen() == gcEcran }
+// ---- Souris et clavier, hors des boutons ----
 function gcZoomer(facteur, m, c) {
   let avant = gcBut.zoom, e = c.base
   let z = Math.max(1, Math.min(GC.zoomMax, avant * facteur)), dx = m[0] - c.cx, dy = m[1] - c.cz
   gcBut = { x: gcBut.x + dx / (e * avant) - dx / (e * z), z: gcBut.z + dy / (e * avant) - dy / (e * z), zoom: z }
   gcBorner(gcBut)
 }
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Init$Post'), e => {
-  if (gcSien(e)) gcGarde('init', () => { let l = []; e.getListenersList().forEach(w => { l.push(w) }); l.forEach(w => e.removeListener(w)) })
-})
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Pre'), e => {
-  if (!gcSien(e) || gcErreurs.dessin || !Client.player) return
-  gcGarde('dessin', () => { gcDessiner(e.getGuiGraphics()); e.setCanceled(true) })
-  if (gcErreurs.dessin) Client.setScreen(null) // jamais un écran vide : on rend le jeu
-})
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyPressed$Pre'), e => {
-  if (!gcSien(e)) return
-  gcGarde('clavier', () => {
-    let k = e.getKeyCode(), c = gcCadre()
-    if (k == 256 && gcDuMenu && !GC_MOD_RETOUR) { gcRevenir(); e.setCanceled(true); return }
-    if (gcTouche() && gcTouche().matches(k, e.getScanCode())) { gcFermer(); e.setCanceled(true); return }
-    if (k == 32) { CREUX_UI.son('page'); gcBasculer(); e.setCanceled(true) }
-    let f = { 263: [-1, 0], 262: [1, 0], 265: [0, -1], 264: [0, 1] }[k]
-    if (f) { gcBut.x += f[0] * 160 / gcEchelle(c, gcBut); gcBut.z += f[1] * 160 / gcEchelle(c, gcBut); gcBorner(gcBut); e.setCanceled(true) }
-  })
-})
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$MouseScrolled$Pre'), e => {
-  if (!gcSien(e)) return
-  gcGarde('molette', () => { let c = gcCadre(); gcZoomer(Math.pow(1.35, Number(e.getScrollDeltaY())), gcSouris(c), c); e.setCanceled(true) })
-})
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Pre'), e => {
-  if (!gcSien(e) || e.getButton() != 0) return
-  gcGarde('clic', () => {
-    let c = gcCadre(), m = gcSouris(c), x = m[0] / c.u, y = m[1] / c.u
-    e.setCanceled(true)
-    // Les plus récents sont au-dessus : une ligne d'ami passe avant son cadre.
-    for (let i = gcBoutons.length - 1; i >= 0; i--) {
-      let b = gcBoutons[i]
-      if (x < b.x || y < b.y || x >= b.x + b.l || y >= b.y + b.h) continue
-      if (b.agir) { CREUX_UI.boutonClic(b.id, 'page'); b.agir() }
-      return
-    }
-    if (y >= GC.bandeau) gcPrise = { x: m[0], y: m[1], x0: m[0], y0: m[1], bouge: false }
-  })
-})
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonReleased$Pre'), e => {
-  if (!gcSien(e) || e.getButton() != 0 || !gcPrise) return
-  gcGarde('relâche', () => {
-    let c = gcCadre(), m = gcSouris(c), glisse = gcPrise.bouge
-    gcPrise = null
-    if (glisse) return
-    if (gcZoneDessus >= 0) { cqOuvrir(gcZoneDessus, true); return }
-    let e2 = gcEchelle(c, gcVue), k = gcTerritoire(gcVue.x + (m[0] - c.cx) / e2, gcVue.z + (m[1] - c.cz) / e2)
-    gcChoix = k == gcChoix ? -1 : k
-    CREUX_UI.son('clic')
-  })
+// Un clic, ou Entrée au clavier : une zone s'ouvre, un territoire se choisit.
+function gcChoisir(c, m) {
+  if (gcZoneDessus >= 0) { cqOuvrir(gcZoneDessus, true); return }
+  let e = gcEchelle(c, gcVue), k = gcTerritoire(gcVue.x + (m[0] - c.cx) / e, gcVue.z + (m[1] - c.cz) / e)
+  gcChoix = k == gcChoix ? -1 : k
+  CREUX_UI.son('clic')
+}
+const GC_FLECHES = { 263: [-1, 0], 262: [1, 0], 265: [0, -1], 264: [0, 1] }
+const GC_ZOOMS = { 266: 1.35, 334: 1.35, 267: 1 / 1.35, 333: 1 / 1.35 } // page haut et bas, + et - du pavé numérique
+function gcTouchee(k, position) {
+  let c = gcCadre(), f = GC_FLECHES[k], n = gcTouche()
+  if (n && n.matches(k, position)) { CREUX_UI.son('fermer'); Java.loadClass('fr.creux.ecrans.Navigation').quitter(); return true }
+  if (k == 32) { CREUX_UI.son('page'); gcBasculer(); return true }
+  if (GC_ZOOMS[k]) { gcZoomer(GC_ZOOMS[k], [c.cx, c.cz], c); return true }
+  if (k == 257 || k == 335) { if (!gcClavier) return false; gcChoisir(c, [c.cx, c.cz]); return true }
+  if (!f) return false
+  if (!gcClavier) gcClavier = gcPointeur(c)
+  let pas = 45 * c.u / gcEchelle(c, gcBut)
+  gcBut.x += f[0] * pas; gcBut.z += f[1] * pas; gcBorner(gcBut)
+  return true
+}
+function gcGeste(quoi, a, b) {
+  if (quoi == 'ouvrir') { gcArriver(); return true }
+  if (!gcVue) return false
+  let c = gcCadre(), m = gcSouris(c)
+  if (quoi == 'touche') return gcTouchee(a, b)
+  if (quoi == 'molette') { gcZoomer(Math.pow(1.35, a), m, c); return true }
+  if (quoi == 'appui') { gcClavier = null; m = gcPointeur(c); if (!gcSurVolet(c, m)) gcPrise = { x: m[0], y: m[1], x0: m[0], y0: m[1], bouge: false }; return true }
+  if (quoi == 'relache' && gcPrise) { let glisse = gcPrise.bouge; gcPrise = null; if (!glisse) gcChoisir(c, m); return true }
+  return false
+}
+// Au premier instant en jeu, pas au chargement : creux_234_carte_donnees.js se charge après ce fichier.
+let gcPosee = false
+ClientEvents.tick(() => {
+  if (gcPosee || !$GcAppli || typeof CREUX_UI == 'undefined' || typeof CARTE_PAYS == 'undefined') return
+  gcPosee = true
+  $GcAppli.page('carte', gcPage)
+  $GcAppli.fond('carte', (a, g) => gcFondEcran(g), (quoi, a, b) => gcGarde('geste', () => gcGeste(String(quoi), Number(a), Number(b))) === true)
 })
 
 // ---- JourneyMap : les mêmes territoires et les zones de conquête, sur sa grande carte (J) et sur la mini-carte ----
