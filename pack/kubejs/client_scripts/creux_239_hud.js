@@ -22,7 +22,8 @@ function hudDonner() {
   if (hudTour % 20) return
   let moi = CREUX_NIVEAUX.moi()
   if (moi) $HudNiveaux.joueur(Client.player.uuid, moi.niveau)
-  if (moi && 'part' in $HudNiveaux) $HudNiveaux.part(Number(moi.part)) // creux_hud 0.5.0 : la jauge verte devient la sienne
+  if (moi && 'part' in $HudNiveaux) $HudNiveaux.part(Number(moi.part)) // creux_hud 0.5.0 : la jauge du personnage
+  if (moi && 'points' in $HudNiveaux) $HudNiveaux.points(Number(moi.xp), Number(moi.besoin)) // 0.5.4 : ses chiffres
   let vus = {}
   $HudTetes.coequipiers().forEach(p => { vus[String(p.uuid)] = true })
   $HudGroupe.connus().forEach(u => { vus[String(u)] = true })
@@ -73,6 +74,8 @@ ClientEvents.tick(() => {
   if (!$HudNiveaux || hudErreur || ++hudTour % 4) return
   try { hudDonner() } catch (e) { hudErreur = true; console.error('[creux] niveaux des barres : ' + e) }
 })
+
+if (typeof CREUX_NIVEAUX != 'undefined' && $HudNiveaux && 'gagne' in $HudNiveaux) CREUX_NIVEAUX.gain(g => $HudNiveaux.gagne(Number(g.gain)))
 
 if (typeof CREUX_NIVEAUX != 'undefined') CREUX_NIVEAUX.montee(m => {
   if (typeof CREUX_UI == 'undefined' || !CREUX_UI.annoncer) return

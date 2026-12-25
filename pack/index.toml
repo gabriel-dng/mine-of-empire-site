@@ -136,8 +136,8 @@ hash = "41a4ed1b2e60e90130e694c5063580ac0f81eac20864d826cdc9739a1c571cdc"
 metafile = true
 
 [[files]]
-file = "mods/creux-hud-0-5-3-1.pw.toml"
-hash = "2854668eba3a10e6f6feb6a2b2842da7f5be6e93b90c91c959e3c2183f70de3e"
+file = "mods/creux-hud-0-5-7.pw.toml"
+hash = "cf43e1643f260945290536a1761022ab0369cead1572408035898be5eb4d9c11"
 metafile = true
 
 [[files]]
@@ -371,6 +371,11 @@ hash = "42a3bf105397589fc76cf3d90edb6aff303e9892b79689bcff39c6be99ba430b"
 metafile = true
 
 [[files]]
+file = "mods/creeperoverhaul-neoforge-1-21-1-4-0-6.pw.toml"
+hash = "b82690fdd14f2ad20fccba774e09272c84e3ffcbad0dcfa56573b2ff2c56f821"
+metafile = true
+
+[[files]]
 file = "mods/data-anchor-neoforge-1-21-1-2-0-0-18.pw.toml"
 hash = "82caa96930c3f8c22e8234a524b7d1b249e884c3c50102531254f54adb9e49b0"
 metafile = true
@@ -571,8 +576,8 @@ hash = "ea74742af75d6360898a997e93c160dc414e76c93b253110614bc30b341b5cfe"
 metafile = true
 
 [[files]]
-file = "mods/creux-chiens-0-5-2.pw.toml"
-hash = "dc72695e5bec9677c6a2795213df7775e07796b4d8db8cd15fc10fe74a75724d"
+file = "mods/creux-chiens-0-5-3.pw.toml"
+hash = "b36bb8b5c17dab7711313e8dec56bc768a9bae02d1f36e294d4961718ae420c2"
 metafile = true
 
 [[files]]
@@ -821,6 +826,11 @@ hash = "c1c7f31f7d2dae83822550a1e0bbf6ce51acebef55e5c5c628913b87d6316da2"
 metafile = true
 
 [[files]]
+file = "mods/resourcefulconfig-neoforge-1-21-3-0-11.pw.toml"
+hash = "d58094cc2f40ac7c7dae1d41763615607650c7be9826910fc73110f21bd0b38d"
+metafile = true
+
+[[files]]
 file = "mods/resourcefullib-neoforge-1-21-3-0-12.pw.toml"
 hash = "98a37613c4efdf36dc83d3b7a7bf0ef420c707f71c607707dadba2db2223798f"
 metafile = true
@@ -878,6 +888,11 @@ metafile = true
 [[files]]
 file = "mods/supplementaries-1-21-1-4-1-8-neoforge.pw.toml"
 hash = "499c59cee78c10f146c68966ef8ad24eb7cac07e8819c45c9fca51052601229b"
+metafile = true
+
+[[files]]
+file = "mods/takesapillage-neoforge-1-0-13-mc1-21-1.pw.toml"
+hash = "b65bc6f093babe9084a5c97a64f48d0abce9fd19ffdab9bad8308ddad3dbc960"
 metafile = true
 
 [[files]]
@@ -1646,7 +1661,7 @@ hash = "61ebabbe2665e9795539f27ab6167a121fab4880973c724c1f0438d7133e608c"
 
 [[files]]
 file = "kubejs/assets/doggytalents/lang/fr_fr.json"
-hash = "92d70cdd487bb8982b2127aae5fc020eb6203d9155fdc3952f5b90893f4df8c4"
+hash = "3f03e319714c2493d77e03f62d04f8d50813166701f49aef505c8f5fbedeb4cd"
 
 [[files]]
 file = "kubejs/assets/domum_ornamentum/lang/fr_fr.json"
@@ -4022,7 +4037,7 @@ hash = "10417f8c0e8965b8afd534cbe134a44f662dd494f4ab99436f0b1f2cb79eb94d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_239_hud.js"
-hash = "145edef5ed663f08682d0fbf357f2d4cc2ec0c0872c90c864fa6dda235c184ce"
+hash = "c5cb93295dd6158d75cbfbbb7efef4561bef10473a5ae6bbe2b95e8c0e9b608d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_240_comptoir.js"
@@ -4059,6 +4074,10 @@ hash = "07012cdde46527f0f21890961fb7e8ff5fff1bee39ccf5ccbeefed93c20fb134"
 [[files]]
 file = "kubejs/client_scripts/creux_246_recolte.js"
 hash = "49b73364adca6aebc5eca3bfd1f484e8e3871dde8066ee27f8c8aa75041c696c"
+
+[[files]]
+file = "kubejs/client_scripts/creux_247_paliers.js"
+hash = "d5a5bafab719a2e9243b365ffd102418a7c7381e23a3dcab47001705bd8661b9"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_conquete_page.js"
@@ -4458,7 +4477,7 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "c7b60dcfd47af1c0022b55fcd682ebf86e91cb77245e8162abb805db2e73e79c"
+hash = "038a9874a1b3cd9f9772494410a8ec34b68ca390bc9ede1e76a18c010ee86845"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
