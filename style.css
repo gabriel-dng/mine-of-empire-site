@@ -124,7 +124,7 @@ kbd.perso::after { content: ""; width: 5px; height: 5px; margin-left: 6px; borde
 /* Fiche des touches */
 .grille-essentiel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
 .carte-cle { padding: 20px 22px; background: #edf2f0; border: 1px solid #b4c0be; border-top: 3px solid var(--encre); }
-.touche-ligne { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.touche-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
 .carte-cle h3 { font-size: 19px; color: var(--encre); }
 .carte-cle p { margin-top: 6px; font-size: 16px; color: var(--encre-2); }
 .carte-cle b { color: var(--encre); }
@@ -167,12 +167,44 @@ kbd.perso::after { content: ""; width: 5px; height: 5px; margin-left: 6px; borde
 .liens-aide { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .liens-aide a { color: var(--lueur); font-weight: 700; }
 
+/* Galeries et cartes courtes (nouveau pays, aide en jeu) */
+.galerie-pays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.galerie-pays figure { margin: 0; background: #14171c; border: 1px solid #b4c0be; overflow: hidden; }
+.galerie-pays img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+.galerie-pays figcaption { padding: 10px 14px; font-size: 15px; color: var(--clair-2); background: #181c22; }
+.bande-sombre .galerie-pays figure { border-color: #323942; }
+
+.grille-court { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.carte-court { margin-top: 0; padding: 20px 22px; background: #edf2f0; border: 1px solid #b4c0be; border-top: 3px solid var(--encre); }
+.carte-court + .carte-court { margin-top: 0; }
+.carte-court h3 { font-size: 19px; color: var(--encre); }
+.carte-court p { margin-top: 6px; font-size: 16px; color: var(--encre-2); }
+.carte-court b, .carte-court a { color: var(--encre); }
+.carte-court.large { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; align-items: center; }
+
+.carte-aide.large { grid-column: 1 / -1; }
+.carte-aide-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px 28px; align-items: start; }
+.etapes-cache { padding-left: 1.3em; display: grid; gap: 8px; font-size: 17px; color: var(--encre-2); }
+.etapes-cache li::marker { color: var(--encre); font-weight: 700; }
+.etapes-cache b { color: var(--encre); }
+code.dossier { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #d5dfdc; color: var(--encre); font: 700 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
+
+.encart-visuel { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); gap: 18px 28px; align-items: center; padding: 20px 22px; background: #edf2f0; border: 1px solid #b4c0be; border-left: 3px solid var(--encre); }
+.encart-visuel img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; border: 1px solid #b4c0be; }
+.encart-visuel h3 { font-size: 20px; color: var(--encre); }
+.encart-visuel p { margin-top: 6px; font-size: 16px; color: var(--encre-2); }
+.encart-visuel a, .encart-visuel b { color: var(--encre); }
+
 @media (max-width: 960px) {
-  .grille-essentiel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .groupes-touches, .grille-aide { grid-template-columns: minmax(0, 1fr); }
+  .grille-essentiel, .grille-court { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .galerie-pays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .galerie-pays figure:last-child { grid-column: 1 / -1; }
+  .galerie-pays figure:last-child img { aspect-ratio: 21 / 9; }
+  .groupes-touches, .grille-aide, .carte-aide-split, .carte-court.large, .encart-visuel { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .grille-essentiel { grid-template-columns: minmax(0, 1fr); }
+  .grille-essentiel, .grille-court, .galerie-pays { grid-template-columns: minmax(0, 1fr); }
+  .galerie-pays figure:last-child img { aspect-ratio: 16 / 10; }
   .liste-touches > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .carte-aide { padding: 18px; }
+  .carte-aide, .carte-court, .encart-visuel { padding: 18px; }
 }

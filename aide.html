@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mine of Empire : aide et écrans d’erreur d’installation</title>
-<meta name="description" content="Quel bouton cliquer si Windows, Prism Launcher ou la mise à jour affiche une erreur lors de l’installation de Mine of Empire.">
+<title>Mine of Empire : aide d’installation et en jeu</title>
+<meta name="description" content="Quel bouton cliquer si Windows, Prism Launcher ou la mise à jour affiche une erreur, et quoi faire si l’ancien pays s’affiche encore au loin.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14171c">
 <link rel="icon" href="images/icone.svg" type="image/svg+xml">
@@ -12,17 +12,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-annexe">
-<a class="saut" href="#contenu">Aller aux écrans d’erreur</a>
+<a class="saut" href="#contenu">Aller à l’aide</a>
 
 <header class="entete-page">
   <div class="cadre">
     <nav class="fil" aria-label="Navigation">
       <a href="index.html">← Retour à l’accueil</a>
+      <a href="ville.html">Guide de la ville</a>
       <a href="touches.html">Fiche des touches</a>
     </nav>
-    <h1>Si l’installation bloque</h1>
-    <p class="chapeau">Quel bouton cliquer devant les alertes de <b>Windows</b>, <b>Prism Launcher</b> ou de la mise à jour. Aucun risque de casser ton jeu.</p>
-    <p class="avis-schema">Les images de cette page sont des <b>schémas explicatifs</b> (reconstitutions simplifiées, pas de vraies captures d’écran). L’aspect peut varier un peu chez toi, et le nom d’un bouton aussi selon ta version.</p>
+    <h1>Aide</h1>
+    <p class="chapeau">Quel bouton cliquer si <b>Windows</b>, <b>Prism Launcher</b> ou la mise à jour bloque, et <a href="#ancien-pays">un secours si l’ancien pays s’affiche encore au loin</a>. Aucun risque de casser ton jeu.</p>
+    <p class="avis-schema">Les dessins d’écrans de cette page sont des <b>schémas explicatifs</b> (reconstitutions simplifiées, pas de vraies captures). L’aspect peut varier un peu chez toi, et le nom d’un bouton aussi selon ta version.</p>
   </div>
 </header>
 
@@ -284,6 +285,88 @@
           </figure>
           <p>Relance d’abord le jeu. Si ça recommence, envoie à l’hôte, sur Discord, le premier fichier de la liste affichée par <b>Crash Assistant</b>. Si aucune fenêtre ne s’ouvre, ouvre le dossier de l’instance dans Prism et prends le fichier le plus récent de <b class="bloc">crash-reports</b>.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande-brume" id="ancien-pays" tabindex="-1" aria-labelledby="t-enjeu">
+    <div class="cadre">
+      <h2 id="t-enjeu">En jeu : nouveau pays et repères rapides</h2>
+      <p class="intro-bloc">Normalement, c’est automatique au premier lancement. Si l’ancien pays reste affiché au loin, cette marche à suivre sert de secours ; tes repères restent intacts.</p>
+
+      <div class="grille-aide">
+        <!-- 9. Ancien pays au loin -->
+        <article class="carte-aide large">
+          <div class="etape-tag">Nouveau pays · secours si besoin</div>
+          <h3>Si l’ancien pays reste affiché au loin</h3>
+          <p><b>Normalement, c’est automatique.</b> Si l’ancien pays reste affiché à l’horizon ou sur la grande carte, ferme le jeu et renomme ces deux dossiers :</p>
+          <div class="carte-aide-split">
+            <figure class="schema-boite">
+              <svg viewBox="0 0 460 248" role="img" aria-label="Schéma indicatif des deux dossiers à renommer dans le dossier minecraft de Prism : Distant_Horizons_server_data et journeymap overworld, sans toucher à waypoints">
+                <rect x="0" y="0" width="460" height="248" rx="8" fill="#1f2329"/>
+                <rect x="0" y="0" width="460" height="32" rx="8" fill="#15181d"/>
+                <text x="16" y="21" fill="#f3efe6" font-size="13" font-weight="700">Prism → Dossier → minecraft</text>
+
+                <!-- Renommage 1 -->
+                <rect x="18" y="46" width="424" height="60" rx="6" fill="#14171c" stroke="#f5c77e" stroke-width="1.6"/>
+                <text x="32" y="68" fill="#f5c77e" font-size="12" font-weight="700">1. Vue au loin (Distant Horizons)</text>
+                <text x="32" y="92" fill="#f3efe6" font-size="12">Distant_Horizons_server_data →</text>
+                <text x="220" y="92" fill="#cfe2cd" font-size="12" font-weight="700">Distant_Horizons_ancien</text>
+
+                <!-- Renommage 2 -->
+                <rect x="18" y="118" width="424" height="68" rx="6" fill="#14171c" stroke="#f5c77e" stroke-width="1.6"/>
+                <text x="32" y="140" fill="#f5c77e" font-size="12" font-weight="700">2. Grande carte (journeymap / data / mp / dossier du serveur)</text>
+                <text x="32" y="164" fill="#f3efe6" font-size="12">overworld →</text>
+                <text x="108" y="164" fill="#cfe2cd" font-size="12" font-weight="700">overworld-ancien</text>
+
+                <!-- Avertissement waypoints -->
+                <rect x="18" y="198" width="424" height="36" rx="6" fill="#2a1d1b" stroke="#e08070" stroke-width="1.4"/>
+                <text x="32" y="220" fill="#f3efe6" font-size="12" font-weight="700">Ne pas toucher à waypoints : ce sont tes repères.</text>
+              </svg>
+              <figcaption>Schéma indicatif · jeu fermé, dans le dossier <code class="dossier">minecraft</code> de l’instance.</figcaption>
+            </figure>
+
+            <ol class="etapes-cache">
+              <li><b>Ferme le jeu.</b></li>
+              <li>Dans Prism, clique sur <b>Dossier</b> puis ouvre <code class="dossier">minecraft</code>.</li>
+              <li>Renomme <code class="dossier">Distant_Horizons_server_data</code> en <code class="dossier">Distant_Horizons_ancien</code> (efface l’ancien décor au loin).</li>
+              <li>Va dans <code class="dossier">journeymap/data/mp/</code>, ouvre le dossier du serveur et renomme <code class="dossier">overworld</code> en <code class="dossier">overworld-ancien</code>. La carte se redessine en marchant. <b>Ne touche pas à <code class="dossier">waypoints</code></b>.</li>
+              <li><b>Relance le jeu.</b></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="carte-aide">
+          <div class="etape-tag">Défense de Port-Sec</div>
+          <h3>Garde et cloche de guet</h3>
+          <p>Dès le chapitre 2, fais <b>Maj + clic droit</b> sur la mairie pour engager des gardes sur la bourse commune (trois attaques). La nuit, <b>Maj + clic droit</b> sur une cloche près de la mairie appelle une attaque volontaire.</p>
+        </article>
+
+        <article class="carte-aide">
+          <div class="etape-tag">Compagnons</div>
+          <h3>Chien blessé ou spécialité</h3>
+          <p>Regarde ton chien et appuie sur <b>W</b> (ou <b>Maj + clic droit</b>, main nue) pour ouvrir sa fiche et choisir sa spécialité. S’il tombe blessé, soigne-le au bandage ; garde-le nourri sinon il peut mourir pour de bon.</p>
+        </article>
+
+        <article class="carte-aide">
+          <div class="etape-tag">Progression &amp; récolte</div>
+          <h3>Pratiques et pêche</h3>
+          <p>Tes cinq pratiques (épée, arc, minage, chasse, endurance) montent en jouant et s’affichent à gauche de l’inventaire, sans bloquer aucun outil. À la pêche, lancer la ligne ouvre un court jeu d’adresse : certaines prises sont rares, et parfois un coffre remonte.</p>
+        </article>
+
+        <article class="carte-aide">
+          <div class="etape-tag">Nuits &amp; exploration</div>
+          <h3>Lune rouge et carte des dangers</h3>
+          <p>Sous la lune rouge (annoncée le matin), impossible de dormir : reste près d’un abri, les monstres sont plus forts mais lâchent mieux. Dehors, chaque territoire annonce son danger de <b>0 à 3</b> ; un repère <b>Global</b> est partagé.</p>
+        </article>
+      </div>
+
+      <div class="encart-visuel">
+        <div>
+          <h3>Tout voir en un clin d’œil</h3>
+          <p>Le guide complet de la ville et les aperçus du nouveau pays sont sur la <a href="ville.html#pays">page de la ville</a>. Toutes les touches du pack (<b>P</b>, <b>,</b>, <b>M</b>, <b>W</b>, <b>X</b>) sont sur la <a href="touches.html">fiche des touches</a>.</p>
+        </div>
+        <img src="images/paysage-automne.webp" width="880" height="550" loading="lazy" alt="Forêt d’automne aux teintes rouges et dorées dans le nouveau pays.">
       </div>
     </div>
   </section>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mine of Empire : le guide de la ville</title>
-<meta name="description" content="Les premiers bâtiments de MineColonies et les améliorations utiles pour faire grandir ta ville.">
+<title>Mine of Empire : le guide de la ville et du pays</title>
+<meta name="description" content="Les premiers bâtiments de MineColonies, puis en bref la garde, la pêche, les chiens, les pratiques, la lune rouge, les dangers et le nouveau pays.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14171c">
 <link rel="icon" href="images/icone.svg" type="image/svg+xml">
@@ -22,15 +22,15 @@
   @media print {
     .page-annexe, .page-annexe .entete-page, .page-annexe main section { background: white; }
     .page-annexe * { color: #000 !important; }
-    .page-annexe .fil, .page-annexe .saut, .page-annexe footer { display: none; }
+    .page-annexe .fil, .page-annexe .saut, .page-annexe footer, .page-annexe .galerie-pays { display: none; }
     .page-annexe .cadre { width: 100%; max-width: none; padding: 0; }
     .page-annexe .entete-page, .page-annexe main section { padding: 10px 0; }
     .page-annexe h1 { font-size: 24pt; }
     .page-annexe h2 { font-size: 16pt; break-after: avoid; }
-    .page-annexe .carte-aide h3 { font-size: 12pt; }
-    .page-annexe .grille-ville { display: block; margin-top: 10px; }
-    .page-annexe .carte-aide, .page-annexe .encart-note { background: white; padding: 8px; margin: 0 0 8px; gap: 4px; break-inside: avoid; }
-    .page-annexe p, .page-annexe .carte-aide p, .page-annexe li, .table-ville { font-size: 10pt; line-height: 1.35; }
+    .page-annexe .carte-aide h3, .page-annexe .carte-court h3 { font-size: 12pt; }
+    .page-annexe .grille-ville, .page-annexe .grille-court { display: block; margin-top: 10px; }
+    .page-annexe .carte-aide, .page-annexe .carte-court, .page-annexe .encart-note { background: white; padding: 8px; margin: 0 0 8px; gap: 4px; break-inside: avoid; }
+    .page-annexe p, .page-annexe .carte-aide p, .page-annexe .carte-court p, .page-annexe li, .table-ville { font-size: 10pt; line-height: 1.35; }
     .table-ville { margin-top: 8px; }
     .table-ville tr { break-inside: avoid; }
     .table-ville th, .table-ville td { padding: 4px 8px; border-color: #aaa; }
@@ -45,9 +45,9 @@
     <nav class="fil" aria-label="Navigation">
       <a href="index.html">← Retour à l’accueil</a>
       <a href="touches.html">Fiche des touches</a>
-      <a href="aide.html">Écrans d’erreur</a>
+      <a href="aide.html">Aide</a>
     </nav>
-    <h1>La ville</h1>
+    <h1>La ville et le pays</h1>
     <p class="chapeau"><b>Améliore la hutte du bâtisseur en premier.</b> Pour passer une habitation au niveau 2, il te faut un bâtisseur dont la hutte est déjà au niveau 2. Il peut lui-même améliorer sa propre hutte.</p>
   </div>
 </header>
@@ -111,7 +111,7 @@
           <tr><th scope="row">Stocker et livrer</th><td><b>Entrepôt et Hutte du livreur.</b> Dans le plan Medieval Oak standard, l’entrepôt a 12, 22, 30, 54 puis 82 casiers. Dès le niveau 3 il peut trier son stock. Le niveau 5 permet d’agrandir les casiers avec des blocs d’émeraude. Le livreur transporte davantage à mesure que sa propre hutte monte de niveau.</td></tr>
           <tr><th scope="row">Produire du bois ou de la pierre</th><td><b>Hutte du bûcheron et Mine.</b> Fournis des haches et des pioches adaptées. La mine creuse plus bas avec ses améliorations. La <b>Scierie</b> fabrique des pièces en bois après la recherche Menuiserie, qui demande 64 planches et 3 niveaux de huttes du bûcheron au total.</td></tr>
           <tr><th scope="row">Soigner les malades</th><td><b>Hôpital.</b> Cherche Endurance avec une carotte à l’Université, puis affecte un habitant à l’hôpital et fournis les remèdes demandés.</td></tr>
-          <tr><th scope="row">Poster un garde</th><td><b>Tour de garde.</b> Un seul garde à chacun des niveaux 1 à 5. La distance maximale de patrouille passe de 80 à 110, 140, 170 puis 200 blocs. Pour recruter plus de gardes, construis d’autres tours ou une <b>Caserne</b>. Chaque tour de caserne loge de 1 à 5 gardes selon son niveau. Les raids ordinaires de MineColonies sont désactivés dans le pack.</td></tr>
+          <tr><th scope="row">Poster un garde</th><td><b>Tour de garde.</b> Un seul garde à chacun des niveaux 1 à 5. La distance maximale de patrouille passe de 80 à 110, 140, 170 puis 200 blocs. Pour recruter plus de gardes, construis d’autres tours ou une <b>Caserne</b>. Chaque tour de caserne loge de 1 à 5 gardes selon son niveau. Pour défendre la ville pendant les attaques, tu peux aussi engager la <b>garde de Port-Sec</b> (<b>Maj + clic droit</b> sur la mairie, dès le chapitre 2).</td></tr>
           <tr><th scope="row">Débloquer des métiers et des bonus</th><td><b>Université.</b> Les niveaux 1 à 4 ouvrent chacun une colonne du menu Recherche. Le niveau 3 permet aussi d’avancer pendant les absences. Le niveau 5 ouvre les colonnes 5 et 6. La dernière colonne permet un choix par branche. Vérifie les recherches précédentes, les bâtiments et les objets demandés.</td></tr>
         </tbody>
       </table>
@@ -127,12 +127,70 @@
       </div>
     </div>
   </section>
+
+  <section class="bande-brume" id="pays" aria-labelledby="t-pays">
+    <div class="cadre">
+      <h2 id="t-pays">Autour de la ville</h2>
+      <p class="intro-bloc">En très court, ce qui attend l’équipe dehors et les soirs de défense. Ouvre le menu <b>Port-Sec</b> avec <kbd class="perso">P</kbd> pour presque tout retrouver.</p>
+
+      <div class="galerie-pays">
+        <figure>
+          <img src="images/paysage-vallons.webp" width="880" height="550" loading="lazy" alt="Collines boisées et clairières ensoleillées traversées par un ruisseau de pierre dans le nouveau pays.">
+          <figcaption>Vallons et clairières du nouveau pays</figcaption>
+        </figure>
+        <figure>
+          <img src="images/paysage-automne.webp" width="880" height="550" loading="lazy" alt="Crêtes couvertes d’arbres rouges, dorés et orangés sous un ciel clair.">
+          <figcaption>Forêts d’automne au-delà de la vallée</figcaption>
+        </figure>
+        <figure>
+          <img src="images/paysage-grottes.webp" width="880" height="550" loading="lazy" alt="Grande caverne verdoyante éclairée par des percées de lumière, couverte d’herbe et de grands arbres.">
+          <figcaption>Grandes grottes profondes à explorer</figcaption>
+        </figure>
+      </div>
+
+      <div class="grille-court">
+        <article class="carte-court">
+          <h3>La garde</h3>
+          <p>Dès le chapitre 2, fais <b>Maj + clic droit</b> sur la mairie pour engager des gardes sur la bourse commune (Éclaireur, Lancier ou Vétéran). Chaque contrat vaut <b>trois attaques</b> : ils tiennent les abords et protègent les habitants.</p>
+        </article>
+        <article class="carte-court">
+          <h3>La pêche</h3>
+          <p>Lancer la ligne ouvre un court jeu d’adresse. Certaines prises sont rares, et parfois un coffre remonte.</p>
+        </article>
+        <article class="carte-court">
+          <h3>Les chiens</h3>
+          <p>Apprivoise un loup, puis regarde-le et appuie sur <b>W</b> : il gagne des niveaux et choisit une spécialité (feu, venin, protecteur ou rugissement). Bien nourri, il tombe blessé et se soigne au bandage ; affamé, il peut mourir pour de bon.</p>
+        </article>
+        <article class="carte-court">
+          <h3>Les pratiques</h3>
+          <p>Épée, arc, minage, chasse et endurance montent toutes seules en jouant, sans rien bloquer. Tu les vois à gauche de l’inventaire ou depuis le menu <b>P</b>.</p>
+        </article>
+        <article class="carte-court">
+          <h3>La lune rouge</h3>
+          <p>Certaines nuits, la lune rougit : monstres plus nombreux et plus forts, meilleur butin et lit bloqué jusqu’à l’aube. Un message prévient dès le matin. Reste près d’un abri.</p>
+        </article>
+        <article class="carte-court">
+          <h3>La carte des dangers</h3>
+          <p>Le pays est découpé en territoires notés de <b>0 à 3</b>, annoncés quand tu y entres : calme autour de Port-Sec, beaucoup plus rude au loin. Sur la carte, un repère <b>Global</b> est vu par tout le monde.</p>
+        </article>
+        <article class="carte-court large">
+          <div>
+            <h3>Le nouveau pays</h3>
+            <p>La vallée autour de Port-Sec est intacte. Plus loin, le terrain neuf offre des paysages plus contrastés et de vastes grottes à parcourir.</p>
+          </div>
+          <div>
+            <p><b>L’ancien décor apparaît encore au loin ?</b> Normalement, c’est automatique au premier lancement. Si l’ancien pays reste affiché, suis la marche à suivre de secours sur la <a href="aide.html#ancien-pays">page d’aide</a>.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="cadre pied-liens">
     <p>Projet privé entre amis. Non affilié à Mojang ni à Microsoft.</p>
-    <p><a href="index.html">Accueil</a> · <a href="touches.html">Fiche des touches</a></p>
+    <p><a href="index.html">Accueil</a> · <a href="touches.html">Fiche des touches</a> · <a href="aide.html">Aide</a></p>
   </div>
 </footer>
 </body>
