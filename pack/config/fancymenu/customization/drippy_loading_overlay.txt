@@ -51,7 +51,7 @@ element {
   y = -26
   width = 308
   height = 17
-  color = #14171CDA
+  color = #1B1411DC
   appearance_delay = no_delay
 }
 
@@ -63,7 +63,7 @@ element {
   y = -26
   width = 2
   height = 17
-  color = #F5C77E
+  color = #F6D68C
   appearance_delay = no_delay
 }
 

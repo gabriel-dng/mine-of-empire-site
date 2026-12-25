@@ -21,7 +21,7 @@ element {
   width = 206
   height = 4000
   appearance_delay = no_delay
-  color = #14171CC8
+  color = #1B1411CC
   element_loading_requirement_container_identifier = cond_72
   [loading_requirement_container_meta:cond_72] = [groups:][instances:]
 }
@@ -35,7 +35,7 @@ element {
   width = 1
   height = 4000
   appearance_delay = no_delay
-  color = #968C7D90
+  color = #D3A15290
   element_loading_requirement_container_identifier = cond_73
   [loading_requirement_container_meta:cond_73] = [groups:][instances:]
 }
@@ -172,7 +172,7 @@ element {
   width = 160
   height = 26
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = {"placeholder":"fps"} images/s : essayez Léger, dans Affichage.
   enable_scrolling = false
   interactable = false
@@ -193,7 +193,7 @@ element {
   width = 156
   height = 30
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = Grands travaux en cours.
   enable_scrolling = false
   interactable = false
@@ -211,7 +211,7 @@ element {
   width = 156
   height = 30
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = Mode photo : F1 cache l'interface, F2 prend la photo.
   enable_scrolling = false
   interactable = false
@@ -297,3 +297,35 @@ vanilla_button {
   anchor_point = vanilla
 }
 
+element {
+  element_type = fancymenu_customization_item_ticker
+  instance_identifier = rejoue_pause
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 1
+  height = 1
+  appearance_delay = no_delay
+  ticker_element_executable_block_identifier = bloc_pause_rejoue
+  [executable_action_instance:acte_pause_rejoue][action_type:reset_element_animator] = glissade_pause
+  [executable_block:bloc_pause_rejoue][type:generic] = [executables:acte_pause_rejoue;]
+  is_async = false
+  tick_mode = on_menu_load
+  tick_delay = 0
+}
+
+element {
+  element_type = animation_controller
+  instance_identifier = glissade_pause
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 1
+  height = 1
+  appearance_delay = no_delay
+  target_elements = [{"targetElementId":"titre","timingOffsetMs":0},{"targetElementId":"pause_return_to_game_button","timingOffsetMs":0},{"targetElementId":"pause_options_button","timingOffsetMs":0},{"targetElementId":"affichage","timingOffsetMs":0},{"targetElementId":"pause_disconnect_button","timingOffsetMs":0},{"targetElementId":"touches","timingOffsetMs":0},{"targetElementId":"souci","timingOffsetMs":0}]
+  keyframes = [{"timestamp":0,"posOffsetX":-14,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_0"},{"timestamp":80,"posOffsetX":-6,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_80"},{"timestamp":160,"posOffsetX":-1,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_160"},{"timestamp":240,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_240"}]
+  loop = false
+  offset_mode = true
+  ignore_size = true
+}

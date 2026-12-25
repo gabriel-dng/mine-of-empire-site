@@ -1,5 +1,31 @@
 [
   {
+    "date": "2026-12-25",
+    "titre": "Un nouveau pays, une garde et la pêche",
+    "points": [
+      "Autour de Port-Sec, le pays a changé : nouveaux paysages, nouvelles grottes, nouvelles mines, et des animaux jamais vus. La ville et tout ce que vous avez bâti sont restés en place.",
+      "Le menu Port-Sec s’ouvre avec la touche P.",
+      "Port-Sec peut engager une garde : Maj + clic droit sur la mairie.",
+      "La pêche se joue : gardez le poisson dans la barre pour le ramener.",
+      "Pendant un combat, vos compagnons s’affichent à droite de l’écran. L’onglet « Chasse » du menu garde le compte de vos prises.",
+      "Le lointain et la carte repartent de zéro et se redessinent en jouant. Vos repères sont gardés."
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "titre": "Chiens, pratiques et lune rouge",
+    "points": [
+      "Vos chiens deviennent de vrais compagnons. Cliquez sur votre loup apprivoisé, puis ouvrez sa fiche (touche W en le regardant) : il gagne des niveaux et choisit une spécialité, feu, venin, protecteur ou rugissement.",
+      "Un chien mis à terre est blessé : soignez-le avec des bandages. Mais s’il est mal nourri, il peut mourir pour de bon.",
+      "Mes pratiques : épée, arc, minage, chasse et endurance progressent quand vous vous en servez. À voir à gauche de l’inventaire.",
+      "Certaines nuits, la lune devient rouge : monstres plus forts et plus nombreux, meilleurs butins, et impossible de dormir. Un message vous prévient. Restez près d’un abri.",
+      "Le pays a des zones plus ou moins dangereuses. Le jeu l’annonce quand vous y entrez, de 0 à 3.",
+      "De nouvelles tenues à fabriquer, et des outils, armures et coffres en cuivre.",
+      "Dans l’arbre de la ville, « Trouvailles » : quatre petits objets de confort pour chacun.",
+      "Sur la carte, un repère « Global » est vu par tout le monde."
+    ]
+  },
+  {
     "date": "2026-12-24",
     "titre": "L’arbre de la ville et la conquête",
     "points": [

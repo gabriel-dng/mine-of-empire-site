@@ -1,0 +1,8 @@
+name = "creux_menage-1.0.0.jar"
+filename = "creux_menage-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_menage-1.0.0/creux_menage-1.0.0.jar"
+hash-format = "sha512"
+hash = "490bb0c76720435170c7be93520568b74c889a69b15c8fd3c329a38fbca64303c08c9524734342c91cd7223acb5b3225108bf9c385d932519c700a31aeb1ebaa"

@@ -47,7 +47,7 @@ element {
   width = 170
   height = 12
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = Chapitre I · Port-Sec
   enable_scrolling = false
   interactable = false
@@ -157,7 +157,7 @@ element {
   y = 19
   width = 160
   height = 12
-  markdown_style_text_color = #B9C0C2
+  markdown_style_text_color = #C8BCA8
   source = Le serveur dort.
   enable_scrolling = false
   interactable = false
@@ -308,7 +308,7 @@ element {
   width = 160
   height = 12
   appearance_delay = no_delay
-  markdown_style_text_color = #B9C0C2
+  markdown_style_text_color = #C8BCA8
   source = Version {"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/version.txt","mode":"last","last_lines":"1"}}
   enable_scrolling = false
   interactable = false
@@ -348,7 +348,7 @@ element {
   appearance_delay = no_delay
   button_element_executable_block_identifier = bloc_46
   [executable_action_instance:acte_47][action_type:copytoclipboard] = Mine of Empire, version {"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/version.txt","mode":"last","last_lines":"1"}} | Carte graphique : {"placeholder":"gpuinfo"} | Processeur : {"placeholder":"cpuinfo"} | Système : {"placeholder":"osname"} | Mémoire du jeu : {"placeholder":"usedram"} / {"placeholder":"maxram"} Mo | Images par seconde : {"placeholder":"fps"} | Distance de vue : {"placeholder":"minecraft_option_value","values":{"name":"renderDistance"}} | Niveau choisi : {"placeholder":"switch_case","values":{"value":"{"placeholder":"getvariable","values":{"name":"niveau"}}","cases":"leger:Léger,equilibre:Équilibré,beau:Beau","default":"aucun"}}
-  [executable_action_instance:acte_48][action_type:show_toast] = {"width":220,"durationMs":3500,"title":"§6Infos copiées","message":"§fColle-les sur Discord.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_action_instance:acte_48][action_type:show_toast] = {"width":220,"durationMs":3500,"title":"§6Infos copiées","message":"§fCollez-les sur Discord.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
   [executable_block:bloc_46][type:generic] = [executables:acte_47;acte_48;]
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
@@ -367,7 +367,7 @@ element {
   width = 168
   height = 92
   appearance_delay = no_delay
-  color = #14171CDA
+  color = #1B1411DC
   element_loading_requirement_container_identifier = cond_50
   [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_51] = ["mode":"equals","text":"{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/nouveautes.txt","mode":"all","last_lines":"1"}}","compare_with":""]$
   [loading_requirement_container_meta:cond_50] = [groups:][instances:req_51;]
@@ -382,7 +382,7 @@ element {
   width = 2
   height = 92
   appearance_delay = no_delay
-  color = #F5C77E
+  color = #F6D68C
   element_loading_requirement_container_identifier = cond_52
   [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_53] = ["mode":"equals","text":"{"placeholder":"file_text","values":{"path_or_url":"/config/fancymenu/assets/nouveautes.txt","mode":"all","last_lines":"1"}}","compare_with":""]$
   [loading_requirement_container_meta:cond_52] = [groups:][instances:req_53;]
@@ -397,7 +397,7 @@ element {
   width = 154
   height = 12
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = Nouveautés
   enable_scrolling = false
   interactable = false
@@ -499,7 +499,7 @@ element {
   height = 1
   appearance_delay = no_delay
   target_elements = [{"targetElementId":"titre","timingOffsetMs":0},{"targetElementId":"chapitre","timingOffsetMs":0},{"targetElementId":"phrase","timingOffsetMs":0},{"targetElementId":"jouer","timingOffsetMs":0},{"targetElementId":"mc_titlescreen_multiplayer_button","timingOffsetMs":0},{"targetElementId":"mc_titlescreen_options_button","timingOffsetMs":0},{"targetElementId":"affichage","timingOffsetMs":0},{"targetElementId":"mc_titlescreen_quit_button","timingOffsetMs":0}]
-  keyframes = [{"timestamp":0,"posOffsetX":-26,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_0"},{"timestamp":75,"posOffsetX":-15,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_75"},{"timestamp":150,"posOffsetX":-8,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_150"},{"timestamp":225,"posOffsetX":-3,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_225"},{"timestamp":300,"posOffsetX":-1,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_300"},{"timestamp":375,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_375"},{"timestamp":450,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_450"}]
+  keyframes = [{"timestamp":0,"posOffsetX":-18,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_0"},{"timestamp":60,"posOffsetX":-10,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_60"},{"timestamp":120,"posOffsetX":-4,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_120"},{"timestamp":180,"posOffsetX":-1,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_180"},{"timestamp":240,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_240"},{"timestamp":270,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_270"}]
   loop = false
   offset_mode = true
   ignore_size = true

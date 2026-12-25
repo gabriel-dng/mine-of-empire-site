@@ -1,0 +1,8 @@
+name = "creux_arbre-1.3.0.jar"
+filename = "creux_arbre-1.3.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_arbre-1.3.0/creux_arbre-1.3.0.jar"
+hash-format = "sha512"
+hash = "e6043d1391d6a41e30cd0e0419b9f2a4a6f85a5b97941fded85067a5c0a4869827b1d52d931f0831a932db753dc0f9fc7b1a02f297417acb37a86795d1c1782d"

@@ -72,7 +72,7 @@ element {
   y = -58
   width = 308
   height = 17
-  color = #14171CDA
+  color = #1B1411DC
   appearance_delay = every_time
   appearance_delay_seconds = 4.0
   element_loading_requirement_container_identifier = cond_1224
@@ -90,7 +90,7 @@ element {
   y = -58
   width = 2
   height = 17
-  color = #F5C77E
+  color = #F6D68C
   appearance_delay = every_time
   appearance_delay_seconds = 4.0
   element_loading_requirement_container_identifier = cond_1228
@@ -130,7 +130,7 @@ element {
   width = 308
   height = 17
   appearance_delay = no_delay
-  color = #14171CDA
+  color = #1B1411DC
   element_loading_requirement_container_identifier = cond_1236
   [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_1237] = mine-of-empire.duckdns.org
   [loading_requirement_container_meta:cond_1236] = [groups:][instances:req_1237;]
@@ -145,7 +145,7 @@ element {
   width = 2
   height = 17
   appearance_delay = no_delay
-  color = #F5C77E
+  color = #F6D68C
   element_loading_requirement_container_identifier = cond_1238
   [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:req_1239] = mine-of-empire.duckdns.org
   [loading_requirement_container_meta:cond_1238] = [groups:][instances:req_1239;]
@@ -177,7 +177,7 @@ element {
   y = -58
   width = 308
   height = 17
-  color = #14171CDA
+  color = #1B1411DC
   appearance_delay = every_time
   appearance_delay_seconds = 4.0
   element_loading_requirement_container_identifier = cond_1242
@@ -193,7 +193,7 @@ element {
   y = -58
   width = 2
   height = 17
-  color = #F5C77E
+  color = #F6D68C
   appearance_delay = every_time
   appearance_delay_seconds = 4.0
   element_loading_requirement_container_identifier = cond_1244

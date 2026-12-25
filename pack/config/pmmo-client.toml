@@ -1,0 +1,12 @@
+# La progression se lit dans le panneau de l’inventaire.
+[Client.GUI]
+"Display Skill List" = false
+"Display Gain List" = false
+"Display Vein Gauge" = false
+"hide skill button" = false
+skillup_unlocks = false
+
+[Client.Tutorial]
+"Enable Reuse Penalty Highlights" = false
+"Enable Owner Highlights" = false
+"Enable Salvage Tips" = false

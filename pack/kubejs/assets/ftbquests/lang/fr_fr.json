@@ -575,7 +575,7 @@
   "ftbquests.task.ftbquests.npc_faction.mode": "Mode de points",
   "ftbquests.reward": "Récompense",
   "ftbquests.rewards": "Récompenses",
-  "ftbquests.reward.team_reward": "Récompense par équipe",
+  "ftbquests.reward.team_reward": "§6Récompense par équipe",
   "ftbquests.reward.team_reward.tooltip": "Si vrai, il y a une seule récompense pour toute l'équipe ; seul le joueur qui remet la quête la reçoit\nSi faux, tous les joueurs connectés reçoivent la récompense",
   "ftbquests.reward.blocked": "%d récompense(s) bloquée(s) pour l'équipe « %s »",
   "ftbquests.reward.this_blocked": "Récompense bloquée pour l'équipe « %s »",

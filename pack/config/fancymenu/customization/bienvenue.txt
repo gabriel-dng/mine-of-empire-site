@@ -33,7 +33,7 @@ element {
   width = 4000
   height = 4000
   appearance_delay = no_delay
-  color = #0D0F13B8
+  color = #16100CC0
   element_loading_requirement_container_identifier = cond_848
   [loading_requirement_container_meta:cond_848] = [groups:][instances:]
 }
@@ -64,7 +64,7 @@ element {
   width = 370
   height = 26
   appearance_delay = no_delay
-  markdown_style_text_color = #B9C0C2
+  markdown_style_text_color = #C8BCA8
   source = Trois réglages, puis en route. Tout se change plus tard.
   enable_scrolling = false
   interactable = false
@@ -81,7 +81,7 @@ element {
   width = 300
   height = 12
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = Volume
   enable_scrolling = false
   interactable = false
@@ -224,7 +224,7 @@ element {
   width = 300
   height = 12
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = Texte
   enable_scrolling = false
   interactable = false
@@ -373,7 +373,7 @@ element {
   width = 300
   height = 12
   appearance_delay = no_delay
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   source = Ombres
   enable_scrolling = false
   interactable = false
@@ -439,7 +439,7 @@ element {
   [loading_requirement_container_meta:cond_952] = [groups:][instances:req_953;]
   [if_executable_block_body:bloc_950] = cond_952
   [executable_action_instance:acte_955][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
-  [executable_action_instance:acte_956][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_action_instance:acte_956][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relancez le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
   [executable_block:bloc_954][type:else] = [executables:acte_955;acte_956;]
   [executable_block:bloc_950][type:if] = [executables:acte_951;][appended:bloc_954]
   [executable_block:bloc_908][type:generic] = [executables:bloc_909;bloc_925;acte_941;acte_942;acte_943;acte_944;acte_945;acte_946;acte_947;acte_948;acte_949;bloc_950;]
@@ -510,7 +510,7 @@ element {
   [loading_requirement_container_meta:cond_1003] = [groups:][instances:req_1004;]
   [if_executable_block_body:bloc_1001] = cond_1003
   [executable_action_instance:acte_1006][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
-  [executable_action_instance:acte_1007][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_action_instance:acte_1007][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relancez le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
   [executable_block:bloc_1005][type:else] = [executables:acte_1006;acte_1007;]
   [executable_block:bloc_1001][type:if] = [executables:acte_1002;][appended:bloc_1005]
   [executable_block:bloc_959][type:generic] = [executables:bloc_960;bloc_976;acte_992;acte_993;acte_994;acte_995;acte_996;acte_997;acte_998;acte_999;acte_1000;bloc_1001;]
@@ -581,7 +581,7 @@ element {
   [loading_requirement_container_meta:cond_1054] = [groups:][instances:req_1055;]
   [if_executable_block_body:bloc_1052] = cond_1054
   [executable_action_instance:acte_1057][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
-  [executable_action_instance:acte_1058][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_action_instance:acte_1058][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relancez le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
   [executable_block:bloc_1056][type:else] = [executables:acte_1057;acte_1058;]
   [executable_block:bloc_1052][type:if] = [executables:acte_1053;][appended:bloc_1056]
   [executable_block:bloc_1010][type:generic] = [executables:bloc_1011;bloc_1027;acte_1043;acte_1044;acte_1045;acte_1046;acte_1047;acte_1048;acte_1049;acte_1050;acte_1051;bloc_1052;]
@@ -652,7 +652,7 @@ element {
   [loading_requirement_container_meta:cond_1105] = [groups:][instances:req_1106;]
   [if_executable_block_body:bloc_1103] = cond_1105
   [executable_action_instance:acte_1108][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
-  [executable_action_instance:acte_1109][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_action_instance:acte_1109][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relancez le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
   [executable_block:bloc_1107][type:else] = [executables:acte_1108;acte_1109;]
   [executable_block:bloc_1103][type:if] = [executables:acte_1104;][appended:bloc_1107]
   [executable_block:bloc_1061][type:generic] = [executables:bloc_1062;bloc_1078;acte_1094;acte_1095;acte_1096;acte_1097;acte_1098;acte_1099;acte_1100;acte_1101;acte_1102;bloc_1103;]
@@ -723,7 +723,7 @@ element {
   [loading_requirement_container_meta:cond_1156] = [groups:][instances:req_1157;]
   [if_executable_block_body:bloc_1154] = cond_1156
   [executable_action_instance:acte_1159][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
-  [executable_action_instance:acte_1160][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_action_instance:acte_1160][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relancez le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
   [executable_block:bloc_1158][type:else] = [executables:acte_1159;acte_1160;]
   [executable_block:bloc_1154][type:if] = [executables:acte_1155;][appended:bloc_1158]
   [executable_block:bloc_1112][type:generic] = [executables:bloc_1113;bloc_1129;acte_1145;acte_1146;acte_1147;acte_1148;acte_1149;acte_1150;acte_1151;acte_1152;acte_1153;bloc_1154;]
@@ -794,7 +794,7 @@ element {
   [loading_requirement_container_meta:cond_1207] = [groups:][instances:req_1208;]
   [if_executable_block_body:bloc_1205] = cond_1207
   [executable_action_instance:acte_1210][action_type:edit_minecraft_option] = key_iris.keybind.reload:key.mouse.20
-  [executable_action_instance:acte_1211][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relance le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
+  [executable_action_instance:acte_1211][action_type:show_toast] = {"width":260,"durationMs":7000,"title":"§6Relancez le jeu","message":"§fLes ombres changeront ensuite.","iconSource":"","backgroundSource":"[source:local]/config/fancymenu/assets/bulle.png"}
   [executable_block:bloc_1209][type:else] = [executables:acte_1210;acte_1211;]
   [executable_block:bloc_1205][type:if] = [executables:acte_1206;][appended:bloc_1209]
   [executable_block:bloc_1163][type:generic] = [executables:bloc_1164;bloc_1180;acte_1196;acte_1197;acte_1198;acte_1199;acte_1200;acte_1201;acte_1202;acte_1203;acte_1204;bloc_1205;]
@@ -816,7 +816,7 @@ element {
   width = 300
   height = 12
   appearance_delay = no_delay
-  markdown_style_text_color = #B9C0C2
+  markdown_style_text_color = #C8BCA8
   source = Sans réponse, rien ne change.
   enable_scrolling = false
   interactable = false

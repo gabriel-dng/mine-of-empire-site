@@ -1,0 +1,22 @@
+{
+  "item.minecraft.cod": "Poisson cru",
+  "item.minecraft.cooked_cod": "Poisson cuit",
+  "item.minecraft.cod_bucket": "Seau de poisson",
+  "entity.minecraft.cod": "Poisson",
+  "item.minecraft.cod_spawn_egg": "Œuf d'apparition de poisson",
+  "subtitles.entity.cod.death": "Poisson qui meurt",
+  "subtitles.entity.cod.flop": "Poisson qui sautille",
+  "subtitles.entity.cod.hurt": "Poisson blessé",
+  "death.attack.mob": "%2$s a tué %1$s",
+  "death.attack.mob.item": "%2$s a tué %1$s avec %3$s",
+  "death.attack.arrow": "%2$s a abattu %1$s",
+  "death.attack.arrow.item": "%2$s a abattu %1$s avec %3$s",
+  "death.attack.trident": "%2$s a transpercé %1$s",
+  "death.attack.trident.item": "%2$s a transpercé %1$s avec %3$s",
+  "death.attack.explosion.player": "%2$s a fait exploser %1$s",
+  "death.attack.explosion.player.item": "%2$s a fait exploser %1$s avec %3$s",
+  "death.attack.indirectMagic": "%2$s a tué %1$s avec un sort",
+  "death.attack.indirectMagic.item": "%2$s a tué %1$s avec %3$s",
+  "death.attack.fall.player": "%2$s a poussé %1$s à la chute",
+  "death.attack.drown.player": "%2$s a poussé %1$s à la noyade"
+}

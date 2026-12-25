@@ -3,7 +3,7 @@ type = fancymenu_layout
 layout-meta {
   identifier = death_screen
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1766500000000
+  last_edited_time = 1766540000000
   is_enabled = true
   widget_identifier_revision = 2
   randommode = false
@@ -20,7 +20,7 @@ element {
   y = 0
   width = 4000
   height = 4000
-  color = #14171C8C
+  color = #1B141196
   appearance_delay = no_delay
 }
 
@@ -29,10 +29,10 @@ element {
   instance_identifier = bande
   anchor_point = top-centered
   x = -170
-  y = 48
+  y = 44
   width = 340
-  height = 74
-  color = #14171CC8
+  height = 76
+  color = #241915D8
   appearance_delay = no_delay
 }
 
@@ -41,10 +41,34 @@ element {
   instance_identifier = filet
   anchor_point = top-centered
   x = -170
-  y = 48
+  y = 44
   width = 2
-  height = 74
-  color = #F5C77E
+  height = 76
+  color = #D3A152
+  appearance_delay = no_delay
+}
+
+element {
+  element_type = shape
+  instance_identifier = filet_haut
+  anchor_point = top-centered
+  x = -170
+  y = 44
+  width = 340
+  height = 1
+  color = #8F602E
+  appearance_delay = no_delay
+}
+
+element {
+  element_type = shape
+  instance_identifier = filet_bas
+  anchor_point = top-centered
+  x = -170
+  y = 119
+  width = 340
+  height = 1
+  color = #8F602E
   appearance_delay = no_delay
 }
 
@@ -54,10 +78,10 @@ element {
   instance_identifier = titre
   anchor_point = top-centered
   x = -160
-  y = 56
+  y = 54
   width = 320
-  height = 24
-  source = ^^^%n%# Relevez-vous.%n%^^^
+  height = 18
+  source = ^^^%n%§lRelevez-vous.%n%^^^
   appearance_delay = no_delay
   enable_scrolling = false
   interactable = false
@@ -65,11 +89,11 @@ element {
 
 element {
   element_type = text_v2
-  markdown_style_text_color = #F5C77E
+  markdown_style_text_color = #F6D68C
   instance_identifier = tombe
   anchor_point = top-centered
   x = -160
-  y = 102
+  y = 98
   width = 320
   height = 14
   source = ^^^%n%Vos affaires vous attendent dans votre tombe.%n%^^^
@@ -83,9 +107,9 @@ vanilla_button {
   instance_identifier = mc_deathscreen_respawn_button
   anchor_point = top-centered
   x = -100
-  y = 134
+  y = 132
   width = 200
-  height = 26
+  height = 24
   appearance_delay = no_delay
   is_hidden = false
   backgroundnormal = [source:local]/config/fancymenu/assets/jouer.png
@@ -97,7 +121,7 @@ vanilla_button {
   instance_identifier = mc_deathscreen_titlemenu_button
   anchor_point = top-centered
   x = -75
-  y = 214
+  y = 222
   width = 150
   height = 20
   appearance_delay = no_delay
@@ -119,4 +143,3 @@ vanilla_button {
   is_hidden = true
   anchor_point = vanilla
 }
-

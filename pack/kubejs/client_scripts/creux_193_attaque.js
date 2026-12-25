@@ -1,61 +1,134 @@
-// Le panneau d'attaque (D-082) : vague, ennemis restants, d'où ils viennent, chef de bande.
-// Le serveur envoie « creux_assaut » chaque seconde (server_scripts/creux_193_defense.js). Sans nouvelle depuis trois secondes, le panneau se ferme.
-const ATTAQUE = { x: 8, y: 36, l: 172, // sous les icônes d'effets, qui occupent le coin
-  silence: 3000 }
-let attaque = null, attaqueRecue = 0, attaqueBarre = 1, attaqueErreur = false
+// Le panneau d'attaque (D-082) : vague, ennemis restants, direction et chef de bande.
+// Coordonné au plan HUD (CREUX_UI.hud) : pendant un combat, les éléments secondaires s'effacent.
+const ATTAQUE = { silence: 3000 }
+let attaque = null, attaqueDerniere = null, attaqueRecue = 0, attaqueVis = 0, attaqueErreur = false
 
 NetworkEvents.dataReceived('creux_assaut', event => {
   let d = event.data
-  if (!d.getInt('phase')) { attaque = null; return }
-  if (!attaque || attaque.vague != d.getInt('vague')) attaqueBarre = 1
-  attaque = { groupe: d.getInt('groupe'), phase: d.getInt('phase'), vague: d.getInt('vague'), vagues: d.getInt('vagues'), attente: d.getInt('attente'), preavis: d.getInt('preavis'), reste: d.getInt('reste'),
-    taille: Math.max(1, d.getInt('taille')), x: d.getDouble('x'), z: d.getDouble('z'), chef: String(d.getString('chef')), chefPart: d.getDouble('chefVie') / Math.max(1, d.getDouble('chefMax')) }
+  if (!d.getInt('phase')) {
+    attaque = null
+    if (typeof CREUX_UI != 'undefined') CREUX_UI.hud.signalerCombat(false)
+    return
+  }
+  let nouvelle = {
+    groupe: d.getInt('groupe'), phase: d.getInt('phase'),
+    vague: d.getInt('vague'), vagues: d.getInt('vagues'),
+    attente: d.getInt('attente'), preavis: d.getInt('preavis'),
+    reste: d.getInt('reste'), taille: Math.max(1, d.getInt('taille')),
+    x: d.getDouble('x'), z: d.getDouble('z'),
+    chef: String(d.getString('chef')),
+    chefPart: d.getDouble('chefVie') / Math.max(1, d.getDouble('chefMax'))
+  }
+  if (!attaque && typeof CREUX_UI != 'undefined') CREUX_UI.son('alerte')
+  attaque = nouvelle
+  attaqueDerniere = nouvelle
   attaqueRecue = Date.now()
+  if (typeof CREUX_UI != 'undefined') CREUX_UI.hud.signalerCombat(true, nouvelle.chef ? 62 : 42)
 })
-// La flèche tourne avec le regard : elle montre où aller, pas le nord.
-const $AxeAttaque = Java.loadClass('com.mojang.math.Axis')
-function flecheAttaque(g, p, x, y) {
-  let a = Math.atan2(attaque.z - p.z, attaque.x - p.x) * 180 / Math.PI - 90 - p.yaw, pile = g.pose()
-  pile.pushPose()
-  pile.translate(x, y, 0)
-  pile.mulPose($AxeAttaque.ZP.rotationDegrees(a))
-  ecrireAttaque(g, '↑', -2, -4, 0xFFFF7A5A | 0)
-  pile.popPose()
+
+function dessinerAttaqueSecours(g, a) {
+  let x = 8, y = 36, l = 172 + (a.groupe ? 20 : 0), h = a.chef ? 60 : 40
+  g.fill(x, y, x + l, y + h, 0xD81A130E | 0)
+  g.renderOutline(x, y, l, h, 0xFF8F602E | 0)
+  let titre = a.phase == 1 ? 'Ils arrivent' : 'Vague ' + a.vague + ' sur ' + a.vagues
+  g['drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](Client.font, titre, x + 8, y + 8, 0xFFF6D68C | 0)
 }
-function barreAttaque(g, x, y, l, h, part, clair, sombre) {
-  g.fill(x - 1, y - 1, x + l + 1, y + h + 1, 0xFF1A120C | 0)
-  g.fill(x, y, x + l, y + h, 0xFF3A2C20 | 0)
-  let n = Math.round(l * Math.max(0, Math.min(1, part)))
-  if (n > 0) { g.fill(x, y, x + n, y + h, sombre); g.fill(x, y, x + n, y + Math.ceil(h / 2), clair) }
-}
-function ecrireAttaque(g, t, x, y, couleur) { g['drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](Client.font, t, x, y, couleur) }
+
 function dessinerAttaque(g) {
-  let p = Client.player, a = attaque, x = ATTAQUE.x, y = ATTAQUE.y, l = ATTAQUE.l + (a.groupe ? 20 : 0), h = a.chef ? 60 : 40
-  // Cadre : fond sombre, filet de cuivre, coins pleins.
-  g.fill(x, y, x + l, y + h, 0xD0140E0A | 0)
-  g.renderOutline(x, y, l, h, 0xFF8A5A2C | 0)
-  g.renderOutline(x + 2, y + 2, l - 4, h - 4, 0x60C98A4B | 0)
-  ;[[x - 1, y - 1], [x + l - 2, y - 1], [x - 1, y + h - 2], [x + l - 2, y + h - 2]].forEach(c => g.fill(c[0], c[1], c[0] + 3, c[1] + 3, 0xFFE0A860 | 0))
+  let ui = typeof CREUX_UI != 'undefined' ? CREUX_UI : null
+  let p = Client.player
+  let maintenant = ui ? ui.temps() : Date.now()
+  let actif = !!attaque && (maintenant - attaqueRecue <= ATTAQUE.silence)
+  if (!actif && attaque) {
+    attaque = null
+    if (ui) ui.hud.signalerCombat(false)
+  }
+
+  if (!ui) {
+    if (actif) dessinerAttaqueSecours(g, attaque)
+    return
+  }
+
+  let dt = ui.dt('hud_attaque')
+  // Attend la fin du fondu de la ligne de projet pour éviter tout chevauchement au relais.
+  let placeLibre = (typeof projetErreur != 'undefined' && projetErreur) || (typeof projetVis == 'undefined') || projetVis < 0.03
+  if (!actif || placeLibre) attaqueVis = ui.lissage(attaqueVis, actif ? 1 : 0, actif ? 58 : 44, dt)
+  if (attaqueVis <= 0.02 || !attaqueDerniere) {
+    if (!actif) attaqueDerniere = null
+    return
+  }
+
+  let a = actif ? attaque : attaqueDerniere
+  let vis = ui.easeOutCubic(attaqueVis)
+  let z = ui.hud.zoneAttaque(g.guiWidth(), g.guiHeight())
+  let h = a.chef ? 62 : 42
+  if (actif) ui.hud.signalerCombat(true, h)
+
+  let l = z.l + (a.groupe && !z.compact ? 18 : 0)
+  let decalX = ui.estReduit() ? 0 : Math.round((1 - vis) * -18)
+  let x = z.x + decalX, y = z.y
   let arrive = a.phase == 1
-  let titre = arrive ? 'Ils arrivent' : 'Vague ' + a.vague + ' sur ' + a.vagues, droite = arrive ? a.attente + ' s' : a.reste + (a.reste > 1 ? ' ennemis' : ' ennemi')
-  if (a.groupe) titre = 'V' + a.vague + '/' + a.vagues + ' · Groupe ' + a.groupe + '/2'
-  ecrireAttaque(g, titre, x + 8, y + 8, 0xFFF0C878 | 0)
-  flecheAttaque(g, p, x + l - 13, y + 12)
-  ecrireAttaque(g, droite, x + l - 22 - Client.font['width(java.lang.String)'](droite), y + 8, 0xFFFFFFFF | 0)
+
+  // Pulsation très douce du liseré en préavis imminent ou face à un chef.
+  let bat = (!ui.estReduit() && (a.chef || (arrive && a.attente <= 10))) ? (0.5 + 0.5 * Math.sin(maintenant * 0.008)) : 0
+  let accent = arrive
+    ? ui.melanger(ui.C.AMBRE_CLAIR, ui.C.OR_VIF, bat * 0.6)
+    : ui.melanger(ui.C.ROUGE_CLAIR, ui.C.OR_VIF, a.chef ? bat * 0.45 : 0)
+
+  ui.cadreHud(g, x, y, l, h, { alpha: vis, accent: accent })
+
+  // Icône + titre de la vague (groupe montré par deux pastilles discrètes, sans abréviation obscure)
+  ui.icone(g, arrive ? 'bouclier' : 'epee', x + 8, y + 8, ui.alpha(accent, vis))
+  let titre = arrive ? 'Ils arrivent' : ('Vague ' + a.vague + '/' + a.vagues)
+  ui.ecrire(g, titre, x + 19, y + 8, ui.alpha(ui.C.LAITON_CLAIR, vis), true)
+  if (a.groupe && !arrive) {
+    let gx = x + 22 + ui.largeurTexte(titre)
+    for (let k = 0; k < 2; k++) {
+      let actifG = k < a.groupe
+      let px = gx + k * 6, py = y + 10
+      ui.remp(g, px, py, px + 4, py + 4, ui.alpha(ui.C.NOIR, vis))
+      ui.remp(g, px + 1, py + 1, px + 3, py + 3, ui.alpha(actifG ? ui.C.OR_VIF : ui.C.HUD_CREUX, vis))
+    }
+  }
+
+  // Compteur défilant + flèche vectorielle nette vers les assaillants
+  let nAnim = ui.nombre('assaut_nb', arrive ? a.attente : a.reste, 180)
+  let droite = arrive ? (nAnim.valeur + ' s') : (nAnim.valeur + (nAnim.valeur > 1 ? ' ennemis' : ' ennemi'))
+  // Panneau étroit : le nombre seul plutôt qu'un texte collé au titre.
+  let finTitre = 19 + ui.largeurTexte(titre) + (a.groupe && !arrive ? 15 : 0)
+  if (!arrive && finTitre + 6 > l - 24 - ui.largeurTexte(droite)) droite = '' + nAnim.valeur
+  let cDroite = ui.melanger(ui.C.CRAIE, ui.C.OR_VIF, nAnim.eclat * 0.7)
+  ui.ecrire(g, droite, x + l - 24 - ui.largeurTexte(droite), y + 8, ui.alpha(cDroite, vis), true)
+
+  let angle = Math.atan2(a.z - p.z, a.x - p.x) * 180 / Math.PI - 90 - p.yaw
+  ui.fleche(g, x + l - 13, y + 12, angle, 4.5, ui.alpha(arrive ? ui.C.AMBRE_CLAIR : ui.C.ROUGE_CLAIR, vis))
+
+  // Barre principale (préavis ou progression de la vague)
   let part = arrive ? a.attente / Math.max(1, a.preavis) : a.reste / Math.max(a.taille, a.reste)
-  attaqueBarre += (part - attaqueBarre) * 0.12
-  if (arrive) barreAttaque(g, x + 8, y + 24, l - 16, 7, attaqueBarre, 0xFFE8B048 | 0, 0xFFB07820 | 0)
-  else barreAttaque(g, x + 8, y + 24, l - 16, 7, attaqueBarre, 0xFFD84838 | 0, 0xFF982418 | 0)
+  ui.barre(g, 'assaut_vague', x + 8, y + 24, l - 16, 7, part, {
+    alpha: vis,
+    clair: arrive ? ui.C.AMBRE_CLAIR : ui.C.ROUGE_CLAIR,
+    sombre: arrive ? ui.C.AMBRE_SOMBRE : ui.C.ROUGE_SOMBRE,
+    fond: ui.C.HUD_CREUX
+  })
+
+  // Barre du chef de bande
   if (a.chef) {
-    ecrireAttaque(g, a.chef, x + 8, y + 37, 0xFFFFD080 | 0)
-    barreAttaque(g, x + 8, y + 49, l - 16, 4, a.chefPart, 0xFFF0C040 | 0, 0xFFB08020 | 0)
+    ui.icone(g, 'couronne', x + 8, y + 38, ui.alpha(ui.C.OR_VIF, vis))
+    ui.ecrire(g, ui.tronquer(a.chef, l - 28), x + 19, y + 38, ui.alpha(ui.C.OR_VIF, vis), true)
+    ui.barre(g, 'assaut_chef', x + 8, y + 50, l - 16, 5, a.chefPart, {
+      alpha: vis,
+      clair: ui.C.OR_VIF,
+      sombre: ui.C.AMBRE,
+      fond: ui.C.HUD_CREUX
+    })
   }
 }
+
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderGuiEvent$Post'), event => {
-  if (!attaque || attaqueErreur) return
+  if (attaqueErreur || !Client.player || Client.options.hideGui) return
+  if (!attaque && attaqueVis <= 0.02) return
   try {
-    if (Date.now() - attaqueRecue > ATTAQUE.silence) { attaque = null; return }
-    if (!Client.player || Client.options.hideGui) return
     dessinerAttaque(event.getGuiGraphics())
-  } catch (err) { attaqueErreur = true; console.error('[creux] panneau d\'attaque : ' + err) } // une erreur ici ne doit jamais fermer le jeu
+  } catch (err) { attaqueErreur = true; console.error('[creux] panneau d\'attaque : ' + err) }
 })

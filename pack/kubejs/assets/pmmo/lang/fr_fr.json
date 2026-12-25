@@ -1,0 +1,10 @@
+{
+  "pmmo.creux_epee": "Épée",
+  "pmmo.creux_arc": "Arc",
+  "pmmo.creux_minage": "Minage",
+  "pmmo.creux_chasse": "Chasse",
+  "pmmo.creux_endurance": "Endurance",
+  "pmmo.type.creux_pratiques": "Mes pratiques",
+  "pmmo.gui.skill_panel.next_level_xp": "Encore %s XP",
+  "key.pmmo.showList": "Afficher les pratiques"
+}
