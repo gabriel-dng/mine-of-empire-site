@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Bienvenue dans
+le gouffre abyssal...
+
+    • {Présentation|abyssal_chasm/general.json}
+    • {Ressources|abyssal_chasm/resources.json}
+    • Habitants
+        • {Poisson-lanterne|abyssal_chasm/lanternfish.json}
+        • {Cochon de mer|abyssal_chasm/sea_pig.json}
+        • {Brise-coque|abyssal_chasm/hullbreaker.json}
+        • {Ver diaphane|abyssal_chasm/gossamer_worm.json}
+        • {Poisson-trépied|abyssal_chasm/tripodfish.json}
+        • {Profond|abyssal_chasm/deep_one.json}
+        • {Chevalier profond|abyssal_chasm/deep_one_knight.json}
+        • {Mage profond|abyssal_chasm/deep_one_mage.json}
+        • {Gardien-mine|abyssal_chasm/mine_guardian.json}
+    • {Utilisations|abyssal_chasm/utilities.json}

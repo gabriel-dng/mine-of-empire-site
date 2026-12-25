@@ -1,8 +1,0 @@
-name = "creux_hud-0.4.4.jar"
-filename = "creux_hud-0.4.4.jar"
-side = "both"
-
-[download]
-url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_hud-0.4.4/creux_hud-0.4.4.jar"
-hash-format = "sha512"
-hash = "ad47ef66a2c22609722b67d45f4a0c740395d0a7fdfa0a41c5bc1c19bf5f0631dddeda7b83148961a750c68a86f03079341a1e589f38c00a69ae04c2da48961f"

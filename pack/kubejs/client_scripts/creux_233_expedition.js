@@ -22,7 +22,18 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
     return
   }
   exVis = ui.lissage(exVis, 1, 58, ui.dt('hud_sortie'))
-  let z = ui.hud.zoneAttaque(g.guiWidth(), g.guiHeight()), accent = v.alerte ? ui.C.ROUGE_CLAIR : ui.C.LAITON_CLAIR
+  let z = ui.hud.zoneAttaque(g.guiWidth(), g.guiHeight())
+  // « L'atelier » : même fond que le panneau d'attaque (creux_193).
+  if (typeof atelierSur == 'function' && atelierSur(g, 'sortie', (p, k, A) => {
+    let x = z.x * k, y = z.y * k, l = z.l * k, c = 9.7 * k
+    p.voile(ui.estReduit() ? 0 : (exVis - 1) * 18 * k, 0, exVis)
+    p.pave(x, y, l, 48 * k, 4 * k, 0xc017100c | 0)
+    p.pave(x, y + 5 * k, 2 * k, 38 * k, k, v.alerte ? A.ALERTE : A.LAITON)
+    p.ecrire(1, c, p.court(1, c, v.ligne, l - 17 * k), x + 9 * k, y + 14.5 * k, v.alerte ? 0xffffa090 | 0 : A.OR)
+    p.jauge(x + 9 * k, y + 21 * k, l - 17 * k, 6 * k, p.suivre('sortie', v.part, 0.18), A.BOIS, v.alerte ? A.ALERTE : A.LAITON)
+    p.ecrire(0, c, p.court(0, c, v.prime, l - 17 * k), x + 9 * k, y + 40 * k, A.CRAIE)
+  })) return
+  let accent = v.alerte ? ui.C.ROUGE_CLAIR : ui.C.LAITON_CLAIR
   let x = z.x + (ui.estReduit() ? 0 : Math.round((1 - exVis) * -18)), y = z.y
   ui.cadreHud(g, x, y, z.l, 48, { alpha: exVis, accent: accent })
   ui.ecrire(g, ui.tronquer(v.ligne, z.l - 16), x + 8, y + 7, ui.alpha(accent, exVis), true)
@@ -42,6 +53,12 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
   let g = ev.getGuiGraphics(), l = Client.font['width(java.lang.String)'](exChoix.texte), x = Math.floor((g.guiWidth() - l) / 2), y = Math.floor(g.guiHeight() / 2) + 24
   if (typeof CREUX_UI == 'undefined') { g['drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](Client.font, exChoix.texte, x, y + 6, -1); return }
   x = Math.max(14, Math.min(x, g.guiWidth() - CREUX_UI.hud.zoneGroupe(g.guiWidth(), g.guiHeight()).largeur - 15 - l)) // fenêtre étroite : à gauche des vignettes du groupe
+  if (typeof atelierSur == 'function' && atelierSur(g, 'choix', (p, k, A) => {
+    let c = 9.7 * k, w = p.largeur(1, c, exChoix.texte), h = 20 * k, X = Math.max(8 * k, Math.min((p.l - w) / 2 - 9 * k, (g.guiWidth() - CREUX_UI.hud.zoneGroupe(g.guiWidth(), g.guiHeight()).largeur - 6) * k - w - 18 * k))
+    p.pave(X, y * k, w + 18 * k, h, 4 * k, 0xc017100c | 0)
+    p.contour(X, y * k, w + 18 * k, h, 4 * k, 0.8 * k, exChoix.etat == 1 ? 0xff8fc46f | 0 : A.LAITON)
+    p.centrer(1, c, exChoix.texte, X + 9 * k + w / 2, y * k + h / 2, [A.CRAIE, 0xffb5e08f | 0, A.OR][exChoix.etat])
+  })) return
   let ui = CREUX_UI, c = [ui.C.LAITON_CLAIR, ui.C.VERT_CLAIR, ui.C.OR_VIF][exChoix.etat]
   ui.cadreHud(g, x - 9, y, l + 18, 20, { alpha: 1, accent: c })
   ui.ecrire(g, exChoix.texte, x, y + 6, c, true)

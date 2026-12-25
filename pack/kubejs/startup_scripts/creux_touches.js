@@ -4,6 +4,7 @@
 // JourneyMap a aussi un « n » (liste des repères) : creux_234_carte.js le limite à ses propres écrans.
 if (Platform.isClientEnvironment()) KeyBindEvents.registry(event => {
   event.register('marches').defaultKey('KEY_M').inGame().category('key.categories.creux')
+  event.register('relique').inGame().category('key.categories.creux') // secours des objets Uniques : aucune touche au départ, un geste suffit
   event.register('carte_pays').defaultKey('KEY_N').inGame().category('key.categories.creux')
   event.register('port_sec').defaultKey('KEY_P').inGame().category('key.categories.creux')
 })

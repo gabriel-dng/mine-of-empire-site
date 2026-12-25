@@ -136,8 +136,8 @@ hash = "41a4ed1b2e60e90130e694c5063580ac0f81eac20864d826cdc9739a1c571cdc"
 metafile = true
 
 [[files]]
-file = "mods/creux-hud-0-4-4.pw.toml"
-hash = "a8c231d764be1e7da89cdaef126eab7fde0906856565cb47ce1c3ae61b71fb58"
+file = "mods/creux-hud-0-5-3.pw.toml"
+hash = "776763553389d0d85c03951da2f2e356ce90907cb1da40fe02ecdd09255a6d34"
 metafile = true
 
 [[files]]
@@ -153,6 +153,11 @@ metafile = true
 [[files]]
 file = "mods/creux-ponder-1-0-0.pw.toml"
 hash = "29bfbb27707e0a48aea92165374d9448deb9a78d76b9dd8429de4040de61409b"
+metafile = true
+
+[[files]]
+file = "mods/creux-wiki-0-1-1.pw.toml"
+hash = "20da88661e2082eb0c42b979b25b91b2d3797da9c0c01af49e8c8a206c3685c8"
 metafile = true
 
 [[files]]
@@ -586,6 +591,11 @@ hash = "f1ea5067514a027600c3d5d7353a551d033e754fc229187ba498fdfcd39455cd"
 metafile = true
 
 [[files]]
+file = "mods/creux-veilleurs-0-4-0.pw.toml"
+hash = "41e7948157ca76a061da02296a988d25f144200bd2b08c774bdf5ecf28940dab"
+metafile = true
+
+[[files]]
 file = "mods/curios-neoforge-9-6-1-1-21-1.pw.toml"
 hash = "45334b3c1ce67d579e0c47ee573f8f0d6b9d29b7d6734eac9a82540c6138b9bd"
 metafile = true
@@ -791,6 +801,11 @@ hash = "cd4677fad09c360699f0ed15f5b2fb9bea0bcd312c464af292196896a1b4fd23"
 metafile = true
 
 [[files]]
+file = "mods/player-animation-lib-forge-2-0-4-1-21-1.pw.toml"
+hash = "13fac3f9b9da845e391788f65e704e67a9b9d7fc018a8a76d156c44f7250f5af"
+metafile = true
+
+[[files]]
 file = "mods/pmmo-1-21-1-2-10-49.pw.toml"
 hash = "5b39b66aac4714996f961661466881fa95d57c70c1933ea706b181a95f0639ff"
 metafile = true
@@ -841,6 +856,16 @@ hash = "67e25218464072d86f911bb3dd4202a7bb93802d4a8bb085790a4f96aff893b8"
 metafile = true
 
 [[files]]
+file = "mods/spell-engine-1-10-9.pw.toml"
+hash = "217746ccedb4606b7f37433b5794ea85e1b4ee788c6f93df9f38a50f4049400b"
+metafile = true
+
+[[files]]
+file = "mods/spell-power-1-6-0.pw.toml"
+hash = "feabbe54b23f1c12e7d037d8dc017a0b997c246c6b3399d1eb2af6e7dedd3e4c"
+metafile = true
+
+[[files]]
 file = "mods/stardew-fishing-3-8-1-21-1.pw.toml"
 hash = "79aa76cbf8b9274b2c0ca4f4fec42da8e8ca12767ef4113641d54de131e5bf02"
 metafile = true
@@ -876,6 +901,310 @@ hash = "1698965fac65ff336b2339fb5bce15b46f3175cad96ab086090122a2fe721cda"
 metafile = true
 
 [[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/chapter.txt"
+hash = "accaa1b116ba3b8c56e2c9bc1b30a79b4878c1dc755a7d185d09100c8a8fa6a9"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/deep_one.txt"
+hash = "41d42b94a980ef38961b7ea60523b15b07540c7900b737afd0f68971eddf7d7c"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/deep_one_knight.txt"
+hash = "36d162bbec2496024a3b2385ebd77b5f888f3c12a7c45528b562b774f1d0c258"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/deep_one_mage.txt"
+hash = "b3534ab127581a4bbe0e833d0accb363c1f10ba413df53a58106f99852ea8673"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/general.txt"
+hash = "0c0db7951b6952611f1d868ee1b7492c44ec2465f40df08c1fc1d25e900fd99c"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/gossamer_worm.txt"
+hash = "d3281150d72aa510cd16b5bad2e5cc5c47fd4c0615c4f5d04176a31b1f1325cd"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/hullbreaker.txt"
+hash = "94e5f38f6ffde7a8ff331477070956107ebac638d01a5079d563e2545b75930b"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/lanternfish.txt"
+hash = "18b478c5cc3c50c272686bf527a12371bfd6c20b35298ad78e28b4534831b0c7"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/mine_guardian.txt"
+hash = "c22402c63c706491938c4e015f057a5da724fd43a3429e6886e7599a042974f5"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/resources.txt"
+hash = "fef74151d7b702185ca3d17b8b726c7999fda8a018319599bdcea871e9c9b744"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/sea_pig.txt"
+hash = "70a5d12b9a0b1102a9550dc2237e376cff8270deff314eb423bb23ed0b20e6b6"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/tripodfish.txt"
+hash = "a96bef0372a3b20754e67b5fb44b6147c06b0deb41f15a23251bedbd988a548f"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/abyssal_chasm/utilities.txt"
+hash = "9ba9522b94c2422aeb6a00747fdb1406044ea586a18bee7b60d7547d9f8edf52"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/candicorn.txt"
+hash = "5147213f219d808ae0b96bf592b4af3553628db247763fd0b370858fc8c0a521"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/caniac.txt"
+hash = "66e851738270fa3af77e122c0c5a9195152b0fc5435029d7b3f9008bc47296fb"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/caramel_cube.txt"
+hash = "51edf059338cd1a9fcd7dcf746511c30853c767c63728c8f1f9fe29aac6b113f"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/chapter.txt"
+hash = "78bfba569121ab87c235184823446cec9b40fc4230f4806ccb089ff165a2c30e"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/general.txt"
+hash = "7ee906bd5d6e51c242ad0a800cad61d20c97370071219a84fa87ac445db2e3b0"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/gingerbread_man.txt"
+hash = "83c26043e49e6483a4064c3b08ca4dab72597ee7b0c7d0195b5103304a214d6e"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/gum_worm.txt"
+hash = "8f4e8855fbdafaa728750a01ac9f32046c865fd8e0e7dfac686b923a8d88f9a0"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/gumbeeper.txt"
+hash = "85d11687c5883e9825a7fa30467d1400984c20fa88c69159aed47ec4153c4fba"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/gummy_bear.txt"
+hash = "7c381f1ff7a3ea2f109f127ba23cf9bfe66a2b82e7166ca7d3510ed70888ae81"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/licowitch.txt"
+hash = "437f85f0d30bdb20faa978d3d98d0aad6df779b501915d648d018f69ae007d21"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/resources.txt"
+hash = "82a38a8c4fdd79f83b5b82ff7dd07f72ce84e7d232cf2cc698bceb59cc731d0f"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/sweetish_fish.txt"
+hash = "5d624b949eccd40fb6be2da8315010ca7150506ca94bd60509e6146b3144b265"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/candy_cavity/utilities.txt"
+hash = "d7b98097974c7d25405ddaeb8e9f3ec59d3e158ff94fcc88a6e23f6c41d9826c"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/chapter.txt"
+hash = "45815c6c199468bda5424542e6d0ebde2ae8891d4de0827f15fe9ed9238f0d03"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/corrodent.txt"
+hash = "445ee51c5b5ee20cc3280cc4ccfed7ff5d47308d4818594da5bd6306cb97368f"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/forsaken.txt"
+hash = "1ba57a0c1f4f271dde68b9faf44dfe80a8ebb218c2f96bf20b16cef39e3914b3"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/general.txt"
+hash = "a8ddc14af90012f07ecbcc271f74e3eb2720b553ea1250578b9a4deeb0d89ff6"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/gloomoth.txt"
+hash = "26f8e05f333deb4f6018f7aa0566ac530b55e7f639870fdf0c183773fe3baa41"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/resources.txt"
+hash = "475d20f20fd02cf57aca60a18cb6634dd674cf3fb2b221b58fa8a70d65da285c"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/underzealot.txt"
+hash = "f79d480540b4ab8652b33253ad1cc64af5759b7dbb226db7b552768a5198f9a6"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/utilities.txt"
+hash = "b6118ad5bd2a596f9ee688805e95ac996433b69e5692ebdfe9da53af20f3420e"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/vesper.txt"
+hash = "79611c3a59d28cb6307b557f9a073a1856ac63f61d364c058ca400abd4c10c01"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/forlorn_hollows/watcher.txt"
+hash = "87493260ca16d8d5aaee15eb532f8113b9277f7d15869b758830b31150f49cbd"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/boundroid.txt"
+hash = "47c5fe696af0e01ffeb467c259eaf6f7e793b32210bdcf13cf40ba1778721db4"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/chapter.txt"
+hash = "25530ee53220106a582f316e9dc3fd444c2c96c66f108d75a9c758503f46e2f9"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/ferrouslime.txt"
+hash = "7ccc48d48ef644e8676bb75e1f179a0d61838e4b0c2ebbb2722dde0965553280"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/general.txt"
+hash = "d5d1e804339637cb5e5078ea2d42576432709bc8abd1b81baf6c54f14edb9f34"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/magnetron.txt"
+hash = "8d649eb4b742f818ff80a9af3bb77106066e6de0e7e4d0b7b117e72603549f29"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/notor.txt"
+hash = "ef0faed27c8a9a7e6323dec9a850afc7e487764f8488ee8a30dd5541de79a9ef"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/resources.txt"
+hash = "f5ac4c74aede8ae132ea815701520ab02c2862c9e476e6f0e3c9cc7749732771"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/teletor.txt"
+hash = "340a021c21347f3af7da73912d9ffc5cda4d606bc84d67a5d4bc4bede4653ce1"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/magnetic_caves/utilities.txt"
+hash = "b9afd84db73eb8afeaf167129dc78a39e145f91785fad009ca3090559abda8fc"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/atlatitan.txt"
+hash = "32b3dc635a50d258083b704097412738959311919894712a038746d608a98adc"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/chapter.txt"
+hash = "0e1d38869b1a87430b209259f88c9f8f1e023e0a1f1656782f1f9eee11ac8d53"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/general.txt"
+hash = "e234872f8b43ab79f6eecc4db42b27096942c22ab2339d776f4795b0ecf78823"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/grottoceratops.txt"
+hash = "b7442974d818bd183ac9c91a50cc89ddda3a0e52c8f331995b97914e76426bbd"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/luxtructosaurus.txt"
+hash = "88a8d5b0c36b8a36d1979f0c563b9c3f9bb6b116d479ef0934ad327db7b5f08c"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/relicheirus.txt"
+hash = "234003a5cca3d733d6972f783bf44138030f485ed0a87e5c4f2747d21133b8a6"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/resources.txt"
+hash = "9f9af76ba2837e852220be8f3cbdd8845011911d89dcdd0b611e0a5329459b01"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/subterranodon.txt"
+hash = "498978620f4837f503de6e7409b1e4f713d39dd7de1b1089951954b5e8d9281c"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/tremorsaurus.txt"
+hash = "ba02c08d549dd0a20d303483ca5ebb53d8670b884990f0fa109239773f92ea32"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/trilocaris.txt"
+hash = "1b27b4f1dbdae45bb97db5faec65550db407a3ab9172fe3806d36a4067d43790"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/utilities.txt"
+hash = "18e5c275222b857f08c3ae083669e4c31a9a5641904b3803c380491237846006"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/primordial_caves/vallumraptor.txt"
+hash = "80cf5a3ebe8bd6ad376e7ad3f1996ed0c5c5bbc62641d9bd9b64e86ab860e147"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/root.txt"
+hash = "19cd6408531a4cfb46dc9ad17c64b28c84dd4cf6b63b38ba6ae05b744abd3f9d"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/brainiac.txt"
+hash = "bc1d78d1519634f21c92f99f043769afc6df49c566d3c5a2fa9fbc87293db2a9"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/chapter.txt"
+hash = "9a9760d6dc6d8e631d0d24ee72e319b6d96216621ee571f3a2603d1d55efa31c"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/gammaroach.txt"
+hash = "86584d8bec8c29159a7ea45b2174089f9ee82098fc066b9e25d95f3e00dddf76"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/general.txt"
+hash = "6ffcf551b586382757f8151f0aa32c69d804f21c3cbc330c9e3a51d3744ae120"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/nucleeper.txt"
+hash = "b50a9aded1aa887c0fe6567430a54f3736be9ad3a691f1abcca6d1ada2421ae2"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/radgill.txt"
+hash = "db215f857139eec31dbaad6b81c067f1bf44307789c341be65c9532ecaf3d039"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/raycat.txt"
+hash = "911fdcc6f41c80831ce08df97c054925565c38208213f27935723642ef044cc9"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/resources.txt"
+hash = "8d6c4d3ed5652bc5d769087be869bba631a0d4c6c344666cc29358cfe8604b3a"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/tremorzilla.txt"
+hash = "23ec61cb9bb760bfa585867876f8dfcd2880c01e1ed4858a695b79b5595eea27"
+
+[[files]]
+file = "kubejs/assets/alexscaves/books/fr_fr/toxic_caves/utilities.txt"
+hash = "a85827dbca8c302d2dad71c183b593eab899721484d6102e1d69beed2a420a78"
+
+[[files]]
+file = "kubejs/assets/alexscaves/lang/fr_fr.json"
+hash = "08a0abc60507734f98bde5fbc713d4d8576daed1ebc0f6757cc24e3b1fc0feee"
+
+[[files]]
+file = "kubejs/assets/alexscaves/minigame/fr_fr/abyssal_chasm.txt"
+hash = "e64a7974a79799ebe31444af8d2a1ee313a01068426c6cf27a692daaf241ca1a"
+
+[[files]]
+file = "kubejs/assets/alexscaves/minigame/fr_fr/candy_cavity.txt"
+hash = "d8749a85aeb51cd1213538393141e4b5df6ad473d0f79a5b2775c2c673e12a9d"
+
+[[files]]
+file = "kubejs/assets/alexscaves/minigame/fr_fr/forlorn_hollows.txt"
+hash = "29e97230d977c525935a9f0bf943ce753a7e794735af2617384dbf825c62807f"
+
+[[files]]
+file = "kubejs/assets/alexscaves/minigame/fr_fr/magnetic_caves.txt"
+hash = "5cff0a2c40ca02b71dd6107a757cecd3432bbe6a315ecc214456939e14fedb6e"
+
+[[files]]
+file = "kubejs/assets/alexscaves/minigame/fr_fr/primordial_caves.txt"
+hash = "d69e204e4d932d8df0dd53fe527d8aa6b5c79e23fa14552b221e21d63434575d"
+
+[[files]]
+file = "kubejs/assets/alexscaves/minigame/fr_fr/toxic_caves.txt"
+hash = "d7fc65186597bd0899098d1df354a30f76f891e9833b32d53379ed17a292dc6f"
+
+[[files]]
+file = "kubejs/assets/alexsmobs/lang/fr_fr.json"
+hash = "31d5499cc6cb95a723b0e49ae011be67ff93dcd011f18642047cd98fd1964096"
+
+[[files]]
 file = "kubejs/assets/amendments/lang/fr_fr.json"
 hash = "12de65fd6d37f769dab6b58b420d79ebe22eb834aa5b01ae45c1302a55ba7b15"
 
@@ -889,7 +1218,7 @@ hash = "166f8d1711b9d4300679b5d46e8f0cb679dfedcca074b8f425a7bc026f8445eb"
 
 [[files]]
 file = "kubejs/assets/artifacts/lang/fr_fr.json"
-hash = "ea6162d5cfb0c76281bac07cf447d1b2aff4dde4cfd21cc338df394db8921ba2"
+hash = "bafb44c5ce3fec3b916e0217fab24e48d837e8952f13f9312e321f49f7c84ea3"
 
 [[files]]
 file = "kubejs/assets/astikorcartsredux/lang/fr_fr.json"
@@ -916,6 +1245,10 @@ file = "kubejs/assets/betteradvancedtooltips/lang/fr_fr.json"
 hash = "7622c6f3e1a9cf33a36bdb6ea2303f5f6ec1d67687deff99ab5a7dc6b2688c84"
 
 [[files]]
+file = "kubejs/assets/betterdungeons/lang/fr_fr.json"
+hash = "0cf8a555d666b210a301dbaff27e2e0d534fc44ffa878c1016cbfdddb5412b90"
+
+[[files]]
 file = "kubejs/assets/biomesoplenty/lang/fr_fr.json"
 hash = "1f60e023a1f105228bb3bef8d9c1fb36dcf2619f30af6309c905e3eab991efd8"
 
@@ -926,6 +1259,10 @@ hash = "12ac4d153f7479f64ef2f51dc73e8a570b8135a967c0543aa809df14ea7f2d93"
 [[files]]
 file = "kubejs/assets/blockui/lang/fr_fr.json"
 hash = "21eb788fff576d627df711ebea4ba2c126ca33726a9bb246af9b472361057cb4"
+
+[[files]]
+file = "kubejs/assets/bosses_of_mass_destruction/lang/fr_fr.json"
+hash = "07069bc80bbca53e3ddc950d2605d12f562b59835ab793fe615d035337faa640"
 
 [[files]]
 file = "kubejs/assets/chat_heads/lang/fr_fr.json"
@@ -984,12 +1321,20 @@ file = "kubejs/assets/creativecore/lang/fr_fr.json"
 hash = "dd1d6e01cb35a9e9b6880f3cb76fd63ae43a1ddbe527fb66e3878634f2e005c6"
 
 [[files]]
+file = "kubejs/assets/creeperoverhaul/lang/fr_fr.json"
+hash = "cc4f3fc1849320f10fd17bee156628d6ae7108b10d599f3ad16d76296091815e"
+
+[[files]]
 file = "kubejs/assets/creux/lang/en_us.json"
 hash = "57626435cf21a629724756df7f5c8031b815ddf2bde93197f9601761c790ee51"
 
 [[files]]
 file = "kubejs/assets/creux/lang/fr_fr.json"
-hash = "0080ee16fb1c65b51892fc7968725ea7bf896e6b9f9da61ac36a17f67cb1f812"
+hash = "67568832aacf19162c0fc66a0b3909974ac5c5b9a38fb251ed1bbf3c87a3a6f5"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/baton_lumiere.json"
+hash = "d9d0c399472d0f33c25809d7c192234221099f74f235e502099e02fcf7fbcd8f"
 
 [[files]]
 file = "kubejs/assets/creux/sounds/disques/arche.ogg"
@@ -1018,6 +1363,22 @@ hash = "e7f8c3f856ea4e41b515f60f294b159d1abb0d38cfd4c60e9b0575432024ddbb"
 [[files]]
 file = "kubejs/assets/creux/textures/gui/cadre_or.png"
 hash = "a22ac00eaffcd0fc940bdd0ffa0027c25eafaa1b02cfeee854c91058edbb180b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/classes/archer.png"
+hash = "6f8dc865f162de5b0599df76824bec9b0f8f95043ef2f997e07bacc75474cf51"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/classes/guerrier.png"
+hash = "9fcbb157733eb829b30f2d3ad3b17187f33e6fdcaf2138fcd07e852e38c36e72"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/classes/magicien.png"
+hash = "144c9eb75d5032091f6f93434fae7ba09bf87e0b97ce22d0fef047e3f4a6df78"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/classes/tank.png"
+hash = "f6b0912ae90e0d6517697a94d2270ee4331518a3b94642b789083988ac43d37b"
 
 [[files]]
 file = "kubejs/assets/creux/textures/gui/marches.png"
@@ -1200,6 +1561,18 @@ file = "kubejs/assets/creux/textures/gui/planches.png"
 hash = "e753a2a22ec14d52de801e95b271c87a7f52b60c23f5046741ba375116b7996d"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/antenne.png"
+hash = "a4ac3e8bf7f2421bd2de2989bd9d0dfc2bb8ecc302b7d9d7386f865ff59e1405"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/baton_lumiere.png"
+hash = "996fa14ea8e26bf1b4eb623c2ec9a99a2983014fcde90b5a6b84be728a89a564"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/cocon.png"
+hash = "d5a8e2aba46671d91360261d989588b49be63eff64970ae94fcc2e35bc1bf90a"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/coeur_de_chene.png"
 hash = "30c48e1296d04d1667a746fa2d5be013b39db6fbd1986a9001f2a51850b2b73e"
 
@@ -1208,8 +1581,20 @@ file = "kubejs/assets/creux/textures/item/mereau.png"
 hash = "3d838d3893da8267bbcd6641b9b0588b4e3e33fd534591b1a35a67d4155f46a2"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/mue.png"
+hash = "2a666820d89704e9e42e0ff799fffa805ca603d9f0e01bce924657ba50e83df3"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/provision.png"
 hash = "24cdafb88a0e858b2a2a8d59f559dd1360601e30932a98f7b99b5fd7033542df"
+
+[[files]]
+file = "kubejs/assets/creux_wiki/ressources.json"
+hash = "d0dd374cc17e393c9c9d2346580d3b132733921b1a85814dfdabba2444dfceb9"
+
+[[files]]
+file = "kubejs/assets/creux_wiki/ville.json"
+hash = "50b2f727f6b984d7b490f92c9fb176823899af743df4b7e31b47549d8e42c519"
 
 [[files]]
 file = "kubejs/assets/curios/lang/fr_fr.json"
@@ -1261,7 +1646,7 @@ hash = "61ebabbe2665e9795539f27ab6167a121fab4880973c724c1f0438d7133e608c"
 
 [[files]]
 file = "kubejs/assets/doggytalents/lang/fr_fr.json"
-hash = "9afbbac49381f44c4f01e11c87dfac032c5db18e447021cde95a0eb35b29b09a"
+hash = "92d70cdd487bb8982b2127aae5fc020eb6203d9155fdc3952f5b90893f4df8c4"
 
 [[files]]
 file = "kubejs/assets/domum_ornamentum/lang/fr_fr.json"
@@ -1361,7 +1746,7 @@ hash = "6a4f75a744881a6ece036849b6d0842263c4135a4029d4baf4cecb8a89056a2e"
 
 [[files]]
 file = "kubejs/assets/exposure/lang/fr_fr.json"
-hash = "a4d1528038192d1fe0c24abb05acff1a0f57b04d134955d832f4478048453dfb"
+hash = "134b6e544c9010403e3706b39c9a711c226382a64e3caf43248d950bfb248c31"
 
 [[files]]
 file = "kubejs/assets/fallingleaves/lang/fr_fr.json"
@@ -2953,7 +3338,7 @@ hash = "4c3108a8959cd3fee463aa179d7308d85ee5c3c2abb8e30c39aad622e5cba5a8"
 
 [[files]]
 file = "kubejs/assets/mowziesmobs/lang/fr_fr.json"
-hash = "dc71feebced7980b780ee0dae17c45f6131df80316e4f906c19e817c3aa3614c"
+hash = "fd2c697c3be423059f5bf536919619da33bdec042f7afe3ebce04e6492af8f37"
 
 [[files]]
 file = "kubejs/assets/multipiston/gui/windowmultipiston.xml"
@@ -2981,7 +3366,7 @@ hash = "42d97624904a5cd1c4d89a58c60e5647055e9d321808f6182483e6b885fd20cd"
 
 [[files]]
 file = "kubejs/assets/pmmo/lang/fr_fr.json"
-hash = "ca80e38d3c32d815eb2deb36b114a503e02a2323c0cf9967dbce588e2945458f"
+hash = "f5293e73367bd40bf57b14f7c5a679a728b2528d35d3128e08bff8304d90137f"
 
 [[files]]
 file = "kubejs/assets/polymorph/lang/fr_fr.json"
@@ -3033,7 +3418,7 @@ hash = "26349c6d8ac9493d4a6f2fd72214225a153898b3f58cd3e965a59f5ce426e4b3"
 
 [[files]]
 file = "kubejs/assets/sodium/lang/fr_fr.json"
-hash = "d0c32a101628104f603e5c961e1d6cec5843a76698b423f26cc8d6a4003cca71"
+hash = "21f1b129a3f4cde8f172c41a541ff04798fc36b82f99b8748017861ec8cb7b83"
 
 [[files]]
 file = "kubejs/assets/sodium-extra/lang/fr_fr.json"
@@ -3480,6 +3865,10 @@ file = "kubejs/assets/supplementaries/textures/gui/trapped_present_gui.png"
 hash = "edcf650074d6ad1575f7d62a9df9697f13dabf3aa1e455d0c035928de3450c69"
 
 [[files]]
+file = "kubejs/assets/takesapillage/lang/fr_fr.json"
+hash = "7ffeb14cafdf226be907fa8c01314611392c32d7d16c8d31ee284476e73e14e6"
+
+[[files]]
 file = "kubejs/assets/terrablender/lang/fr_fr.json"
 hash = "64e73d9491e3b1839ce4db9ca8d57c92690f9b38a5638e7ad7cd121f87dce3e3"
 
@@ -3516,8 +3905,12 @@ file = "kubejs/client_scripts/creux_00_interface.js"
 hash = "c76f764dd908597a0afc5065d8be96628ad7cced74bf8d7193fe56cb05d7be43"
 
 [[files]]
+file = "kubejs/client_scripts/creux_01_atelier.js"
+hash = "b6f7056a0a73cf2cf28d8289942fe06e227e5ab8a0674f693ae9a6e22b53622d"
+
+[[files]]
 file = "kubejs/client_scripts/creux_193_attaque.js"
-hash = "62478082476d66378adf095d7e7bf28f4d57562d7fa4d20328c36f7394b5c7b4"
+hash = "cacbd8a0e4df95c18030b504e2ab5e59adfdb56ba7376c1cf8fb6b2aa8dbaa4c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_197_conquete.js"
@@ -3545,7 +3938,7 @@ hash = "8cb327f606a2d523dd061765b16dd110fc897b5f4c3fc323bde076b620021981"
 
 [[files]]
 file = "kubejs/client_scripts/creux_213_mercenaires.js"
-hash = "c4cf2a6dd9b3e955fef50fa3cb4d789348817ea92ba900780923ed76780c27c3"
+hash = "879ead38fb0b23934a8e9b6fb21acc30d577006cfdd89607f69e2735923f362f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_215_annonces.js"
@@ -3553,11 +3946,11 @@ hash = "bcc1aa373d63efae5fac95e86aa52f7af5154de3bf1a1889854408d44f8fba55"
 
 [[files]]
 file = "kubejs/client_scripts/creux_216_menu_port_sec.js"
-hash = "463eb3edab978845125f94a25c48d39382ace5e9c4b7b9841093f8decfd547e1"
+hash = "4138972aa854845b4a160aaa7de0d8d047fe6864a22cbc43c61f333fe8b0feca"
 
 [[files]]
 file = "kubejs/client_scripts/creux_217_competences.js"
-hash = "79979f2209fad17c3766ca7228d734f0a6fa82e14ac4977620d137d37a027318"
+hash = "20c1c4bb1eff615d3769f672be6ec8ebcd0fc8a54a7e7eea9357ec8197f7661c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_220_boss_jei.js"
@@ -3577,7 +3970,7 @@ hash = "225d0b7922a49f692d2cbe03639de392f6b9dbf36e4ba92919784788a8ba50e7"
 
 [[files]]
 file = "kubejs/client_scripts/creux_223_recompense.js"
-hash = "8cb4b48215dc3f20966bed3adc483c06409c9da33d42de00db90232542e7d0f5"
+hash = "5d12a24c5ca9c90a9ec4c57f23eaa9d8fc58628c772eee3c6677d8348cdb69a5"
 
 [[files]]
 file = "kubejs/client_scripts/creux_225_groupe.js"
@@ -3593,7 +3986,7 @@ hash = "96daa683f788a633922e8d1a534b0df2fde9e94cd49edcd5dfaa4a3ccafda1f2"
 
 [[files]]
 file = "kubejs/client_scripts/creux_233_expedition.js"
-hash = "7582e44daa6544a951c8e96eef7c551535aa42a4153a08136a19c0fb98bddccf"
+hash = "f4bd2cacb1fed11dae67c40eb516cf7bc08620e11cbdf1da1d3884bc463a2c1f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_234_carte.js"
@@ -3609,23 +4002,55 @@ hash = "02fb8b5ead1adfc3e1fa44d5606d3ea88cdcbb899c5e092cd5480c0300da0f07"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_arbre.js"
-hash = "4c8b2badb522e58bae6c3d043453ab3b9851d1924a958d9a4ad2040998bd03e7"
+hash = "6d92751f806a58159745832efba3b4e0482c9cea20a90f32791439fdf50d1fc5"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_camps.js"
 hash = "4f0d2daee51b883938ea2c68f6f3759e69c4cf3051640b82705e40452339e9a2"
 
 [[files]]
+file = "kubejs/client_scripts/creux_238_niveaux.js"
+hash = "7d7615c5715cdd175efe278610d8ff7b23fc4b964628bf549d498e48afb0cb48"
+
+[[files]]
 file = "kubejs/client_scripts/creux_238_suivi.js"
 hash = "e2cf649735d29a4be8e97cf8156d4b0ae19506450f0e84593576330430b8f08b"
 
 [[files]]
+file = "kubejs/client_scripts/creux_239_fiches.js"
+hash = "10417f8c0e8965b8afd534cbe134a44f662dd494f4ab99436f0b1f2cb79eb94d"
+
+[[files]]
 file = "kubejs/client_scripts/creux_239_hud.js"
-hash = "0aa6887dabd24e3436d289608b3b3a0dd4f0a950be8bf4cc44ba8529923a08e2"
+hash = "145edef5ed663f08682d0fbf357f2d4cc2ec0c0872c90c864fa6dda235c184ce"
+
+[[files]]
+file = "kubejs/client_scripts/creux_240_comptoir.js"
+hash = "779dde3ffbf374ff23b60c2f179462d440d7ef8671cb216ea86c3fa1e2a1621d"
+
+[[files]]
+file = "kubejs/client_scripts/creux_240_forge.js"
+hash = "2ee3e473c9dc110f2259aa66e081b0dabc55bdd54f721504951b210872e000d0"
+
+[[files]]
+file = "kubejs/client_scripts/creux_241_grottes_jei.js"
+hash = "02d4646c512b5d0975de1c5132c34e5a5564d25b37ffb3037228b72a0825a630"
+
+[[files]]
+file = "kubejs/client_scripts/creux_242_wiki.js"
+hash = "1efd40fcce166dd812ec4bec6058bd8900caa3a201fcd83d6e532e1ec81b7684"
+
+[[files]]
+file = "kubejs/client_scripts/creux_243_raretes.js"
+hash = "da65d1ad9f16973e50dd8750e891bffa7ce9bb25f90f35939d8e577aa3defbd8"
 
 [[files]]
 file = "kubejs/client_scripts/creux_244_halte.js"
 hash = "a34f89deebf2eb712f94cd7ee000bb35f568818652387015b7bb085a5e42b6bc"
+
+[[files]]
+file = "kubejs/client_scripts/creux_244_uniques.js"
+hash = "22f0bc65e31585ac4fe39b9c903351e9398e2b74de1fe3dcf78e7fa258f7cce5"
 
 [[files]]
 file = "kubejs/client_scripts/creux_245_ecurie.js"
@@ -3641,15 +4066,23 @@ hash = "37e01cb79615f445a66a071d8da23a273492e752138a3a21ce1ee3d48c84e6bb"
 
 [[files]]
 file = "kubejs/client_scripts/creux_250_habitants.js"
-hash = "59f2c77b4483495d2bad5e1a9eb904aeec003bcea5835a5189de5db67c68466a"
+hash = "5e7e7be2d957b65667db05b47ecc9c56abda1aaa444dc87f7f41d92864c5ce31"
 
 [[files]]
 file = "kubejs/client_scripts/creux_252_accueil.js"
 hash = "213276519c0a34d79150d8a7773a3966e492428c58741bfd72f231636816d2e5"
 
 [[files]]
+file = "kubejs/client_scripts/creux_260_classes.js"
+hash = "f9a3814258487cb7d533aa1b1ad5fc1b357f8aac6e748a2cdcd7f485639dee5c"
+
+[[files]]
+file = "kubejs/client_scripts/creux_266_choix.js"
+hash = "21422d1981dfc9a0d4dd44e32732bb38300d28fac29b1dba61ddd598ebb792db"
+
+[[files]]
 file = "kubejs/client_scripts/creux_71_reapparition.js"
-hash = "8c281ffa582ff40efa66e05843066dcdbb751063d9ad7e99b4453c990c9fae45"
+hash = "4730bdcbf94079da044d569edaec3c293b39189a34d761be54ab25f279391629"
 
 [[files]]
 file = "kubejs/client_scripts/creux_74_scene.js"
@@ -3688,16 +4121,24 @@ file = "kubejs/client_scripts/hauteurs_donnees.js"
 hash = "06ff805e09dade589a8ea895160064fcf93dd16500ef8ba896f0de550d3c6a90"
 
 [[files]]
+file = "kubejs/startup_scripts/creux_260_classes.js"
+hash = "1a8c319569ebd3842f0fd4a0f7f3a6735eab2a83deeeb74ff8c8097a584d0044"
+
+[[files]]
 file = "kubejs/startup_scripts/creux_objets.js"
-hash = "0b5e58c36ae4089c84b0fc7ea99741d818edd14689294352ca3b960a410d326c"
+hash = "962be02a2849ae15e671096e9868cf19ea50bc83b79be2d57c914f70d2ff29fb"
 
 [[files]]
 file = "kubejs/startup_scripts/creux_touches.js"
-hash = "87eb8f364a8a8ead2b26485416013e82024c0b376e35c12620cfefb5cca1e362"
+hash = "2bce1aa3c738b1184ff23bb1dc48c86cbeacddd34926a2ec7b3443f74c95832e"
+
+[[files]]
+file = "kubejs/assets/creux_wiki/nouveautes.json"
+hash = "fdad65c23541c6d9e07dba4220910ef93c550855b028938bbf0664dd6b3079b8"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "e4e241f83064ad7059e687fc09cf9025e5bb9f453206ebcd78af863dbd7ebda7"
+hash = "5382705f79a73cbc65f56a553ca17b2ac33c6bac5a2086af4aa6fa18502e9b0e"
 preserve = true
 
 [[files]]
@@ -3735,7 +4176,7 @@ preserve = true
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "54d1dab7cdf4c5d13dd20e70a598c87c228f44993a2c8748ab1ca300ad3c982a"
+hash = "cbd98bdf3a64a0677263ccc7065ae6c07b9e0a065d5e9efab75173f38b5fa3cb"
 
 [[files]]
 file = "config/dynamiccrosshair.json5"
@@ -3828,7 +4269,7 @@ hash = "c7a0186344044a6957bfef80b71716747e8554217ce0f714d1b540fb10dca37f"
 
 [[files]]
 file = "config/fancymenu/customization/death_screen.txt"
-hash = "d6d6c099e6c7278f6f264f221f1b2f52d8093eb6c31109ede4b5c1d6bfdbec73"
+hash = "357007291b8b268e64002882390e37134ae6251f458bdd597f18241ced1eda20"
 
 [[files]]
 file = "config/fancymenu/customization/disconnected_screen.txt"
@@ -3852,7 +4293,7 @@ hash = "2212aac45db4b6c4e99d966d5cd529241eb65e57302eeb079fe2d529f372de2a"
 
 [[files]]
 file = "config/fancymenu/customization/pause_screen.txt"
-hash = "e067008539c6f43f2dd3509e40805d401b628d0e49eb334e6d383c0b23c4eede"
+hash = "796aaef47af3a05b4429d87261e4f7cc76a98c1521effff6d814cb9072a91ead"
 
 [[files]]
 file = "config/fancymenu/customization/progress_screen.txt"
@@ -4002,7 +4443,7 @@ hash = "62b7bc8cd21966431a0500d6277cef51aa72dab108f3e9c4a40c472e4c95823b"
 
 [[files]]
 file = "options.txt"
-hash = "5f320b99f12e4dabeae1feebe3c02f0915f075530bd459e73f7c47c63d77b6f1"
+hash = "176c05223bb8ab84d49a8c2c786aa11d87d74a7c39fb1dc4860e899f47b150b4"
 preserve = true
 
 [[files]]
@@ -4017,8 +4458,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "d0d2ca965216da1c0317f1f3f36763845e869bef6807158b62f18faf56647350"
+hash = "0d0abdedabff06b7a0695db6dc7cb0b7984dbec51457d1c7e73e25ca0862375b"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "f3595b0169916730796262e3afe4fc2508ef7b2166d233070bbbb80ae52196cf"
+hash = "efa38642ab90ac037a2a66808be96c3b7811b28b6b2fefd9caeee9efd227961b"

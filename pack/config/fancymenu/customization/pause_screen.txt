@@ -125,7 +125,7 @@ vanilla_button {
 
 element {
   element_type = custom_button
-  instance_identifier = touches
+  instance_identifier = wiki
   anchor_point = mid-left
   x = 28
   y = 51
@@ -133,11 +133,11 @@ element {
   height = 20
   appearance_delay = no_delay
   button_element_executable_block_identifier = bloc_81
-  [executable_action_instance:acte_82][action_type:openlink] = https://gabriel-dng.github.io/mine-of-empire-site/touches.html
+  [executable_action_instance:acte_82][action_type:opengui] = fr.creux.wiki.Wiki
   [executable_block:bloc_81][type:generic] = [executables:acte_82;]
   backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
   backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
-  label = Touches
+  label = Wiki
   navigatable = true
   element_loading_requirement_container_identifier = cond_83
   [loading_requirement_container_meta:cond_83] = [groups:][instances:]
@@ -323,7 +323,7 @@ element {
   width = 1
   height = 1
   appearance_delay = no_delay
-  target_elements = [{"targetElementId":"titre","timingOffsetMs":0},{"targetElementId":"pause_return_to_game_button","timingOffsetMs":0},{"targetElementId":"pause_options_button","timingOffsetMs":0},{"targetElementId":"affichage","timingOffsetMs":0},{"targetElementId":"pause_disconnect_button","timingOffsetMs":0},{"targetElementId":"touches","timingOffsetMs":0},{"targetElementId":"souci","timingOffsetMs":0}]
+  target_elements = [{"targetElementId":"titre","timingOffsetMs":0},{"targetElementId":"pause_return_to_game_button","timingOffsetMs":0},{"targetElementId":"pause_options_button","timingOffsetMs":0},{"targetElementId":"affichage","timingOffsetMs":0},{"targetElementId":"pause_disconnect_button","timingOffsetMs":0},{"targetElementId":"wiki","timingOffsetMs":0},{"targetElementId":"souci","timingOffsetMs":0}]
   keyframes = [{"timestamp":0,"posOffsetX":-14,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_0"},{"timestamp":80,"posOffsetX":-6,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_80"},{"timestamp":160,"posOffsetX":-1,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_160"},{"timestamp":240,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_240"}]
   loop = false
   offset_mode = true

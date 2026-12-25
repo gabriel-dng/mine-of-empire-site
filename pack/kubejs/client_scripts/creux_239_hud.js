@@ -22,6 +22,7 @@ function hudDonner() {
   if (hudTour % 20) return
   let moi = CREUX_NIVEAUX.moi()
   if (moi) $HudNiveaux.joueur(Client.player.uuid, moi.niveau)
+  if (moi && 'part' in $HudNiveaux) $HudNiveaux.part(Number(moi.part)) // creux_hud 0.5.0 : la jauge verte devient la sienne
   let vus = {}
   $HudTetes.coequipiers().forEach(p => { vus[String(p.uuid)] = true })
   $HudGroupe.connus().forEach(u => { vus[String(u)] = true })
@@ -42,6 +43,12 @@ function hudPont() {
   if (hudReglages) return
   hudReglages = true
   Java.loadClass('fr.creux.hud.Reglages').ecrivain((cle, valeur) => CREUX_UI.definirReglage(String(cle), String(valeur)))
+  // Distant Horizons prévient en anglais, à chaque lancement, qu'Alex's Caves est là : tu une seule fois, son journal le garde.
+  // Son fichier est au joueur, une mise à jour ne le remplace pas ; la file du mod est déjà remplie ici, donc l'effet vient au lancement suivant.
+  if (Platform.isLoaded('distanthorizons') && CREUX_UI.reglage('lointain_tu', 'non') != 'oui') try {
+    Java.loadClass('com.seibel.distanthorizons.core.config.Config$Common$Logging$Warning').showModCompatibilityWarningsOnStartup.set(false)
+    CREUX_UI.definirReglage('lointain_tu', 'oui')
+  } catch (e) { console.warn('[creux] message de Distant Horizons : ' + e) }
   // Sous-titres des sons : éteints une seule fois. Qui les rallume dans la page Affichage les garde.
   if (CREUX_UI.reglage('sous_titres_eteints', 'non') == 'oui') return
   Client.options.showSubtitles().set(false)

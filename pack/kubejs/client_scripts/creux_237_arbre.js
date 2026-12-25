@@ -340,20 +340,22 @@ function avRegler(a, p, l, X, y, w) {
     let va = c && r.ou ? () => c.ecran(r.ou[0], r.ou[1], r.ou[2]) : null, vise = a.zone('av_r' + i, X - 4, y - 1, w + 8, 21, va)
     if (vise && va) p.pave(X - 4, y - 1, w + 8, 21, 4, A.CLAIR)
     p.pave(X, y + 6.5, 6, 6, r.grave ? 3 : 1, r.grave ? A.ALERTE : A.LAITON)
-    p.ecrire(r.grave ? 1 : 0, 9.7, p.court(r.grave ? 1 : 0, 9.7, r.t + (r.id && r.n > 0 ? ' : ' + r.n + ' ' + avNom(r.id) : ''), w - 40), X + 13, y + 13, A.ENCRE)
+    p.ecrire(r.grave ? 1 : 0, 9.7, p.court(r.grave ? 1 : 0, 9.7, r.t + (r.id && r.n > 0 ? ' : ' + avCombien(r.id, r.n) : ''), w - 40), X + 13, y + 13, A.ENCRE)
     if (r.id) p.objet(A.objet(r.id), X + w - 17, y + 1.5, 16)
     y += 21
   })
   return y
 }
+// Le jeu ne donne les noms qu'au singulier : « Champignon vénéneux × 8 »
+function avCombien(id, n) { return avNom(id) + (n > 1 ? ' × ' + n : '') }
 /** Ce qu'un habitant demande, puis le service qu'il rend. Un seul bouton par rangée ; le serveur décide. */
 function avHabitants(a, p, gens, X, y, w) {
   let A = $AvAppli
   gens.forEach(h => {
-    let pret = h.fait ? h.reste > 0 : h.sac >= h.n - h.livre
+    let pret = h.fait ? h.reste > 0 : h.sac > 0 // on peut donner à plusieurs, en plusieurs fois
     p.objet(A.objet(h.fait ? h.icone : h.objet), X, y + 4, 17)
     p.ecrire(1, 9.7, p.court(1, 9.7, h.nom ? h.nom + ', ' + String(h.metier).toLowerCase() : h.metier, w - 100), X + 24, y + 11, A.ENCRE)
-    p.ecrire(0, 9.3, p.court(0, 9.3, h.fait ? (h.effet || h.service) + (h.reste ? '' : ', dans ' + h.minutes + ' min') : (h.n - h.livre) + ' ' + avNom(h.objet) + ' · ' + h.terre, w - 100), X + 24, y + 22, A.ENCRE_DOUCE)
+    p.ecrire(0, 9.3, p.court(0, 9.3, h.fait ? (h.effet || h.service) + (h.reste ? '' : ', dans ' + h.minutes + ' min') : avCombien(h.objet, h.n - h.livre) + ' · ' + h.terre, w - 100), X + 24, y + 22, A.ENCRE_DOUCE)
     a.bouton('av_h_' + h.cle, X + w - 70, y + 3, 70, 20, h.fait ? 'Prendre' : 'Donner', A.STYLE_PAPIER, null, pret && h.enVille, () => { if (h.fait) hcPrendre(h.cle); else hcDonner(h.cle) })
     y += 27
   })

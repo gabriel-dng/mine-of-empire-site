@@ -10,6 +10,8 @@ StartupEvents.registry('item', event => {
     .displayName('Provision de camp')
     .texture('creux:item/provision')
     .maxStackSize(4)
+  // Objets Uniques (D-165). Le vrai nom vient du serveur, à la remise : rien ne se lit avant.
+  ;['mue', 'cocon', 'antenne'].forEach(n => event.create('creux:' + n).displayName('Relique').texture('creux:item/' + n).maxStackSize(1).fireResistant())
   // Matériau de la région des Abords, pour la forge de la ville (creux_236, creux_237).
   event.create('creux:coeur_de_chene')
     .displayName('Cœur de chêne')

@@ -34,6 +34,27 @@ function dessinerAttaqueSecours(g, a) {
   g['drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](Client.font, titre, x + 8, y + 8, 0xFFF6D68C | 0)
 }
 
+// « L'atelier », sur le fond sombre des quêtes suivies (creux_238). Même place et mêmes hauteurs que l'ancien cadre : l'éditeur de l'écran de jeu n'y voit pas de différence.
+function attaqueAtelier(p, k, A, zx, zy, l0, h0, a, vis, ui) {
+  let x = zx * k, y = zy * k, l = l0 * k, h = h0 * k, arrive = a.phase == 1, c = 9.7 * k
+  p.voile(ui.estReduit() ? 0 : (vis - 1) * 18 * k, 0, vis)
+  p.pave(x, y, l, h, 4 * k, 0xc017100c | 0)
+  p.pave(x, y + 5 * k, 2 * k, h - 10 * k, k, arrive ? A.LAITON : A.ALERTE)
+  p.objet(A.objet(arrive ? 'minecraft:bell' : 'minecraft:iron_sword'), x + 8 * k, y + 6 * k, 14 * k)
+  let titre = arrive ? 'Ils arrivent' : 'Vague ' + a.vague + ' sur ' + a.vagues, n = arrive ? a.attente : a.reste
+  let fin = p.ecrire(1, c, titre, x + 26 * k, y + 16.4 * k, A.OR)
+  if (a.groupe && !arrive) for (let i = 0; i < 2; i++) p.pave(fin + (5 + i * 7) * k, y + 10.5 * k, 5 * k, 5 * k, 2.5 * k, i < a.groupe ? A.OR : A.BORD)
+  let droite = arrive ? n + ' s' : n + (n > 1 ? ' ennemis' : ' ennemi'), libre = x + l - 25 * k - fin - (a.groupe && !arrive ? 20 : 6) * k
+  if (p.largeur(1, c, droite) > libre) droite = '' + n // panneau étroit : le nombre seul
+  p.droite(1, c, droite, x + l - 23 * k, y + 16.4 * k, A.CRAIE)
+  let part = arrive ? a.attente / Math.max(1, a.preavis) : a.reste / Math.max(a.taille, a.reste)
+  p.jauge(x + 9 * k, y + 26 * k, l - 17 * k, 6 * k, p.suivre('attaque', part, 0.18), A.BOIS, arrive ? A.LAITON : A.ALERTE)
+  if (!a.chef) return
+  p.objet(A.objet('minecraft:golden_helmet'), x + 8 * k, y + 36 * k, 12 * k)
+  p.ecrire(1, c, p.court(1, c, a.chef, l - 34 * k), x + 26 * k, y + 45.6 * k, A.CRAIE)
+  p.jauge(x + 9 * k, y + 52 * k, l - 17 * k, 5 * k, p.suivre('chef', a.chefPart, 0.18), A.BOIS, A.LAITON)
+}
+
 function dessinerAttaque(g) {
   let ui = typeof CREUX_UI != 'undefined' ? CREUX_UI : null
   let p = Client.player
@@ -66,7 +87,9 @@ function dessinerAttaque(g) {
 
   let l = z.l + (a.groupe && !z.compact ? 18 : 0)
   let decalX = ui.estReduit() ? 0 : Math.round((1 - vis) * -18)
-  let x = z.x + decalX, y = z.y
+  // Panneau rangé à droite (creux_hud) : ce qui s'ajoute à la largeur s'étend vers la gauche, sinon il sort de l'écran.
+  let zx = z.x + z.l - 98 > g.guiWidth() / 2 ? z.x + z.l - l : z.x
+  let x = zx + decalX, y = z.y
   let arrive = a.phase == 1
 
   // Pulsation très douce du liseré en préavis imminent ou face à un chef.
@@ -75,6 +98,11 @@ function dessinerAttaque(g) {
     ? ui.melanger(ui.C.AMBRE_CLAIR, ui.C.OR_VIF, bat * 0.6)
     : ui.melanger(ui.C.ROUGE_CLAIR, ui.C.OR_VIF, a.chef ? bat * 0.45 : 0)
 
+  let versEux = Math.atan2(a.z - p.z, a.x - p.x) * 180 / Math.PI - 90 - p.yaw
+  if (typeof atelierSur == 'function' && atelierSur(g, 'attaque', (q, k, A) => attaqueAtelier(q, k, A, zx, y, l, h, a, vis, ui))) {
+    ui.fleche(g, x + l - 13, y + 13, versEux, 4.5, ui.alpha(arrive ? ui.C.AMBRE_CLAIR : ui.C.ROUGE_CLAIR, vis))
+    return
+  }
   ui.cadreHud(g, x, y, l, h, { alpha: vis, accent: accent })
 
   // Icône + titre de la vague (groupe montré par deux pastilles discrètes, sans abréviation obscure)
@@ -100,8 +128,7 @@ function dessinerAttaque(g) {
   let cDroite = ui.melanger(ui.C.CRAIE, ui.C.OR_VIF, nAnim.eclat * 0.7)
   ui.ecrire(g, droite, x + l - 24 - ui.largeurTexte(droite), y + 8, ui.alpha(cDroite, vis), true)
 
-  let angle = Math.atan2(a.z - p.z, a.x - p.x) * 180 / Math.PI - 90 - p.yaw
-  ui.fleche(g, x + l - 13, y + 12, angle, 4.5, ui.alpha(arrive ? ui.C.AMBRE_CLAIR : ui.C.ROUGE_CLAIR, vis))
+  ui.fleche(g, x + l - 13, y + 12, versEux, 4.5, ui.alpha(arrive ? ui.C.AMBRE_CLAIR : ui.C.ROUGE_CLAIR, vis))
 
   // Barre principale (préavis ou progression de la vague)
   let part = arrive ? a.attente / Math.max(1, a.preavis) : a.reste / Math.max(a.taille, a.reste)

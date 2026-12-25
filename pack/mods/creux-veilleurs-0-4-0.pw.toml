@@ -1,0 +1,8 @@
+name = "creux_veilleurs-0.4.0.jar"
+filename = "creux_veilleurs-0.4.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_veilleurs-0.4.0/creux_veilleurs-0.4.0.jar"
+hash-format = "sha512"
+hash = "803d4b5eb24fd6390fc9cfded72890cdd84120612be0253877cabeb46dca2d9daafea97db45664519d727eb24042f101c28231e93d1d587d5eec04c2fafaf2ae"

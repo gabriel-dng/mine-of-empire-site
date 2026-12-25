@@ -379,5 +379,8 @@
   "artifacts.config.items.withered_bracelet.witherLevel.description": "Niveau du Flétrissement du bracelet flétri",
   "artifacts.config.items.withered_bracelet.witherLevel.title": "Niveau du Flétrissement",
   "artifacts.config.title": "Réglages d'Artifacts",
-  "item.artifacts.bunny_hoppers": "Bottes de lapin"
+  "item.artifacts.bunny_hoppers": "Bottes de lapin",
+  "artifacts.tooltip.ability.retaliation_effects.fire.chance": "%s %% de chances d'enflammer les assaillants",
+  "artifacts.tooltip.ability.retaliation_effects.lightning.chance": "%s %% de chances de foudroyer les assaillants",
+  "artifacts.tooltip.ability.retaliation_effects.thorns.chance": "%s %% de chances de blesser les assaillants"
 }

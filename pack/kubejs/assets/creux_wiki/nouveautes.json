@@ -1,0 +1,379 @@
+[
+  {
+    "date": "2026-12-25",
+    "titre": "On ouvre tout",
+    "points": [
+      "Fermez le jeu et relancez-le. Puis K : votre niveau vous attend, et une classe à choisir.",
+      "Niveaux et classes : guerrier, tank, archer ou magicien. Le premier choix est gratuit.",
+      "Feu de camp : main vide, asseyez-vous. S’il vous ramène après une mort, c’est une fois par jour, ou de nouveau après un passage en ville.",
+      "Chevaux, touche I : appelez-les, renvoyez-les, équipez-les.",
+      "Carte commune : ce que l’un explore apparaît chez les autres.",
+      "Ville : nouveaux écrans, boutique, habitants à mieux connaître. Et une forge, dès que vous aurez un forgeron.",
+      "Boucliers et lanternes : de nouveaux modèles à fabriquer.",
+      "Wiki, touche H : quoi faire, où trouver quoi.",
+      "Ennemis : toujours les mêmes → plus variés, parfois en bande."
+    ],
+    "numero": 21,
+    "accroche": "Ce soir, on ouvre tout. Si quelque chose casse, c’était prévu. Presque.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Fermez le jeu et relancez-le. Puis K : votre niveau vous attend, et une classe à choisir."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Niveaux et classes : guerrier, tank, archer ou magicien. Le premier choix est gratuit.",
+          "Feu de camp : main vide, asseyez-vous. S’il vous ramène après une mort, c’est une fois par jour, ou de nouveau après un passage en ville.",
+          "Chevaux, touche I : appelez-les, renvoyez-les, équipez-les.",
+          "Carte commune : ce que l’un explore apparaît chez les autres.",
+          "Ville : nouveaux écrans, boutique, habitants à mieux connaître. Et une forge, dès que vous aurez un forgeron.",
+          "Boucliers et lanternes : de nouveaux modèles à fabriquer.",
+          "Wiki, touche H : quoi faire, où trouver quoi."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Ennemis : toujours les mêmes → plus variés, parfois en bande."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Quelques mods de plus, dont trois pour les classes, se téléchargent tout seuls : premier lancement plus long.",
+          "« Créer un repère » passe de H à :."
+        ]
+      }
+    ],
+    "fin": "Le futur forgeron n’a pas d’avis sur votre classe. Il en aura un sur votre épée."
+  },
+  {
+    "date": "2026-12-25",
+    "titre": "Timber !",
+    "points": [
+      "Coupez une bûche à la hache : tout l’arbre tombe. Accroupi, une seule bûche.",
+      "Filons : avec la bonne pioche, un minerai emmène son filon, 32 blocs au plus.",
+      "Nouvel écran de jeu : votre portrait, vos coéquipiers, votre chien et votre cheval d’un coup d’œil. Tout se déplace dans P, page Affichage, « Modifier ».",
+      "Au-dessus des têtes : la vie des monstres en combat, et ce qui tracasse un habitant.",
+      "Chien : un clic bref compte, et ses réglages s’expliquent au survol.",
+      "Cheval : ses jauges ne passent plus sous la barre d’objets."
+    ],
+    "numero": 20,
+    "accroche": "Un coup de hache, un arbre. Vos poignets vous remercient déjà.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Coupez une bûche à la hache : tout l’arbre tombe. Accroupi, une seule bûche."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Filons : avec la bonne pioche, un minerai emmène son filon, 32 blocs au plus.",
+          "Nouvel écran de jeu : votre portrait, vos coéquipiers, votre chien et votre cheval d’un coup d’œil. Tout se déplace dans P, page Affichage, « Modifier ».",
+          "Au-dessus des têtes : la vie des monstres en combat, et ce qui tracasse un habitant."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Chien : un clic bref compte, et ses réglages s’expliquent au survol.",
+          "Cheval : ses jauges ne passent plus sous la barre d’objets."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Votre maison en bois ne risque rien : seuls les arbres naturels tombent.",
+          "Dans un coin déjà visité, un arbre peut encore se couper bûche par bûche.",
+          "Fermez le jeu et relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Les arbres demandent un syndicat."
+  },
+  {
+    "date": "2026-12-25",
+    "titre": "Tout le monde a entendu",
+    "points": [
+      "Appuyez sur L : vos quêtes, ce qu’il vous manque, et quoi faire ensuite.",
+      "Messages communs : victoires et grandes étapes s’affichent chez tout le monde. Un personnage parle à tous ceux qui l’entourent.",
+      "Port-Sec, dans P : quoi faire pour la ville. Devant le tableau, vos dons partent en un clic.",
+      "Compétences et chiens : des pages plus claires.",
+      "Compétences, au dernier niveau : épée et arc +15 % → +28 %, chasse +20 % → +40 %, endurance +2 cœurs → +4 cœurs.",
+      "Minage : premier gain +8 % → +5 %, dernier inchangé à +20 %. Personne ne perd de niveau.",
+      "Deux compétences de plus : 5 → 7, avec Cultures et Bâtir.",
+      "Votre cheval ne perd plus de vie à chaque redémarrage. S’il lui en manque encore, il se soigne seul.",
+      "Les blocs introuvables demandés par la ville se fabriquent.",
+      "Un ennemi coincé pendant un assaut finit par vous rejoindre."
+    ],
+    "numero": 19,
+    "accroche": "Fini les « Attends, il t’a dit quoi ? ». Vous n’aurez plus d’excuse.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur L : vos quêtes, ce qu’il vous manque, et quoi faire ensuite."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Messages communs : victoires et grandes étapes s’affichent chez tout le monde. Un personnage parle à tous ceux qui l’entourent.",
+          "Port-Sec, dans P : quoi faire pour la ville. Devant le tableau, vos dons partent en un clic.",
+          "Compétences et chiens : des pages plus claires."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Compétences, au dernier niveau : épée et arc +15 % → +28 %, chasse +20 % → +40 %, endurance +2 cœurs → +4 cœurs.",
+          "Minage : premier gain +8 % → +5 %, dernier inchangé à +20 %. Personne ne perd de niveau.",
+          "Deux compétences de plus : 5 → 7, avec Cultures et Bâtir."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Votre cheval ne perd plus de vie à chaque redémarrage. S’il lui en manque encore, il se soigne seul.",
+          "Les blocs introuvables demandés par la ville se fabriquent.",
+          "Un ennemi coincé pendant un assaut finit par vous rejoindre."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu et relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Dorade demande qu’on arrête de lui faire répéter."
+  },
+  {
+    "date": "2026-12-25",
+    "titre": "La carte du pays et un seul menu",
+    "points": [
+      "Appuyez sur N : la carte du pays, ses dangers, vos amis et vos repères partagés.",
+      "Un seul menu, touche P : carte, quêtes, compagnons, compétences, Port-Sec et combats.",
+      "Régions : visibles sur la mini-carte. Le jeu prévient avant une région trop dure pour votre équipement. Il n’interdit rien.",
+      "Vie, faim et armure : toujours affichées, même au calme.",
+      "Avoir un vrai chien : une friandise à fabriquer → des os. Il fallait la deviner. Vos loups apprivoisés deviennent des chiens, tout seuls.",
+      "Compétences : 100 niveaux → 5, avec le gain écrit en clair. Avant, on n’y comprenait rien.",
+      "L’attaque de la ville ne s’annule plus en silence.",
+      "Les malades de la ville demandent enfin le bon remède.",
+      "Trouvailles : des chaussures qui ne servaient à rien → un tuba. Déjà pris le lot ? Cliquez sur [Prendre] dans la discussion."
+    ],
+    "numero": 18,
+    "accroche": "Fini de se perdre par accident. Maintenant, vous vous perdrez en connaissance de cause.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur N : la carte du pays, ses dangers, vos amis et vos repères partagés."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Un seul menu, touche P : carte, quêtes, compagnons, compétences, Port-Sec et combats.",
+          "Régions : visibles sur la mini-carte. Le jeu prévient avant une région trop dure pour votre équipement. Il n’interdit rien.",
+          "Vie, faim et armure : toujours affichées, même au calme."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Avoir un vrai chien : une friandise à fabriquer → des os. Il fallait la deviner. Vos loups apprivoisés deviennent des chiens, tout seuls.",
+          "Compétences : 100 niveaux → 5, avec le gain écrit en clair. Avant, on n’y comprenait rien."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "L’attaque de la ville ne s’annule plus en silence.",
+          "Les malades de la ville demandent enfin le bon remède.",
+          "Trouvailles : des chaussures qui ne servaient à rien → un tuba. Déjà pris le lot ? Cliquez sur [Prendre] dans la discussion."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu et relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Les loups n’ont pas été consultés."
+  },
+  {
+    "date": "2026-12-25",
+    "titre": "Un nouveau pays, une garde et la pêche",
+    "points": [
+      "Autour de Port-Sec, le pays a changé : nouveaux paysages, nouvelles grottes, nouvelles mines, et des animaux jamais vus. La ville et tout ce que vous avez bâti sont restés en place.",
+      "Le menu Port-Sec s’ouvre avec la touche P.",
+      "Port-Sec peut engager une garde : Maj + clic droit sur la mairie.",
+      "La pêche se joue : gardez le poisson dans la barre pour le ramener.",
+      "Pendant un combat, vos compagnons s’affichent à droite de l’écran. L’onglet « Chasse » du menu garde le compte de vos prises.",
+      "Le lointain et la carte repartent de zéro et se redessinent en jouant. Vos repères sont gardés."
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "titre": "Chiens, pratiques et lune rouge",
+    "points": [
+      "Vos chiens deviennent de vrais compagnons. Cliquez sur votre loup apprivoisé, puis ouvrez sa fiche (touche W en le regardant) : il gagne des niveaux et choisit une spécialité, feu, venin, protecteur ou rugissement.",
+      "Un chien mis à terre est blessé : soignez-le avec des bandages. Mais s’il est mal nourri, il peut mourir pour de bon.",
+      "Mes pratiques : épée, arc, minage, chasse et endurance progressent quand vous vous en servez. À voir à gauche de l’inventaire.",
+      "Certaines nuits, la lune devient rouge : monstres plus forts et plus nombreux, meilleurs butins, et impossible de dormir. Un message vous prévient. Restez près d’un abri.",
+      "Le pays a des zones plus ou moins dangereuses. Le jeu l’annonce quand vous y entrez, de 0 à 3.",
+      "De nouvelles tenues à fabriquer, et des outils, armures et coffres en cuivre.",
+      "Dans l’arbre de la ville, « Trouvailles » : quatre petits objets de confort pour chacun.",
+      "Sur la carte, un repère « Global » est vu par tout le monde."
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "titre": "L’arbre de la ville et la conquête",
+    "points": [
+      "L’arbre de la ville : vos livraisons aux Grands travaux donnent des points, à dépenser ensemble en améliorations. Pour l’ouvrir : /projets.",
+      "La conquête : reprenez les environs de Port-Sec, zone par zone. Le menu s’ouvre avec la touche « , ».",
+      "Une zone reprise a des routes plus sûres la nuit.",
+      "Un marchand s’est installé à Port-Sec. Ses offres changent, et il se fait payer sur la bourse commune.",
+      "Un éboulement à dégager à l’est de la Carrière effondrée : prenez vos pioches, et une charrette.",
+      "Les chevaux offerts au début entrent dans l’écurie et viennent quand vous les sifflez.",
+      "Dans les grottes : moins de zombies, des monstres plus variés."
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "titre": "Chevaux, chefs et grands travaux",
+    "points": [
+      "Votre cheval accourt quand vous le sifflez (touche M), porte deux cavaliers, et devient plus rapide et plus solide avec le temps.",
+      "Pendant une attaque, un panneau montre la vague, les ennemis restants et leur direction. De nouveaux monstres, et parfois un chef.",
+      "Près de la mairie, un tableau : livrez pierre, bois, récoltes et métaux, jusqu’au million. À chaque palier, de l’argent, du fer et des diamants.",
+      "Fini la musique qui tourne en boucle : les morceaux du pays alternent avec ceux de Minecraft, avec du calme entre les deux.",
+      "Hors de la ville, les creepers font de vrais trous."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "La ville se défend",
+    "points": [
+      "La nuit, des monstres viennent jusqu’à la ville, et certaines nuits une bande l’attaque.",
+      "Une carrière effondrée au nord-est du bassin, et celui qui la garde.",
+      "Au loin, certaines ruines sont habitées."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Moyen Âge retrouvé",
+    "points": [
+      "Outil de construction : les styles Moyen Âge portent leur vrai nom, en tête de liste.",
+      "Le jeu retient le dernier style choisi."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Une ville plus vivante",
+    "points": [
+      "Le livre de quêtes est rangé par catégories : exploration, combat, agriculture et bien d’autres.",
+      "De courtes scènes en 3D montrent comment marche la ville, et chaque bâtiment se regarde en maquette.",
+      "L’outil de construction et les fenêtres de la ville sont plus lisibles et en français.",
+      "Miner un filon d’un coup, récolter d’un clic droit et choisir ses enchantements.",
+      "Des trophées, un appareil photo et un signal pour montrer un endroit à vos amis (touche X)."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Des musiques pour chaque région",
+    "points": [
+      "Seize morceaux : un thème à l’accueil, puis une musique selon la région, l’heure et le danger.",
+      "Les fenêtres des autres mods (sacs, tiroirs, marmite, charrettes) prennent le style papier et bois."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Un guide pour la ville",
+    "points": [
+      "Le site a un guide de la ville : quoi construire, quoi améliorer et dans quel ordre.",
+      "Les accents en haut des fenêtres ne sont plus coupés."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Des bâtiments posés au bon niveau",
+    "points": [
+      "Dans l’outil de construction, l’aperçu de la plupart des bâtiments se pose au niveau du sol. Ils ne s’enterrent plus.",
+      "La fenêtre d’aide affichée après un plantage est en français.",
+      "Le site a une fiche des touches à imprimer et une page d’aide à l’installation."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Des menus en bois et en laiton",
+    "points": [
+      "L’inventaire, les coffres, l’établi, le four et la plupart des fenêtres de MineColonies ont un nouveau style.",
+      "Les noms des bâtiments s’affichent en entier dans l’outil de construction.",
+      "Les textes trop longs sont raccourcis et le mot « ville » remplace « colonie »."
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "titre": "Des menus à nos couleurs, un jeu en français",
+    "points": [
+      "Le menu pause, l’écran de mort et les boutons ont le style de l’accueil.",
+      "MineColonies, Create et de nombreux autres mods sont mieux traduits.",
+      "Votre personnage retrouve son apparence et ses gestes d’origine. Les animaux et les monstres gardent leurs animations."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "De nouveaux écrans de chargement",
+    "points": [
+      "Le chargement, la connexion et la déconnexion ont leur propre décor, avec des conseils.",
+      "Un bouton permet de se reconnecter en un clic.",
+      "L’écran de jeu est débarrassé de messages et d’icônes inutiles."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "Un jeu plus fluide",
+    "points": [
+      "Les réglages graphiques sont préparés pour une image belle et fluide.",
+      "Chaque touche ne fait plus qu’une chose. Zoom : Y. Repère : H.",
+      "Un plantage possible au démarrage est corrigé.",
+      "Cette mise à jour remet les options à zéro, une seule fois. Ensuite, vos réglages sont conservés."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "Port-Sec s’ouvre",
+    "points": [
+      "Une grande plaine s’étend maintenant au sud et à l’est de la vieille ville.",
+      "Des routes et des rochers visibles de très loin.",
+      "Discord affiche que vous jouez à Mine of Empire."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "Un vrai visage pour le jeu",
+    "points": [
+      "Nouveau menu illustré, avec le serveur déjà dans la liste.",
+      "Lumières, eau et textures améliorées, réglées d’avance. La touche K les coupe si le jeu ralentit.",
+      "Le paysage se voit maintenant de très loin.",
+      "Charrettes, chevaux qui répondent au sifflet et nouvelles décorations.",
+      "La suite de l’aventure, après la première soirée."
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "titre": "La première soirée est jouable",
+    "points": [
+      "La vallée de Port-Sec est ouverte : une vieille ville d’eau en ruine, et tout à rebâtir.",
+      "Le jeu réunit une centaine de mods."
+    ]
+  }
+]

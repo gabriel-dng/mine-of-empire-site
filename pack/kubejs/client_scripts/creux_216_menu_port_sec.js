@@ -1,7 +1,7 @@
 // Menu « Port-Sec » (touche P). L'application est dans le mod creux_ecrans ; ce script dit ce que mène chaque onglet
 // et transmet ce que le serveur envoie. Aucune règle du jeu modifiée.
 // Un autre script prend un onglet en posant sa fonction : CREUX_UI.entrees.carte ou CREUX_UI.entrees.competences.
-const $PsAppli = Java.loadClass('fr.creux.ecrans.Appli')
+const $PsAppli = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null // sans lui : pas de menu, mais psGarde sert à d'autres
 const $PsKeyMapping = Java.loadClass('net.minecraft.client.KeyMapping')
 
 let psToucheVue = null
@@ -12,7 +12,7 @@ function psGarde(nom, fn) {
   try { return fn() } catch (err) { if (!psErreurs[nom]) { psErreurs[nom] = true; console.error('[Port-Sec] ' + nom + ' : ' + err) } }
 }
 /** Aucun écran, ou seulement notre application : un script peut ouvrir le sien. */
-function psLibre() { return !Client.screen || Client.screen instanceof $PsAppli }
+function psLibre() { return !Client.screen || !!$PsAppli && Client.screen instanceof $PsAppli }
 
 // ---- Ce que le serveur envoie ----
 NetworkEvents.dataReceived('creux_chasse', event => {
@@ -32,13 +32,13 @@ NetworkEvents.dataReceived('creux_chasse', event => {
   })
 })
 NetworkEvents.dataReceived('creux_maintenant', event => {
-  psGarde('maintenant', () => {
+  if ($PsAppli) psGarde('maintenant', () => {
     let d = event.data
     $PsAppli.maintenant(String(d.getString('texte')), String(d.getString('genre')), d.getInt('bourse'))
   })
 })
 function psDemander() {
-  if (!Client.player) return
+  if (!$PsAppli || !Client.player) return
   Client.player.sendData('creux_chasse_demande', {})
   Client.player.sendData('creux_maintenant_demande', {})
 }
@@ -62,7 +62,7 @@ function psTouche() {
 // Si le joueur a mis autre chose sur cette touche, c'est Port-Sec qui s'efface.
 const PS_MUETS = ['key.socialInteractions', 'key.pmmo.openMenu']
 NativeEvents.onEvent('highest', Java.loadClass('net.neoforged.neoforge.client.event.InputEvent$Key'), e => {
-  if (e.getAction() == 0 || !Client.player || Client.screen) return
+  if (!$PsAppli || e.getAction() == 0 || !Client.player || Client.screen) return
   psGarde('partage', () => {
     let t = psTouche()
     if (!t || !t.isDown() || !t.matches(e.getKey(), e.getScanCode())) return
@@ -86,6 +86,7 @@ ClientEvents.tick(() => {
   if (psArrivee == 60) psGarde('arrivee', psDemander)
 })
 function psOuvrir() {
+  if (!$PsAppli) return
   psBrancher()
   $PsAppli.ouvrir()
 }
@@ -104,6 +105,7 @@ function psEcurie() {
 
 let psBranche = false
 function psBrancher() {
+  if (!$PsAppli) return
   let ui = typeof CREUX_UI != 'undefined' ? CREUX_UI : null, e = ui ? ui.entrees : {}
   $PsAppli.entree('carte', e.carte || (Platform.isLoaded('journeymap') ? psCarteDuPays : null))
   if (e.competences) $PsAppli.entree('competences', e.competences)

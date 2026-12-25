@@ -32,7 +32,7 @@ element {
   y = 44
   width = 340
   height = 76
-  color = #241915D8
+  color = #1D1410FF
   appearance_delay = no_delay
 }
 
@@ -44,7 +44,7 @@ element {
   y = 44
   width = 2
   height = 76
-  color = #D3A152
+  color = #1D1410FF
   appearance_delay = no_delay
 }
 
@@ -56,7 +56,7 @@ element {
   y = 44
   width = 340
   height = 1
-  color = #8F602E
+  color = #D9A650
   appearance_delay = no_delay
 }
 
@@ -68,7 +68,7 @@ element {
   y = 119
   width = 340
   height = 1
-  color = #8F602E
+  color = #1D1410FF
   appearance_delay = no_delay
 }
 
@@ -121,7 +121,7 @@ vanilla_button {
   instance_identifier = mc_deathscreen_titlemenu_button
   anchor_point = top-centered
   x = -75
-  y = 222
+  y = 212
   width = 150
   height = 20
   appearance_delay = no_delay

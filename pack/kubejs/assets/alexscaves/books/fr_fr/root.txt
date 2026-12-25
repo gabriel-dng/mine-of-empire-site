@@ -1,0 +1,119 @@
+
+
+    §lSOUS §lLA §lSURFACE
+§lDU §lMONDE§r se cachent
+des grottes hors du
+commun, toutes rares.
+
+    On les cherche
+pour leur nouveauté,
+mais aussi pour les
+objets puissants et
+légendaires qu'elles
+renferment.
+    Quatre sont connues :
+
+    • {Grottes magnétiques|magnetic_caves/chapter.json}
+    • {Grottes préhistoriques|primordial_caves/chapter.json}
+    • {Grottes toxiques|toxic_caves/chapter.json}
+    • {Grottes sombres|forlorn_hollows/chapter.json}
+
+
+
+
+
+
+
+    Pour en savoir plus,
+cherchez une §lcabane
+§lsouterraine§r...
+    On en trouve parfois
+dans les grottes.
+
+    Les cartographes
+en vendent parfois
+la carte, que l'on trouve
+aussi dans les coffres
+de mines.
+
+    Ces cabanes abritent
+des §ltablettes §ldes
+§lgrottes§r.
+
+
+
+
+
+
+
+
+
+
+    Une tablette se
+pose avec un papier
+sur une §ltable §lde
+§lspéléologie§r, autre
+trouvaille des cabanes.
+
+    La traduction peut
+alors commencer : des
+runes apparaissent
+sur la tablette.
+
+    Touchez une rune
+pour la révéler. Glissez
+la loupe sur le mot
+pour en lire le sens.
+Au bout de cinq essais,
+la tablette est détruite.
+
+
+
+
+
+
+
+
+
+
+
+    Les lettres connues
+aident à trouver le
+mot cherché. Après
+trois réussites, la
+tablette et le papier
+deviennent un §lcodex
+§ldes §lgrottes§r.
+
+    Le codex enrichit
+ce recueil sur la grotte
+dont il parle.
+
+
+
+
+
+
+
+
+
+
+    Avec du papier,
+il donne aussi une §lcarte
+§ldes §lgrottes§r.
+
+
+
+
+
+
+
+
+
+    Elle indique la grotte
+la plus proche du type
+décrit par le codex.
+La fabrication du codex
+semble lui donner une
+portée et une précision
+troublantes.

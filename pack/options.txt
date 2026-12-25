@@ -33,8 +33,9 @@ key_key.astikorcartsredux.action:key.keyboard.f7
 key_key.astikorcartsredux.slow:key.keyboard.f8
 key_justzoom.keybinds.keybind.zoom:key.keyboard.y
 key_justzoom.keybinds.keybind.open_options:key.keyboard.unknown
-key_key.journeymap.create_waypoint:key.keyboard.h
-key_key.journeymap.fullscreen_create_waypoint:key.keyboard.h
+key_key.creux_wiki.ouvrir:key.keyboard.h
+key_key.journeymap.create_waypoint:key.keyboard.period
+key_key.journeymap.fullscreen_create_waypoint:key.keyboard.period
 key_key.journeymap.hold_entity_names:key.keyboard.unknown
 key_key.jade.config:key.keyboard.f9
 key_key.pingwheel.ping_location:key.keyboard.x

@@ -70,7 +70,7 @@ function cpUnites(q, n) { return cpNombre(q, n) + ' ' + q.unite + (q.km || n < 2
 
 let $CpSuivi = null
 try { $CpSuivi = Java.loadClass('creux.pratiques.Suivi') } catch (e) {}
-const $CpAppli = Java.loadClass('fr.creux.ecrans.Appli')
+const $CpAppli = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
 let cpVersion = -1, cpEtats = [], cpBareme = [], cpErreurs = {}, cpChoix = 0, cpNoeud = null, cpDernier = null, cpSection = '', cpFamille = '', cpTrois = false
 
 function cpGarde(nom, fn) {
@@ -104,7 +104,7 @@ const CREUX_COMPETENCES = {
     let i = CP_CLES.indexOf(id)
     cpSection = i < 0 ? id : ''
     if (i >= 0) { cpChoix = i; cpNoeud = null }
-    $CpAppli.ouvrir('competences')
+    if ($CpAppli) $CpAppli.ouvrir('competences')
   }
 }
 function cpOuvertes() { return cpSections.filter(s => cpGarde('section ' + s.id, () => s.ouvert()) === true) }
@@ -392,8 +392,7 @@ const cpPage = (a, p) => {
   if (familles.length) a.bouton('cprecolte', x, a.y + a.h - 25, 62, 20, 'Récoltes', A.STYLE_SOMBRE, null, true, () => { cpFamille = familles[0].id; a.detour('recolte') })
   cpPapier(a, p, A, q, e, b, a.x + a.l - P, a.y, P, a.h)
 }
-$CpAppli.page('competences', cpPage)
-$CpAppli.volet('competences', 'competences', 'Arbre')
+if ($CpAppli) { $CpAppli.page('competences', cpPage); $CpAppli.volet('competences', 'competences', 'Arbre') }
 
 // Le second volet, « Récoltes » : il n'existe que si un script donne des familles.
 const cpPageRecolte = (a, p) => {
@@ -404,8 +403,7 @@ const cpPageRecolte = (a, p) => {
   cpRecolteListe(a, p, A, familles, a.x, a.y, l, a.h)
   cpRecoltePapier(a, p, A, f, a.x + a.l - P, a.y, P, a.h)
 }
-$CpAppli.page('recolte', cpPageRecolte)
-$CpAppli.montrer('recolte', false)
+if ($CpAppli) { $CpAppli.page('recolte', cpPageRecolte); $CpAppli.montrer('recolte', false) }
 let cpRecolteVue = false
 
 /** Ce qui vient d'être fait, d'après ce qui restait avant et ce qui reste après. */
@@ -418,6 +416,7 @@ function cpNoter(i, avant, apres) {
 
 ClientEvents.loggedOut(() => { cpDernier = null; cpNoeud = null; cpSection = ''; cpChoix = 0; cpEtats = []; cpBareme = []; cpVersion = -1 })
 ClientEvents.tick(() => {
+  if (!$CpAppli) return
   let recolte = cpRecoltes(-1).length > 0
   if (recolte != cpRecolteVue) { cpRecolteVue = recolte; $CpAppli.montrer('recolte', recolte) }
   if (!$CpSuivi || !Client.player) return

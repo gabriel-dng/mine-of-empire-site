@@ -1,0 +1,31 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Bienvenue dans
+la grotte aux bonbons...
+
+    • {Présentation|candy_cavity/general.json}
+    • {Ressources|candy_cavity/resources.json}
+    • Habitants
+        • {Poisson bonbon|candy_cavity/sweetish_fish.json}
+        • {Caniac|candy_cavity/caniac.json}
+        • {Gumbeeper|candy_cavity/gumbeeper.json}
+        • {Candicorne|candy_cavity/candicorn.json}
+        • {Ver de gomme|candy_cavity/gum_worm.json}
+        • {Cube de caramel|candy_cavity/caramel_cube.json}
+        • {Ourson gélifié|candy_cavity/gummy_bear.json}
+        • {Sorcière réglisse|candy_cavity/licowitch.json}
+        • {Pain d'épices|candy_cavity/gingerbread_man.json}
+    • {Utilisations|candy_cavity/utilities.json}

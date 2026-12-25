@@ -13,3 +13,10 @@ function hcRecevoir(json) {
 }
 NetworkEvents.dataReceived('creux_habitants', event => hcRecevoir(String(event.data.getString('lignes'))))
 ClientEvents.loggedOut(() => hcRecevoir('[]')) // un autre monde ne doit rien garder d'ici
+// Donner en main propre : sans ceci, la fenêtre de MineColonies s'ouvrirait par-dessus. Le serveur a déjà reçu le clic, il décide.
+ItemEvents.entityInteracted(event => {
+  let e = event.target
+  if (!hcLignesVues.length || String(e.type) != 'minecolonies:citizen') return
+  let tenu = String(event.player.getMainHandItem().id)
+  if (hcLignesVues.some(h => !h.fait && h.enVille && h.objet == tenu && Number(h.id) == e.getCivilianID())) event.cancel()
+})

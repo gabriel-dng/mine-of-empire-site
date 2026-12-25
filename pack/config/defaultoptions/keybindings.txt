@@ -4,8 +4,9 @@ key_key.astikorcartsredux.action:key.keyboard.f7
 key_key.astikorcartsredux.slow:key.keyboard.f8
 key_justzoom.keybinds.keybind.zoom:key.keyboard.y
 key_justzoom.keybinds.keybind.open_options:key.keyboard.unknown
-key_key.journeymap.create_waypoint:key.keyboard.h
-key_key.journeymap.fullscreen_create_waypoint:key.keyboard.h
+key_key.creux_wiki.ouvrir:key.keyboard.h
+key_key.journeymap.create_waypoint:key.keyboard.period
+key_key.journeymap.fullscreen_create_waypoint:key.keyboard.period
 key_key.journeymap.hold_entity_names:key.keyboard.unknown
 key_key.jade.config:key.keyboard.f9
 key_key.pingwheel.ping_location:key.keyboard.x
@@ -24,3 +25,4 @@ key_key.icys-better-horses.charge:key.keyboard.comma
 key_key.kubejs.port_sec:key.keyboard.p
 key_key.socialInteractions:key.keyboard.unknown
 key_key.pmmo.openMenu:key.keyboard.unknown
+key_keybindings.spell_engine.bypass_spell_hotbar:key.keyboard.unknown

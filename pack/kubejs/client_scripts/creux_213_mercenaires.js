@@ -1,5 +1,5 @@
 // priority: -213
-// Même papier et mêmes composants que l'étal de Port-Sec (creux_212_marchand).
+// Avec creux_ecrans : « L'atelier », bas du fichier. Sans lui, ou s'il échoue : l'ancien dessin, même papier que l'étal de Port-Sec (creux_212_marchand).
 let mercEcran = null, mercVueClient = null, mercBoutons = [], mercChoix = -1, mercEnvoi = false
 const MERC_ENCRE = 0xff39271d | 0
 function mercCadre(e) { return [Math.floor((e.width - 286) / 2), Math.floor((e.height - 176) / 2)] }
@@ -10,12 +10,16 @@ NetworkEvents.dataReceived('creux_recrues', e => {
   mercVueClient.jeton = String(e.data.getString('jeton'))
   mercChoix = -1
   mercEnvoi = false
+  if (mraMontrer()) return
+  mercMontrer()
+})
+function mercMontrer() {
   if (typeof CREUX_UI != 'undefined') CREUX_UI.panneauOuvrir('mercenaires')
   mercEcran = new $MarcheEcran(mercFermer, Text.of('Garde de Port-Sec'), Text.of(''))
   Client.setScreen(mercEcran)
-})
+}
 NativeEvents.onEvent($MarcheInit, e => {
-  if (!mercEcran || e.getScreen() != mercEcran) return
+  if (mraVif || !mercEcran || e.getScreen() != mercEcran) return
   let l = e.getListenersList(), anciens = [], d = mercVueClient, [x, y] = mercCadre(mercEcran)
   for (let i = 0; i < l.size(); i++) anciens.push(l.get(i))
   anciens.forEach(b => e.removeListener(b))
@@ -53,7 +57,7 @@ function mercEffigie(g, x, y, a, i) {
   trait(14, 26, 3, 2, MERC_ENCRE)
 }
 NativeEvents.onEvent($MarcheRendu, e => {
-  if (!mercEcran || e.getScreen() != mercEcran || mercBoutons.length != 5) return
+  if (mraVif || !mercEcran || e.getScreen() != mercEcran || mercBoutons.length != 5) return
   e.setCanceled(true)
   let g = e.getGuiGraphics(), [x, y] = mercCadre(mercEcran), d = mercVueClient
   if (typeof CREUX_UI != 'undefined') {
@@ -102,4 +106,164 @@ function mercDessiner(e, g, x, y, d, ui, alpha) {
     marcheReliefClient(g,x+165,y+143,109,21,b.active,sur(3))
     centre(libelle,219,150,MERC_ENCRE)
   }
+}
+
+// ---- « L'atelier » ----
+// Les gestes et les petits dessins sont ceux du comptoir (creux_240, « cpa ») : une carte se choisit d'un clic, le seul bouton en laiton engage.
+let mraRang = -1, mraA = 0, mraVif = false, mraPanne = false, mraP = null, $MraPeintre = null, $MraAppli = null, $MraEcran = null
+const MRA_RANGS = ['I', 'II', 'III']
+try {
+  if (typeof Platform != 'undefined' && Platform.isLoaded('creux_ecrans')) {
+    $MraPeintre = Java.loadClass('fr.creux.ecrans.Peintre'); $MraAppli = Java.loadClass('fr.creux.ecrans.Appli'); $MraEcran = Java.loadClass('net.minecraft.client.gui.screens.AlertScreen')
+  }
+} catch (err) { $MraPeintre = null; console.error('[Garde] ' + err) }
+
+function mraMontrer() {
+  if (!$MraPeintre || mraPanne || typeof cpaZone != 'function') return false
+  let d = mercVueClient, payables = [0, 1, 2].filter(i => d.rangs[i] && d.rangs[i].prix <= d.solde)
+  mercChoix = mraRang >= 0 ? mraRang : payables.length ? payables[0] : 0 // après une signature, le même équipement reste choisi
+  mraRang = mercChoix
+  if (mraVif && Client.screen == mercEcran) return true
+  try {
+    if (!mraP) mraP = new $MraPeintre()
+    cpaNeuve()
+    mraP.placer('page', 0)
+    mercEcran = new $MraEcran(() => mercFermer(), Text.of(''), Text.of(''), Text.of(''), true) // titre vide : creux_ecrans y reconnaît un écran à nous
+    mraVif = true
+    Client.setScreen(mercEcran)
+    return true
+  } catch (err) { mraVif = false; mraPanne = true; console.error('[Garde] ouverture : ' + err); return false }
+}
+function mraIci(e) { return mraVif && !mraPanne && mercEcran && e.getScreen() == mercEcran }
+function mraFaire(nom, f) { try { f() } catch (err) { mraPanne = true; console.error('[Garde] ' + nom + ' : ' + err) } }
+function mraChoisir(i) {
+  if (mercEnvoi) return
+  mercChoix = mraRang = i
+  mercVueClient.message = ''
+  if (cpaClavier) cpaVise = 'agir'
+  CREUX_UI.son('clic')
+}
+/** Ce que dit le bouton, et s'il agit. */
+function mraEtat(d, r) {
+  if (mercEnvoi) return ['Un instant…', false]
+  if (d.refus) return [d.refus, false]
+  return r.prix > d.solde ? [cpaManque(r.prix - d.solde), false] : ['Engager', true]
+}
+function mraEngager() {
+  let d = mercVueClient, r = d.rangs[mercChoix]
+  if (Date.now() - mraA < 450) return // un double clic n'engage qu'un garde, même si la réponse arrive entre les deux
+  if (!mraEtat(d, r)[1]) { if (!mercEnvoi) CREUX_UI.son('refus'); return }
+  mercEnvoi = true
+  mraA = Date.now()
+  CREUX_UI.son('valider')
+  Client.player.sendData('creux_signer', { jeton: d.jeton, rang: mercChoix })
+}
+// L'effigie de mercEffigie, agrandie : n fois plus grande, aux couleurs du garde.
+function mraEffigie(p, x, y, n, a) {
+  let t = 0xff000000 | a.couleur, or = 0xffefc36c | 0, noir = MERC_ENCRE
+  ;[[3, 5, 12, 12, noir], [5, 3, 8, 3, or], [4, 6, 10, 4, 0xff99958b | 0], [3, 9, 12, 2, or], [8, 10, 2, 5, 0xffbcbab2 | 0], [8, 0, 3 + a.rang, 3, t], [2, 17, 14, 9, t], [0, 18, 18, 3, t], [8, 17, 2, 9, or], [12, 19, 7, 7, noir], [13, 20, 5, 5, or], [14, 26, 3, 2, noir]]
+    .forEach(q => p.aplat(x + q[0] * n, y + q[1] * n, q[2] * n, q[3] * n, q[4]))
+}
+function mraPostes(p, x, y, l, h) {
+  let A = $MraAppli, d = mercVueClient, w = (l - 24) / 4
+  d.postes.forEach((a, i) => {
+    let X = x + i * (w + 8), m = X + w / 2, ouvert = i < d.places
+    p.pave(X, y, w, h, 5, A.BOIS)
+    p.contour(X, y, w, h, 5, 0.7, a.tombe ? A.ALERTE : A.BORD)
+    if (!ouvert) { p.centrer(1, 9.7, 'Poste fermé', m, y + h / 2, A.ETEINT); return }
+    if (a.reste) { p.pave(X + 6, y + 7, 33, h - 14, 4, A.CASE); mraEffigie(p, X + 8.5, y + (h - 42) / 2, 1.5, a) } // le papier derrière : le visage est sombre
+    else p.contour(X + 6, y + 7, 33, h - 14, 4, 0.8, A.BORD)
+    let u = X + 45, b = y + h / 2
+    p.ecrire(1, 9.7, p.court(1, 9.7, cpaMot(a.nom), w - 49), u, b - 9, A.OR)
+    if (!a.reste) { p.ecrire(0, 9, 'Libre', u, b + 5, A.DOUX); return }
+    p.ecrire(0, 9, a.tombe ? 'À terre' : d.rangs[a.rang].nom, u, b + 4, a.tombe ? 0xffffa090 | 0 : A.CRAIE)
+    for (let k = 0; k < d.duree; k++) p.pave(u + k * 13, b + 11, 10, 4, 2, k < a.reste ? A.LAITON : A.VIDE) // une pastille par attaque encore due
+  })
+}
+function mraRangs(p, x, y, l, h) {
+  let A = $MraAppli, d = mercVueClient, w = (l - 16) / 3
+  d.rangs.forEach((r, i) => {
+    let X = x + i * (w + 8), cx = X + w / 2, cher = r.prix > d.solde
+    cpaCarte(p, 'r' + i, X, y, w, h, mercChoix == i, false, () => mraChoisir(i))
+    p.objet($MraAppli.objet('minecraft:' + r.arme), cx - 26, y + 15, 52)
+    p.centrer(1, 11, MRA_RANGS[i] + ' · ' + cpaMot(r.nom), cx, y + 84, A.ENCRE)
+    p.centrer(0, 9, r.vie + ' PV · ' + r.coup + ' dégâts', cx, y + 99, A.ENCRE_DOUCE)
+    let bas = y + h - 10
+    cpaSomme(p, r.prix, X + 8, bas, 11.5, cher ? CPA.rouge : A.ENCRE)
+    if (r.insignes) p.droite(0, 9, '+ ' + r.insignes + (r.insignes > 1 ? ' insignes' : ' insigne'), X + w - 9, bas - 0.4, A.BRUN_FONCE)
+  })
+}
+function mraFiche(p, x, y, l, h) {
+  let A = $MraAppli, P = $MraPeintre, d = mercVueClient, r = d.rangs[mercChoix], cx = x + l / 2, etat = mraEtat(d, r), ok = etat[1] || mercEnvoi
+  p.ombre(x, y + 4, l, h, 5, 10, 0x70000000 | 0); p.pave(x, y, l, h, 5, A.PAPIER)
+  p.lueur(cx, y + 45, 58, 42, P.alpha(A.LAITON, 0.3))
+  p.objet(A.objet('minecraft:' + r.arme), cx - 28, y + 17, 56)
+  p.centrer(3, 14, cpaMot(r.nom), cx, y + 92, A.ENCRE)
+  p.centrer(0, 9.7, 'Contrat de ' + d.duree + ' attaques', cx, y + 109, A.ENCRE_DOUCE)
+  let b = y + 121
+  p.aplat(x + 14, b, l - 28, 0.7, A.FILET)
+  let ligne = (nom, t, couleur, somme) => { b += 16; p.ecrire(0, 9.7, nom, x + 14, b, A.ENCRE_DOUCE); if (somme) cpaSomme(p, t, x + l - 14 - cpaSommeL(p, t, 10.5), b, 10.5, couleur); else p.droite(1, 10.5, String(t), x + l - 14, b, couleur) }
+  ligne('Vie', r.vie + ' PV', A.ENCRE, false)
+  ligne('Dégâts', r.coup, A.ENCRE, false)
+  if (r.insignes) ligne(r.insignes > 1 ? 'Insignes de bande' : 'Insigne de bande', r.insignes, A.ENCRE, false)
+  ligne('Prix', r.prix, A.ENCRE, true)
+  ligne('Bourse', ok ? d.solde + ' → ' + (d.solde - r.prix) : d.solde, ok ? A.BRUN_FONCE : A.ENCRE, true)
+  let by = y + h - 42, dit = d.message && d.message != d.refus ? cpaMot(d.message) : ''
+  if (dit) p.centrer(1, 9.3, dit, cx, by - 10, d.message == 'Contrat signé' ? CPA.vert : CPA.rouge)
+  let v = cpaZone(p, 'agir', x + 12, by, l - 24, 30, mraEngager) && etat[1]
+  p.pave(x + 12, by, l - 24, 30, 4, ok ? P.meler(A.LAITON, A.LAITON_VISE, p.suivre('agir', v ? 1 : 0, 0.1)) : A.CASE)
+  p.centrer(1, 10.5, p.court(1, 10.5, cpaMot(etat[0]), l - 32), cx, by + 15, ok ? CPA.encre : A.ENCRE_DOUCE)
+}
+function mraPeindre(p) {
+  let A = $MraAppli, P = $MraPeintre, d = mercVueClient
+  cpaBouger(p)
+  cpaZones = []
+  let l = Math.min(p.l, 760) - 37.4, x = (p.l - l) / 2, h = Math.min(p.h - 92, 290), y = 49 + (p.h - 92 - h) / 2
+  p.aplat(0, 0, p.l, p.h, A.FOND)
+  p.lueur(p.l * 0.44, p.h * 0.47, 370, 260, P.alpha(A.LUEUR, 0.9))
+  p.aplat(0, 0, p.l, 34.7, CPA.barre); p.aplat(0, 34.7, p.l, 0.7, CPA.ligne)
+  p.ecrire(2, 10, 'Garde de Port-Sec', x, 20.6, 0xffffe9b5 | 0)
+  let solde = String(Math.round(p.suivre('solde', d.solde, 0.3))), w = p.largeur(2, 10, solde)
+  p.ecrire(2, 10, solde, x + l - w, 20.6, A.OR)
+  p.objet(A.objet('creux:mereau'), x + l - w - 19, 9.5, 16)
+  let k = p.suivre('page', 1, 0.16), g = l - CPA.fiche - CPA.marge
+  p.voile(0, (1 - k) * 9, k)
+  p.ecrire(2, 10, 'Vos gardes', x + 2, y + 9, A.CRAIE)
+  mraPostes(p, x, y + 17, g, 62)
+  p.ecrire(2, 10, 'Engager un garde', x + 2, y + 99, A.CRAIE)
+  mraRangs(p, x, y + 107, g, h - 107)
+  mraFiche(p, x + g + CPA.marge, y, CPA.fiche, h)
+  p.voile(0, 0, 1)
+  let cy = p.h - 16.5, e = Math.max(12, p.largeur(1, 7.7, 'Échap') + 7), fin = e + 5 + p.largeur(0, 9, 'Fermer')
+  if (cpaZone(p, 'fermer', x - 4, cy - 9, fin + 9, 18, () => mercFermer())) p.contour(x - 4, cy - 9, fin + 9, 18, 4, 0.7, A.BORD)
+  cpaCle(p, 'Échap', x, cy); p.ecrire(0, 9, 'Fermer', x + e + 5, cy + 2.9, A.DOUX)
+}
+function mraTouche(k) {
+  if (CPA_SENS[k]) cpaViser(CPA_SENS[k][0], CPA_SENS[k][1], 'r' + mercChoix)
+  else if (k == 258) cpaSuivante()
+  else if (k == 256 || k == 259) mercFermer()
+  else if (k == 257 || k == 335 || k == 32) cpaValider()
+  else return false
+  return true
+}
+if ($MraPeintre) {
+  NativeEvents.onEvent($MarcheInit, e => {
+    if (mraIci(e)) mraFaire('ouverture', () => { cpaTenue = false; let l = [], q = e.getListenersList(); for (let i = 0; i < q.size(); i++) l.push(q.get(i)); l.forEach(w => e.removeListener(w)) })
+  })
+  NativeEvents.onEvent($MarcheRendu, e => {
+    if (!mraIci(e)) return
+    e.setCanceled(true)
+    mraFaire('dessin', () => mraP.surimpression(e.getGuiGraphics(), p => mraPeindre(p)))
+  })
+  NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyPressed$Pre'), e => { if (mraIci(e)) mraFaire('touche', () => { if (mraTouche(Number(e.getKeyCode()))) e.setCanceled(true) }) })
+  NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Pre'), e => {
+    if (!mraIci(e) || e.getButton() != 0) return
+    e.setCanceled(true)
+    mraFaire('clic', () => { let z = cpaSous(mraP, mercEcran, e); if (z) { cpaClavier = false; z.f() } })
+  })
+  ClientEvents.tick(() => {
+    if (!mraVif) return
+    if (mraPanne) { mraVif = false; if (Client.screen == mercEcran && mercVueClient) { mercChoix = -1; mercMontrer() } return } // l'ancien dessin prend la suite
+    if (!Client.screen || !Client.player) { mraVif = false; mercEcran = null; mraRang = -1 }
+  })
 }

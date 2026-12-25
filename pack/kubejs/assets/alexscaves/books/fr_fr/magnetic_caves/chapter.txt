@@ -1,0 +1,27 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Bienvenue dans
+les grottes magnétiques...
+
+    • {Présentation|magnetic_caves/general.json}
+    • {Ressources|magnetic_caves/resources.json}
+    • Habitants
+        • {Teletor|magnetic_caves/teletor.json}
+        • {Magnétron|magnetic_caves/magnetron.json}
+        • {Boundroid|magnetic_caves/boundroid.json}
+        • {Ferroslime|magnetic_caves/ferrouslime.json}
+        • {Notor|magnetic_caves/notor.json}
+    • {Utilisations|magnetic_caves/utilities.json}

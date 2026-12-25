@@ -104,5 +104,6 @@
  "tag.item.exposure.black_printing_dyes": "Encres noires",
  "tag.item.exposure.cyan_printing_dyes": "Encres cyan",
  "tag.item.exposure.magenta_printing_dyes": "Encres magenta",
- "tag.item.exposure.yellow_printing_dyes": "Encres jaunes"
+ "tag.item.exposure.yellow_printing_dyes": "Encres jaunes",
+ "gui.exposure.camera_attachments.viewfinder.tooltip": "Viseur\n§7Montre l'image à travers l'objectif\n§8 • \n§8Appuyez sur [%s§8]%s§8 pour les réglages\n§8 • \n§8[%s§8] pour vous prendre en photo\n§8Maintenez [%s§8] pour orienter alors l'appareil"
 }

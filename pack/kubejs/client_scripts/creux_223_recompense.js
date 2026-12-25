@@ -1,12 +1,11 @@
-// D-103 : l'écran de récompense à trois cartes dans la grammaire CREUX_UI.
-// Cartes qui se retournent l'une après l'autre, objet agrandi, confirmation en deux clics,
-// aucun choix perdu si l'on ferme (Échap ou ×). Repli simple si CREUX_UI manque.
+// D-103 : l'écran de récompense à trois cartes, pour tous les boss. Aucun choix perdu si l'on ferme.
+// Avec creux_ecrans : « L'atelier », en surimpression (bas du fichier). Sans lui, ou s'il échoue : l'ancien dessin CREUX_UI.
 const $RecEcran = Java.loadClass('net.minecraft.client.gui.screens.ConfirmScreen')
 const $RecBouton = Java.loadClass('net.minecraft.client.gui.components.Button')
 const REC = { l: 300, h: 194, encre: 0xff291c15 | 0, brun: 0xff6b533b | 0 }
 let recEcran = null, recOffre = null, recNote = '', recBoutons = [], recErreurs = {}
 let recSuivante = null // offre reçue pendant qu'un écran est ouvert : elle attend sa fermeture
-let recChoix = -1, recEnvoi = false, recFermeture = false
+let recChoix = -1, recChoixA = 0, recEnvoi = false, recFermeture = false
 
 function recGarde(nom, f) { // une erreur ici ne doit jamais fermer le jeu
   try { return f() } catch (err) { if (!recErreurs[nom]) { recErreurs[nom] = true; console.error('[Récompense] ' + nom + ' : ' + err) } }
@@ -22,6 +21,7 @@ function recFermerDirect() {
 }
 function recFermer() {
   if (recFermeture) return
+  if (reaVif) { recFermeture = true; reaFinA = Date.now(); if (typeof CREUX_UI != 'undefined') CREUX_UI.son('fermer'); return } // reaTic ferme, le fondu fini
   let ui = typeof CREUX_UI != 'undefined' ? CREUX_UI : null
   if (ui && recEcran && Client.screen == recEcran) {
     recFermeture = true
@@ -35,6 +35,7 @@ function recOuvrir() {
   recChoix = -1
   recEnvoi = false
   recFermeture = false
+  if (reaOuvrir()) return
   recEcran = new $RecEcran(() => recFermer(), Text.of('Récompense'), Text.of(''))
   if (typeof CREUX_UI != 'undefined' && recOffre) {
     CREUX_UI.panneauOuvrir('recompense')
@@ -82,6 +83,7 @@ function recCliquerCarte(i) {
   let ui = typeof CREUX_UI != 'undefined' ? CREUX_UI : null
   if (recChoix !== i) {
     recChoix = i
+    recChoixA = Date.now()
     recNote = ''
     if (ui) {
       ui.boutonClic('rec_btn_' + i, false)
@@ -89,13 +91,14 @@ function recCliquerCarte(i) {
     }
     return
   }
+  if (Date.now() - recChoixA < 400) return // un double clic choisit, il ne prend pas
   recEnvoi = true
   if (ui) ui.boutonClic('rec_btn_' + i, 'valider')
   if (Client.player) Client.player.sendData('creux_recompense_prendre', { combat: recOffre.combat, n: i + 1 })
 }
 
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Init$Post'), event => {
-  if (!recEcran || event.getScreen() != recEcran || !recOffre) return
+  if (reaVif || !recEcran || event.getScreen() != recEcran || !recOffre) return
   recGarde('boutons', () => {
     let l = event.getListenersList(), anciens = []
     for (let i = 0; i < l.size(); i++) anciens.push(l.get(i))
@@ -142,7 +145,7 @@ function recDessinerSimple(g, e, x, y, mx, my) {
 
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Pre'), event => {
   let e = event.getScreen()
-  if (!recEcran || e != recEcran || !recOffre || recBoutons.length != recOffre.cartes.length + 1) return
+  if (reaVif || !recEcran || e != recEcran || !recOffre || recBoutons.length != recOffre.cartes.length + 1) return
   recGarde('dessin', () => {
     let g = event.getGuiGraphics(), pos = recCadre(e), x = pos[0], y = pos[1], mx = event.getMouseX(), my = event.getMouseY()
     let ui = typeof CREUX_UI != 'undefined' ? CREUX_UI : null
@@ -206,7 +209,7 @@ NetworkEvents.dataReceived('creux_recompense', event => {
     let d = event.data, cartes = []
     for (let i = 0; i < d.getInt('n'); i++) {
       let pile = Item.of(String(d.getString('id' + i)))
-      cartes.push({ pile: pile, nom: String(pile.getHoverName().getString()), effet: String(d.getString('effet' + i)) })
+      cartes.push({ pile: pile, nom: String(d.getString('nom' + i) || pile.getHoverName().getString()), effet: String(d.getString('effet' + i)) })
     }
     let combat = String(d.getString('combat'))
     if (recOffre && recEcran && !recFermeture && !recEnvoi && recOffre.combat == combat) return // déjà à l'écran
@@ -221,11 +224,171 @@ NetworkEvents.dataReceived('creux_recompense_note', event => {
 NetworkEvents.dataReceived('creux_recompense_fait', () => recFermer())
 
 ClientEvents.tick(() => {
-  if (!Client.player) { recSuivante = null; recEcran = null; recOffre = null; recChoix = -1; recEnvoi = false; recFermeture = false; return }
+  if (reaVif && Client.player) { reaTic(); return }
+  if (!Client.player) { reaVif = false; recSuivante = null; recEcran = null; recOffre = null; recChoix = -1; recEnvoi = false; recFermeture = false; return }
   if (recSuivante && !recEcran && !Client.screen) {
     recOffre = recSuivante
     recSuivante = null
     recNote = ''
     recOuvrir()
   } else if (recEcran && Client.screen != recEcran) { recEcran = null; recOffre = null; recChoix = -1; recEnvoi = false; recFermeture = false }
+})
+
+// ---- « L'atelier » ----
+// Un clic choisit une carte, le seul bouton en laiton la prend : un double clic ne prend jamais rien.
+// AlertScreen au titre vide : creux_ecrans le reconnaît comme un écran à nous et y ramène si un autre s'ouvre par-dessus.
+const $ReaPeintre = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Peintre') : null
+const $ReaAppli = $ReaPeintre ? Java.loadClass('fr.creux.ecrans.Appli') : null
+const $ReaEcran = Java.loadClass('net.minecraft.client.gui.screens.AlertScreen')
+const REA = { l: 152, h: 160, ecart: 14, voile: 0xc4120c08 | 0, note: 0xffff9a86 | 0, vert: 0xff47733a | 0, touche: 0xffe3cda4 | 0, cadre: 0xff8a6a43 | 0 }
+let reaVif = false, reaP = null, reaOuvertA = 0, reaFinA = 0, reaVise = '', reaClavier = false, reaSouris = [0, 0], reaZones = [], reaPanne = false, reaTenue = false
+
+function reaOuvrir() {
+  if (!$ReaPeintre || reaPanne || !recOffre) return false
+  return !!recGarde('atelier', () => {
+    if (!reaP) reaP = new $ReaPeintre()
+    recOffre.cartes.forEach((c, i) => { reaP.placer('carte' + i, 0); reaP.placer('choix' + i, 0); reaP.placer('vise' + i, 0) })
+    reaP.placer('fond', 0)
+    reaVise = ''; reaClavier = false; reaZones = []; reaTenue = false; reaOuvertA = Date.now(); reaFinA = 0
+    recEcran = new $ReaEcran(() => recFermer(), Text.of(''), Text.of(''), Text.of(''), true)
+    reaVif = true
+    if (typeof CREUX_UI != 'undefined') CREUX_UI.son('ouvrir')
+    Client.setScreen(recEcran)
+    return true
+  })
+}
+function reaTic() {
+  if (reaPanne) { recSuivante = recSuivante || recOffre; reaVif = false; if (Client.screen == recEcran) recFermerDirect(); else recEcran = null; return } // l'ancien dessin prend la suite
+  if (!Client.screen) { reaVif = false; recEcran = null; recOffre = null; recNote = ''; recChoix = -1; recEnvoi = false; recFermeture = false; return }
+  if (recFermeture && Client.screen == recEcran && Date.now() - reaFinA >= 150) { reaVif = false; recFermerDirect() }
+}
+function reaIci(e) { return reaVif && !reaPanne && recOffre && e.getScreen() == recEcran }
+function reaFaire(nom, f) { try { f() } catch (err) { reaPanne = true; console.error('[Récompense] ' + nom + ' : ' + err) } }
+
+// ---- Gestes ----
+function reaChoisir(i) {
+  if (recEnvoi || recFermeture || !recOffre.cartes[i]) return
+  recChoix = i
+  recChoixA = Date.now()
+  recNote = ''
+  if (reaClavier) reaVise = 'prendre' // la suite du geste
+  if (typeof CREUX_UI != 'undefined') CREUX_UI.son('clic')
+}
+function reaPrendre() {
+  if (recEnvoi || recFermeture) return
+  if (recChoix < 0) { if (typeof CREUX_UI != 'undefined') CREUX_UI.son('refus'); return }
+  recEnvoi = true
+  if (typeof CREUX_UI != 'undefined') CREUX_UI.son('valider')
+  Client.player.sendData('creux_recompense_prendre', { combat: recOffre.combat, n: recChoix + 1 })
+}
+function reaAgir(id) { if (id == 'prendre') reaPrendre(); else if (id == 'fermer') recFermer(); else reaChoisir(Number(id)) }
+// Les cartes sur un rang, puis le bouton, puis « Plus tard ».
+function reaViser(dx, dy) {
+  let n = recOffre.cartes.length, i = reaVise === '' || reaVise == 'prendre' || reaVise == 'fermer' ? -1 : Number(reaVise), la = recChoix >= 0 ? recChoix : 0
+  if (!reaClavier || reaVise === '') reaVise = String(la)
+  else if (i >= 0) reaVise = dy > 0 ? 'prendre' : dy < 0 ? reaVise : String(Math.max(0, Math.min(n - 1, i + dx)))
+  else if (dx) { if (reaVise == 'prendre') reaVise = String(Math.max(0, Math.min(n - 1, la + dx))) }
+  else reaVise = dy > 0 ? 'fermer' : reaVise == 'fermer' ? 'prendre' : String(la)
+  reaClavier = true
+  if (typeof CREUX_UI != 'undefined') CREUX_UI.son('survol')
+}
+const REA_SENS = { 263: [-1, 0], 65: [-1, 0], 262: [1, 0], 68: [1, 0], 265: [0, -1], 87: [0, -1], 264: [0, 1], 83: [0, 1], 258: [0, 1] } // flèches, ZQSD par leur place, Tab
+const REA_VALIDE = { 257: true, 335: true, 32: true } // Entrée, Entrée du pavé, Espace
+function reaTouche(k) {
+  if (REA_SENS[k]) reaViser(REA_SENS[k][0], REA_SENS[k][1])
+  else if (k == 256 || k == 259) recFermer()
+  else if (REA_VALIDE[k]) { // une touche tenue ou frappée deux fois trop vite ne prend jamais le lot
+    if (reaTenue) return true
+    reaTenue = true
+    if (reaClavier && reaVise !== '') { if (reaVise != 'prendre' || Date.now() - recChoixA >= 400) reaAgir(reaVise) }
+    else { reaClavier = true; reaVise = recChoix >= 0 ? 'prendre' : '0' }
+  }
+  else if (k >= 49 && k < 49 + recOffre.cartes.length) { reaClavier = true; reaVise = String(k - 49); reaChoisir(k - 49) }
+  else return false
+  return true
+}
+
+// ---- Dessin ----
+function reaZone(p, id, x, y, l, h) {
+  reaZones.push({ id: id, x: x, y: y, l: l, h: h })
+  if (reaClavier) { if (reaVise != id) return false; p.contour(x - 2, y - 2, l + 4, h + 4, 6, 1.2, $ReaAppli.OR); return true }
+  return p.dans(x, y, l, h)
+}
+function reaLignes(p, police, corps, t, l, n) { let r = p.lignes(police, corps, String(t), l, n), o = []; for (let i = 0; i < r.size(); i++) o.push(String(r.get(i))); return o } // une liste Java, en tableau
+function reaPeindre(p) {
+  let A = $ReaAppli, P = $ReaPeintre, n = recOffre.cartes.length, t = Date.now() - reaOuvertA, bulle = null
+  if (Math.abs(p.sx - reaSouris[0]) + Math.abs(p.sy - reaSouris[1]) > 0.5) { reaClavier = false; reaSouris = [p.sx, p.sy] }
+  reaZones = []
+  let k = p.suivre('fond', recFermeture ? 0 : 1, recFermeture ? 0.1 : 0.16)
+  let l = Math.min(REA.l, (p.l - 40 - REA.ecart * (n - 1)) / n), cx = p.l / 2, y = p.h / 2 - 136, x0 = cx - (n * l + (n - 1) * REA.ecart) / 2, yc = y + 46
+  p.voile(0, 0, k)
+  p.aplat(0, 0, p.l, p.h, REA.voile)
+  p.lueur(cx, yc + REA.h / 2, 340, 190, P.alpha(A.LUEUR, 0.75))
+  p.centrer(3, 22, 'Choisissez un lot', cx, y + 10, A.CRAIE)
+  p.centrer(1, 10.5, p.court(1, 10.5, recOffre.titre, p.l - 60), cx, y + 30, A.OR)
+  recOffre.cartes.forEach((c, i) => {
+    let x = x0 + i * (l + REA.ecart), sel = recChoix == i
+    let ka = p.suivre('carte' + i, t > 60 + i * 80 ? 1 : 0, 0.2), v = reaZone(p, String(i), x, yc, l, REA.h)
+    let ks = p.suivre('choix' + i, sel ? 1 : 0, 0.14), kv = p.suivre('vise' + i, v ? 1 : 0, 0.1)
+    p.voile(0, (1 - ka) * 16 - ks * 5, k * ka)
+    p.ombre(x, yc + 4, l, REA.h, 5, 10, 0x90000000 | 0)
+    p.pave(x, yc, l, REA.h, 5, P.meler(A.PAPIER, A.CLAIR, Math.max(ks, kv)))
+    if (ks > 0.02) p.contour(x - 1, yc - 1, l + 2, REA.h + 2, 6, 2, P.alpha(A.LAITON, ks))
+    p.lueur(x + l / 2, yc + 50, 52, 44, P.alpha(A.LAITON, 0.16 + 0.24 * ks))
+    p.objet(c.pile, x + l / 2 - 32, yc + 18, 64)
+    p.centrer(1, 9, String(i + 1), x + 11, yc + 12, A.ENCRE_DOUCE)
+    let noms = reaLignes(p, 3, 14, c.nom, l - 18, 2), b = yc + (noms.length > 1 ? 94 : 99)
+    noms.forEach((s, j) => p.centrer(3, 14, s, x + l / 2, b + j * 14.5, A.ENCRE))
+    b += (noms.length - 1) * 14.5 + 17
+    reaLignes(p, 0, 10, c.effet, l - 20, 3).forEach((s, j) => p.centrer(0, 10, s, x + l / 2, b + j * 12, A.ENCRE_DOUCE))
+    if (ks > 0.5) { // en haut à droite, face au numéro : jamais sur l'effet
+      let X = x + l - 19, Y = yc + 11
+      p.droite(1, 9, 'Choisi', X - 4, Y + 3.2, REA.vert)
+      for (let q = 0; q < 3; q++) p.aplat(X + q, Y + q, 1.6, 1.8, REA.vert)
+      for (let q = 0; q < 5; q++) p.aplat(X + 2 + q, Y + 2 - q, 1.6, 1.8, REA.vert)
+    }
+    if (!reaClavier && ka > 0.9 && p.dans(x + l / 2 - 32, yc + 18, 64, 64)) bulle = c.pile
+  })
+  p.voile(0, 0, k)
+  let by = yc + REA.h + 15
+  p.centrer(recNote ? 1 : 0, 9.7, p.court(1, 9.7, recNote || 'Fermer garde votre récompense en attente.', p.l - 40), cx, by, recNote ? REA.note : A.DOUX)
+  let mot = recEnvoi ? 'Un instant…' : recChoix >= 0 ? 'Prendre ' + recOffre.cartes[recChoix].nom.replace(/^(Les?|La|L['’])(?=[\s\S])/, m => m.toLowerCase()) : 'Prendre', w = Math.min(p.l - 60, Math.max(180, p.largeur(1, 10.5, mot) + 30)), prete = recChoix >= 0 && !recEnvoi
+  let vb = reaZone(p, 'prendre', cx - w / 2, by + 11, w, 25) && prete
+  p.pave(cx - w / 2, by + 11, w, 25, 4, P.alpha(P.meler(A.LAITON, A.LAITON_VISE, p.suivre('bouton', vb ? 1 : 0, 0.1)), prete ? 1 : 0.4))
+  p.centrer(1, 10.5, p.court(1, 10.5, mot, w - 14), cx, by + 23.5, prete ? 0xff24170f | 0 : A.DOUX)
+  let e = p.largeur(1, 7.7, 'Échap') + 7, f = p.largeur(0, 9, 'Plus tard'), X = cx - (e + 5 + f) / 2, Y = by + 51
+  if (reaZone(p, 'fermer', X - 5, Y - 9, e + f + 15, 18)) p.contour(X - 5, Y - 9, e + f + 15, 18, 4, 0.7, A.LAITON)
+  p.contour(X, Y - 6, e, 12, 2.5, 0.7, REA.cadre)
+  p.centrer(1, 7.7, 'Échap', X + e / 2, Y, REA.touche)
+  p.ecrire(0, 9, 'Plus tard', X + e + 5, Y + 2.9, A.DOUX)
+  p.voile(0, 0, 1)
+  return recFermeture ? null : bulle
+}
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Init$Post'), e => {
+  if (!reaIci(e)) return
+  reaFaire('ouverture', () => { reaTenue = false; let l = []; e.getListenersList().forEach(w => { l.push(w) }); l.forEach(w => e.removeListener(w)) })
+})
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Pre'), e => {
+  if (!reaIci(e)) return
+  e.setCanceled(true)
+  reaFaire('dessin', () => {
+    let g = e.getGuiGraphics(), bulle = null
+    reaP.surimpression(g, p => { bulle = reaPeindre(p) })
+    if (bulle) g['renderTooltip(net.minecraft.client.gui.Font,net.minecraft.world.item.ItemStack,int,int)'](Client.font, bulle, e.getMouseX() | 0, e.getMouseY() | 0)
+  })
+})
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyPressed$Pre'), e => {
+  if (reaIci(e)) reaFaire('touche', () => { if (reaTouche(Number(e.getKeyCode()))) e.setCanceled(true) })
+})
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyReleased$Pre'), e => {
+  if (reaIci(e) && REA_VALIDE[Number(e.getKeyCode())]) reaTenue = false
+})
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Pre'), e => {
+  if (!reaIci(e) || e.getButton() != 0) return
+  e.setCanceled(true)
+  reaFaire('clic', () => {
+    let k = reaP.l / recEcran.width, x = e.getMouseX() * k, y = e.getMouseY() * k // du jeu en unités de page
+    let z = reaZones.filter(q => x >= q.x && y >= q.y && x < q.x + q.l && y < q.y + q.h)[0]
+    if (z) { reaClavier = false; reaAgir(z.id) }
+  })
 })

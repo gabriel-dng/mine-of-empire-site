@@ -1,6 +1,57 @@
 [
   {
     "date": "2026-12-25",
+    "titre": "On ouvre tout",
+    "points": [
+      "Fermez le jeu et relancez-le. Puis K : votre niveau vous attend, et une classe à choisir.",
+      "Niveaux et classes : guerrier, tank, archer ou magicien. Le premier choix est gratuit.",
+      "Feu de camp : main vide, asseyez-vous. S’il vous ramène après une mort, c’est une fois par jour, ou de nouveau après un passage en ville.",
+      "Chevaux, touche I : appelez-les, renvoyez-les, équipez-les.",
+      "Carte commune : ce que l’un explore apparaît chez les autres.",
+      "Ville : nouveaux écrans, boutique, habitants à mieux connaître. Et une forge, dès que vous aurez un forgeron.",
+      "Boucliers et lanternes : de nouveaux modèles à fabriquer.",
+      "Wiki, touche H : quoi faire, où trouver quoi.",
+      "Ennemis : toujours les mêmes → plus variés, parfois en bande."
+    ],
+    "numero": 21,
+    "accroche": "Ce soir, on ouvre tout. Si quelque chose casse, c’était prévu. Presque.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Fermez le jeu et relancez-le. Puis K : votre niveau vous attend, et une classe à choisir."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Niveaux et classes : guerrier, tank, archer ou magicien. Le premier choix est gratuit.",
+          "Feu de camp : main vide, asseyez-vous. S’il vous ramène après une mort, c’est une fois par jour, ou de nouveau après un passage en ville.",
+          "Chevaux, touche I : appelez-les, renvoyez-les, équipez-les.",
+          "Carte commune : ce que l’un explore apparaît chez les autres.",
+          "Ville : nouveaux écrans, boutique, habitants à mieux connaître. Et une forge, dès que vous aurez un forgeron.",
+          "Boucliers et lanternes : de nouveaux modèles à fabriquer.",
+          "Wiki, touche H : quoi faire, où trouver quoi."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Ennemis : toujours les mêmes → plus variés, parfois en bande."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Quelques mods de plus, dont trois pour les classes, se téléchargent tout seuls : premier lancement plus long.",
+          "« Créer un repère » passe de H à :."
+        ]
+      }
+    ],
+    "fin": "Le futur forgeron n’a pas d’avis sur votre classe. Il en aura un sur votre épée."
+  },
+  {
+    "date": "2026-12-25",
     "titre": "Timber !",
     "points": [
       "Coupez une bûche à la hache : tout l’arbre tombe. Accroupi, une seule bûche.",
