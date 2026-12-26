@@ -1,0 +1,156 @@
+// priority: -268
+// D-289. Atelier sur le modèle de la forge. Le serveur seul connaît les façons à découvrir.
+const $TaEcran = Java.loadClass('net.minecraft.client.gui.screens.AlertScreen')
+const $TaBouton = Java.loadClass('net.minecraft.client.gui.components.Button')
+const $TaComposants = Java.loadClass('net.minecraft.core.component.DataComponents')
+const $TaHabitant = Platform.isLoaded('minecolonies') ? Java.loadClass('com.minecolonies.api.entity.citizen.AbstractEntityCitizen') : null
+const TA = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
+const $TaPeintre = TA ? Java.loadClass('fr.creux.ecrans.Peintre') : null
+const TA_L = 264, TA_H = 176
+let taMetier = '', taColonie = 0, taApprises = [], taVue = null, taDossier = null, taBoutons = [], taPeintre = null
+
+function taFermer() {
+  if (taVue && Client.screen == taVue) Client.setScreen(null)
+  taVue = null; taDossier = null; taBoutons = []
+}
+ClientEvents.loggedOut(() => { taMetier = ''; taApprises = []; taFermer() })
+NetworkEvents.dataReceived('creux_tailleur', event => {
+  if (event.data.contains('metier')) {
+    taMetier = TA ? String(event.data.getString('metier')) : ''
+    taColonie = event.data.getInt('colonie')
+  }
+  taApprises = TA && event.data.contains('liste') ? JSON.parse(String(event.data.getString('liste'))) : []
+  if (!taMetier || event.data.getBoolean('recharger')) taFermer()
+})
+function taAccepte(q) {
+  return q && !q.isEmpty() && q.getCount() == 1 && /^minecraft:(iron|diamond)_(helmet|chestplate|leggings|boots)$/.test(String(q.id))
+}
+function taMarque(q) {
+  if (!taAccepte(q)) return ''
+  let d = q.get($TaComposants.CUSTOM_DATA)
+  if (!d) return ''
+  if (!d.contains('creux_facon')) return d.contains('creux_tailleur_nom') ? null : ''
+  return String(d.copyTag().getString('creux_facon')) || null
+}
+// Laisser partir le clic serveur, retenir seulement la fenêtre locale de l'habitant.
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$EntityInteract'), event => {
+  if (!taMetier || !$TaHabitant || !event.getLevel().isClientSide() || String(event.getHand()) != 'MAIN_HAND') return
+  let e = event.getTarget(), p = event.getEntity()
+  if (!(e instanceof $TaHabitant) || p.isShiftKeyDown() || p.isSpectator() || !taAccepte(p.getMainHandItem())) return
+  let v = e.getCitizenDataView(), k = taMarque(p.getMainHandItem())
+  if (k === null || !v || v.getColonyId() != taColonie || String(v.getJob()) != 'com.minecolonies.job.' + taMetier || (k && !taApprises.some(f => f && f.cle == k))) return
+  event.setCancellationResult('success')
+  event.setCanceled(true)
+})
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemTooltipEvent'), event => {
+  if (!taApprises.length || !Client.player) return
+  let k = taMarque(event.getItemStack())
+  if (!k) return
+  let f = taApprises.find(a => a && a.cle == k)
+  if (!f) return
+  let complet = ['head', 'chest', 'legs', 'feet'].every(slot => taMarque(Client.player.getItemBySlot(slot)) == k)
+  event.getToolTip().add(Text.of(f.effet + (complet ? '' : ' · 4 pièces')).gold())
+})
+
+function taSon(nom) { if (typeof CREUX_UI != 'undefined') CREUX_UI.son(nom) }
+function taCadre() {
+  let f = Client.getWindow(), u = Math.max(1, Math.min(f.getWidth() / 640, f.getHeight() / 360))
+  return { x: (f.getWidth() / u - TA_L) / 2, y: (f.getHeight() / u - TA_H) / 2, k: u / f.getGuiScale() }
+}
+NetworkEvents.dataReceived('creux_tailleur_ouvrir', event => {
+  if (!taMetier || !Client.player) return
+  let n = event.data, liste = JSON.parse(String(n.getString('liste'))), actuelle = String(n.getString('actuelle'))
+  let cout = JSON.parse(String(n.getString('cout')))
+  cout.forEach(l => { l.objet = TA.objet(l.id); l.nom = String(l.objet.getHoverName().getString()) })
+  taDossier = { jeton: String(n.getString('jeton')), liste: liste, actuelle: actuelle, cout: cout, manque: cout.some(l => l.sac < l.n),
+    choix: liste.find(f => f && (!actuelle || f.cle == actuelle)), attente: false, refus: '', piece: Client.player.getMainHandItem().copy() }
+  if (!taPeintre) taPeintre = new $TaPeintre()
+  taPeintre.placer('ouvert', 0)
+  taVue = new $TaEcran(taFermer, Text.of(''), Text.of(''), Text.of(''), true)
+  Client.setScreen(taVue)
+  taSon('ouvrir')
+})
+NetworkEvents.dataReceived('creux_tailleur_fini', event => {
+  if (!taDossier || taDossier.jeton != String(event.data.getString('jeton'))) return
+  taDossier.refus = String(event.data.getString('refus'))
+  if (taDossier.refus) { taSon('refus'); taActualiser() }
+  else { taSon('valider'); taFermer() }
+})
+function taAction(d) {
+  if (d.refus || !d.choix || d.attente) return ''
+  if (d.choix.cle == d.actuelle) return 'Retirer'
+  return d.manque ? '' : d.actuelle ? 'Changer' : 'Façonner'
+}
+function taEnvoyer() {
+  let d = taDossier, action = d && taAction(d)
+  if (!action || Client.screen != taVue) return
+  d.attente = true
+  taActualiser()
+  Client.player.sendData('creux_tailleur_faire', { jeton: d.jeton, choix: action == 'Retirer' ? 'retirer' : d.choix.cle })
+}
+function taActualiser() {
+  let d = taDossier
+  taBoutons.forEach((b, i) => {
+    if (i < 3) b.active = !!d.liste[i] && !d.attente && !d.refus
+    if (i == 3) { b.active = !!taAction(d); b.setMessage(Text.of(taAction(d))) }
+  })
+}
+// Boutons du jeu pour le clavier (Tab, Entrée, Espace), dessinés par le Peintre.
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Init$Post'), event => {
+  if (!taVue || event.getScreen() != taVue) return
+  let l = event.getListenersList(), anciens = [], c = taCadre(), d = taDossier
+  for (let i = 0; i < l.size(); i++) anciens.push(l.get(i))
+  anciens.forEach(b => event.removeListener(b))
+  taBoutons = []
+  let bouton = (x, y, w, h, texte, clic) => {
+    let b = $TaBouton.builder(Text.of(texte), clic).bounds(Math.floor((c.x + x) * c.k), Math.floor((c.y + y) * c.k), Math.ceil(w * c.k), Math.ceil(h * c.k)).build()
+    taBoutons.push(b); event.addListener(b)
+  }
+  d.liste.forEach((f, i) => bouton(12 + i * 82, 62, 76, 22, f ? f.nom : '?', () => {
+    if (f && !d.attente && !d.refus) { d.choix = f; taActualiser(); taSon('clic') }
+  }))
+  bouton(12, 142, 240, 22, '', taEnvoyer)
+  bouton(240, 8, 16, 16, 'Fermer', taFermer)
+  taActualiser()
+})
+function taDessiner(p, d) {
+  let c = taCadre(), x = c.x, y = c.y, k = p.suivre('ouvert', 1, 0.16)
+  p.aplat(0, 0, p.l, p.h, Math.round(k * 90) << 24)
+  p.voile(0, 0, k)
+  p.ombre(x, y + 4, TA_L, TA_H, 5, 10, 0x70000000)
+  p.pave(x, y, TA_L, TA_H, 5, TA.PAPIER)
+  p.pave(x + 12, y + 12, 40, 40, 4, TA.CASE)
+  p.objet(d.piece, x + 16, y + 16, 32)
+  p.ecrire(1, 9.7, 'Tailleur', x + 62, y + 23, TA.ENCRE_DOUCE)
+  p.ecrire(3, 13, p.court(3, 13, String(d.piece.getHoverName().getString()), 171), x + 62, y + 42, TA.ENCRE)
+  let touche = (i, a, b, w, h, mot, or, choisi) => {
+    let q = taBoutons[i], vise = q.active && (q.isFocused() || p.dans(a, b, w, h))
+    p.pave(a, b, w, h, 4, or ? (vise ? TA.LAITON_VISE : TA.LAITON) : (vise || choisi ? TA.CLAIR : TA.CASE))
+    if (choisi) p.contour(a, b, w, h, 4, 1, TA.BRUN)
+    if (q.active && q.isFocused()) p.contour(a - 2, b - 2, w + 4, h + 4, 6, 1, TA.BRUN)
+    p.centrer(1, 10, mot, a + w / 2, b + h / 2, q.active ? TA.ENCRE : TA.ENCRE_DOUCE)
+  }
+  touche(4, x + 240, y + 8, 16, 16, '×', false, false)
+  d.liste.forEach((f, i) => touche(i, x + 12 + i * 82, y + 62, 76, 22, f ? f.nom : '?', false, !!f && f == d.choix))
+  let retrait = d.choix && d.choix.cle == d.actuelle
+  if (d.choix) p.centrer(1, 9.7, p.court(1, 9.7, d.choix.effet + ' · 4 pièces', 240), x + 132, y + 99, TA.BRUN_FONCE)
+  if (retrait) p.centrer(0, 9.7, 'Gratuit · aucun matériau rendu', x + 132, y + 123, TA.ENCRE_DOUCE)
+  else if (d.choix) d.cout.forEach((l, i) => {
+    let a = x + 12 + i * 122
+    p.objet(l.objet, a, y + 114, 16)
+    p.ecrire(1, 9.7, p.court(1, 9.7, l.nom + '  ' + l.sac + '/' + l.n, 98), a + 20, y + 126, l.sac < l.n ? 0xffa5382a | 0 : TA.ENCRE)
+  })
+  let action = taAction(d)
+  if (action) touche(3, x + 12, y + 142, 240, 22, action, true, false)
+  else p.centrer(1, 9.7, d.refus || (d.attente ? 'Un instant…' : d.choix ? 'Il manque des matériaux.' : 'Aucune façon apprise.'), x + 132, y + 153, TA.ENCRE_DOUCE)
+  p.voile(0, 0, 1)
+}
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Pre'), event => {
+  if (!taVue || event.getScreen() != taVue || !taDossier) return
+  event.setCanceled(true)
+  try { taPeintre.surimpression(event.getGuiGraphics(), p => taDessiner(p, taDossier)) }
+  catch (err) { taFermer(); console.error('[tailleur] écran fermé : ' + err) }
+})
+ClientEvents.tick(() => {
+  if (taVue && Client.screen != taVue) taFermer()
+})

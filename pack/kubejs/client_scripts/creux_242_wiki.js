@@ -4,7 +4,9 @@ const $WkWiki = Platform.isLoaded('creux_wiki') ? Java.loadClass('fr.creux.wiki.
 if ($WkWiki) {
   NetworkEvents.dataReceived('creux_wiki', event => {
     $WkWiki.recevoir(String(event.data.getString('choses')))
-    $WkWiki.chevaux(String(event.data.getString('chevaux')))
+    try { $WkWiki.chevaux(String(event.data.getString('chevaux'))) } catch (err) {} // premier lecteur, avant la page Chevaux
+    try { $WkWiki.classes(String(event.data.getString('classes'))) } catch (err) {} // creux_wiki d'avant 0.2.0 : pas de page Classes
+    try { $WkWiki.equipement(String(event.data.getString('equipement'))) } catch (err) {} // creux_wiki d'avant 0.1.2 : équipement ordinaire seul
   })
   $WkWiki.demande(() => { if (Client.player) Client.player.sendData('creux_wiki_demande', {}) })
   // Une action dont le menu manque n'est pas donnée : le wiki ne montre alors pas de bouton.

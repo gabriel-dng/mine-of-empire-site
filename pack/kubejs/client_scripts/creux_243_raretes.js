@@ -45,7 +45,7 @@ function rarForce(pile, famille) {
   if (f.degats !== undefined) f.degats += 1
   // Forge ouverte : le palier ajoute ses dégâts d'arme. Il agit au moment du coup, donc le jeu ne le montre pas dans les attributs.
   if (f.degats && rarVue && rarVue.forge) {
-    let d = pile.get($RarDonnees.CUSTOM_DATA), n = d ? d.copyTag().getInt('creux_forge') : 0
+    let d = pile.get($RarDonnees.CUSTOM_DATA), n = typeof forgePalierVu == 'function' ? forgePalierVu(pile) : d ? d.copyTag().getInt('creux_forge') : 0 // creux_240_forge.js
     if (n > 0) f.degats *= 1 + rarVue.forge * Math.min(5, n)
   }
   if (f.vitesse !== undefined) f.vitesse += 4

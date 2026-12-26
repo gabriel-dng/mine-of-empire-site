@@ -70,8 +70,53 @@ function cpUnites(q, n) { return cpNombre(q, n) + ' ' + q.unite + (q.km || n < 2
 
 let $CpSuivi = null
 try { $CpSuivi = Java.loadClass('creux.pratiques.Suivi') } catch (e) {}
-const $CpAppli = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
+let $CpAppli = null
+if (Platform.isLoaded('creux_ecrans')) {
+  try { $CpAppli = Java.loadClass('fr.creux.ecrans.Appli') } catch (e) {}
+}
 let cpVersion = -1, cpEtats = [], cpBareme = [], cpErreurs = {}, cpChoix = 0, cpNoeud = null, cpDernier = null, cpSection = '', cpFamille = '', cpTrois = false
+
+// Les objets restent disponibles pour les annonces et les anciennes versions du menu.
+const CP_IMAGES = {
+  'minecraft:iron_sword': 'epee',
+  'minecraft:wind_charge': 'riposte',
+  'minecraft:bow': 'arc',
+  'minecraft:arrow': 'fleche_fidele',
+  'minecraft:iron_pickaxe': 'minage',
+  'minecraft:raw_iron': 'filon_genereux',
+  'minecraft:leather': 'chasse',
+  'minecraft:cooked_beef': 'part_du_groupe',
+  'minecraft:leather_boots': 'endurance',
+  'minecraft:totem_of_undying': 'encore_debout',
+  'minecraft:wheat': 'cultures',
+  'minecraft:bone_meal': 'main_verte',
+  'minecraft:brick': 'batir',
+  'minecraft:feather': 'pied_sur',
+  'minecraft:shield': 'bonne_garde',
+  'minecraft:golden_sword': 'enchainement',
+  'minecraft:spectral_arrow': 'tir_tendu',
+  'minecraft:bundle': 'fleche_retrouvee',
+  'minecraft:golden_pickaxe': 'elan_de_veine',
+  'minecraft:clock': 'pleine_veine',
+  'minecraft:rabbit_hide': 'droit_au_sac',
+  'minecraft:campfire': 'grande_tablee',
+  'minecraft:bread': 'fond',
+  'minecraft:ender_eye': 'second_depart',
+  'minecraft:farmland': 'pied_leger',
+  'minecraft:wheat_seeds': 'pousse_soudaine',
+  'minecraft:stone_stairs': 'grande_enjambee',
+  'minecraft:scaffolding': 'echafaudeur'
+}
+let $CpIllustrations = null
+if ($CpAppli) {
+  try { $CpIllustrations = Java.loadClass('fr.creux.ecrans.Illustrations') } catch (e) {}
+}
+function cpIcone(p, A, objet, cx, cy, taille, repli) {
+  let nom = CP_IMAGES[objet]
+  let lieu = nom && $CpIllustrations ? $CpIllustrations.competence(nom) : null
+  if (lieu && typeof p.imageRonde == 'function') p.imageRonde(lieu, cx - taille / 2, cy - taille / 2, taille, taille, 3)
+  else p.objet(A.objet(objet), cx - repli / 2, cy - repli / 2, repli)
+}
 
 function cpGarde(nom, fn) {
   try { return fn() } catch (err) { if (!cpErreurs[nom]) { cpErreurs[nom] = true; console.error('[compétences] ' + nom + ' : ' + err) } }
@@ -126,7 +171,7 @@ function cpPastille(a, p, A, genre, niveau, contenu, x, y, l, h, etat) {
   if (etat < 2) p.contour(X, Y, l, h, 5, etat == 1 ? 1.2 : 0.7, etat == 1 ? A.LAITON : A.BORD)
   if (contenu.indexOf(':') < 0) p.centrer(1, 10.5, contenu, x, y, etat == 2 ? A.ENCRE : etat == 1 ? A.CRAIE : A.ETEINT)
   else {
-    p.objet(A.objet(contenu), x - 10, y - 10, 20)
+    cpIcone(p, A, contenu, x, y, l - 4, 20)
     if (!etat && !vise && !ici) p.pave(X + 1, Y + 1, l - 2, h - 2, 4, CP_OMBRE)
   }
   if (ici) p.contour(X - 4, Y - 4, l + 8, h + 8, 8.5, 1.3, A.CRAIE)
@@ -163,7 +208,7 @@ function cpNomTalent(p, A, nom, cx, m, tronc, etat) {
 }
 function cpColonne(p, A, image, nom, cx, y) {
   let w = p.largeur(2, 10, nom), x = cx - (w + 16) / 2
-  p.objet(A.objet(image), x, y - 6, 12)
+  cpIcone(p, A, image, x + 6, y, 14, 12)
   p.ecrire(2, 10, nom, x + 16, y + 3.4, A.DOUX)
 }
 
@@ -229,7 +274,7 @@ function cpPapier(a, p, A, q, e, b, x, y, l, h) {
   } else {
     let f = cpFicheDe(q, e, b), n = cpNoeud.niveau, etat = cpEtatNoeud(e, n)
     p.pave(X, Y, 28, 28, 4, A.BOIS)
-    p.objet(A.objet(f.image), X + 5, Y + 5, 18)
+    cpIcone(p, A, f.image, X + 14, Y + 14, 26, 18)
     p.ecrire(3, 13, p.court(3, 13, f.nom, w - 36), X + 36, Y + 12, A.ENCRE)
     p.ecrire(0, 9.7, 'Niveau ' + n + (etat == 2 ? ', acquis' : ''), X + 36, Y + 25, etat == 2 ? A.BRUN_FONCE : A.ENCRE_DOUCE)
     Y += 52
@@ -353,7 +398,8 @@ function cpLigne(a, p, A, id, objet, nom, ici, x, y, l, h, agir) {
   let vise = a.zone(id, x, y, l, h, agir)
   if (ici || vise) p.pave(x, y, l, h, 4, ici ? A.BOIS_VISE : A.BOIS)
   if (ici) p.pave(x, y + 4, 2.4, h - 8, 1.2, A.LAITON)
-  p.objet(A.objet(objet), x + 9, y + h / 2 - 9, 18)
+  if (id.startsWith('cps')) p.objet(A.objet(objet), x + 9, y + h / 2 - 9, 18)
+  else cpIcone(p, A, objet, x + 18, y + h / 2, Math.min(26, h - 3), 18)
   p.ecrire(3, 10.5, nom, x + 34, y + h / 2 - 0.5, ici ? A.CRAIE : A.DOUX)
 }
 function cpRangee(a, p, A, i, x, y, l, h) {

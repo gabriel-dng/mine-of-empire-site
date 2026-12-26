@@ -9,7 +9,7 @@ const FORGE_L = 264, FORGE_MANQUE = 0xffa5382a | 0
 const FORGE_MOTIFS = {
   niveau: 'Le forgeron doit d’abord agrandir son atelier.', matiere: 'Il manque la matière.', plus_tard: 'Ce palier viendra plus tard.', matiere_inconnue: 'La matière de ce palier reste à trouver.',
   reserve: 'La bourse garde sa réserve.', fini: 'Rien de mieux à en tirer.', piece: 'Gardez la pièce en main.',
-  nommee: 'Une pièce nommée ne se détruit pas.', particuliere: 'Cette vieille pièce ne se détruit pas.', change: 'Les deux pièces ont changé.'
+  nommee: 'Une pièce nommée ne se détruit pas.', particuliere: 'Cette vieille pièce ne se détruit pas.', change: 'La pièce a changé.'
 }
 let forgeVue = null, forgeInfos = null, forgeAttente = 0, forgeBoutons = [], forgePinceau = null, forgeEclat = 0, forgeErreur = false
 // Un double clic ou une touche tenue ne compte qu'une fois ; détruire une pièce demande un second geste, comme les gros achats du comptoir.
@@ -34,7 +34,7 @@ function forgeCadre() {
 function forgeEnvoi() {
   let t = Date.now(), trop = t - forgeGeste < FORGE_REPOS
   forgeGeste = t
-  if (trop || !forgeInfos || forgeInfos.refus || forgeAttente) return
+  if (trop || !forgeInfos || forgeInfos.refus || t < forgeInfos.changeJusqua || forgeAttente) return
   if (forgeInfos.report && !forgeSur) { forgeSur = true; forgeSon('alerte'); return }
   forgeSur = false
   forgeAttente = 60
@@ -95,7 +95,8 @@ function forgeDeux(p, d, neuve, x, y) {
   p.aplat(x + 12, y + 104, FORGE_L - 24, 0.7, FA.FILET)
 }
 function forgeDessiner(p, d, pile) {
-  let c = forgeCadre(), x = c.x, y = c.y, H = forgeHaut(), k = p.suivre('ouvert', 1, 0.16), fini = d.palier >= d.dernier, actif = !d.refus && !forgeAttente
+  let c = forgeCadre(), x = c.x, y = c.y, H = forgeHaut(), k = p.suivre('ouvert', 1, 0.16), fini = d.palier >= d.dernier, change = Date.now() < d.changeJusqua
+  let actif = !change && !d.refus && !forgeAttente
   p.aplat(0, 0, p.l, p.h, Math.round(k * 90) << 24)
   p.voile(0, (1 - k) * 8, k)
   p.ombre(x, y + 4, FORGE_L, H, 5, 10, 0x70000000)
@@ -118,7 +119,7 @@ function forgeDessiner(p, d, pile) {
   }
   // Un bouton, ou la raison pour laquelle il n'y en a pas.
   let bx = x + 12, by = y + H - 34, bl = FORGE_L - 24
-  if (d.refus) p.centrer(1, 9.7, p.court(1, 9.7, FORGE_MOTIFS[d.refus] || '', bl), x + FORGE_L / 2, by + 11, FA.ENCRE_DOUCE)
+  if (change || d.refus) p.centrer(1, 9.7, p.court(1, 9.7, change ? FORGE_MOTIFS.change : FORGE_MOTIFS[d.refus] || '', bl), x + FORGE_L / 2, by + 11, FA.ENCRE_DOUCE)
   else {
     let vise = forgeVise(forgeBoutons[0], p, bx, by, bl, 22)
     p.pave(bx, by, bl, 22, 4, forgeSur ? FORGE_MANQUE : vise ? FA.LAITON_VISE : FA.LAITON)
@@ -150,13 +151,14 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   if (!Client.player) return
   if (!FA) { console.error('[forge] creux_ecrans absent : pas d’écran'); return }
   let n = event.data, ouvrir = n.getBoolean('ouvrir'), d = {}
-  ;['jeton', 'reponse', 'genre', 'matiere', 'refus'].forEach(k => { d[k] = String(n.getString(k)) })
+  ;['seance', 'jeton', 'reponse', 'genre', 'matiere', 'refus'].forEach(k => { d[k] = String(n.getString(k)) })
   ;['palier', 'dernier', 'prix', 'n', 'en_sac', 'solde', 'vieux', 'enchantements'].forEach(k => { d[k] = n.getInt(k) })
   d.gain = n.getDouble('gain'); d.report = n.getBoolean('report'); d.ornement = n.getBoolean('ornement')
-  if (!ouvrir && (!forgeInfos || forgeInfos.jeton != d.jeton)) return
+  if (!ouvrir && (!forgeInfos || forgeInfos.seance != d.seance)) return
   forgeInfos = d; forgeAttente = 0; forgeSur = false
   if (ouvrir) forgeOuvrir()
   else forgePlacer()
+  if (d.reponse == 'change') { d.changeJusqua = Date.now() + 1400; forgeSon('refus') }
   if (d.reponse == 'forge') { forgeEclat = Date.now(); forgeSon('valider') }
 })
 // Au même clic, MineColonies ouvre sa fenêtre d'habitant côté client, par-dessus la nôtre. Avec une pièce à forger en main, devant
@@ -166,8 +168,16 @@ const $ForgeClic = Java.loadClass('net.neoforged.neoforge.event.entity.player.Pl
 const $ForgeHabitant = Platform.isLoaded('minecolonies') ? Java.loadClass('com.minecolonies.api.entity.citizen.AbstractEntityCitizen') : null
 NetworkEvents.dataReceived('creux_forge_ouverte', event => {
   let n = event.data
-  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), boucliers: n.getBoolean('boucliers'), metier: String(n.getString('metier')) } : null
+  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), boucliers: n.getBoolean('boucliers'), metier: String(n.getString('metier')), baton: n.getInt('baton') } : null
 })
+// Un autre monde n'hérite ni du palier du bâton, ni de la forge ouverte.
+ClientEvents.loggedOut(() => { forgeOuverte = null; forgeVue = null; forgeInfos = null; forgeAttente = 0; forgeSur = false })
+// Le palier que montre une pièce. Un bâton montre celui de la personne qui regarde, jamais une marque (D-291).
+function forgePalierVu(pile) {
+  if (pile.hasTag('creux:forge/batons')) return forgeOuverte ? forgeOuverte.baton : 0
+  let d = pile.get($ForgeType.CUSTOM_DATA)
+  return d ? d.copyTag().getInt('creux_forge') : 0
+}
 function forgeForgeable(q) {
   if (q.isEmpty() || q.getCount() != 1) return false
   if (q.hasTag('creux:forge/boucliers')) return forgeOuverte.boucliers
@@ -189,6 +199,6 @@ ClientEvents.tick(() => {
 })
 // Le palier, en étoiles, sous le nom ; et sous les losanges de classe de feat/raretes s'ils y sont déjà.
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemTooltipEvent'), event => {
-  let d = event.getItemStack().get($ForgeType.CUSTOM_DATA), n = d ? d.copyTag().getInt('creux_forge') : 0, l = event.getToolTip()
-  if (n > 0) l.add(l.size() > 1 && /[◆◇]{5}/.test(String(l.get(1).getString())) ? 2 : Math.min(1, l.size()), Text.of('Forgé ' + '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n))).gold())
+  let q = event.getItemStack(), n = forgePalierVu(q), l = event.getToolTip()
+  if (n > 0) l.add(l.size() > 1 && /[◆◇]{5}/.test(String(l.get(1).getString())) ? 2 : Math.min(1, l.size()), Text.of('Forgé ' + '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n)) + (q.hasTag('creux:forge/batons') ? ' · tous vos bâtons' : '')).gold())
 })
