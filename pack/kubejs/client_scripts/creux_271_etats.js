@@ -1,5 +1,6 @@
 // La touche de l'état de sa classe (D-293), C d'origine, réglable. Rien ne se passe tant que le serveur ne l'a pas ouvert.
-let etTouche = null, etEtat = { classe: '' }
+let etTouche = null, etClasse = '', $EtHud = null
+if (Platform.isLoaded('creux_hud')) try { $EtHud = Java.loadClass('fr.creux.hud.Classes') } catch (err) {}
 const $EtTouche = Java.loadClass('net.minecraft.client.KeyMapping'), $EtCle = Java.loadClass('com.mojang.blaze3d.platform.InputConstants')
 // Sur C aussi, en jeu : le pouvoir d'un casque de boss, et vider son sac dans le coffre visé. Déplacés seulement s'ils y sont encore d'origine.
 const ET_AILLEURS = { 'key.cataclysm.helmet_ability': 'key.keyboard.f6', 'key.sophisticatedbackpacks.inventory_interaction': 'key.keyboard.0' }
@@ -18,15 +19,29 @@ function etRanger() {
   if (change) { $EtTouche.resetMapping(); Client.options.save() }
   JsonIO.write(ET_MARQUE, { range: true })
 }
+// Un HUD plus ancien ignore les deux indications. Les durées sont décomptées localement.
+NetworkEvents.dataReceived('creux_mana', event => {
+  if (!$EtHud) return
+  let n = -1
+  try { if (event.data.contains('points', 99)) n = event.data.getInt('points') } catch (err) {}
+  try { $EtHud.mana(n) } catch (err) {}
+})
 NetworkEvents.dataReceived('creux_etat', event => {
-  let d = event.data, avant = etEtat.classe
-  etEtat = { classe: String(d.getString('classe')), dure: d.getInt('dure'), repos: d.getInt('repos'), dure_max: d.getInt('dure_max'), repos_max: d.getInt('repos_max'), depuis: Date.now() }
-  if (etEtat.classe && !avant) try { etRanger() } catch (err) { console.error('[creux] état, touches : ' + err) }
+  let avant = etClasse, dure = 0, repos = 0
+  etClasse = ''
+  try {
+    let d = event.data, nom = String(d.getString('classe'))
+    if (nom == 'guerrier' || nom == 'magicien') {
+      dure = d.getInt('dure'); repos = d.getInt('repos'); etClasse = nom
+    }
+  } catch (err) {}
+  if ($EtHud) try { $EtHud.etat(etClasse, dure, repos) } catch (err) {}
+  if (etClasse && !avant) try { etRanger() } catch (err) { console.error('[creux] état, touches : ' + err) }
 })
 ClientEvents.tick(event => {
-  if (!etTouche || !etEtat.classe) return
+  if (!etTouche || !etClasse) return
   let appui = false
   while (etTouche.consumeClick()) appui = true
   if (appui && Client.player && !Client.screen) Client.player.sendData('creux_etat_demande', {})
 })
-ClientEvents.loggedOut(() => { etEtat = { classe: '' } })
+ClientEvents.loggedOut(() => { etClasse = ''; etTouche = null })

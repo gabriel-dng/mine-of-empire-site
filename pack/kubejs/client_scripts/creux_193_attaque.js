@@ -10,13 +10,15 @@ NetworkEvents.dataReceived('creux_assaut', event => {
     if (typeof CREUX_UI != 'undefined') CREUX_UI.hud.signalerCombat(false)
     return
   }
+  let chef = String(d.getString('chef'))
+  if (chef.length > 80) chef = chef.slice(0, 80).replace(/[\uD800-\uDBFF]$/, '') + '…'
   let nouvelle = {
     groupe: d.getInt('groupe'), phase: d.getInt('phase'),
     vague: d.getInt('vague'), vagues: d.getInt('vagues'),
     attente: d.getInt('attente'), preavis: d.getInt('preavis'),
     reste: d.getInt('reste'), taille: Math.max(1, d.getInt('taille')),
     x: d.getDouble('x'), z: d.getDouble('z'),
-    chef: String(d.getString('chef')),
+    chef: chef,
     chefPart: d.getDouble('chefVie') / Math.max(1, d.getDouble('chefMax'))
   }
   if (!attaque && typeof CREUX_UI != 'undefined') CREUX_UI.son('alerte')
@@ -35,9 +37,9 @@ function dessinerAttaqueSecours(g, a) {
 }
 
 // « L'atelier », sur le fond sombre des quêtes suivies (creux_238). Même place et mêmes hauteurs que l'ancien cadre : l'éditeur de l'écran de jeu n'y voit pas de différence.
-function attaqueAtelier(p, k, A, zx, zy, l0, h0, a, vis, ui) {
+function attaqueAtelier(p, k, A, zx, zy, l0, h0, a, vis, ui, chef) {
   let x = zx * k, y = zy * k, l = l0 * k, h = h0 * k, arrive = a.phase == 1, c = 9.7 * k
-  p.voile(ui.estReduit() ? 0 : (vis - 1) * 18 * k, 0, vis)
+  p.voile(ui.estReduit() ? 0 : Math.max(-x, (vis - 1) * 18 * k), 0, vis)
   p.pave(x, y, l, h, 4 * k, 0xc017100c | 0)
   p.pave(x, y + 5 * k, 2 * k, h - 10 * k, k, arrive ? A.LAITON : A.ALERTE)
   p.objet(A.objet(arrive ? 'minecraft:bell' : 'minecraft:iron_sword'), x + 8 * k, y + 6 * k, 14 * k)
@@ -51,7 +53,7 @@ function attaqueAtelier(p, k, A, zx, zy, l0, h0, a, vis, ui) {
   p.jauge(x + 9 * k, y + 26 * k, l - 17 * k, 6 * k, p.suivre('attaque', part, 0.18), A.BOIS, arrive ? A.LAITON : A.ALERTE)
   if (!a.chef) return
   p.objet(A.objet('minecraft:golden_helmet'), x + 8 * k, y + 36 * k, 12 * k)
-  p.ecrire(1, c, p.court(1, c, a.chef, l - 34 * k), x + 26 * k, y + 45.6 * k, A.CRAIE)
+  p.ecrire(1, c, chef, x + 26 * k, y + 45.6 * k, A.CRAIE)
   p.jauge(x + 9 * k, y + 52 * k, l - 17 * k, 5 * k, p.suivre('chef', a.chefPart, 0.18), A.BOIS, A.LAITON)
 }
 
@@ -90,6 +92,15 @@ function dessinerAttaque(g) {
   // Panneau rangé à droite (creux_hud) : ce qui s'ajoute à la largeur s'étend vers la gauche, sinon il sort de l'écran.
   let zx = z.x + z.l - 98 > g.guiWidth() / 2 ? z.x + z.l - l : z.x
   let x = zx + decalX, y = z.y
+  let largeurEcran = g.guiWidth()
+  // Conserver le bord choisi. Un nom exceptionnel peut utiliser toute la fenêtre, marges déduites.
+  let ajusterChef = largeur => {
+    let ajuste = Math.min(largeurEcran - 16, Math.max(l, Math.ceil(largeur)))
+    if (zx + l / 2 > largeurEcran / 2) zx -= ajuste - l
+    l = ajuste
+    zx = Math.max(8, Math.min(zx, largeurEcran - 8 - l))
+    x = Math.max(0, zx + decalX)
+  }
   let arrive = a.phase == 1
 
   // Pulsation très douce du liseré en préavis imminent ou face à un chef.
@@ -99,9 +110,23 @@ function dessinerAttaque(g) {
     : ui.melanger(ui.C.ROUGE_CLAIR, ui.C.OR_VIF, a.chef ? bat * 0.45 : 0)
 
   let versEux = Math.atan2(a.z - p.z, a.x - p.x) * 180 / Math.PI - 90 - p.yaw
-  if (typeof atelierSur == 'function' && atelierSur(g, 'attaque', (q, k, A) => attaqueAtelier(q, k, A, zx, y, l, h, a, vis, ui))) {
+  if (typeof atelierSur == 'function' && atelierSur(g, 'attaque', (q, k, A) => {
+    let chef = a.chef
+    if (chef) {
+      let texte = q.largeur(1, 9.7 * k, chef) / k
+      ajusterChef(texte + 34)
+      if (texte > l - 34) chef = q.court(1, 9.7 * k, chef, (l - 34) * k)
+    }
+    attaqueAtelier(q, k, A, zx, y, l, h, a, vis, ui, chef)
+  })) {
     ui.fleche(g, x + l - 13, y + 13, versEux, 4.5, ui.alpha(arrive ? ui.C.AMBRE_CLAIR : ui.C.ROUGE_CLAIR, vis))
     return
+  }
+  let chef = a.chef
+  if (chef) {
+    let texte = ui.largeurTexte(chef)
+    ajusterChef(texte + 28)
+    if (texte > l - 28) chef = ui.tronquer(chef, l - 28)
   }
   ui.cadreHud(g, x, y, l, h, { alpha: vis, accent: accent })
 
@@ -142,7 +167,7 @@ function dessinerAttaque(g) {
   // Barre du chef de bande
   if (a.chef) {
     ui.icone(g, 'couronne', x + 8, y + 38, ui.alpha(ui.C.OR_VIF, vis))
-    ui.ecrire(g, ui.tronquer(a.chef, l - 28), x + 19, y + 38, ui.alpha(ui.C.OR_VIF, vis), true)
+    ui.ecrire(g, chef, x + 19, y + 38, ui.alpha(ui.C.OR_VIF, vis), true)
     ui.barre(g, 'assaut_chef', x + 8, y + 50, l - 16, 5, a.chefPart, {
       alpha: vis,
       clair: ui.C.OR_VIF,

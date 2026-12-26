@@ -168,13 +168,16 @@ const $ForgeClic = Java.loadClass('net.neoforged.neoforge.event.entity.player.Pl
 const $ForgeHabitant = Platform.isLoaded('minecolonies') ? Java.loadClass('com.minecolonies.api.entity.citizen.AbstractEntityCitizen') : null
 NetworkEvents.dataReceived('creux_forge_ouverte', event => {
   let n = event.data
-  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), boucliers: n.getBoolean('boucliers'), metier: String(n.getString('metier')), baton: n.getInt('baton') } : null
+  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), chene: n.getBoolean('chene'), boucliers: n.getBoolean('boucliers'), metier: String(n.getString('metier')), baton: n.getInt('baton') } : null
 })
 // Un autre monde n'hérite ni du palier du bâton, ni de la forge ouverte.
 ClientEvents.loggedOut(() => { forgeOuverte = null; forgeVue = null; forgeInfos = null; forgeAttente = 0; forgeSur = false })
+function forgeBatonOuvert(q) {
+  return !!forgeOuverte && forgeOuverte.batons && (String(q.id) != 'creux:baton_chene' || forgeOuverte.chene)
+}
 // Le palier que montre une pièce. Un bâton montre celui de la personne qui regarde, jamais une marque (D-291).
 function forgePalierVu(pile) {
-  if (pile.hasTag('creux:forge/batons')) return forgeOuverte ? forgeOuverte.baton : 0
+  if (pile.hasTag('creux:forge/batons')) return forgeBatonOuvert(pile) ? forgeOuverte.baton : 0
   let d = pile.get($ForgeType.CUSTOM_DATA)
   return d ? d.copyTag().getInt('creux_forge') : 0
 }
@@ -182,7 +185,7 @@ function forgeForgeable(q) {
   if (q.isEmpty() || q.getCount() != 1) return false
   if (q.hasTag('creux:forge/boucliers')) return forgeOuverte.boucliers
   if (['head_armor', 'chest_armor', 'leg_armor', 'foot_armor'].some(k => q.hasTag('minecraft:' + k))) return true
-  return q.hasTag('creux:forge/batons') ? forgeOuverte.batons : q.hasTag('creux:forge/armes')
+  return q.hasTag('creux:forge/batons') ? forgeBatonOuvert(q) : q.hasTag('creux:forge/armes')
 }
 NativeEvents.onEvent($ForgeClic, event => {
   if (!forgeOuverte || !$ForgeHabitant || !event.getLevel().isClientSide() || String(event.getHand()) != 'MAIN_HAND') return

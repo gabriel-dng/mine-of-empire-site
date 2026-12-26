@@ -69,11 +69,11 @@ function klPage(a, p, sous) {
   else y += 1.5
   // Chaque pouvoir : son nom, comment il part, ce qu'il fait. En pâle : pas encore acquis.
   let bas = a.y + a.h, z = bas - 69
-  let bloc = (nom, marque, texte, eu, teinte, passif) => {
+  let bloc = (nom, marque, texte, eu, teinte, vignette) => {
     let debut = y, retrait = 0
-    if (passif) {
-      let taille = Math.min(29, passif.pas - 4)
-      retrait = klVignette(p, passif.image, x, debut - 9, taille, eu)
+    if (vignette) {
+      let taille = Math.min(29, vignette.pas - 4)
+      retrait = klVignette(p, vignette.image, x, debut - 9, taille, eu)
       if (retrait) y += (taille - 21) / 2
     }
     let t = eu ? A.ENCRE : A.ENCRE_DOUCE, f = p.ecrire(3, 10.8, nom, x + retrait, y, teinte || t)
@@ -81,7 +81,7 @@ function klPage(a, p, sous) {
     y += 11.5
     klLignes(p, 9.3, klMajuscule(klTouches(texte)), l - retrait, 2, s => { p.ecrire(0, 9.3, s, x + retrait, y, t); y += 11 })
     y += !sous && q.etat ? 0.6 : 3.4
-    if (passif) y = Math.max(y, debut + passif.pas)
+    if (vignette) y = Math.max(y, debut + vignette.pas)
   }
   let sens = sous && F.deux_sens && F.deux_sens.some(k => k.cle == e.classe + '+' + ici) ? F.deux_sens : null
   if (sens) { // guerrier et tank : les deux sens côte à côte, celui qu'on regarde sur fond clair
@@ -107,7 +107,7 @@ function klPage(a, p, sous) {
     bloc('Ce qui se contredit', '', paire.contre, true, KL_ROUGE)
     if (paire.conseil) klLignes(p, 9.3, paire.conseil, l, 2, s => { p.ecrire(1, 9.3, s, x, y, A.BRUN_FONCE); y += 11 })
   } else {
-    bloc(q.geste.nom, 'Geste · ' + q.geste.repos.charAt(0).toLowerCase() + q.geste.repos.slice(1), q.geste.texte, true)
+    bloc(q.geste.nom, 'Geste · ' + q.geste.repos.charAt(0).toLowerCase() + q.geste.repos.slice(1), q.geste.texte, true, null, q.geste.image ? { image: q.geste.image, pas: q.etat ? 25 : 33 } : null)
     if (q.etat) bloc(q.etat.nom, 'État · ' + q.etat.repos, q.etat.texte, true)
     // Le geste et l’état peuvent occuper deux lignes chacun. Partager le reste jusqu’aux armes.
     if (q.etat) y += 2

@@ -329,7 +329,8 @@ function avFiche(a, p, v, n, x, l) {
   }
   // Tant qu'il reste à livrer, le détail (sur vous, à l'entrepôt, où trouver) est dans Grands travaux
   if (!n.obtenu && (n.lot > 0 || !avLivre(n))) geste = ['Voir la livraison', () => { avTravail = n.cle; a.aller('travaux') }]
-  else geste = geste[0] ? [geste[0], geste[1] ? () => avAgir(geste[1]) : null] : null
+  // La commande à part : au clic, « geste » serait déjà le bouton, pas ce texte.
+  else { let commande = geste[1]; geste = geste[0] ? [geste[0], commande ? () => avAgir(commande) : null] : null }
   avBoutons(a, 'av_f', x, a.y, l, a.h, geste, e != $AvT.FAIT ? [v.suivi == n.cle ? 'Ne plus suivre' : 'Suivre à l’écran', () => avSuivre(v, n)] : null)
 }
 
