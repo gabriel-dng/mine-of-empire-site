@@ -1,4 +1,4 @@
-// Le comptoir de Port-Sec : trois onglets, un clic pour un petit achat, deux pour un gros. Le serveur décide de tout (server_scripts/creux_240_comptoir.js).
+// Le comptoir de Port-Sec : trois onglets, confirmation selon le seuil transmis. Le serveur décide de tout (server_scripts/creux_240_comptoir.js).
 // Avec creux_ecrans : « L'atelier », en surimpression (bas du fichier). Sans lui, ou s'il échoue : l'ancien dessin CREUX_UI, ci-dessous. Messages à garder : creux_comptoir_etat, _fermer, _acheter, _vendre, _livrer, _agrandir.
 const CPC_L = 340, CPC_H = 200, CPC_ONGLETS = ['Acheter', 'Gagner', 'Comptoir']
 const CPC_MOTS = {
@@ -216,7 +216,7 @@ function cpaFiche() {
     let sur = cpcSur == o.cle, manque = o.prix + d.reserve - d.solde
     return { cle: o.cle, objet: o.objet, nom: cpaNom(o), sous: (o.n > 1 ? 'Lot de ' + o.n + ' · ' : '') + cpaReste(o), prix: o.prix, pret: !o.refus,
       bouton: o.refus == 'epuise' ? 'Épuisé' : o.refus ? cpaManque(manque) : sur ? 'Confirmer : payer ' + o.prix : 'Acheter',
-      note: o.refus == 'epuise' ? 'De retour à un prochain arrivage.' : o.refus ? 'La ville garde toujours ' + d.reserve + ' méreaux.' : sur ? 'Gros achat : cliquez encore pour payer.' : '',
+      note: o.refus == 'epuise' ? 'De retour à un prochain arrivage.' : o.refus ? 'La ville garde toujours ' + d.reserve + ' méreaux.' : sur ? 'Cliquez encore pour payer.' : '',
       agir: () => cpcPayer(o.cle, o.prix, 'acheter', { cle: o.cle, rotation: d.rotation }) }
   }
   if (cpcOnglet == 1) {
@@ -232,7 +232,7 @@ function cpaFiche() {
   if (d.niveau) return null
   return { cle: 'agrandir', objet: 'minecraft:lantern', nom: 'Agrandir le comptoir', sous: 'Payé par la bourse commune', prix: d.agrandir, pret: court <= 0,
     bouton: court > 0 ? cpaManque(court) : cpcSur == 'agrandir' ? 'Confirmer : payer ' + d.agrandir : 'Agrandir',
-    note: court > 0 ? 'La ville garde toujours ' + d.reserve + ' méreaux.' : cpcSur == 'agrandir' ? 'Gros achat : cliquez encore pour payer.' : '', agir: () => cpcPayer('agrandir', d.agrandir, 'agrandir', {}) }
+    note: court > 0 ? 'La ville garde toujours ' + d.reserve + ' méreaux.' : cpcSur == 'agrandir' ? 'Cliquez encore pour payer.' : '', agir: () => cpcPayer('agrandir', d.agrandir, 'agrandir', {}) }
 }
 function cpaManque(n) { return 'Il manque ' + n + (n > 1 ? ' méreaux' : ' méreau') }
 function cpaReste(o) { return o.reste > 0 ? 'Reste ' + o.reste : 'Épuisé' }

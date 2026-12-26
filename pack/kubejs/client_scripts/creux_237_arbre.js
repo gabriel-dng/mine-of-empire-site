@@ -3,6 +3,8 @@
 // Aucun droit n'est calculé ici : un bouton faux ne donnerait rien.
 const $AvAppli = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
 const $AvT = $AvAppli ? Java.loadClass('fr.creux.ecrans.Atelier') : null
+let avCarnet = null
+try { if (Platform.isLoaded('creux_colonie')) avCarnet = Java.tryLoadClass('fr.creux.colonie.client.Carnet') } catch (e) {}
 const AV_VERT = 0xff5d9148 | 0, AV_PALE = 0xffa08a6c | 0
 // L'arbre : trois troncs, et l'ordre sous chacun. Un projet que ces listes ne connaissent pas se range à la suite.
 const AV_TRONCS = [
@@ -94,6 +96,11 @@ function avHotel() {
 function avDebut(a, p, ici) {
   let A = $AvAppli, v = avVue
   avActualiser()
+  // Place libre à droite des volets. L'appel reste consultable après sa première annonce.
+  if (ici == 'ville' && avCarnet && (!avMot || Date.now() - avMotA >= 5000)) {
+    try { avCarnet.bouton(a, a.x + a.l - 159, a.y - 25, 159) }
+    catch (e) { avCarnet = null; console.error('[Appels de chantier] ' + e) }
+  }
   // Le serveur ne répond pas en créatif ni en spectateur (projetJoueur, creux_197_projets.js) : on le dit.
   if (!v || !v.buts) { p.centrer(2, 14, Client.player && (Client.player.isCreative() || Client.player.isSpectator()) ? 'En survie seulement' : 'Un instant', a.x + a.l / 2, a.y + a.h / 2, A.DOUX); return null }
   let cy = a.y - 15, droite = a.x + a.l, b = v.buts[0]
@@ -366,7 +373,7 @@ function avHabitants(a, p, gens, X, y, w) {
 function avEtatVille(p, v, x, y, l, doux, encre, alerte, attaque) {
   let c = v.ville, lignes = []
   if (v.danger.phase) lignes.push(['Attaque', v.danger.phase == 1 ? 'Ils arrivent' : v.danger.reste + ' ennemis', true])
-  if (c && !attaque) lignes.push(['Habitants', String(c.gens.n)], ['Lits', String(c.gens.lits), c.gens.lits < c.gens.n])
+  if (c && !attaque) lignes.push(['Habitants', String(c.gens.n)], ['Places', String(c.gens.lits), c.gens.lits < c.gens.n])
   if (c) lignes.push(['Gardes', String(c.gens.gardes), !c.gens.gardes])
   if (c && !attaque) lignes.push(['Sans métier', String(c.gens.sansTravail)])
   lignes.push(['Attaques repoussées', String(v.danger.tenues)])
@@ -394,12 +401,18 @@ const avPageVille = (a, p) => {
     else {
       y -= a.defiler('av_ch', X, top, w, haut, c.chantiers.length * L)
       c.chantiers.forEach((q, i) => {
-        let va = hotel ? () => hotel.ecran(q.ou[0], q.ou[1], q.ou[2]) : null, vise = a.zone('av_ch' + i, X - 4, y, w + 8, L - 2, va)
+        let suivi = avCarnet && q.ordre !== undefined && avCarnet.portSec()
+        let va = hotel ? () => hotel.ecran(q.ou[0], q.ou[1], q.ou[2]) : null, vise = a.zone('av_ch' + i, X - 4, y, w + 8 - (suivi ? 53 : 0), L - 2, va)
         if (vise && va) p.pave(X - 4, y, w + 8, L - 2, 4, A.CLAIR)
-        p.ecrire(1, 9.7, p.court(1, 9.7, q.nom, w * 0.45), X, y + 11, A.ENCRE)
+        p.ecrire(1, 9.7, p.court(1, 9.7, q.nom, suivi ? w - 235 : w * 0.45), X, y + 11, A.ENCRE)
         p.ecrire(0, 9.3, 'Niveau ' + q.niveau, X, y + 22, A.ENCRE_DOUCE)
         let ox = X + w
+        if (suivi) {
+          a.bouton('av_suivi_' + i, ox - 46, y + 3, 46, 21, 'Suivi', A.STYLE_PAPIER, null, true, () => avCarnet.ouvrirOrdre(q.ville, q.ordre, q.ou[0], q.ou[1], q.ou[2]))
+          ox -= 53
+        }
         if (!q.pris) p.droite(0, 9.7, 'Attend un bâtisseur', ox, y + 16.5, A.BRUN_FONCE)
+        else if (q.actif === false) p.droite(0, 9.7, 'En attente de son tour', ox, y + 16.5, A.ENCRE_DOUCE)
         else if (!q.manque.length) p.droite(0, 9.7, 'En construction', ox, y + 16.5, AV_VERT)
         else {
           if (q.reste) { p.droite(0, 9.3, '+ ' + q.reste, ox, y + 16.5, A.ENCRE_DOUCE); ox -= 22 }

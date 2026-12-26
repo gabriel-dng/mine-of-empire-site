@@ -76,9 +76,3 @@ ClientEvents.tick(() => {
 })
 
 if (typeof CREUX_NIVEAUX != 'undefined' && $HudNiveaux && 'gagne' in $HudNiveaux) CREUX_NIVEAUX.gain(g => $HudNiveaux.gagne(Number(g.gain)))
-
-if (typeof CREUX_NIVEAUX != 'undefined') CREUX_NIVEAUX.montee(m => {
-  if (typeof CREUX_UI == 'undefined' || !CREUX_UI.annoncer) return
-  let c = m.vie / 2
-  CREUX_UI.annoncer('Niveau ' + m.niveau, m.vie > 0 ? '+' + String(c).replace('.', ',') + (c >= 2 ? ' cœurs' : ' cœur') : '', 'palier', 4200, 'minecraft:experience_bottle')
-})

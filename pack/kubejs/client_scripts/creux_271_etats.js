@@ -10,6 +10,8 @@ function etRanger() {
   try { deja = !!JsonIO.read(ET_MARQUE) } catch (err) {}
   let toutes = Client.options.keyMappings, change = false
   toutes.forEach(k => { if (String(k.getName()) == 'key.kubejs.etat') etTouche = k })
+  // Un appui fait pendant que l'état était fermé ne doit pas partir seul à l'ouverture.
+  while (etTouche && etTouche.consumeClick()) {}
   if (!etTouche || deja) return
   toutes.forEach(k => {
     let vers = ET_AILLEURS[String(k.getName())]
@@ -31,7 +33,7 @@ NetworkEvents.dataReceived('creux_etat', event => {
   etClasse = ''
   try {
     let d = event.data, nom = String(d.getString('classe'))
-    if (nom == 'guerrier' || nom == 'magicien') {
+    if (nom == 'guerrier' || nom == 'magicien' || nom == 'tank' || nom == 'archer') {
       dure = d.getInt('dure'); repos = d.getInt('repos'); etClasse = nom
     }
   } catch (err) {}

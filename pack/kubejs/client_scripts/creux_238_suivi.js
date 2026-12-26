@@ -1,4 +1,4 @@
-// Les quêtes suivies, à l'écran : trois au plus, sous la ligne de projet. Remplace l'incrustation de FTB Quests, épingles comprises (creux_236_quetes.js).
+// Trois places en tout : Grand travail, chantier et quêtes. Les épingles hors cadre restent enregistrées.
 // Même épingle que dans le livre du mod, gardée par le serveur. Une panne ici rend l'incrustation d'origine.
 let sqVue = [], sqA = 0, sqVis = 0, sqPinceau = null, sqPanne = false, sqReglee = false, sqPretA = 0
 const SQ_LARGE = 168, SQ_AUTO = 1 // l'épingle spéciale du mod : « suivre ce qui peut être fait »
@@ -35,9 +35,17 @@ function sqLire() {
   })
 }
 // L'écran de jeu (creux_hud) garde la place de la liste : rien d'autre ne s'y pose.
-let $SqHud = null, sqPage = 0
+let $SqHud = null, sqCarnet = null, sqRetour = null
+try { if (Platform.isLoaded('creux_colonie')) sqCarnet = Java.tryLoadClass('fr.creux.colonie.client.Carnet') } catch (e) {}
+try { if (Platform.isLoaded('creux_colonie')) sqRetour = Java.tryLoadClass('fr.creux.colonie.client.RetourVille') } catch (e) {}
 try { $SqHud = Java.loadClass('fr.creux.hud.Hud') } catch (e) {}
 function sqHauteur(liste) { return liste.reduce((h, q) => h + 21 + q.lignes.length * 11.5, 0) }
+function sqPlaces(liste, projet, chantier, hauteur) {
+  let r = liste.slice(0, 3 - (projet ? 1 : 0) - (chantier ? 1 : 0))
+  while (r.length && sqHauteur(r) > hauteur) r.pop()
+  return r
+}
+function sqErreurChantier(e) { sqCarnet = null; console.error('[Chantier suivi] ' + e) }
 /** En unités de page ; x et y : coin haut gauche. Rend le bas. */
 function sqDessiner(p, x, y, l, liste, alpha) {
   let A = QT.A
@@ -59,17 +67,40 @@ if (QT.A) {
   NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderGuiEvent$Post'), event => {
     if (sqPanne || !Client.player || Client.options.hideGui) return
     try {
-      let g = event.getGuiGraphics(), z = CREUX_UI.hud.zoneProjet(g.guiWidth(), g.guiHeight()), liste = sqLire()
-      if ($SqHud) { let v = g.guiWidth() / (sqPage || 640); $SqHud.panneauHaut(liste.length ? sqHauteur(liste) * v + 27 : 0, liste.length ? SQ_LARGE * v : 0) }
-      sqVis = CREUX_UI.lissage(sqVis, z.visible && liste.length ? 1 : 0, 50, CREUX_UI.dt('suivi'))
-      if (sqVis < 0.03 || !liste.length) return
+      let g = event.getGuiGraphics(), hud = CREUX_UI.hud, z = hud.zoneProjet(g.guiWidth(), g.guiHeight())
+      let combat = hud.enCombat() || (typeof attaqueVis != 'undefined' && attaqueVis > 0.03)
+      let projet = typeof projetVis != 'undefined' ? projetVis : 0, region = hud.region || 0, chantier = 0
+      let visible = z.quetes === undefined ? z.visible : z.quetes, compact = combat
+      if (sqCarnet) try {
+        compact = combat || sqCarnet.duel()
+        if (visible && !compact && !Client.screen) sqCarnet.annonces()
+        chantier = Number(sqCarnet.hauteur(compact))
+      } catch (e) { sqErreurChantier(e) }
+      let retour = 0
+      if (sqRetour && visible && !compact && !Client.screen) try {
+        retour = Number(sqRetour.hauteur())
+      } catch (e) { sqRetour = null; console.error('[Retour en ville] ' + e) }
+      sqVis = CREUX_UI.lissage(sqVis, visible ? 1 : 0, 50, CREUX_UI.dt('suivi'))
+      let quetes = sqLire()
+      if (!chantier && !retour && !quetes.length) { if ($SqHud) $SqHud.panneauHaut(0, 0); return }
       if (!sqPinceau) sqPinceau = new (Java.loadClass('fr.creux.ecrans.Peintre'))()
-      let projet = typeof projetVis != 'undefined' ? projetVis : 0
       sqPinceau.surimpression(g, p => {
-        sqPage = p.l
         let k = p.l / g.guiWidth() // d'unités du jeu en unités de page
-        p.voile(CREUX_UI.estReduit() ? 0 : (sqVis - 1) * 10, 0, sqVis)
-        sqDessiner(p, z.x * k, (z.y + 27 * projet) * k, SQ_LARGE, liste)
+        let place = Math.min(g.guiHeight() * 0.48, g.guiHeight() - z.y - 2) * k
+        let dessus = Math.max(27 * projet, combat ? (hud.combatHauteur || 48) + 3 : 0, region ? region + 3 : 0) * k
+        // D-302 : le délai de la carte de retour ne passe que lorsque son dessin tient sous le chantier.
+        let bas = $SqHud ? $SqHud.basGauche() * k : p.h
+        if (z.y * k + dessus + chantier + retour > Math.min(bas, p.h - 12)) retour = 0
+        let liste = combat || retour ? [] : sqPlaces(quetes, projet > 0.02, chantier, place - dessus - chantier)
+        let hauteur = dessus + chantier + retour + sqHauteur(liste)
+        if ($SqHud) $SqHud.panneauHaut(hauteur / k, SQ_LARGE / k)
+        if (Client.screen || (!combat && sqVis < 0.03)) return
+        if (!combat) p.voile(CREUX_UI.estReduit() ? 0 : (sqVis - 1) * 10, 0, sqVis)
+        let x = ($SqHud ? $SqHud.panneauX(SQ_LARGE / k) : z.x) * k, y = z.y * k + dessus
+        // Si l'attaque remplit le panneau réservé, la ligne reste dessous tant qu'elle tient dans l'écran.
+        if (chantier && y + chantier <= p.h) try { sqCarnet.dessinerSuivi(p, x, y, compact) } catch (e) { sqErreurChantier(e) }
+        if (retour) try { sqRetour.dessiner(p, x, y + chantier) } catch (e) { sqRetour = null; console.error('[Retour en ville] ' + e) }
+        if (!combat) sqDessiner(p, x, y + chantier, SQ_LARGE, liste)
       })
     } catch (err) { sqPanne = true; console.error('[Quêtes suivies] ' + err); sqOrigine(false) }
   })

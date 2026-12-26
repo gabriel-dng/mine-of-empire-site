@@ -52,11 +52,15 @@ function annonceAfficher(titre, sous, style, dureeMs, objet) {
   let ligne = { titre: t, sous: s, objet: image }
   let a = { titre: t, sous: s, style: st, recu: maintenant, debut: maintenant, duree: Math.max(1800, dureeMs || 3400), objet: image, lignes: [ligne] }
   let enCours = annonce && maintenant - annonce.debut < annonce.duree
+  if (st == 'fete') {
+    if (typeof feteAjouter == 'function') { feteAjouter(t, s, 0); return }
+    st = a.style = 'palier'
+  }
   if (st == 'palier') {
     if (enCours && annonceJoindre(annonce, ligne, maintenant)) return
     if (annonceJoindre(annonceSuite[annonceSuite.length - 1], ligne, maintenant)) return
     if (enCours) { if (annonceSuite.length < ANNONCE_ATTENTE) annonceSuite.push(a); return }
-  } else if (enCours && annonce.style == 'palier' && maintenant - annonce.debut < 1500) annonceSuite.unshift(annonce) // pas eu le temps d'être lue
+  } else if (enCours && (annonce.style == 'palier' || annonce.style == 'fete') && maintenant - annonce.debut < 1500) annonceSuite.unshift(annonce) // pas eu le temps d'être lue
   annonceMontrer(a)
 }
 
@@ -200,6 +204,11 @@ function annonceDessiner(g, ui, a, maintenant) {
   let ecoule = maintenant - a.debut
   if (ecoule >= a.duree) { annonceSuivante(); return }
   ui.hud.banniereActive = true
+
+  if (a.style == 'fete') {
+    if (typeof feteDessiner == 'function' && ui.garde('fete_dessin', () => feteDessiner(g, ui, a, ecoule))) return
+    a.style = 'palier'
+  }
 
   let entree = Math.max(1, ui.duree(ui.T.BANNIERE_ENTREE))
   let sortie = Math.max(1, ui.duree(ui.T.BANNIERE_SORTIE))

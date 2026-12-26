@@ -7,10 +7,11 @@ const CP_PRATIQUES = [
     dit: r => 'Un monstre vous touche, ou vous parez : votre coup suivant, dans les ' + r[3] + ' secondes, frappe plus fort et le repousse.',
     faire: r => 'Touchez des monstres à l’épée. ' + r[0] + ' coups comptent par monstre.',
     borne: r => 'Au même endroit, les coups rapportent moitié moins après ' + r[1] + ', puis plus rien après ' + 2 * r[1] + ', pendant ' + r[2] + ' minutes.' },
-  { nom: 'Arc', objet: 'minecraft:bow', titre: 'Dégâts', quoi: 'de dégâts à l’arc', gain: v => '+' + cpCent(v), unite: 'monstre', texte: 'Chaque flèche tirée à l’arc frappe plus fort. L’arbalète ne compte pas.',
+  { get nom() { return cpArbalete() ? 'Arc et arbalète' : 'Arc' }, objet: 'minecraft:bow', titre: 'Dégâts', get quoi() { return cpArbalete() ? 'de dégâts au tir' : 'de dégâts à l’arc' }, gain: v => '+' + cpCent(v), unite: 'monstre',
+    get texte() { return cpArbalete() ? 'Les flèches et les carreaux frappent plus fort.' : 'Chaque flèche tirée à l’arc frappe plus fort. L’arbalète ne compte pas.' },
     passif: 'Flèche fidèle', image: 'minecraft:arrow', force: v => cpCent(v), effet: 'de chances',
     dit: () => 'La flèche qui touche un monstre revient dans votre sac.',
-    faire: r => 'Touchez des monstres à l’arc. ' + r[0] + ' flèches comptent par monstre.',
+    faire: r => 'Touchez des monstres à l’arc' + (cpArbalete() ? ' ou à l’arbalète' : '') + '. ' + r[0] + ' tirs comptent par monstre.',
     borne: r => 'Au même endroit, les flèches rapportent moitié moins après ' + r[1] + ', puis plus rien après ' + 2 * r[1] + ', pendant ' + r[2] + ' minutes.' },
   { nom: 'Minage', objet: 'minecraft:iron_pickaxe', titre: 'Vitesse', quoi: 'de vitesse à la pioche', gain: v => '+' + cpCent(v), unite: 'minerai', texte: 'La pioche casse tout plus vite.',
     passif: 'Filon généreux', image: 'minecraft:raw_iron', force: v => cpCent(v), effet: 'de chances',
@@ -20,7 +21,7 @@ const CP_PRATIQUES = [
   { nom: 'Chasse', objet: 'minecraft:leather', titre: 'Butin', quoi: 'de viande et de cuir', gain: v => '+' + cpCent(v), unite: 'bête', texte: 'Une bête sauvage laisse plus souvent un morceau de plus.',
     passif: 'Part du groupe', image: 'minecraft:cooked_beef', force: v => cpCent(v), effet: 'de chances',
     dit: r => 'Chaque ami à moins de ' + r[2] + ' blocs reçoit son morceau, et votre chien mange.',
-    faire: () => 'Chassez lapins, vaches, cochons et moutons sauvages, à la main ou à l’arc.',
+    faire: () => 'Chassez lapins, vaches, cochons et moutons sauvages, à la main' + (cpArbalete() ? ', à l’arc ou à l’arbalète.' : ' ou à l’arc.'),
     borne: r => r[0] + ' bêtes au plus au même endroit en ' + r[1] + ' minutes. L’élevage ne compte pas.' },
   { nom: 'Endurance', objet: 'minecraft:leather_boots', titre: 'Vie', quoi: 'de vie', gain: v => '+' + cpCoeurs(v), unite: 'km', km: true, texte: 'Votre vie maximale augmente.',
     passif: 'Encore debout', image: 'minecraft:totem_of_undying', force: v => cpCoeurs(v), effet: 'en se relevant',
@@ -43,7 +44,7 @@ const CP_PRATIQUES = [
 const CP_TALENTS = [
   [{ nom: 'Bonne garde', image: 'minecraft:shield', valeur: t => t[0] + ' s', mot: 'pour riposter', texte: () => 'La Riposte reste prête plus longtemps.' },
     { nom: 'Enchaînement', image: 'minecraft:golden_sword', valeur: (t, f) => '+' + cpCent(f), mot: 'à chaque Riposte de suite', texte: t => 'Si le monstre meurt dans les ' + t[0] + ' secondes, même achevé par un ami, une autre Riposte est prête.' }],
-  [{ nom: 'Tir tendu', image: 'minecraft:spectral_arrow', valeur: t => '+' + cpCent(t[0]), mot: 'de vitesse de flèche', texte: () => 'Arc bandé à fond, la flèche file plus droit et plus loin. Ses dégâts ne changent pas.' },
+  [{ nom: 'Tir tendu', image: 'minecraft:spectral_arrow', valeur: t => '+' + cpCent(t[0]), mot: 'de vitesse de flèche', texte: () => (cpArbalete() ? 'Arc tendu à fond ou arbalète chargée' : 'Arc bandé à fond') + ', la flèche file plus droit et plus loin. Ses dégâts ne changent pas.' },
     { nom: 'Flèche retrouvée', image: 'minecraft:bundle', valeur: t => cpCent(t[0]), mot: 'des flèches plantées', texte: () => 'La flèche plantée dans un bloc revient droit dans votre sac.' }],
   [{ nom: 'Élan de veine', image: 'minecraft:golden_pickaxe', valeur: t => '+' + cpCent(t[0]), mot: 'de vitesse', texte: t => 'Pendant ' + t[1] + ' secondes après un minerai naturel, vous cassez tout plus vite.' },
     { nom: 'Pleine veine', image: 'minecraft:clock', valeur: t => '+' + cpCent(t[0]), mot: 'de vitesse', texte: t => 'Dès le deuxième minerai, l’Élan de veine grandit. Il dure ' + t[1] + ' secondes.' }],
@@ -78,9 +79,11 @@ let cpVersion = -1, cpEtats = [], cpBareme = [], cpErreurs = {}, cpChoix = 0, cp
 
 // Les objets restent disponibles pour les annonces et les anciennes versions du menu.
 const CP_IMAGES = {
+  'creux:baton_lumiere': 'baton',
   'minecraft:iron_sword': 'epee',
   'minecraft:wind_charge': 'riposte',
   'minecraft:bow': 'arc',
+  'creux:arc_erable': 'arc',
   'minecraft:arrow': 'fleche_fidele',
   'minecraft:iron_pickaxe': 'minage',
   'minecraft:raw_iron': 'filon_genereux',
@@ -129,6 +132,7 @@ function cpLire() {
   }) : []
 }
 // « buts;gains;passif;talents;règles;maîtrises ». Un serveur plus ancien envoie moins : ce qui manque n'apparaît pas.
+function cpArbalete() { return !!cpBareme[1] && cpBareme[1].regles[3] == 1 }
 function cpLireBareme() {
   let lu = String($CpSuivi.bareme())
   return lu ? lu.split('|').map(t => {
@@ -215,7 +219,8 @@ function cpColonne(p, A, image, nom, cx, y) {
 /** Nom, niveau, ce qu'il manque. Rend le haut de la suite. */
 function cpTete(p, A, q, e, x, y, l) {
   let fini = e.niveau >= CP_MAX
-  p.ecrire(3, 18, q.nom, x, y + 15, A.CRAIE)
+  let taille = Math.min(18, 18 * (l - p.largeur(3, 12, 'Niveau ' + e.niveau) - 6) / p.largeur(3, 18, q.nom))
+  p.ecrire(3, taille, q.nom, x, y + 15, A.CRAIE)
   p.droite(3, 12, 'Niveau ' + e.niveau, x + l, y + 14, A.OR)
   p.ecrire(0, 9.7, fini ? 'Au maximum' : 'Encore ' + cpUnites(q, e.reste) + (q.km ? ' de course' : '') + ' avant le niveau ' + (e.niveau + 1), x, y + 28, A.DOUX)
   return y + 32
@@ -452,6 +457,17 @@ const cpPageRecolte = (a, p) => {
 if ($CpAppli) { $CpAppli.page('recolte', cpPageRecolte); $CpAppli.montrer('recolte', false) }
 let cpRecolteVue = false
 
+function cpFeter(montee) {
+  let q = CP_PRATIQUES[montee], e = cpEtats[montee], b = cpBareme[montee]
+  if (!q || !e || !b) return
+  let k = CP_PALIER_TALENT.indexOf(e.niveau)
+  cpChoix = montee
+  cpNoeud = null
+  if (typeof CREUX_UI == 'undefined' || !CREUX_UI.annoncer) return
+  let suite = k >= 0 && b.talents[k].length ? '\n' + CP_TALENTS[montee][k].nom : b.forces.length ? '\n' + q.passif + ' ' + q.force(b.forces[e.niveau - 2]) : ''
+  CREUX_UI.annoncer(q.nom + ' · niveau ' + e.niveau, q.gain(e.gain) + ' ' + (q.bloc ? (e.gain >= 2 ? 'blocs ' : 'bloc ') + q.quoi : q.quoi) + suite, 'fete', 2800, q.objet)
+}
+
 /** Ce qui vient d'être fait, d'après ce qui restait avant et ce qui reste après. */
 function cpNoter(i, avant, apres) {
   let n = avant && avant.niveau == apres.niveau ? avant.reste - apres.reste : 0, d = cpDernier
@@ -460,7 +476,10 @@ function cpNoter(i, avant, apres) {
   cpDernier = { i: i, n: n, quand: Date.now() }
 }
 
-ClientEvents.loggedOut(() => { cpDernier = null; cpNoeud = null; cpSection = ''; cpChoix = 0; cpEtats = []; cpBareme = []; cpVersion = -1 })
+ClientEvents.loggedOut(() => {
+  if ($CpSuivi && 'vider' in $CpSuivi) $CpSuivi.vider()
+  cpDernier = null; cpNoeud = null; cpSection = ''; cpChoix = 0; cpEtats = []; cpBareme = []; cpVersion = -1
+})
 ClientEvents.tick(() => {
   if (!$CpAppli) return
   let recolte = cpRecoltes(-1).length > 0
@@ -473,16 +492,50 @@ ClientEvents.tick(() => {
     cpVersion = version
     cpEtats = cpLire()
     cpBareme = cpLireBareme()
+    cpAppliquerBaton()
     let montee = Number($CpSuivi.montee())
+    // Plusieurs messages peuvent arriver pendant le même tour du client.
+    let montees = []
+    for (; montee >= 0 && montees.length < CP_PRATIQUES.length; montee = Number($CpSuivi.montee())) montees.push(montee)
     if (avant < 0 || !cpEtats.length) return
     if (gagnee >= 0) cpNoter(gagnee, anciens[gagnee], cpEtats[gagnee])
     // Le seul message : un niveau gagné. L'arbre s'ouvrira dessus.
-    if (montee < 0) return
-    let q = CP_PRATIQUES[montee], e = cpEtats[montee], b = cpBareme[montee], k = CP_PALIER_TALENT.indexOf(e.niveau)
-    cpChoix = montee
-    cpNoeud = null
-    if (typeof CREUX_UI == 'undefined' || !CREUX_UI.annoncer || !b) return
-    let suite = k >= 0 && b.talents[k].length ? ' · ' + CP_TALENTS[montee][k].nom : b.forces.length ? ' · ' + q.passif + ' ' + q.force(b.forces[e.niveau - 2]) : ''
-    CREUX_UI.annoncer(q.nom + ' · niveau ' + e.niveau, q.gain(e.gain) + ' ' + (q.bloc ? 'de portée' : q.quoi) + suite, 'palier', 4200, q.objet)
+    montees.forEach(cpFeter)
   })
 })
+
+// Bâton arrive séparément. Toujours en fin de liste pour conserver les sept indices de Suivi.
+let cpBaton = null
+const CP_BATON = {
+  nom: 'Bâton', objet: 'creux:baton_lumiere', titre: 'Soin', quoi: 'de portée du soin', bloc: true,
+  gain: v => '+' + v, unite: 'trait', texte: 'En magicien principal, vous soignez un ami de plus loin. La réserve reste la même.',
+  faire: r => 'Magicien principal, touchez les monstres au bâton. ' + r[0] + ' traits par monstre. Les rebonds ne comptent pas.',
+  borne: r => 'Au même endroit, moitié après ' + r[1] + ' coups, plus rien après ' + (2 * r[1]) + ', pendant ' + r[2] + ' minutes.'
+}
+function cpAppliquerBaton() {
+  let b = cpBaton, i = CP_CLES.indexOf('baton')
+  if (!b) {
+    if (i < 0) return
+    CP_CLES.splice(i, 1); CP_PRATIQUES.splice(i, 1)
+    cpEtats.splice(i, 1); cpBareme.splice(i, 1)
+    if (cpChoix == i) { cpChoix = 0; cpNoeud = null }
+    if (cpDernier && cpDernier.i == i) cpDernier = null
+    return
+  }
+  if (i < 0) { i = CP_CLES.length; CP_CLES.push('baton'); CP_PRATIQUES.push(CP_BATON) }
+  if (cpEtats.length < i || cpBareme.length < i) return
+  let j = b.niveau - 1, bas = j ? b.buts[j - 1] : 0, haut = b.buts[j], fait = b.points / 2
+  cpEtats[i] = { niveau: b.niveau, part: haut ? (fait - bas) / (haut - bas) : 1,
+    reste: haut ? Math.ceil(haut - fait) : 0, gain: b.gains[j - 1] || 0, suivant: b.gains[j] || 0 }
+  cpBareme[i] = { buts: b.buts, gains: b.gains, forces: [], talents: [[], []], regles: b.regles }
+}
+NetworkEvents.dataReceived('creux_baton25', event => cpGarde('bâton', () => {
+  let texte = String(event.data.getString('texte')), avant = cpBaton
+  cpBaton = texte ? JSON.parse(texte) : null
+  cpAppliquerBaton()
+  if (avant && cpBaton && cpBaton.niveau > avant.niveau && typeof CREUX_UI != 'undefined' && CREUX_UI.annoncer) {
+    let n = cpBaton.gains[cpBaton.niveau - 2]
+    CREUX_UI.annoncer('Bâton · niveau ' + cpBaton.niveau, '+' + n + (n > 1 ? ' blocs' : ' bloc') + ' de portée du soin', 'fete', 2800, CP_BATON.objet)
+  }
+}))
+ClientEvents.loggedOut(() => { cpBaton = null; cpAppliquerBaton() })

@@ -7,6 +7,7 @@ const FA = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.A
 const $ForgePeintre = FA ? Java.loadClass('fr.creux.ecrans.Peintre') : null
 const FORGE_L = 264, FORGE_MANQUE = 0xffa5382a | 0
 const FORGE_MOTIFS = {
+  version: 'La forge doit être mise à jour.',
   niveau: 'Le forgeron doit d’abord agrandir son atelier.', matiere: 'Il manque la matière.', plus_tard: 'Ce palier viendra plus tard.', matiere_inconnue: 'La matière de ce palier reste à trouver.',
   reserve: 'La bourse garde sa réserve.', fini: 'Rien de mieux à en tirer.', piece: 'Gardez la pièce en main.',
   nommee: 'Une pièce nommée ne se détruit pas.', particuliere: 'Cette vieille pièce ne se détruit pas.', change: 'La pièce a changé.'
@@ -25,7 +26,18 @@ function forgeOuvrir() {
   forgeVue = new $ForgeEcran(() => Client.setScreen(null), Text.of(''), Text.of(''), Text.of(''), true)
   Client.setScreen(forgeVue)
 }
-function forgeHaut() { return forgeInfos && forgeInfos.report ? 170 : 134 }
+const FORGE_ECUS = { vert: 0xff8dd374 | 0, jaune: 0xffffdb51 | 0, orange: 0xffff9949 | 0, rouge: 0xffff6655 | 0 }
+function forgeCorps() { return forgeInfos && forgeInfos.report ? 170 : forgeInfos && forgeInfos.region ? 150 : 134 }
+function forgeHaut() { return forgeCorps() + (forgeInfos && forgeInfos.ville ? 40 : 0) }
+function forgeChoixX(i) { return FORGE_L - 12 - (forgeInfos.ville.choix.length - i) * 44 + 4 }
+function forgeRetirer(couleur) {
+  let d = forgeInfos, t = Date.now(), trop = t - forgeGeste < FORGE_REPOS
+  forgeGeste = t
+  if (trop || !d || !d.ville || !d.ville.n || forgeAttente || t < d.changeJusqua) return
+  forgeSur = false
+  forgeAttente = 60
+  Client.player.sendData('creux_forge_retirer', { jeton: d.jeton, couleur: couleur })
+}
 // L'unité de creux_ecrans : l'écran en fait au moins 640 × 360. Les boutons du jeu, eux, comptent à l'échelle du joueur.
 function forgeCadre() {
   let f = Client.getWindow(), u = Math.max(1, Math.min(f.getWidth() / 640, f.getHeight() / 360))
@@ -51,6 +63,9 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
     return b
   }
   forgeBoutons = [bouton(FORGE_L - 24, 22, 'Forger', forgeEnvoi), bouton(16, 16, 'Fermer', () => Client.setScreen(null))]
+  if (forgeInfos.ville) forgeInfos.ville.choix.forEach(a => {
+    forgeBoutons.push(bouton(40, 24, 'Prendre · région ' + a.couleur, () => forgeRetirer(a.couleur)))
+  })
   forgePlacer()
 })
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyPressed$Pre'), event => {
@@ -62,8 +77,15 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyReleased$Pre'), event => { if (FORGE_VALIDE[Number(event.getKeyCode())]) forgeTenue = false })
 // La hauteur change quand le report est fait : les boutons suivent.
 function forgePlacer() {
-  let c = forgeCadre()
-  ;[[12, forgeHaut() - 34], [FORGE_L - 24, 8]].forEach((q, i) => { let b = forgeBoutons[i]; if (b) { b.setX(Math.floor((c.x + q[0]) * c.k)); b.setY(Math.floor((c.y + q[1]) * c.k)) } })
+  let c = forgeCadre(), places = [[12, forgeCorps() - 34], [FORGE_L - 24, 8]]
+  if (forgeInfos.ville) forgeInfos.ville.choix.forEach((a, i) => places.push([forgeChoixX(i), forgeCorps() + 5]))
+  places.forEach((q, i) => {
+    let b = forgeBoutons[i]
+    if (!b) return
+    b.setX(Math.floor((c.x + q[0]) * c.k))
+    b.setY(Math.floor((c.y + q[1]) * c.k))
+    if (i >= 2) b.active = !!forgeInfos.ville.n
+  })
 }
 function forgeGain(d) {
   let n = v => String(Math.round(v * 10) / 10).replace('.', ',') + ' %'
@@ -94,6 +116,33 @@ function forgeDeux(p, d, neuve, x, y) {
   })
   p.aplat(x + 12, y + 104, FORGE_L - 24, 0.7, FA.FILET)
 }
+function forgeEcu(p, x, y, couleur) {
+  // Filet brun pour détacher les couleurs claires du papier.
+  for (let i = 0; i < 2; i++) {
+    let c = i ? FORGE_ECUS[couleur] : FA.ENCRE_DOUCE
+    p.aplat(x + i, y + i, 9 - i * 2, 6 - i, c)
+    for (let j = 1; j <= 3 - i; j++) p.aplat(x + i + j, y + 5 + j, 9 - 2 * (i + j), 1, c)
+  }
+}
+function forgeReserve(p, d, x, y, change) {
+  let v = d.ville, action = 'Prendre', refus = Date.now() < d.refusJusqua
+  p.aplat(x + 12, y - 2, FORGE_L - 24, 0.7, FA.FILET)
+  v.choix.forEach((a, i) => {
+    let b = forgeBoutons[i + 2], bx = x + forgeChoixX(i), by = y + 5
+    if (!b) return
+    b.active = !!v.n && !forgeAttente && !change
+    let vise = forgeVise(b, p, bx, by, 40, 24)
+    if (vise && (p.dans(bx, by, 40, 24) || action == 'Prendre')) action = 'Prendre · ' + a.couleur // la souris passe avant le clavier
+    p.pave(bx, by, 40, 24, 4, !b.active ? FA.CASE : vise ? FA.LAITON_VISE : FA.LAITON)
+    if (vise && b.isFocused()) p.contour(bx - 2, by - 2, 44, 28, 6, 1.2, FA.BRUN)
+    p.objet(FA.objet(a.id), bx + 5, by + 4, 16)
+    forgeEcu(p, bx + 25, by + 7, a.couleur)
+  })
+  p.ecrire(1, 10.5, 'Réserve   ' + v.n + '/' + v.maximum, x + 12, y + 14, FA.ENCRE)
+  if (refus) action = d.reponse == 'plein' ? 'Sac plein' : 'Indisponible'
+  else if (!v.n) action = 'À demain'
+  p.ecrire(1, 9.7, action, x + 12, y + 27, refus ? FORGE_MANQUE : FA.ENCRE_DOUCE)
+}
 function forgeDessiner(p, d, pile) {
   let c = forgeCadre(), x = c.x, y = c.y, H = forgeHaut(), k = p.suivre('ouvert', 1, 0.16), fini = d.palier >= d.dernier, change = Date.now() < d.changeJusqua
   let actif = !change && !d.refus && !forgeAttente
@@ -107,7 +156,7 @@ function forgeDessiner(p, d, pile) {
   p.pave(x + FORGE_L - 24, y + 8, 16, 16, 4, v ? FA.CLAIR : FA.CASE)
   p.centrer(1, 11, '×', x + FORGE_L - 16, y + 16, FA.ENCRE_DOUCE)
   if (!fini && d.refus != 'plus_tard') {
-    let cy = y + H - 50
+    let cy = y + forgeCorps() - 50 - (d.region ? 16 : 0)
     // Le coût : ce qui manque est en rouge.
     let fin = p.ecrire(1, 9.7, d.prix + ' méreaux', x + 12, cy, d.refus == 'reserve' ? FORGE_MANQUE : FA.ENCRE)
     p.ecrire(0, 9.7, 'sur ' + d.solde, fin + 4, cy, FA.ENCRE_DOUCE)
@@ -115,11 +164,16 @@ function forgeDessiner(p, d, pile) {
       let m = FA.objet(d.matiere), t = p.court(1, 9.7, String(m.getHoverName().getString()) + '  ' + d.en_sac + '/' + d.n, 116), w = p.largeur(1, 9.7, t)
       p.objet(m, x + FORGE_L - 32 - w, cy - 12, 16)
       p.droite(1, 9.7, t, x + FORGE_L - 12, cy, d.en_sac < d.n ? FORGE_MANQUE : FA.ENCRE)
+      if (d.region) {
+        let origine = 'Région ' + (d.region == 'vert' ? 'verte' : d.region)
+        forgeEcu(p, x + FORGE_L - 25 - p.largeur(1, 9.7, origine), cy + 6, d.region)
+        p.droite(1, 9.7, origine, x + FORGE_L - 12, cy + 14, FA.ENCRE_DOUCE)
+      }
     }
   }
   // Un bouton, ou la raison pour laquelle il n'y en a pas.
-  let bx = x + 12, by = y + H - 34, bl = FORGE_L - 24
-  if (change || d.refus) p.centrer(1, 9.7, p.court(1, 9.7, change ? FORGE_MOTIFS.change : FORGE_MOTIFS[d.refus] || '', bl), x + FORGE_L / 2, by + 11, FA.ENCRE_DOUCE)
+  let bx = x + 12, by = y + forgeCorps() - 34, bl = FORGE_L - 24
+  if (change || d.refus) p.centrer(1, 9.7, p.court(1, 9.7, change ? FORGE_MOTIFS.change : d.ordinaire ? 'Matière ordinaire. Il faut celle de la région.' : FORGE_MOTIFS[d.refus] || '', bl), x + FORGE_L / 2, by + 11, FA.ENCRE_DOUCE)
   else {
     let vise = forgeVise(forgeBoutons[0], p, bx, by, bl, 22)
     p.pave(bx, by, bl, 22, 4, forgeSur ? FORGE_MANQUE : vise ? FA.LAITON_VISE : FA.LAITON)
@@ -127,6 +181,7 @@ function forgeDessiner(p, d, pile) {
     p.centrer(1, 9.7, forgeAttente ? 'Un instant…' : forgeSur ? 'Sûr ? La vieille pièce est perdue' : d.report ? 'Détruire la vieille, garder la neuve' : 'Forger', x + FORGE_L / 2, by + 11, forgeSur ? FA.PAPIER : 0xff24170f | 0)
   }
   if (forgeBoutons[0]) forgeBoutons[0].active = actif
+  if (d.ville) forgeReserve(p, d, x, y + forgeCorps(), change)
   p.voile(0, 0, 1)
 }
 // Une pièce : son nom, son palier, ce qu'elle gagne au suivant.
@@ -151,12 +206,26 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   if (!Client.player) return
   if (!FA) { console.error('[forge] creux_ecrans absent : pas d’écran'); return }
   let n = event.data, ouvrir = n.getBoolean('ouvrir'), d = {}
-  ;['seance', 'jeton', 'reponse', 'genre', 'matiere', 'refus'].forEach(k => { d[k] = String(n.getString(k)) })
+  ;['seance', 'reponse', 'genre', 'matiere', 'refus'].forEach(k => { d[k] = String(n.getString(k)) })
   ;['palier', 'dernier', 'prix', 'n', 'en_sac', 'solde', 'vieux', 'enchantements'].forEach(k => { d[k] = n.getInt(k) })
   d.gain = n.getDouble('gain'); d.report = n.getBoolean('report'); d.ornement = n.getBoolean('ornement')
-  if (!ouvrir && (!forgeInfos || forgeInfos.seance != d.seance)) return
+  // Une réponse tardive ne rouvre pas un écran que le joueur vient de fermer.
+  if (!ouvrir && (!forgeInfos || forgeInfos.seance != d.seance || Client.screen != forgeVue)) return
+  d.jeton = String(n.getString('jeton_v2') || '')
+  if (!d.jeton) d.refus = 'version'
+  let region = String(n.getString('region')), ville = String(n.getString('ville') || '')
+  if (d.matiere && !d.report && FORGE_ECUS[region]) d.region = region
+  d.ordinaire = !!d.matiere && d.refus == 'matiere' && n.getBoolean('ordinaire')
+  if (d.jeton && ville) d.ville = JSON.parse(ville)
+  if (d.reponse == 'plein' || d.reponse == 'indisponible') { d.refusJusqua = Date.now() + 1600; forgeSon('refus') }
+  if (d.reponse == 'prise') forgeSon('valider')
+  // Si les couleurs proposées changent pendant la séance, refaire les boutons dans le même écran :
+  // un second écran laisserait le premier dans la pile de creux_ecrans, vide à la fermeture.
+  let couleurs = i => i && i.ville ? i.ville.choix.map(a => a.couleur + a.id).join() : ''
+  let refaire = couleurs(forgeInfos) != couleurs(d)
   forgeInfos = d; forgeAttente = 0; forgeSur = false
   if (ouvrir) forgeOuvrir()
+  else if (refaire) forgeVue.resize(Client, forgeVue.width, forgeVue.height)
   else forgePlacer()
   if (d.reponse == 'change') { d.changeJusqua = Date.now() + 1400; forgeSon('refus') }
   if (d.reponse == 'forge') { forgeEclat = Date.now(); forgeSon('valider') }
@@ -168,12 +237,12 @@ const $ForgeClic = Java.loadClass('net.neoforged.neoforge.event.entity.player.Pl
 const $ForgeHabitant = Platform.isLoaded('minecolonies') ? Java.loadClass('com.minecolonies.api.entity.citizen.AbstractEntityCitizen') : null
 NetworkEvents.dataReceived('creux_forge_ouverte', event => {
   let n = event.data
-  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), chene: n.getBoolean('chene'), boucliers: n.getBoolean('boucliers'), metier: String(n.getString('metier')), baton: n.getInt('baton') } : null
+  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), chene: n.getBoolean('chene'), brume: n.getBoolean('brume'), boucliers: n.getBoolean('boucliers'), metier: String(n.getString('metier')), baton: n.getInt('baton') } : null
 })
 // Un autre monde n'hérite ni du palier du bâton, ni de la forge ouverte.
 ClientEvents.loggedOut(() => { forgeOuverte = null; forgeVue = null; forgeInfos = null; forgeAttente = 0; forgeSur = false })
 function forgeBatonOuvert(q) {
-  return !!forgeOuverte && forgeOuverte.batons && (String(q.id) != 'creux:baton_chene' || forgeOuverte.chene)
+  return !!forgeOuverte && forgeOuverte.batons && (String(q.id) != 'creux:baton_chene' || forgeOuverte.chene) && (String(q.id) != 'creux:baton_brume' || forgeOuverte.brume)
 }
 // Le palier que montre une pièce. Un bâton montre celui de la personne qui regarde, jamais une marque (D-291).
 function forgePalierVu(pile) {

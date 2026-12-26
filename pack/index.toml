@@ -41,11 +41,6 @@ hash = "26b69a23c62db586d72e509b9cf0d5cda9b103ac1656971669eb0ffa8dc487c6"
 metafile = true
 
 [[files]]
-file = "mods/equipmentcompare-1-21-1-neoforge-1-3-13.pw.toml"
-hash = "66afe395a1a5e74b58237503b434e4bcd4ee2726afe862ec1bea87129fd69897"
-metafile = true
-
-[[files]]
 file = "mods/euphoriapatcher-1-11-8-r5-10-1-neoforge.pw.toml"
 hash = "90724810a22b3b2d29dd53ac7ebe387f618ee2806833154f5fd54997561f2196"
 metafile = true
@@ -141,8 +136,13 @@ hash = "c4ec4fd2b1a12f4c41c3f6173a5c66c8bb160c9bbd1c9ca271440d6e5c2aeb85"
 metafile = true
 
 [[files]]
-file = "mods/creux-maquettes-1-3-0.pw.toml"
-hash = "66baa8f911c3608c4d7afdd32856193a50f6128fcceac72ec59839fe046bb8ae"
+file = "mods/creux-infobulles-0-1-3.pw.toml"
+hash = "090481fe917f9ef1d713afc1bf2ec65584c4efa20e068ebebdc3aa24b8afd486"
+metafile = true
+
+[[files]]
+file = "mods/creux-maquettes-1-4-0.pw.toml"
+hash = "9ff4a6cad5f83d53771890b04f72e0d60a027d2918fa0c5fd66297758756fcd2"
 metafile = true
 
 [[files]]
@@ -156,8 +156,8 @@ hash = "29bfbb27707e0a48aea92165374d9448deb9a78d76b9dd8429de4040de61409b"
 metafile = true
 
 [[files]]
-file = "mods/creux-tenues-0-1-0.pw.toml"
-hash = "43e90625aedbd9c682ff090b1b207b728d6dcc0823c22ec519eb82f179b4a421"
+file = "mods/creux-tenues-0-2-0.pw.toml"
+hash = "03f7a7d5b0dc80080accd7de7a561a3656ea16c7dbab3d8fb78e1fd58e593065"
 metafile = true
 
 [[files]]
@@ -581,28 +581,33 @@ hash = "ea74742af75d6360898a997e93c160dc414e76c93b253110614bc30b341b5cfe"
 metafile = true
 
 [[files]]
-file = "mods/creux-chiens-0-5-4.pw.toml"
-hash = "f74890cbf5d5da6fccfa8c00fa8e0b0390b4c0aa88701f08a904f8383268910a"
+file = "mods/creux-chiens-0-5-7.pw.toml"
+hash = "016e41938ba8f7fe1ce8e63dda2ecc20320986c8ff9a43c029cd86c53adb605b"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-1-1.pw.toml"
-hash = "a8f278de7975b871be71090a76c0e474be7ef078c037047f6120b1273a71355d"
+file = "mods/creux-colonie-0-3-0.pw.toml"
+hash = "ce136fc3c20c929209233431783716258c555b53de0dd60a360f25d64954248f"
 metafile = true
 
 [[files]]
-file = "mods/creux-exploration-1-0-0.pw.toml"
-hash = "7cda84ced9c8efbee939f72aee3a149f79db5d623e991f478282050953b235fc"
+file = "mods/creux-effets-0-2-1.pw.toml"
+hash = "9c9580d92be19780572238c6c62bbdae90271532b3d71cdda74f0442b1006c3b"
 metafile = true
 
 [[files]]
-file = "mods/creux-pratiques-1-4-0.pw.toml"
-hash = "f1ea5067514a027600c3d5d7353a551d033e754fc229187ba498fdfcd39455cd"
+file = "mods/creux-exploration-1-0-1.pw.toml"
+hash = "20e9087525964218d7ab3f7d57a0a953cabb29ae80240409ac0b417284116ad1"
 metafile = true
 
 [[files]]
-file = "mods/creux-veilleurs-0-4-0.pw.toml"
-hash = "41e7948157ca76a061da02296a988d25f144200bd2b08c774bdf5ecf28940dab"
+file = "mods/creux-pratiques-1-5-0-2.pw.toml"
+hash = "136c0607cf47c9f8c4a8d7af11a50b783ffbff21477bdb185454fcbf363852ff"
+metafile = true
+
+[[files]]
+file = "mods/creux-veilleurs-0-5-0.pw.toml"
+hash = "e3f6ed32450a130ca5d79513921c9fee95417254e2231405d819b3ef2dd7c26b"
 metafile = true
 
 [[files]]
@@ -1345,12 +1350,36 @@ file = "kubejs/assets/creeperoverhaul/lang/fr_fr.json"
 hash = "d53609ce8090d29df568ea8fbeecf1b484edebf09d745ab7f26828ede4a94a77"
 
 [[files]]
+file = "kubejs/assets/creux/dynamiclights/item/lanterne_lavoirs.json"
+hash = "fc1f77c6df1016f06223c4d28b1b04d8a9bcd1f754bd731e7fb312eea7ffabdf"
+
+[[files]]
 file = "kubejs/assets/creux/lang/en_us.json"
-hash = "57626435cf21a629724756df7f5c8031b815ddf2bde93197f9601761c790ee51"
+hash = "5d6764c8b304ab10a7976f76e15dc7871195791186c1a8add24f940a4247e854"
 
 [[files]]
 file = "kubejs/assets/creux/lang/fr_fr.json"
-hash = "67568832aacf19162c0fc66a0b3909974ac5c5b9a38fb251ed1bbf3c87a3a6f5"
+hash = "d68b1f77ce19d01d73fe1632d9033495c9b84b4210bc25902cfbea32ca04be60"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/arc_erable.json"
+hash = "fef1a57c746fe6f3ba782a1033a86541211c960ef873e2672f7abd3d22d61a86"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/arc_erable_0.json"
+hash = "78236956090d0eaf89c30e42dfd7386c0889fc1a17026b1d8cf06924e16304ac"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/arc_erable_1.json"
+hash = "df473274b0a30f52f3f06953dfb18df373b567512199bf87c7eb911b01d247a3"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/arc_erable_2.json"
+hash = "cd5ba7bea99416dadeca1abc17ce09036fb39a857c3469cb7e697281a6203ad0"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/baton_brume.json"
+hash = "188466311a3f99cd400e77d20f9de9b18d2ddd28bf5312e99e5117a84aa1fda8"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/baton_chene.json"
@@ -1379,6 +1408,14 @@ hash = "31d3a95b80eab38e3b91802c86acbefd60bb387c2810f2b7189fce56a69e6992"
 [[files]]
 file = "kubejs/assets/creux/sounds.json"
 hash = "5cf4be449f9c4e94446268b69888e8d3c6a8c85ecb84e02dff2dd1b0c9e8b0dd"
+
+[[files]]
+file = "kubejs/assets/creux/textures/entity/banner/tour.png"
+hash = "c974e35f6872f72607599038d9313a40d26ad05f1dfd794177e9e5c7b521ccfa"
+
+[[files]]
+file = "kubejs/assets/creux/textures/entity/shield/tour.png"
+hash = "a9339c3722f31bc1ee5772067872339dbd35b018e422767ec1d4ad5429ff6221"
 
 [[files]]
 file = "kubejs/assets/creux/textures/gui/cadre_bronze.png"
@@ -1457,6 +1494,10 @@ file = "kubejs/assets/creux/textures/gui/classes/etats/orbes.png"
 hash = "cccc29006341c70dbd6339a547e2ecf584138100cc5d74a6c178ecbc809fc4e6"
 
 [[files]]
+file = "kubejs/assets/creux/textures/gui/classes/etats/rempart.png"
+hash = "38385e16411e70b789dc46d431fdecddf26b31b27b093be2d462c750d31dc3d8"
+
+[[files]]
 file = "kubejs/assets/creux/textures/gui/classes/guerrier.png"
 hash = "3ed8f1d173865516ac11ab8e715f1de3a5e94a557477f5fde741baa77801a1b6"
 
@@ -1489,6 +1530,10 @@ file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/elan.png"
 hash = "42e8990391e8add968d0dde82801af93a418b524b76f6c99771a80bbfc66f591"
 
 [[files]]
+file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/filet_de_chasse.png"
+hash = "5ac386fbcfb7e83b995f935e8ae50185c9499462e179f4c5cd0b4e0d8d3447af"
+
+[[files]]
 file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/fleche_arret.png"
 hash = "120ca265a9e12f3c348e192b01cc50030ae8bb2725488ad0559c0fae32d8391d"
 
@@ -1509,6 +1554,14 @@ file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/parade_nette.png"
 hash = "e8a48c6c82f1e0ec3b32c940176710f6bace2a906e99da0c19c31ef3a3e5d606"
 
 [[files]]
+file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/purification.png"
+hash = "0cbf6968180ec55fd1e30cc21bc84210852bc687ad52885632cc41e7e91fec6b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/ralliement.png"
+hash = "76ae1286a0bbdb9f07455f7bd812d5da0b959cd52e5fb48593fcb3ccfe025c38"
+
+[[files]]
 file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/repli.png"
 hash = "9c646f3a7cd59e171fac87157578dec5b54aed3d7fc293ab8cf5a1141907060b"
 
@@ -1519,6 +1572,10 @@ hash = "df3b0a9a71a5cbcadc464332270729da6c180c9fd5e03acaadd5f0605d91a898"
 [[files]]
 file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/soin.png"
 hash = "906c082e0ade27fdcf1c53f4ab478c45e214f4ea72c12fd72ada02862a90ae2e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/tir_traversant.png"
+hash = "2261a52efe5e937bcfa5fd6965fe787916c3df825945f3fd1085f2106c19b49f"
 
 [[files]]
 file = "kubejs/assets/creux/textures/gui/classes/pouvoirs/voix_forte.png"
@@ -1535,6 +1592,10 @@ hash = "e1479f0b3a71a814c9bdbfb112935929d96947e7bd1b250eefac4cf15610ba4b"
 [[files]]
 file = "kubejs/assets/creux/textures/gui/competences/batir.png"
 hash = "a960812b9409d0f5dbc9d071017750a45dcaeaf8212890a57c83a13c6122615c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/competences/baton.png"
+hash = "b92b0b38b30ab84e646c575da2a31d40a317faf78f8a8b1145b4b180176236b8"
 
 [[files]]
 file = "kubejs/assets/creux/textures/gui/competences/bonne_garde.png"
@@ -1821,8 +1882,32 @@ file = "kubejs/assets/creux/textures/gui/planches.png"
 hash = "e753a2a22ec14d52de801e95b271c87a7f52b60c23f5046741ba375116b7996d"
 
 [[files]]
+file = "kubejs/assets/creux/textures/gui/quetes/lavoir.png"
+hash = "bec5d94e8e6599bf3c6db1f563632b9cf556fe0d14f347da35d9ce466f33766c"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/antenne.png"
 hash = "a4ac3e8bf7f2421bd2de2989bd9d0dfc2bb8ecc302b7d9d7386f865ff59e1405"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/arc_erable.png"
+hash = "985a749ac109c06eff4a786d9187e8e09885bd7d4a30003796310e431fedcc89"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/arc_erable_0.png"
+hash = "88590e8c364fd12e36830a0d5e681c7bdbf4a21fc5159f835dc692631cec3497"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/arc_erable_1.png"
+hash = "53d29d4358ec484f02f5065514a52b80391e65015f1151b116679cc5d102605b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/arc_erable_2.png"
+hash = "48a7829463a3d6325347a75c82fec6810fe2ea6a3fc497426ec259c60aefe200"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/baton_brume.png"
+hash = "31ff76c185a001e1e1c3150c6bb701298bd44d51c23b736a435277502182937e"
 
 [[files]]
 file = "kubejs/assets/creux/textures/item/baton_chene.png"
@@ -1841,12 +1926,20 @@ file = "kubejs/assets/creux/textures/item/coeur_de_chene.png"
 hash = "30c48e1296d04d1667a746fa2d5be013b39db6fbd1986a9001f2a51850b2b73e"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/lanterne_lavoirs.png"
+hash = "39738dd3f11e5467c6354ec0672582d463dc429d64beddaa47cd0f16d2befc28"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/mereau.png"
 hash = "3d838d3893da8267bbcd6641b9b0588b4e3e33fd534591b1a35a67d4155f46a2"
 
 [[files]]
 file = "kubejs/assets/creux/textures/item/mue.png"
 hash = "2a666820d89704e9e42e0ff799fffa805ca603d9f0e01bce924657ba50e83df3"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/pioche_ferrailleur.png"
+hash = "0bb013a4e2366c2004fc6f5cca0fb63c17492496c7f2897522906345696b9767"
 
 [[files]]
 file = "kubejs/assets/creux/textures/item/provision.png"
@@ -4202,19 +4295,19 @@ hash = "8cb327f606a2d523dd061765b16dd110fc897b5f4c3fc323bde076b620021981"
 
 [[files]]
 file = "kubejs/client_scripts/creux_213_mercenaires.js"
-hash = "879ead38fb0b23934a8e9b6fb21acc30d577006cfdd89607f69e2735923f362f"
+hash = "4b6cfe101cb8fdbb8059408ae62c775258827a048b034828f096249709fb6978"
 
 [[files]]
 file = "kubejs/client_scripts/creux_215_annonces.js"
-hash = "bcc1aa373d63efae5fac95e86aa52f7af5154de3bf1a1889854408d44f8fba55"
+hash = "189d01093165ca6ea6882ee127965bc75b1dfdaf7920116e0dc962c0cee2e6e5"
 
 [[files]]
 file = "kubejs/client_scripts/creux_216_menu_port_sec.js"
-hash = "4138972aa854845b4a160aaa7de0d8d047fe6864a22cbc43c61f333fe8b0feca"
+hash = "e30c85fc24b1afa9c6ef30799302e6e69dc2a17b28ce09d7888e78c375aeba3a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_217_competences.js"
-hash = "5c3483ffa83ad6f860e2042d21c7a53917d9bcf62e18f5b703289a33b8c2c8b1"
+hash = "b7b67e29821af687b7a7e0c1ae620d26789bacb8535fdabb09e81ea7de841227"
 
 [[files]]
 file = "kubejs/client_scripts/creux_220_boss_jei.js"
@@ -4262,11 +4355,11 @@ hash = "ce0f8e0b60b2cca7f8e869022cde19e34ff84615f14465e36b6aaa7b1bd4513b"
 
 [[files]]
 file = "kubejs/client_scripts/creux_236_quetes.js"
-hash = "02fb8b5ead1adfc3e1fa44d5606d3ea88cdcbb899c5e092cd5480c0300da0f07"
+hash = "2f7e86ffdaf424f662a9ee742d9b606c45077c8fa70064330d6c27e063b5f5d5"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_arbre.js"
-hash = "99cf7b5f58fe4cf15a8ecffab2c3229b815d9e9d17f6ff91b9075e77602fd0a6"
+hash = "e05ca5ff6bb1274202566bac181135cc6b43834bbc483e8af962ab69b26583d1"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_camps.js"
@@ -4274,11 +4367,11 @@ hash = "4f0d2daee51b883938ea2c68f6f3759e69c4cf3051640b82705e40452339e9a2"
 
 [[files]]
 file = "kubejs/client_scripts/creux_238_niveaux.js"
-hash = "7d7615c5715cdd175efe278610d8ff7b23fc4b964628bf549d498e48afb0cb48"
+hash = "11e7f1cedd3d88becff7db0db7c1d57a4a19ef608f986b3cdab0e035526baee4"
 
 [[files]]
 file = "kubejs/client_scripts/creux_238_suivi.js"
-hash = "e2cf649735d29a4be8e97cf8156d4b0ae19506450f0e84593576330430b8f08b"
+hash = "9c17678b441e2bdc29e628b4121748a3af9f94f7382c9a947a186df4738fe1be"
 
 [[files]]
 file = "kubejs/client_scripts/creux_239_fiches.js"
@@ -4286,15 +4379,15 @@ hash = "10417f8c0e8965b8afd534cbe134a44f662dd494f4ab99436f0b1f2cb79eb94d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_239_hud.js"
-hash = "c5cb93295dd6158d75cbfbbb7efef4561bef10473a5ae6bbe2b95e8c0e9b608d"
+hash = "06a668ba5cae989e8de24c4e2dc4cd872f070c71df0afee9d0f57048cde1766d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_240_comptoir.js"
-hash = "779dde3ffbf374ff23b60c2f179462d440d7ef8671cb216ea86c3fa1e2a1621d"
+hash = "b07c7ea8cfa5b40fca8d48c40afd0269794d2741cebbe8e7b1c6b9fbf39b4a3f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_240_forge.js"
-hash = "6f40daff13088054c60013bb1af1eefe546ab9475f13e44bb468df2783db9413"
+hash = "0ae0b65d1cba98cac7c0b2a70bfca6946b773c38b15db32d7f3ac990f9e429ca"
 
 [[files]]
 file = "kubejs/client_scripts/creux_241_grottes_jei.js"
@@ -4306,7 +4399,7 @@ hash = "b4db46904d62d0b276256bd6d5e391733a99834d63cd2170a839836670e0cbcc"
 
 [[files]]
 file = "kubejs/client_scripts/creux_243_raretes.js"
-hash = "9b77781d79556f2cfccdec7809245dba276ef01cea350116e6d92c7aaf2e30a5"
+hash = "f5009ecfc7e6ff2bc3554912a9b3efff3f04008a92f636dea3d9393109a2ce99"
 
 [[files]]
 file = "kubejs/client_scripts/creux_244_halte.js"
@@ -4326,11 +4419,15 @@ hash = "49b73364adca6aebc5eca3bfd1f484e8e3871dde8066ee27f8c8aa75041c696c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_247_paliers.js"
-hash = "d5a5bafab719a2e9243b365ffd102418a7c7381e23a3dcab47001705bd8661b9"
+hash = "38aacf08eb5d8e72746469823046f2a5fc5c2466466af71c1cdf58c7819d21b4"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_conquete_page.js"
 hash = "37e01cb79615f445a66a071d8da23a273492e752138a3a21ce1ee3d48c84e6bb"
+
+[[files]]
+file = "kubejs/client_scripts/creux_248_fetes.js"
+hash = "5905bde7ec86746b061cb22146fc49c63799e5b796835d2e280b2ca907c0f968"
 
 [[files]]
 file = "kubejs/client_scripts/creux_250_habitants.js"
@@ -4338,7 +4435,7 @@ hash = "5e7e7be2d957b65667db05b47ecc9c56abda1aaa444dc87f7f41d92864c5ce31"
 
 [[files]]
 file = "kubejs/client_scripts/creux_252_accueil.js"
-hash = "213276519c0a34d79150d8a7773a3966e492428c58741bfd72f231636816d2e5"
+hash = "c8e418da29cb7d0bf77a2f4a00b3ba1431d1f2ce0a79828ef6e723e15b7d992a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_260_classes.js"
@@ -4346,7 +4443,7 @@ hash = "f9a3814258487cb7d533aa1b1ad5fc1b357f8aac6e748a2cdcd7f485639dee5c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_266_choix.js"
-hash = "c8c5e5fe587e95bd7b4b90dcf21c102b06d71677668bfb591a93c623ca4182eb"
+hash = "9c35ad1d03771b67ae21e3c6e5a2aaedebc1632e3e913fd599127d34e9e5200a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_268_baton.js"
@@ -4354,15 +4451,23 @@ hash = "79665b5a0f32386579b4950fa6b67b0b7e17d0503df0110debb9be1c43452e22"
 
 [[files]]
 file = "kubejs/client_scripts/creux_268_tailleur.js"
-hash = "799b7512e4558f0e6ea530d5cba178ad62d4e4d6dac1ef13528bef622c4ad170"
+hash = "9cb1b790812cffa63fdc9945effb42d89223e958003383036c0982a1810bd0c7"
 
 [[files]]
 file = "kubejs/client_scripts/creux_269_boucliers_tank.js"
-hash = "562d1c3053f3cd5d187899cc892609d8c5b7b1f5c2e3d2fe6bd1015c97b6bbb2"
+hash = "7b74188c1d4fbb59c2df79324fe69b59ff5b32d7cbaaab3f41e6d95f70112796"
+
+[[files]]
+file = "kubejs/client_scripts/creux_270_effets.js"
+hash = "2db1be60f5386364bcacf782ec0c2e682b0495b7c45e1a75219d8d0cc1aabe3d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_271_etats.js"
-hash = "5032df130be3181ecfcdf5299f9e32e6d07663b53872e9a8183e3aaf342f1d40"
+hash = "d4daecdac087647adf1c37379307ffebc07754a94146c3deaae19e2ab8722d78"
+
+[[files]]
+file = "kubejs/client_scripts/creux_273_butin_regions.js"
+hash = "ed517f121ed058d90e2687064bc931e0327e069970d6bb24d6419354c61d8107"
 
 [[files]]
 file = "kubejs/client_scripts/creux_71_reapparition.js"
@@ -4393,8 +4498,16 @@ file = "kubejs/client_scripts/creux_98_presence.js"
 hash = "859f6dbd83b2a4517497af7e751de03dd129dd71396b5f2667619dacb677a06f"
 
 [[files]]
+file = "kubejs/client_scripts/creux_contrats_jour.js"
+hash = "d14936c5b869c4b320ede9e81e464e5d5e291695b9312c7add7f79c9a9367ec1"
+
+[[files]]
 file = "kubejs/client_scripts/creux_infobulles.js"
 hash = "1c4cd2cadc312025b7874112c44728076bf8132d9e3f9058ede405985bb850a4"
+
+[[files]]
+file = "kubejs/client_scripts/creux_quetes_soir.js"
+hash = "77a609194bebd38b67ee292f62d0776e4be0bbe5ccad2ae69289cbada80a66ba"
 
 [[files]]
 file = "kubejs/client_scripts/hauteurs.js"
@@ -4406,7 +4519,15 @@ hash = "06ff805e09dade589a8ea895160064fcf93dd16500ef8ba896f0de550d3c6a90"
 
 [[files]]
 file = "kubejs/startup_scripts/creux_260_classes.js"
-hash = "36be02ca404d833e008fa40c71d1769d75d094523510b6045d2c0538b33b41f2"
+hash = "7cd1acf8da5a4a0621ef22a544f6bef649a106c00c159373926586f6ab914c6b"
+
+[[files]]
+file = "kubejs/startup_scripts/creux_273_butin_regions.js"
+hash = "6c23bbe863631b9e1fd8c139b00f72dff8b372b1b141f3502800763af11065a1"
+
+[[files]]
+file = "kubejs/startup_scripts/creux_lanterne_lavoirs.js"
+hash = "790a721a6156ed29d1c9307f3f965ae0e332537d6955f8072a8a566ef06e7372"
 
 [[files]]
 file = "kubejs/startup_scripts/creux_objets.js"
@@ -4418,7 +4539,7 @@ hash = "c9fe97c65da9ccff78e4fd4b243e23882eee912e8b3f23b5d77af1f9890ad09f"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "cd384d92877000c6606109dddd8618b2350c48f458fcdf59192bf5d3ed723a11"
+hash = "2c75cd95bf8add9f7daa9b325358c3c1264043adce1693dc724549a7886cd723"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -4742,8 +4863,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "eb2e8d885a5a82c26764d2e689d858c7f6084e76966e41f8786c276a9268920f"
+hash = "9defc55fbaf36a173b898d0e47ebe095a99cca1ebdbe05efa80b19c29ffbd4e9"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "83551c7e33fb7c9a680f5a6202bffd46410c3662fd1099e4316d78376be267a2"
+hash = "6b0af10eb341353fb376bec4af8d58c2ddedf2a6db2325b07d9a752ae37d253c"

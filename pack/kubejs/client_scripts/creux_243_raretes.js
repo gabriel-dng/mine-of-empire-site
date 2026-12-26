@@ -49,6 +49,7 @@ function rarForce(pile, famille) {
     if (n > 0) f.degats *= 1 + rarVue.forge * Math.min(5, n)
   }
   if (f.vitesse !== undefined) f.vitesse += 4
+  if (typeof klForce25 == 'function') klForce25(pile, f)
   let bloc = { pioche: $RarBlocs.STONE, pelle: $RarBlocs.DIRT, hache: $RarBlocs.OAK_LOG }[famille]
   if (bloc) f.minage = Number(pile.getDestroySpeed(bloc.defaultBlockState()))
   if (famille == 'pioche' || famille == 'pelle' || famille == 'houe') { delete f.degats; delete f.vitesse }
@@ -89,7 +90,9 @@ function rarPorte(p, famille) {
 function rarNombre(k, v) { return String(v).replace('.', ',') + (k == 'recul' || k == 'marche' ? ' %' : '') }
 function rarLignes(pile, r, joueur) {
   let l = [Text.of(rarVue.classes[r[0]][1]).color(rarCouleur(r[0])).append(Text.of(' ' + rarVue.classes[r[0]][0]).color(0xF1E5CB))]
-  if (r[2]) l.push(Text.of(r[2]).color(0xF6D68C))
+  let effet = (o, q) => q && (typeof klEffet25 != 'function' || klEffet25(o)) ? q[2] : ''
+  let visible = effet(pile, r)
+  if (visible) l.push(Text.of(visible).color(0xF6D68C))
   let a = rarForce(pile, r[1]), porte = joueur ? rarPorte(joueur, r[1]) : null, rp = porte ? rarDe(porte) : null
   // Une pièce portée que le fichier ne connaît pas se compare quand même ; rien de porté : pas de comparaison.
   let compare = !!porte && !porte.isEmpty() && !$RarPile.matches(porte, pile), b = compare ? rarForce(porte, r[1]).f : {}
@@ -101,7 +104,7 @@ function rarLignes(pile, r, joueur) {
     l.push(t)
   })
   if (compare) {
-    let v = rarVerdict(a.f, b, r[2], rp ? rp[2] : ''), nom = String(porte.getHoverName().getString())
+    let v = rarVerdict(a.f, b, visible, effet(porte, rp)), nom = String(porte.getHoverName().getString())
     let mots = { '1': ['▲ Mieux que : ', 0x8FCF78], '-1': ['▼ Moins bien que : ', 0xFF8B7A], '0': ['= Pareil que : ', 0xC8BCA8], '2': ['◆ À vous de voir, face à : ', 0xF6D68C] }[String(v)]
     l.push(Text.of(mots[0]).color(mots[1]).append(Text.of(nom).color(0xF1E5CB)))
   }

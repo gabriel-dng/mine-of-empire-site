@@ -1,0 +1,7 @@
+{
+  "parent": "creux:item/arc_erable",
+  "textures": {
+    "layer0": "creux:item/arc_erable_2"
+  },
+  "overrides": []
+}

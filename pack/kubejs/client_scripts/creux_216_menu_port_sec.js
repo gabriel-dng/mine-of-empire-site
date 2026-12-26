@@ -28,7 +28,7 @@ NetworkEvents.dataReceived('creux_chasse', event => {
       let etat = d.getInt('be' + i)
       boss.push({ etat: etat, nom: etat > 0 ? String(d.getString('bn' + i)) : '', fois: etat >= 2 ? Math.max(1, d.getInt('bf' + i)) : 0, ico: etat > 0 ? String(d.getString('bi' + i)) : '' })
     }
-    psChasse = { recu: true, attaques: Math.max(0, d.getInt('attaques')), zones: zones, boss: boss }
+    psChasse = { recu: true, courbe: d.getBoolean('courbe'), cran: d.getInt('cran'), serie: d.getInt('serie'), attaques: Math.max(0, d.getInt('attaques')), zones: zones, boss: boss }
   })
 })
 NetworkEvents.dataReceived('creux_maintenant', event => {
@@ -137,9 +137,13 @@ const psPageCombats = (a, p) => {
   p.ecrire(2, 10.7, 'Attaques repoussées', x + 15, y + 22, A.ENCRE)
   p.ecrire(3, 32, String(c.attaques), x + 15, y + 56, A.BRUN_FONCE)
   let suivant = PS_PALIERS.filter(n => n > c.attaques)[0]
-  if (suivant) p.droite(0, 9.3, 'Prochain palier : ' + suivant, x + w - 15, y + 54, A.ENCRE_DOUCE)
-  let k = (w - 30 - 4 * 5) / 5
-  PS_PALIERS.forEach((n, i) => p.pave(x + 15 + i * (k + 5), y + 69, k, 6, 3, c.attaques >= n ? A.BRUN : A.VIDE))
+  if (c.courbe) {
+    p.droite(1, 10, 'Cran ' + c.cran, x + w - 15, y + 42, A.BRUN_FONCE)
+    p.droite(0, 9.3, 'Série parfaite · ' + c.serie, x + w - 15, y + 56, A.ENCRE_DOUCE)
+  } else if (suivant) p.droite(0, 9.3, 'Prochain palier : ' + suivant, x + w - 15, y + 54, A.ENCRE_DOUCE)
+  let seuils = c.courbe ? [1, 2, 3, 4] : PS_PALIERS, valeur = c.courbe ? c.serie : c.attaques
+  let k = (w - 30 - (seuils.length - 1) * 5) / seuils.length
+  seuils.forEach((n, i) => p.pave(x + 15 + i * (k + 5), y + 69, k, 6, 3, valeur >= n ? A.BRUN : A.VIDE))
   // Zones
   let zx = x + w + 9.3, nz = c.zones.length || 3, zl = (w - 30 - (nz - 1) * 5) / nz
   a.papier(zx, y, w, 92)

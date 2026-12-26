@@ -39,7 +39,7 @@ function palRecevoir(bareme, etat) {
 function palAnnoncer(k, i, groupe, plein) {
   if (!palBaremeVu || typeof CREUX_UI == 'undefined' || !CREUX_UI.annoncer) return
   let f = palBaremeVu.familles[k]
-  CREUX_UI.annoncer(f.nom + (groupe ? ' à trois · ' : ' · ') + palMilliers(palBut(f, i)), groupe ? palMereaux(i) + ' pour la bourse' : plein ? 'Faites de la place dans votre sac' : palGain(i, palRythme), 'palier', 4200, f.objet)
+  CREUX_UI.annoncer(f.nom + (groupe ? ' à trois · ' : ' · ') + palMilliers(palBut(f, i)), groupe ? palMereaux(i) + ' pour la bourse' : plein ? 'Faites de la place dans votre sac' : palGain(i, palRythme), 'fete', 2800, f.objet)
 }
 
 NetworkEvents.dataReceived('creux_paliers', event => palRecevoir(String(event.data.getString('bareme')), String(event.data.getString('etat'))))

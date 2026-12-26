@@ -1,0 +1,8 @@
+name = "creux_tenues-0.2.0.jar"
+filename = "creux_tenues-0.2.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_tenues-0.2.0/creux_tenues-0.2.0.jar"
+hash-format = "sha512"
+hash = "90a9571769373323466a7b129beb6bf8dbeefbef2d58a4bb6539009510452a10af9a1e652193f84ae6e24657d9d32d335f172368e7f050e6c47fbde250f19e93"

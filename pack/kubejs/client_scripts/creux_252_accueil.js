@@ -22,9 +22,16 @@ function acQuetes() {
       })
     })
   }
+  if (typeof qsActif == 'function' && qsActif()) {
+    let vue = qtLire(), soir = vue && qsSelection(vue)
+    if (soir && soir.fiche && !soir.fiche.fini) {
+      let q = soir.fiche, t = q.taches.find(e => !e.fini && e.compte && e.but > 1)
+      cours = { q: q.o, dit: t ? t.compte : q.part ? acReste(q.o, QT.livre.getInstance().selfTeamData) : 'À commencer' }
+    }
+  }
   let poser = (cle, q, texte, droite) => {
     let id = q ? String(q.getCodeString()) : ''
-    A.attente(cle, 'quetes', q ? qtObjet(q) : null, q ? texte : '', droite, () => { if (typeof qtMontrer == 'function') qtMontrer(id) })
+    A.attente(cle, typeof qsActif == 'function' && qsActif() ? 'chapitres' : 'quetes', q ? qtObjet(q) : null, q ? texte : '', droite, () => { if (typeof qtMontrer == 'function') qtMontrer(id) })
   }
   poser('recompense', prendre, prendre && qtNu(prendre.getTitle().getString()), nb > 1 ? nb + ' récompenses à prendre' : 'Récompense à prendre')
   poser('quete', cours && cours.q, cours && qtNu(cours.q.getTitle().getString()), cours ? cours.dit : '')

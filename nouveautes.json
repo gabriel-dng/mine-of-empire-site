@@ -1,6 +1,64 @@
 [
   {
     "date": "2026-12-26",
+    "titre": "Ça se fête",
+    "points": [
+      "Appuyez sur `L` : « Ce soir » vous propose la suite.",
+      "Contrats du jour : des commandes de la ville, payées en méreaux.",
+      "Coffres de quête : une part pour chacun, et un souvenir à la fin d’un chapitre.",
+      "Grottes : le butin suit le danger. En zone orange, un gardien protège le meilleur coffre.",
+      "Magicien : une barre de mana, et des Orbes avec `C`.",
+      "Niveaux : une fête pour vous, votre chien et votre cheval. Trop ? Réglez-la dans Affichage.",
+      "Équipement : une fiche plus claire, un cadre par rareté.",
+      "Livres enchantés : 28 enchantements d’objets introuvables → retirés des tirages. Les vôtres restent.",
+      "Hôtel de ville : déplaçable → fixe pour le moment.",
+      "Chevaux : après une coupure, sifflez de nouveau pour revoir le vôtre."
+    ],
+    "numero": 25,
+    "accroche": "Du travail chaque jour, de meilleurs coffres, et des grottes qui se défendent.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur `L` : « Ce soir » vous propose la suite."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Contrats du jour : des commandes de la ville, payées en méreaux.",
+          "Coffres de quête : une part pour chacun, et un souvenir à la fin d’un chapitre.",
+          "Grottes : le butin suit le danger. En zone orange, un gardien protège le meilleur coffre.",
+          "Magicien : une barre de mana, et des Orbes avec `C`.",
+          "Niveaux : une fête pour vous, votre chien et votre cheval. Trop ? Réglez-la dans Affichage.",
+          "Équipement : une fiche plus claire, un cadre par rareté."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Livres enchantés : 28 enchantements d’objets introuvables → retirés des tirages. Les vôtres restent.",
+          "Hôtel de ville : déplaçable → fixe pour le moment."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Chevaux : après une coupure, sifflez de nouveau pour revoir le vôtre."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez et relancez le jeu, sinon la forge refuse les paiements. Rien n'est perdu.",
+          "Après un redémarrage, un chantier peut afficher « 100 % » à tort pendant 5 minutes. N'annulez rien : attendez le bâtisseur."
+        ]
+      }
+    ],
+    "fin": "Votre cheval a demandé une fanfare. Il l'a eue. Depuis, il se prend pour un héros."
+  },
+  {
+    "date": "2026-12-26",
     "titre": "La suite de l'histoire",
     "points": [
       "Ouvrez vos quêtes (L) : l'histoire continue au chapitre 2.",

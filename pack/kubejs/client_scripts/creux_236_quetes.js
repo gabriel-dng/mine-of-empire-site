@@ -166,6 +166,7 @@ function qtDetailler(v, c, d, moi) {
     let e = d.getClaimType(moi, r), bloque = d.isRewardBlocked(r)
     v.dons.push({ o: r, nom: qtNu(r.getTitle().getString()), objet: qtObjet(r), prendre: e.canClaim() && !bloque, recu: e.isClaimed(), bloque: bloque, choix: r instanceof QT.choix, equipe: r.isTeamReward() })
   })
+  if (typeof qsFiche == 'function') qsFiche(v, tu)
   return v
 }
 /** Ce que le joueur porte et que la tâche accepte, d'après la règle du mod (étiquettes comprises). */
@@ -197,7 +198,11 @@ function qtToutPrendre() {
     })
   }))
 }
-function qtSuivre(v) { if (qtUneFois('s' + v.id)) qtEnvoyer(new QT.epingle(v.o.getId())) }
+function qtSuivre(v) {
+  if (!qtUneFois('s' + v.id)) return
+  qtEnvoyer(new QT.epingle(v.o.getId()))
+  if (!v.suivie && typeof qsChoisir == 'function') qsChoisir(v.o) // sa piste devient celle de « Ce soir »
+}
 function qtAller(chapitre, quete) { qtChapitre = chapitre; qtQuete = quete; qtVueA = 0; qtMontree = '' }
 /** Pour les autres pages : la quête de ce code sera choisie à l'ouverture de l'onglet. Rend faux si le joueur ne la voit pas. */
 function qtMontrer(code) {
@@ -255,20 +260,24 @@ const qtPage = (a, p) => {
   if (vue.quete) qtFiche(a, p, A, vue.quete, x2 + l2 + e, a.y, l3, a.h)
 }
 /** Les chapitres, ou ce que la recherche trouve dans tous. */
-function qtSommaire(a, p, A, vue, x, y, l, h) {
+function qtLien(a, chapitre, quete) {
+  if (typeof qsActif == 'function' && qsActif() && QT.A.montre('quetes')) qsAller(a, chapitre, quete)
+  else qtAller(chapitre, quete)
+}
+function qtSommaire(a, p, A, vue, x, y, l, h, actif) {
   qtMot = String(a.recherche('qt_mot', x, y, l, 20, qtMot, 'Chercher'))
   let b = y + 26, place = h - 26 - 26, rangs = [], cle = qtSimple(qtMot).trim()
   if (cle) {
     vue.chapitres.forEach(c => c.quetes.forEach(q => {
       let nom = qtNu(q.getTitle().getString())
-      if (qtSimple(nom + ' ' + c.nom).indexOf(cle) >= 0) rangs.push({ h: 27, nom: nom, sous: c.nom, la: qtCode(q) == qtQuete, agir: () => qtAller(c.id, qtCode(q)) })
+      if (qtSimple(nom + ' ' + c.nom).indexOf(cle) >= 0) rangs.push({ h: 27, nom: nom, sous: c.nom, la: qtCode(q) == qtQuete, agir: () => qtLien(a, c.id, qtCode(q)) })
     }))
     if (!rangs.length) p.centrer(0, 9.3, 'Aucune quête.', x + l / 2, b + 16, A.DOUX)
   } else {
     let groupe = ''
     vue.chapitres.forEach(c => {
       if (c.groupe != groupe) { groupe = c.groupe; if (groupe) rangs.push({ h: rangs.length ? 21 : 15, titre: groupe }) }
-      rangs.push({ h: 18, nom: c.nom, c: c, la: c.id == qtChapitre, agir: () => { if (c.id != qtChapitre) qtAller(c.id, '') } })
+      rangs.push({ h: 18, nom: c.nom, c: c, la: c.id == (actif || qtChapitre), agir: () => { qtLien(a, c.id, '') } })
     })
   }
   if (a.validee('qt_mot') && cle && rangs.length) qtApres = rangs[0].agir // Entrée ouvre le premier résultat, à l'image suivante : l'arbre dessiné ensuite remettrait l'ancien choix
@@ -333,7 +342,7 @@ function qtFiche(a, p, A, q, x, y, l, h) {
   let voisines = (titre, liste, cle) => {
     ajouter(15, ty => p.ecrire(0, 9, titre, X, ty + 10, A.ENCRE_DOUCE))
     liste.forEach((o, i) => ajouter(16, ty => {
-      let v = a.zone(cle + i, X - 3, ty, g + 6, 15, () => qtAller(o.chapitre, o.id))
+      let v = a.zone(cle + i, X - 3, ty, g + 6, 15, () => qtLien(a, o.chapitre, o.id))
       if (v) p.pave(X - 3, ty, g + 6, 15, 3, A.CLAIR)
       p.ecrire(1, 9.7, p.court(1, 9.7, o.nom, g - 12), X, ty + 11, A.BRUN_FONCE)
       if (o.fini) qtCoche(p, X + g - 5, ty + 7.5); else p.droite(1, 9.7, '›', X + g, ty + 11, A.BRUN_FONCE)

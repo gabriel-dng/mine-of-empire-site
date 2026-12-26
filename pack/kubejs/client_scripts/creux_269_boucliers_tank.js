@@ -9,7 +9,7 @@ if (Platform.isLoaded('creux_veilleurs')) RecipeViewerEvents.addEntries('item', 
 // Même refus que le serveur (creux_269_boucliers_tank.js), pour que le bras ne se lève pas à l'écran.
 let btErreur = false
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent$Start'), event => {
-  if (btErreur || !klEtat.ouvert) return
+  if (btErreur || !klEtat.ouvert || typeof klRegles != 'undefined' && klRegles && klRegles.depannage) return
   try { if (event.getEntity() == Client.player && event.getItem().hasTag('creux:classes/bouclier') && !klTank()) event.setCanceled(true) } catch (err) { btErreur = true; console.error('[creux] boucliers du tank : ' + err) }
 })
-function klTank() { return klEtat.classe == 'tank' || klEtat.sous == 'tank' && klEtat.niveau >= klEtat.sous_niveau }
+function klTank() { if (klEtat.unique || typeof klRegles != 'undefined' && klRegles && klRegles.unique) return klEtat.classe == 'guerrier'; return klEtat.classe == 'tank' || klEtat.sous == 'tank' && klEtat.niveau >= klEtat.sous_niveau }

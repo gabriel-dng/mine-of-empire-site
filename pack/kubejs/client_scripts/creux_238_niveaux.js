@@ -19,7 +19,7 @@ const CREUX_NIVEAUX = (() => {
     barre.part = barre.besoin ? barre.xp / barre.besoin : 1
     if (d.getInt('gain')) appeler(gains, { gain: d.getInt('gain'), source: String(d.getString('source')) })
   })
-  NetworkEvents.dataReceived('creux_niveau_monte', event => appeler(montees, { niveau: event.data.getInt('niveau'), vie: event.data.getInt('vie') }))
+  NetworkEvents.dataReceived('creux_niveau_monte', event => appeler(montees, { niveau: event.data.getInt('niveau'), vie: event.data.getInt('vie'), grand: event.data.getBoolean('grand'), details: String(event.data.getString('details')) }))
   NetworkEvents.dataReceived('creux_niveau_ennemis', event => {
     trier()
     let e = event.data.getIntArray('e')
