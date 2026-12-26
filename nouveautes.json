@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-12-26",
+    "titre": "La suite de l'histoire",
+    "points": [
+      "Ouvrez vos quêtes (L) : l'histoire continue au chapitre 2.",
+      "Images : compétences, chiens et classes ont des images en pixel art.",
+      "Au-dessus des têtes : nom, niveau et métier tiennent mieux.",
+      "Port-Sec, volet Arbre : acheter, prendre, poser et ranger remarchent.",
+      "Conque : l'enchantement Appel élargi, qui causait une erreur, ne sort plus à la table.",
+      "Habitants et montures : mieux protégés des flèches et des explosions."
+    ],
+    "numero": 24,
+    "accroche": "Le chapitre 2 est ouvert. À vivre ensemble, de préférence.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Ouvrez vos quêtes (L) : l'histoire continue au chapitre 2."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Images : compétences, chiens et classes ont des images en pixel art.",
+          "Au-dessus des têtes : nom, niveau et métier tiennent mieux."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Port-Sec, volet Arbre : acheter, prendre, poser et ranger remarchent.",
+          "Conque : l'enchantement Appel élargi, qui causait une erreur, ne sort plus à la table.",
+          "Habitants et montures : mieux protégés des flèches et des explosions."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez et relancez le jeu : la mise à jour se télécharge toute seule.",
+          "Camp et navire de ravitaillement : n'en posez pas près de la ville ni dans le Nether, ils peuvent écraser des blocs. Correction bientôt."
+        ]
+      }
+    ],
+    "fin": "L'arbre de Port-Sec a rouvert boutique. Il ne fait toujours pas crédit."
+  },
+  {
     "date": "2026-12-25",
     "titre": "On ouvre tout",
     "points": [

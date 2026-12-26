@@ -4418,7 +4418,7 @@ hash = "c9fe97c65da9ccff78e4fd4b243e23882eee912e8b3f23b5d77af1f9890ad09f"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "fdad65c23541c6d9e07dba4220910ef93c550855b028938bbf0664dd6b3079b8"
+hash = "cd384d92877000c6606109dddd8618b2350c48f458fcdf59192bf5d3ed723a11"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -4742,8 +4742,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "77ea1850e789595a1120d01df370973569c17729f85cf663a13d719a83048479"
+hash = "eb2e8d885a5a82c26764d2e689d858c7f6084e76966e41f8786c276a9268920f"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "efa38642ab90ac037a2a66808be96c3b7811b28b6b2fefd9caeee9efd227961b"
+hash = "83551c7e33fb7c9a680f5a6202bffd46410c3662fd1099e4316d78376be267a2"
