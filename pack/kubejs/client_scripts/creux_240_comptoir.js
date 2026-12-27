@@ -3,7 +3,8 @@
 const CPC_L = 340, CPC_H = 200, CPC_ONGLETS = ['Acheter', 'Gagner', 'Comptoir']
 const CPC_MOTS = {
   livre: 'C\'est à vous.', vendu: 'Vendu.', paye: 'Commande payée.', livraison: 'Déposé.', agrandi: 'Le comptoir est agrandi.',
-  epuise: 'Épuisé.', reserve: 'La réserve de la ville est intouchable.', plein: 'Inventaire plein.', nouveau: 'Les offres ont changé.', quota: 'Plus de reprise avant le prochain arrivage.', absent: 'Rien à donner.', erreur: 'Achat annulé.'
+  epuise: 'Épuisé.', reserve: 'La réserve de la ville est intouchable.', plein: 'Inventaire plein.', nouveau: 'Les offres ont changé.', quota: 'Plus de reprise avant le prochain arrivage.', absent: 'Rien à donner.', erreur: 'Achat annulé.',
+  suspendu: 'Vente à vérifier. Prévenez l’opérateur.'
 }
 const CPC_BONS = ['livre', 'vendu', 'paye', 'livraison', 'agrandi']
 const CPC_PILES = {}, CPC_BARRE = 26, CPC_RETOUR = 24
@@ -153,12 +154,22 @@ NetworkEvents.dataReceived('creux_comptoir_etat', event => {
   let d = { jeton: jeton }
   ;['solde', 'reserve', 'gros', 'rotation', 'minutes', 'niveau', 'agrandir', 'reprises'].forEach(k => { d[k] = n.getInt(k) })
   ;['offres', 'commandes', 'trouvailles'].forEach(k => { d[k] = JSON.parse(String(n.getString(k))) })
+  if (n.getBoolean('etal')) {
+    d.etal = true
+    d.jour = n.getInt('jour')
+    d.surplusReste = n.getInt('surplusReste')
+    d.surplus = JSON.parse(String(n.getString('surplus')))
+  }
   if (avant && avant.rotation != d.rotation) cpcSur = '' // un arrivage annule le gros achat en cours
   cpcD = d
   if (reponse) {
     cpcAttente = 0; cpcMot = CPC_MOTS[reponse] || ''; cpcMotFin = Date.now() + 2500; cpcBon = CPC_BONS.indexOf(reponse) >= 0
     if (cpcMot) CREUX_UI.son(reponse == 'agrandi' ? 'victoire' : cpcBon ? 'valider' : 'refus')
   }
+  if ((ouvrir && d.etal) || (avant && !!avant.etal != !!d.etal)) {
+    cpcSur = ''; cpcMot = ''; cpaZones = []; cpaVise = ''
+    cpeReinitialiser()
+  } else if (d.etal) cpeActualiser(reponse, avant)
   if (ouvrir) { cpcOnglet = 0; cpcSur = ''; cpcAttente = 0; cpcMot = ''; CREUX_UI.panneauOuvrir('comptoir'); CREUX_UI.son('ouvrir'); cpcMontrer() }
   else if (avant.rotation != d.rotation || avant.offres.length != d.offres.length || avant.niveau != d.niveau || avant.commandes.some((c, i) => c.objet != d.commandes[i].objet)) cpcMontrer()
 })
@@ -261,6 +272,7 @@ function cpaViser(dx, dy, depart) {
   CREUX_UI.son('survol')
 }
 function cpaTouche(k) {
+  if (cpcD.etal) return cpeTouche(k)
   if (CPA_SENS[k]) { let f = cpaFiche(); cpaViser(CPA_SENS[k][0], CPA_SENS[k][1], f && f.cle) }
   else if (k == 81 || k == 69) { cpcAller((cpcOnglet + (k == 81 ? 2 : 1)) % 3); cpaVise = '' } // A et E en AZERTY : la place compte, pas la lettre
   else if (k == 258) cpaSuivante()
@@ -429,12 +441,16 @@ NativeEvents.onEvent($MarcheRendu, e => {
   e.setCanceled(true)
   cpaFaire('dessin', () => {
     let g = e.getGuiGraphics()
-    cpaP.surimpression(g, p => cpaPeindre(p))
+    cpaP.surimpression(g, p => { if (cpcD.etal) cpePeindre(p); else cpaPeindre(p) })
     if (cpaBulle) g['renderTooltip(net.minecraft.client.gui.Font,net.minecraft.world.item.ItemStack,int,int)'](Client.font, cpaBulle, e.getMouseX() | 0, e.getMouseY() | 0)
   })
 })
 NativeEvents.onEvent($CpcTouche, e => { if (cpaIci(e)) cpaFaire('touche', () => { if (cpaTouche(Number(e.getKeyCode()))) e.setCanceled(true) }) })
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyReleased$Pre'), e => { if ([257, 335, 32].indexOf(Number(e.getKeyCode())) >= 0) cpaTenue = false })
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyReleased$Pre'), e => {
+  let k = Number(e.getKeyCode())
+  if ([257, 335, 32].indexOf(k) >= 0) cpaTenue = false
+  if (k == 256 && cpcD && cpcD.etal) cpeEchap = false
+})
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Pre'), e => {
   if (!cpaIci(e) || e.getButton() != 0) return
   e.setCanceled(true)

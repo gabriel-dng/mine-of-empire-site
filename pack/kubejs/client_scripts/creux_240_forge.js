@@ -12,11 +12,25 @@ const FORGE_MOTIFS = {
   reserve: 'La bourse garde sa réserve.', fini: 'Rien de mieux à en tirer.', piece: 'Gardez la pièce en main.',
   nommee: 'Une pièce nommée ne se détruit pas.', particuliere: 'Cette vieille pièce ne se détruit pas.', facon: 'Cette façon ne passe pas sur la pièce neuve.', change: 'La pièce a changé.'
 }
+// Le serveur a refusé un clic, ou n'a pas répondu. Les refus passagers rendent le bouton après FORGE_LIRE ; les autres restent.
+const FORGE_ARRETS = {
+  parti: 'Le forgeron n’est plus là.', ferme: 'La forge est fermée.', reserve_fermee: 'La réserve est fermée.', creatif: 'En survie seulement.',
+  perime: 'Écran dépassé. Rouvrez la forge.', panne: 'Un souci. Rien n’a été pris.', souci: 'Un souci. Vérifiez votre sac.', fait: 'C’est fait. Rouvrez la forge.', muet: 'Pas de réponse. Rouvrez la forge.',
+  loin: 'Trop loin. Rouvrez la forge.', vite: 'Un peu trop vite. Réessayez.', indispo: 'Impossible pour le moment.'
+}
+const FORGE_PASSAGERS = { vite: true, indispo: true, reserve_fermee: true, creatif: true }, FORGE_LIRE = 2500
 let forgeVue = null, forgeInfos = null, forgeAttente = 0, forgeBoutons = [], forgePinceau = null, forgeEclat = 0, forgeErreur = false
 // Un double clic ou une touche tenue ne compte qu'une fois ; détruire une pièce demande un second geste, comme les gros achats du comptoir.
 const FORGE_REPOS = 600, FORGE_VALIDE = { 32: true, 257: true, 335: true } // espace, Entrée, Entrée du pavé
 let forgeGeste = 0, forgeTenue = false, forgeSur = false
 
+// La phrase à montrer à la place du bouton, ou rien.
+function forgeArret(d) { return d && d.arret && (!d.arretFin || Date.now() < d.arretFin) ? FORGE_ARRETS[d.arret] || FORGE_ARRETS.indispo : '' }
+function forgeArreter(raison) {
+  forgeInfos.arret = raison; forgeInfos.arretFin = FORGE_PASSAGERS[raison] || !FORGE_ARRETS[raison] ? Date.now() + FORGE_LIRE : 0
+  forgeAttente = 0; forgeSur = false
+  forgeSon('refus')
+}
 function forgeSon(nom) { if (typeof CREUX_UI != 'undefined') CREUX_UI.son(nom) }
 function forgeOuvrir() {
   if (!forgePinceau) forgePinceau = new $ForgePeintre()
@@ -34,7 +48,7 @@ function forgeChoixX(i) { return FORGE_L - 12 - (forgeInfos.ville.choix.length -
 function forgeRetirer(couleur) {
   let d = forgeInfos, t = Date.now(), trop = t - forgeGeste < FORGE_REPOS
   forgeGeste = t
-  if (trop || !d || !d.ville || !d.ville.n || forgeAttente || t < d.changeJusqua) return
+  if (trop || !d || !d.ville || !d.ville.n || forgeAttente || forgeArret(d) || t < d.changeJusqua) return
   forgeSur = false
   forgeAttente = 60
   Client.player.sendData('creux_forge_retirer', { jeton: d.jeton, couleur: couleur })
@@ -47,7 +61,7 @@ function forgeCadre() {
 function forgeEnvoi() {
   let t = Date.now(), trop = t - forgeGeste < FORGE_REPOS
   forgeGeste = t
-  if (trop || !forgeInfos || forgeInfos.refus || t < forgeInfos.changeJusqua || forgeAttente) return
+  if (trop || !forgeInfos || forgeInfos.refus || t < forgeInfos.changeJusqua || forgeAttente || forgeArret(forgeInfos)) return
   if (forgeInfos.report && !forgeSur) { forgeSur = true; forgeSon('alerte'); return }
   forgeSur = false
   forgeAttente = 60
@@ -164,7 +178,7 @@ function forgeReserve(p, d, x, y, change) {
   v.choix.forEach((a, i) => {
     let b = forgeBoutons[i + 2], bx = x + forgeChoixX(i), by = y + 5
     if (!b) return
-    b.active = !!v.n && !forgeAttente && !change
+    b.active = !!v.n && !forgeAttente && !change && !forgeArret(d)
     let vise = forgeVise(b, p, bx, by, 40, 24)
     if (vise && (p.dans(bx, by, 40, 24) || action == 'Prendre')) action = 'Prendre · ' + a.couleur // la souris passe avant le clavier
     p.pave(bx, by, 40, 24, 4, !b.active ? FA.CASE : vise ? FA.LAITON_VISE : FA.LAITON)
@@ -179,7 +193,7 @@ function forgeReserve(p, d, x, y, change) {
 }
 function forgeDessiner(p, d, pile) {
   let c = forgeCadre(), x = c.x, y = c.y, H = forgeHaut(), k = p.suivre('ouvert', 1, 0.16), fini = !d.complet && d.palier >= d.dernier, change = Date.now() < d.changeJusqua
-  let actif = !change && !d.refus && !forgeAttente
+  let arret = forgeArret(d), actif = !change && !d.refus && !forgeAttente && !arret
   p.aplat(0, 0, p.l, p.h, Math.round(k * 90) << 24)
   p.voile(0, (1 - k) * 8, k)
   p.ombre(x, y + 4, FORGE_L, H, 5, 10, 0x70000000)
@@ -207,7 +221,7 @@ function forgeDessiner(p, d, pile) {
   }
   // Un bouton, ou la raison pour laquelle il n'y en a pas.
   let bx = x + 12, by = y + forgeCorps() - 34, bl = FORGE_L - 24
-  if (change || d.refus) p.centrer(1, 9.7, p.court(1, 9.7, change ? FORGE_MOTIFS.change : d.ordinaire ? 'Matière ordinaire. Il faut celle de la région.' : FORGE_MOTIFS[d.refus] || '', bl), x + FORGE_L / 2, by + 11, FA.ENCRE_DOUCE)
+  if (arret || change || d.refus) p.centrer(1, 9.7, p.court(1, 9.7, arret ? arret : change ? FORGE_MOTIFS.change : d.ordinaire ? 'Matière ordinaire. Il faut celle de la région.' : FORGE_MOTIFS[d.refus] || '', bl), x + FORGE_L / 2, by + 11, FA.ENCRE_DOUCE)
   else {
     let vise = forgeVise(forgeBoutons[0], p, bx, by, bl, 22)
     p.pave(bx, by, bl, 22, 4, forgeSur ? FORGE_MANQUE : vise ? FA.LAITON_VISE : FA.LAITON)
@@ -266,6 +280,11 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   if (d.reponse == 'change') { d.changeJusqua = Date.now() + 1400; forgeSon('refus') }
   if (d.reponse == 'forge') { forgeEclat = Date.now(); forgeSon('valider') }
 })
+NetworkEvents.dataReceived('creux_forge_refus', event => {
+  // Seulement la réponse à ce que montre l'écran : une réponse en retard ne remplace pas un écran déjà à jour.
+  if (!forgeInfos || !forgeVue || Client.screen != forgeVue || !forgeInfos.jeton || String(event.data.getString('jeton')) != forgeInfos.jeton) return
+  forgeArreter(String(event.data.getString('raison')))
+})
 // Au même clic, MineColonies ouvre sa fenêtre d'habitant côté client, par-dessus la nôtre. Avec une pièce à forger en main, devant
 // le forgeron, on la retient ; la demande part quand même au serveur. Accroupi ou avec autre chose en main, rien ne change.
 let forgeOuverte = null
@@ -303,7 +322,7 @@ NativeEvents.onEvent($ForgeClic, event => {
 })
 ClientEvents.tick(() => {
   if (forgeVue && Client.screen != forgeVue) { forgeVue = null; forgeInfos = null; forgeAttente = 0; forgeSon('fermer') }
-  if (forgeAttente > 0) forgeAttente--
+  if (forgeAttente > 0 && !--forgeAttente && forgeInfos) forgeArreter('muet') // trois secondes sans réponse
 })
 // Le palier, en étoiles, sous le nom ; et sous les losanges de classe de feat/raretes s'ils y sont déjà.
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemTooltipEvent'), event => {

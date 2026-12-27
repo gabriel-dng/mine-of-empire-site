@@ -101,14 +101,15 @@ const fpProfil = (a, p) => {
   // Les récompenses, le long du chemin
   let y2 = y + h1 + e, r = m.recompenses, sx = X + 30, sl = l - 60, lieu = n => sx + sl * (n - 1) / (m.echelle - 1), ly = y2 + h2 * 0.62
   a.papier(X, y2, l, h2)
-  let suivante = r.filter(q => q.n > m.niv)[0]
+  let acquis = q => q.n <= (q.type ? Math.max(m.niv, m.profil_max || 0) : m.niv)
+  let suivante = r.find(q => !acquis(q))
   p.ecrire(2, 10.7, 'Récompenses', X + 15, y2 + 20, A.ENCRE)
   if (fpNote) p.droite(0, 9.7, fpNote, X + l - 15, y2 + 20, A.BRUN_FONCE)
   else if (suivante) p.droite(0, 9.7, 'Prochaine : ' + suivante.nom + ', niveau ' + suivante.n, X + l - 15, y2 + 20, A.ENCRE_DOUCE)
   p.pave(sx, ly - 1.5, sl, 3, 1.5, A.VIDE)
   p.pave(sx, ly - 1.5, Math.max(3, lieu(m.niv + (m.niv < m.echelle ? m.xp / m.besoin : 0)) - sx), 3, 1.5, A.BRUN)
   r.forEach(q => {
-    let eu = q.n <= m.niv, la = q == suivante, k = 9.5, qx = lieu(q.n)
+    let eu = acquis(q), la = q == suivante, k = 9.5, qx = lieu(q.n)
     // Gagnée et à choisir : elle s'ouvre d'un clic.
     let vise = eu && q.type && a.zone('fp_rec' + q.n, qx - k, ly - k, 2 * k, 2 * k, () => { fpNote = ''; if (q.type == 'tenue') FP_JEU.choisir('tenue', ''); else fpOuverte = fpOuverte == q.n ? 0 : q.n })
     if (vise || eu && fpOuverte == q.n) p.contour(qx - k - 2.5, ly - k - 2.5, 2 * k + 5, 2 * k + 5, k + 2.5, 1.2, A.BRUN_FONCE)

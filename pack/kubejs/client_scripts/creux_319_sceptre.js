@@ -79,12 +79,12 @@ function klStylesMage(p, A, F, q, x, y, l, z, mien) {
   let soin = klMajuscule(klTouches(s.soinAccroupi ? '{key.use} pour soigner si la seconde main est libre.' : '{key.use} pour soigner.')) + ' Changement en ' + s.attente + '.'
   p.ecrire(0, 8.6, soin, x, z - 51, A.ENCRE)
   klTroisPassifs(p, A, F, q, x, l, z, i => i == 2 ? ' · les deux' : ' · bâton')
-  p.ecrire(0, 8.4, (q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') + 'Détails des sorts et du soin dans le wiki.', x, z - 10, A.ENCRE_DOUCE)
+  p.ecrire(0, 8.4, (q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') + 'Détails des sorts et du soin dans le wiki.', x, z - 12, A.ENCRE_DOUCE)
 }
 function klStylesArcher(p, A, F, q, x, y, l, z, mien) {
   let arme = mien && Client.player ? Client.player.mainHandItem : null
   klDeuxStyles(p, A, q.styles, x, y, l, z - y - 64, style => !!arme && (style.cle == 'arc' ? String(arme.id) == style.image : arme.hasTag('creux:pratique_arbalete')))
-  p.ecrire(0, 8.6, 'Geste · ' + q.geste.nom + '. ' + q.geste.repos + '.', x, z - 51, A.ENCRE)
+  p.ecrire(0, 8.6, klTouches('Geste · ' + q.geste.nom + '. ' + q.geste.rappel) + '. ' + q.geste.repos + '.', x, z - 51, A.ENCRE)
   klTroisPassifs(p, A, F, q, x, l, z, () => '')
-  p.ecrire(0, 8.4, (q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') + 'Détails du geste et des passifs dans le wiki.', x, z - 10, A.ENCRE_DOUCE)
+  p.ecrire(0, 8.4, (q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') + 'Tous les détails dans le wiki.', x, z - 12, A.ENCRE_DOUCE)
 }

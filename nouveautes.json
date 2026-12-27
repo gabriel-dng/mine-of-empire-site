@@ -1,6 +1,54 @@
 [
   {
     "date": "2026-12-27",
+    "titre": "Les bâtisseurs font la queue",
+    "points": [
+      "À la mairie, ouvrez la file des chantiers : mettez-en un en pause, puis reprenez-le.",
+      "Chantiers : une file claire, la pause, la reprise, et un bâtisseur réservé à un bâtiment.",
+      "À améliorer : la ville montre les bâtiments prêts à monter de niveau.",
+      "Outil cassé : un autre du même genre, rangé dans votre sac, prend sa place.",
+      "Chiens : un arrêt du serveur pendant leur trajet ne les perd plus. Un chien donné n'obéit plus à son ancien maître.",
+      "Forge : un refus vous dit pourquoi.",
+      "Menus : la page ouverte ne clignote plus chaque minute."
+    ],
+    "numero": 28,
+    "accroche": "Vous choisissez enfin ce que vos bâtisseurs font en premier. Et un outil cassé se remplace tout seul.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "À la mairie, ouvrez la file des chantiers : mettez-en un en pause, puis reprenez-le."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Chantiers : une file claire, la pause, la reprise, et un bâtisseur réservé à un bâtiment.",
+          "À améliorer : la ville montre les bâtiments prêts à monter de niveau.",
+          "Outil cassé : un autre du même genre, rangé dans votre sac, prend sa place."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Chiens : un arrêt du serveur pendant leur trajet ne les perd plus. Un chien donné n'obéit plus à son ancien maître.",
+          "Forge : un refus vous dit pourquoi.",
+          "Menus : la page ouverte ne clignote plus chaque minute."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Le serveur est encore fermé : on vous dira quand revenir.",
+          "Ce jour-là, fermez et relancez le jeu avant de vous connecter.",
+          "Votre chien est en double ? N'en rappelez aucun et prévenez-nous."
+        ]
+      }
+    ],
+    "fin": "Le bâtisseur a demandé une pause. On lui a codé un bouton."
+  },
+  {
+    "date": "2026-12-27",
     "titre": "Demandez, on vous répond",
     "points": [
       "Ouvrez Mon profil : « Votre équipement » vous propose la prochaine pièce à améliorer.",

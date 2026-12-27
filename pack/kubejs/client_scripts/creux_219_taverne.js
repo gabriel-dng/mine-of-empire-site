@@ -18,12 +18,18 @@ function tavAttend() { return Date.now() - tavEnvoi < 3000 } // sans réponse du
 function tavDire(t) { tavMot = t; tavMotA = Date.now() }
 /** Une image carrée, recadrée sans déformation. vise : hauteur visée ; fondu : part gauche qui sort du fond. */
 function tavImage(p, nom, x, y, l, h, rayon, vise, fondu) {
-  if (!nom) return
-  if (!tavImages[nom]) tavImages[nom] = $TavLieu.parse('creux:textures/gui/taverne/' + nom + '.png')
+  if (!nom || typeof p.portrait != 'function' && typeof p.image != 'function') return false
+  if (!(nom in tavImages)) {
+    let id = $TavLieu.parse('creux:textures/gui/taverne/' + nom + '.png')
+    tavImages[nom] = typeof Client.getResourceManager != 'function' || Client.getResourceManager().getResource(id).isPresent() ? id : null
+  }
+  if (!tavImages[nom]) return false
   let c = Math.max(l, h), u = (1 - l / c) / 2, v = (1 - h / c) * vise
   // Écrans et HUD (26) arrondit les quatre coins ; sans lui, les deux de droite.
   if (!fondu && typeof p.portrait == 'function') p.portrait(tavImages[nom], x, y, l, h, rayon, u, v, u + l / c, v + h / c)
-  else p.image(tavImages[nom], x, y, l, h, rayon, u, v, u + l / c, v + h / c, fondu)
+  else if (typeof p.image == 'function') p.image(tavImages[nom], x, y, l, h, rayon, u, v, u + l / c, v + h / c, fondu)
+  else return false
+  return true
 }
 
 // ---- Messages ----

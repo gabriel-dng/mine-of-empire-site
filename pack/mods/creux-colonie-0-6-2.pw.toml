@@ -1,8 +1,0 @@
-name = "creux_colonie-0.6.2.jar"
-filename = "creux_colonie-0.6.2.jar"
-side = "both"
-
-[download]
-url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_colonie-0.6.2/creux_colonie-0.6.2.jar"
-hash-format = "sha512"
-hash = "fc1f5411f8682be9cd6b67e2753ca323a3fece3f7e83dfa0e65858b6f8cb038f1534ff6c875f08846f7e19192066e6a1fb6a987d35af13eec94168d72018400b"

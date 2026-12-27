@@ -541,6 +541,7 @@ function avColonneVille(a, p, v, c, hotel, x, haut, g, hh) {
     p.aplat(X, y + 5, w, 0.7, A.FILET)
     y += 24
     p.ecrire(3, 13, v.chantier ? 'Bâtiments en cours' : 'Chantiers', X, y, A.ENCRE)
+    if (hotel && typeof hotel.chantiers == 'function') a.bouton('av_v_file', X + w - 105, y - 14, 105, 19, 'Voir les chantiers', A.STYLE_PAPIER, null, true, () => hotel.chantiers())
     y += 8
     if (!c.chantiers.length) p.lignes(0, 9.7, c.conseil || (v.chantier ? 'Aucun bâtiment en cours.' : 'Aucun chantier.'), w, 2).forEach(s => { p.ecrire(0, 9.7, s, X, y + 11, A.ENCRE_DOUCE); y += 12 })
     else {

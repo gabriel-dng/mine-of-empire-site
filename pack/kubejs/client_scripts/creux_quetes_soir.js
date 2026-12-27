@@ -295,7 +295,9 @@ function qsCoche(p, x, y) {
   p.pave(x, y, 15, 15, 7.5, QS_VERT)
   ;[[3, 7], [4.5, 8.5], [6, 10], [7.5, 8.5], [9, 7], [10.5, 5.5]].forEach(c => p.aplat(x + c[0], y + c[1] - 1, 1.6, 2.4, 0xff160f09 | 0))
 }
+function qsContratsOnglets() { return typeof cdjParOnglets == 'function' && cdjParOnglets() }
 function qsCourts(a, p, lignes, x, y, l) {
+  if (qsContratsOnglets()) return qsNouveauxContrats(a, p, lignes, x, y, l, 0)
   let A = QT.A, etroit = l < 485, w = etroit ? l : (l - 20) / 3, h = etroit ? 49 : 61
   let vise = a.zone('qs_contrats', x, y + 4, l, 29, () => a.detour('contrats'))
   p.ecrire(3, 14.7, 'Contrats du jour', x, y + 25, A.CRAIE)
@@ -352,6 +354,7 @@ function qsDessinPays(p, c, X, Y, w, h) {
 }
 // Les trois contrats dans une seule carte : le titre entier, puis la jauge, le compte et le gain sur la même ligne.
 function qsListe(a, p, lignes, X, Y, w, h) {
+  if (qsContratsOnglets()) return qsNouveauxContrats(a, p, lignes, X, Y, w, h)
   let A = QT.A, pas = (h - 27) / 3
   let vise = a.zone('qs_contrats', X, Y, w, 25, () => a.detour('contrats'))
   p.pave(X, Y, w, h, 5, 0xff463022 | 0)
@@ -372,6 +375,49 @@ function qsListe(a, p, lignes, X, Y, w, h) {
     if (bout - large - 6 - tx > 12) p.jauge(tx, y + 21, bout - large - 6 - tx, 3, Math.min(1, b.n / b.but), 0xff664a34 | 0, fini ? QS_VERT : A.LAITON)
   })
 }
+// Même identifiant pour la carte, la coche temporaire et la ligne de destination.
+function qsNouveauxContrats(a, p, lignes, x, y, l, h) {
+  let A = QT.A, colonne = !!h, empiler = l < 485, w = colonne || empiler ? l : (l - 20) / 3
+  let pas = colonne ? (h - 27) / 3 : empiler ? 55 : 61
+  if (colonne) p.pave(x, y, l, h, 5, A.BOIS)
+  let bouton = colonne ? l - 8 : 122, X = x + l - bouton - (colonne ? 4 : 0)
+  if (!colonne) cdjTexte(p, 3, 14, 'Contrats du jour', x, y + 24, l - bouton - 6, A.CRAIE)
+  a.bouton('qs_contrats', X, y + (colonne ? 3 : 6), bouton, colonne ? 19 : 23,
+    'Tous les contrats', A.STYLE_LAITON, null, true, () => { cdjFiltre = false; a.detour('contrats') })
+  lignes.forEach((r, i) => {
+    let gauche = x + (empiler || colonne ? 0 : (w + 10) * i)
+    let haut = y + (colonne ? 25 : 35) + (empiler || colonne ? pas * i : 0)
+    let hauteur = colonne ? pas : empiler ? 49 : 61, cote = colonne ? 20 : 26
+    let vise = a.zone('qs_c' + i, gauche, haut, w, hauteur, () => {
+      delete cdjRemplis['@' + r.id]
+      cdjSelection(r.section, r.id)
+      a.detour('contrats')
+    })
+    if (!colonne || vise) p.pave(gauche, haut, w, hauteur, 4, vise ? A.BOIS_VISE : 0xff463022 | 0)
+    let tx = gauche + cote + 12, largeur = w - cote - 19, base = haut + (colonne ? 12 : empiler ? 15 : 19)
+    p.objet(r.icone, gauche + 6, haut + (colonne ? 4 : 8), cote)
+    if (r.fini) qsCoche(p, gauche + cote - 5, haut + (colonne ? 13 : 20))
+    cdjTexte(p, 2, colonne ? 10 : 11, r.titre, tx, base, largeur, A.CRAIE)
+    let lot = r.lot[0], prix = cdjPrix(r), fin = gauche + w - 7
+    let compte = r.fini ? 'Fait' : cdjCompte(r)
+    base += colonne ? 13 : 15
+    ;[[prix, 'creux:mereau'], [lot && lot.n, lot && lot.objet]].forEach(g => {
+      if (!g[0]) return
+      let n = String(g[0]), taille = p.largeur(1, 9.5, n) + 15
+      if (fin - taille < tx + 25) return
+      p.droite(1, 9.5, n, fin, base, A.CRAIE)
+      p.objet(A.objet(g[1]), fin - taille, base - 10, 12)
+      fin -= taille + 5
+    })
+    let xp = '+' + r.xp + ' XP', place = p.largeur(1, 9.5, xp)
+    if (fin - place - 5 >= tx + p.largeur(1, 10, compte)) {
+      p.droite(1, 9.5, xp, fin, base, A.DOUX)
+      fin -= place + 5
+    }
+    cdjTexte(p, 1, 10, compte, tx, base, fin - tx, r.fini ? QS_VERT : A.OR)
+    if (!colonne) cdjBarre(p, r, gauche + 9, haut + hauteur - 10, w - 18, false)
+  })
+}
 function qsTrois(a, p, lignes, x, y, l, h) {
   let v = qsDonnees, etroit = l < 491, X = x, cartes = [], dessin = etroit ? 0 : h - 71
   cartes.push((X, Y, w, h) => {
@@ -379,7 +425,7 @@ function qsTrois(a, p, lignes, x, y, l, h) {
     if (dessin) qsDessinVille(p, v.chantier, X, Y, w, dessin)
     qsCarte(p, v.chantier, X, Y, w, h, dessin)
   })
-  if (lignes.length) cartes.push((X, Y, w, h) => qsListe(a, p, lignes, X, Y, w, h))
+  if (lignes.length || qsContratsOnglets()) cartes.push((X, Y, w, h) => qsListe(a, p, lignes, X, Y, w, h))
   if (v.conquete) cartes.push((X, Y, w, h) => {
     qsCadre(a, p, 'qs_conquete', X, Y, w, h, () => { if (typeof cnRegion == 'function') cnRegion(v.conquete.i, v.conquete.cle); a.detour('conquete') })
     if (dessin) qsDessinPays(p, v.conquete, X, Y, w, dessin)
@@ -392,7 +438,7 @@ function qsTrois(a, p, lignes, x, y, l, h) {
     if (etroit) y += haut + 8; else X += w + 10
   })
 }
-function qsHaut(lignes, i) { return lignes.length && i == 1 ? 117 : 66 }
+function qsHaut(lignes, i) { return (lignes.length || qsContratsOnglets()) && i == 1 ? 117 : 66 }
 function qsPage(a, p) {
   if (!qsActif()) return qtPage(a, p)
   let vue = qtGarde('lecture', qtLire), r = vue && qtGarde('soir', () => qsSelection(vue))
@@ -401,20 +447,23 @@ function qsPage(a, p) {
   QT.A.alerter('chapitres', !!vue && vue.prises > 0)
   if (qsDeparts && r && r.pistes.length) return qsPistes(a, p, r)
   qsDeparts = false
-  let lignes = typeof cdjDisponible == 'function' && cdjDisponible() ? cdjDonnees.lignes.slice(0, 3) : []
+  let lignes = [], afficher = qsContratsOnglets()
+  if (afficher) lignes = cdjSoir()
+  else if (typeof cdjDisponible == 'function' && cdjDisponible()) cdjDonnees.lignes.forEach((r, i) => { if (i < 3) lignes.push(r) })
+  afficher = afficher || lignes.length > 0
   if (qsDonnees.chantier) {
-    let etroit = a.l < 491, dessous = etroit ? 66 + 8 + (lignes.length ? 125 : 0) + (qsDonnees.conquete ? 74 : 0) : Math.max(123, Math.min(160, (a.h - 8) / 2)), bande = etroit ? 151 : Math.max(122, a.h - 8 - dessous)
+    let etroit = a.l < 491, dessous = etroit ? 66 + 8 + (afficher ? 125 : 0) + (qsDonnees.conquete ? 74 : 0) : Math.max(123, Math.min(160, (a.h - 8) / 2)), bande = etroit ? 151 : Math.max(122, a.h - 8 - dessous)
     let total = bande + 8 + dessous, y = a.y - a.defiler('qs_', a.x, a.y, a.l, a.h, total)
     qsVedette(a, p, r, a.x, y, a.l, bande)
     qsTrois(a, p, lignes, a.x, y + bande + 8, a.l, dessous)
     a.finDefiler()
     return
   }
-  let h = lignes.length ? 151 : Math.max(151, a.h)
-  let total = h + (lignes.length ? a.l < 485 ? 35 + 55 * lignes.length : 102 : 0)
-  let y = a.y + (lignes.length ? 4 : 0) + Math.max(0, (a.h - total) / 2) - a.defiler('qs_', a.x, a.y, a.l, a.h, total)
+  let h = afficher ? 151 : Math.max(151, a.h)
+  let total = h + (afficher ? a.l < 485 ? 35 + 55 * Math.max(1, lignes.length) : 102 : 0)
+  let y = a.y + (afficher ? 4 : 0) + Math.max(0, (a.h - total) / 2) - a.defiler('qs_', a.x, a.y, a.l, a.h, total)
   qsVedette(a, p, r, a.x, y, a.l, h)
-  if (lignes.length) qsCourts(a, p, lignes, a.x, y + h, a.l)
+  if (afficher) qsCourts(a, p, lignes, a.x, y + h, a.l)
   a.finDefiler()
 }
 function qsCoffrePage(a, p) {

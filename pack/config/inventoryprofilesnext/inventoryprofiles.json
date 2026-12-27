@@ -19,6 +19,8 @@
         "show_continuous_crafting_checkbox": false
     },
     "AutoRefillSettings": {
+        "allow_break_for_non_enchanted": {"value": true},
+        "tool_max_durability_threshold": 5000,
         "auto_refill_enable_indicator_icons": false,
         "auto_refill_enable_horbar_indicator_icons": false,
         "visual_durability_notification": false,

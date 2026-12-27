@@ -5,15 +5,20 @@ const $KlAppli = Java.loadClass('fr.creux.ecrans.Appli'), $KlRL = Java.loadClass
 const KL_ROUGE = 0xffa8321f | 0
 let KL = {}, klRegles = null
 const KL_CLES = ['tank', 'guerrier', 'archer', 'magicien']
-let klEtat = { ouvert: false }, klChoix = { classe: '', sous: '' }, klPayer = '', klImages = {}, klErreur = false
+let klEtat = { ouvert: false }, klChoix = { classe: '', sous: '' }, klPayer = '', klPayerDepuis = 0, klImages = {}, klErreur = false
 function klArticle(cle) { return cle == 'archer' ? 'l’archer' : 'le ' + cle }
 function klPermise(a, b) { return a != b && !(a == 'tank' && b == 'magicien' || a == 'magicien' && b == 'tank') }
 /** Pourquoi cette carte est grise dans la sous-classe ; rien si elle peut être prise. */
 function klNon(cle) { return cle == klEtat.classe ? 'Votre classe' : klPermise(klEtat.classe, cle) ? '' : 'Pas avec un ' + klEtat.classe }
 function klDemander(cle, sous, prix) {
   let vue = (sous ? 's' : 'c') + cle
-  if ((prix || klRegles && klRegles.unique) && klPayer != vue) { klPayer = vue; return }
-  klPayer = ''; Client.player.sendData('creux_classe_choisir', { classe: cle, sous: sous, prix: prix, confirme: !!(klRegles && klRegles.unique) })
+  let change = !sous && klEtat.classe && klEtat.changement_ouvert
+  if (change && (cle == klEtat.classe || !klEtat.changement_possible || klEtat.combat || klEtat.solde - prix < klEtat.reserve || prix != klEtat.prix)) return
+  if ((prix || klRegles && klRegles.unique) && klPayer != vue) { klPayer = vue; klPayerDepuis = Date.now(); return }
+  if (change && Date.now() - klPayerDepuis < 400) return
+  let demande = { classe: cle, sous: sous, prix: prix, confirme: !!(klRegles && klRegles.unique) }
+  if (change) demande.confirme_retour_niveau_1 = true
+  klPayer = ''; Client.player.sendData('creux_classe_choisir', demande)
 }
 // Une liste Java ne donne pas le rang à forEach.
 function klLignes(p, corps, texte, large, max, faire) { let l = p.lignes(0, corps, texte, large, max); for (let j = 0; j < l.size(); j++) faire(String(l.get(j)), j) }
@@ -166,7 +171,25 @@ function klPage(a, p, sous) {
   let B = 124, g = l - B - 12, bx = x + l - B, by = bas - 31
   let dit = (t, alerte) => klLignes(p, 9, t, g, 2, (s, j) => p.ecrire(alerte ? 1 : 0, 9, s, x, by + 9 + j * 11, alerte ? A.BRUN_FONCE : A.ENCRE_DOUCE))
   if (F.unique) {
-    if (e.classe) {
+    if (e.classe && e.changement_ouvert) {
+      if (mien) p.centrer(1, 9.7, 'Votre classe', bx + B / 2, by + 12, A.BRUN_FONCE)
+      if (!e.changement_possible) dit('Changement au niveau ' + (e.changement_max || 'maximum') + ' · ' + prix + ' méreaux', false)
+      else if (!mien) {
+        let court = e.solde - prix < e.reserve, confirme = klPayer == 'c' + ici
+        let titre = (confirme ? 'Repartir du niveau 1' : 'Changer') + ' · ' + prix + ' méreaux', largeur = confirme ? 166 : B
+        a.bouton('klprendre', bx + B - largeur, by, largeur, 22, titre, A.STYLE_LAITON, null, !court && !e.combat, () => klDemander(ici, false, prix))
+        if (e.combat) dit('Pas en plein combat.', true)
+        else if (court) dit('La bourse doit garder ' + e.reserve + ' méreaux.', true)
+        else {
+          let coeurs = e.changement_coeurs, pertes = []
+          if (coeurs > 0) pertes.push(String(coeurs).replace('.', ',') + (coeurs > 1 ? ' cœurs' : ' cœur'))
+          if (e.changement_paliers) pertes.push('vos pouvoirs ' + (e.changement_paliers.indexOf(',') < 0 ? 'du niveau ' : 'des niveaux ') + e.changement_paliers.replace(/, ([^,]+)$/, ' et $1'))
+          let texte = 'Vous repartez du niveau 1. ' + (pertes.length ? 'Vous perdez ' + pertes.join(' et ') + '. ' : '') +
+            'Vous gardez équipement, bourse, métiers, quêtes et recettes.'
+          klLignes(p, 8.2, texte, l - largeur - 12, 3, (ligne, j) => p.ecrire(0, 8.2, ligne, x, by + 5 + j * 9, A.ENCRE))
+        }
+      }
+    } else if (e.classe) {
       p.centrer(1, 9.7, mien ? 'Votre classe' : 'Choix verrouillé', bx + B / 2, by + 12, A.BRUN_FONCE)
       dit('Changement fermé pour le moment. ' + F.verrou, false)
     } else {
@@ -205,6 +228,14 @@ NetworkEvents.dataReceived('creux_classe_fiche', event => { klRegles = JSON.pars
 NetworkEvents.dataReceived('creux_classe_etat', event => {
   let d = event.data, n = k => d.getInt(k), t = k => String(d.getString(k)), avant = klEtat
   klEtat = { ouvert: !!d.getBoolean('ouvert'), unique: !!d.getBoolean('unique'), style: t('style'), classe: t('classe'), sous: d.getBoolean('unique') ? '' : t('sous'), niveau: n('niveau'), sous_niveau: n('sous_niveau'), prix: n('prix'), prix_sous: n('prix_sous'), solde: n('solde'), reserve: n('reserve'), combat: !!d.getBoolean('combat') }
+  klEtat.changement_ouvert = !!d.getBoolean('changement_ouvert')
+  klEtat.changement_max = n('changement_max')
+  klEtat.changement_possible = !!d.getBoolean('changement_possible')
+  klEtat.changement_coeurs = Number(t('changement_coeurs'))
+  klEtat.changement_paliers = t('changement_paliers')
+  if (avant.changement_coeurs != klEtat.changement_coeurs || avant.changement_paliers != klEtat.changement_paliers ||
+      klEtat.changement_ouvert && (avant.combat != klEtat.combat || (avant.solde - avant.prix < avant.reserve) != (klEtat.solde - klEtat.prix < klEtat.reserve))) klPayer = ''
+  if ((avant.changement_ouvert || klEtat.changement_ouvert) && (avant.prix != klEtat.prix || avant.changement_possible != klEtat.changement_possible)) klPayer = ''
   if (avant.unique != klEtat.unique || avant.classe != klEtat.classe || avant.sous != klEtat.sous) { klPayer = ''; klChoix = { classe: '', sous: '' } }
   klRanger()
 })

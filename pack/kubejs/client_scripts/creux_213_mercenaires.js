@@ -2,8 +2,10 @@
 // Avec creux_ecrans : « L'atelier », bas du fichier. Sans lui, ou s'il échoue : l'ancien dessin, même papier que l'étal de Port-Sec (creux_212_marchand).
 let mercEcran = null, mercVueClient = null, mercBoutons = [], mercChoix = -1, mercEnvoi = false
 const MERC_ENCRE = 0xff39271d | 0
+const MERC_CHUTE = ['Tombé, il revient à la vague suivante,', 'à moitié de sa vie.']
+const MERC_ATTAQUE = 'Même s’il tombe, l’attaque compte dans son contrat.'
 function mercDisponible(d) { return d.solde - (d.reserve || 0) }
-function mercCadre(e) { return [Math.floor((e.width - 286) / 2), Math.floor((e.height - 176) / 2)] }
+function mercCadre(e) { return [Math.floor((e.width - 286) / 2), Math.floor((e.height - 210) / 2)] }
 function mercQuitter() {
   mercEcran = null
   mercEnvoi = false
@@ -57,10 +59,10 @@ NativeEvents.onEvent($MarcheInit, e => {
     e.addListener(b)
     mercBoutons.push(b)
   }
-  d.rangs.forEach((r, i) => bouton(12 + i * 89, 84, 84, 54, r.nom + ', ' + r.prix + ' méreaux', () => {
+  d.rangs.forEach((r, i) => bouton(12 + i * 89, 118, 84, 54, r.nom + ', ' + r.prix + ' méreaux', () => {
     if (!mercEnvoi && !d.refus) { mercChoix = i; d.message = '' }
   }))
-  bouton(165, 143, 109, 21, 'Engager', () => {
+  bouton(165, 177, 109, 21, 'Engager', () => {
     if (mercEnvoi || mercChoix < 0 || d.refus || d.rangs[mercChoix].prix > mercDisponible(d)) return
     mercEnvoi = true
     Client.player.sendData('creux_signer', { jeton: d.jeton, rang: mercChoix })
@@ -89,7 +91,7 @@ NativeEvents.onEvent($MarcheRendu, e => {
   e.setCanceled(true)
   let g = e.getGuiGraphics(), [x, y] = mercCadre(mercEcran), d = mercVueClient
   if (typeof CREUX_UI != 'undefined') {
-    CREUX_UI.avecPanneau(g, 'mercenaires', x+143, y+88, mercEcran.width, mercEcran.height,
+    CREUX_UI.avecPanneau(g, 'mercenaires', x+143, y+105, mercEcran.width, mercEcran.height,
       st => mercDessiner(e, g, x, y, d, CREUX_UI, st.alpha))
   } else mercDessiner(e, g, x, y, d, null, 1)
 })
@@ -97,42 +99,57 @@ function mercDessiner(e, g, x, y, d, ui, alpha) {
   let sur = i => marcheSurvoleClient(mercBoutons[i], e.getMouseX(), e.getMouseY())
   let texte = (t,u,v,c) => marcheTraceClient(g,t,x+u,y+v,c | 0)
   let centre = (t,u,v,c) => marcheCentreeClient(g,t,x+u,y+v,c | 0)
-  if (ui) ui.cadreMenu(g,x,y,286,176,{alpha:alpha})
+  if (ui) ui.cadreMenu(g,x,y,286,210,{alpha:alpha})
   else {
     g.fill(0,0,mercEcran.width,mercEcran.height,0x990c0907 | 0)
-    ;[0xff382417,0xffc99c55,0xfff1e5cb].forEach((c,i) => g.fill(x+i*2,y+i*2,x+286-i*2,y+176-i*2,c | 0))
+    ;[0xff382417,0xffc99c55,0xfff1e5cb].forEach((c,i) => g.fill(x+i*2,y+i*2,x+286-i*2,y+210-i*2,c | 0))
   }
   texte('Garde de Port-Sec',12,13,MERC_ENCRE)
   texte(d.solde + ' méreaux',165,13,0xff734520)
   centre('×',265,12,sur(4) ? 0xffac3325 : MERC_ENCRE)
+  let peintre = typeof g.blit == 'function' ? { portrait: (id, x, y, l, h, rayon, u, v, u2, v2) =>
+    g.blit(id, x, y, l, h, u * h, v * h, Math.round((u2 - u) * h), Math.round((v2 - v) * h), h, h) } : null
   d.postes.forEach((a,i) => {
     let u = 12 + i * 66, ouvert = i < d.places || a.reste > 0 || a.permanent
     g.fill(x+u,y+29,x+u+64,y+65,(ouvert ? 0xff473427 : 0xff796d5d) | 0)
     if (!ouvert) { centre('Fermé',u+32,43,0xfff3e7d2); return }
     if (ui && a.reste) ui.barre(g,'merc_reste_'+i,x+u+23,y+60,39,4,a.reste/d.duree,{alpha:alpha})
-    mercEffigie(g,x+u+3,y+32,a,i)
+    if (!mraPortrait(peintre, a, x + u + 3, y + 32, 19, 28, 0)) mercEffigie(g,x+u+3,y+32,a,i)
     texte(a.nom,u+25,36,0xffffedc5)
     texte(a.tombe ? 'À terre' : a.permanent ? 'Niv. ' + a.niveau : a.reste ? ['I','II','III'][a.rang] + ' · ' + a.reste + '/' + d.duree : 'Libre',u+25,50,0xffedc272)
   })
   texte(d.accueil || 'Contrat de ' + d.duree + ' attaques',12,71,MERC_ENCRE)
+  texte(MERC_CHUTE[0],12,83,MERC_ENCRE)
+  texte(MERC_CHUTE[1],12,94,MERC_ENCRE)
+  let largeur = Client.font['width(java.lang.String)'](MERC_ATTAQUE)
+  if (largeur <= 262) texte(MERC_ATTAQUE,12,105,MERC_ENCRE)
+  else {
+    let pose = g.pose()
+    pose.pushPose()
+    try {
+      pose['translate(double,double,double)'](x + 12, y + 105, 0)
+      pose['scale(float,float,float)'](262 / largeur, 1, 1)
+      marcheTraceClient(g,MERC_ATTAQUE,0,0,MERC_ENCRE)
+    } finally { pose.popPose() }
+  }
   d.rangs.forEach((r,i) => {
     let u = 12 + i * 89, b = mercBoutons[i]
     b.active = !mercEnvoi && !d.refus
-    if (ui) ui.bouton(g,'merc_rang_'+i,x+u,y+84,84,54,'',{alpha:alpha,actif:b.active,survol:sur(i),style:mercChoix == i ? 'laiton' : 'papier'})
-    else marcheReliefClient(g,x+u,y+84,84,54,b.active,sur(i) || mercChoix == i)
-    g.renderItem(Item.of('minecraft:' + r.arme),x+u+34,y+87)
-    centre(['I','II','III'][i] + '  ' + r.nom,u+42,105,MERC_ENCRE)
-    centre(r.prix + ' méreaux',u+42,116,r.prix > mercDisponible(d) ? 0xff982922 : MERC_ENCRE)
-    if (r.insignes) centre('+ ' + r.insignes + ' insigne',u+42,126,0xff774222)
+    if (ui) ui.bouton(g,'merc_rang_'+i,x+u,y+118,84,54,'',{alpha:alpha,actif:b.active,survol:sur(i),style:mercChoix == i ? 'laiton' : 'papier'})
+    else marcheReliefClient(g,x+u,y+118,84,54,b.active,sur(i) || mercChoix == i)
+    g.renderItem(Item.of('minecraft:' + r.arme),x+u+34,y+121)
+    centre(['I','II','III'][i] + '  ' + r.nom,u+42,139,MERC_ENCRE)
+    centre(r.prix + ' méreaux',u+42,150,r.prix > mercDisponible(d) ? 0xff982922 : MERC_ENCRE)
+    if (r.insignes) centre('+ ' + r.insignes + ' insigne',u+42,160,0xff774222)
   })
   let r = d.rangs[mercChoix], b = mercBoutons[3]
   b.active = !!r && !d.refus && !mercEnvoi && r.prix <= mercDisponible(d)
-  texte(d.message || d.refus || (!r ? 'Choisir un équipement' : !b.active && !mercEnvoi ? 'Réserve de ' + d.reserve : r.vie + ' PV · ' + r.coup + ' dégâts'),12,150,MERC_ENCRE)
+  texte(d.message || d.refus || (!r ? 'Choisir un équipement' : !b.active && !mercEnvoi ? 'Réserve de ' + d.reserve : r.vie + ' PV · ' + r.coup + ' dégâts'),12,184,MERC_ENCRE)
   let libelle = mercEnvoi ? 'En cours…' : r ? 'Engager · ' + r.prix : 'Engager'
-  if (ui) ui.bouton(g,'merc_signer',x+165,y+143,109,21,libelle,{alpha:alpha,actif:b.active,survol:sur(3),style:'laiton'})
+  if (ui) ui.bouton(g,'merc_signer',x+165,y+177,109,21,libelle,{alpha:alpha,actif:b.active,survol:sur(3),style:'laiton'})
   else {
-    marcheReliefClient(g,x+165,y+143,109,21,b.active,sur(3))
-    centre(libelle,219,150,MERC_ENCRE)
+    marcheReliefClient(g,x+165,y+177,109,21,b.active,sur(3))
+    centre(libelle,219,184,MERC_ENCRE)
   }
 }
 
@@ -191,6 +208,11 @@ function mraEngager() {
   CREUX_UI.son('valider')
   Client.player.sendData('creux_signer', { jeton: d.jeton, rang: mercChoix })
 }
+function mraPortrait(p, a, x, y, l, h, rayon) {
+  if (!p || (!a.reste && !a.permanent) || typeof tavImage != 'function' || typeof TAV_GARDES == 'undefined') return false
+  let image = TAV_GARDES[a.portrait]
+  return !!image && tavImage(p, image, x, y, l, h, rayon, 0.12, 0)
+}
 // L'effigie de mercEffigie, agrandie : n fois plus grande, aux couleurs du garde.
 function mraEffigie(p, x, y, n, a) {
   let t = 0xff000000 | a.couleur, or = 0xffefc36c | 0, noir = MERC_ENCRE
@@ -199,20 +221,26 @@ function mraEffigie(p, x, y, n, a) {
 }
 function mraPostes(p, x, y, l, h) {
   let A = $MraAppli, d = mercVueClient, w = (l - 24) / 4
+  let portrait = Math.min(33, w - 47), texte = portrait + 12, disponible = w - texte - 4
   d.postes.forEach((a, i) => {
     let X = x + i * (w + 8), m = X + w / 2, ouvert = i < d.places || a.reste > 0 || a.permanent
     p.pave(X, y, w, h, 5, A.BOIS)
     p.contour(X, y, w, h, 5, 0.7, a.tombe ? A.ALERTE : A.BORD)
     if (!ouvert) { p.centrer(1, 9.7, 'Poste fermé', m, y + h / 2, A.ETEINT); return }
-    if (a.permanent && typeof tavImage == 'function') tavImage(p, TAV_GARDES[a.portrait], X + 6, y + 7, 33, h - 14, 4, 0.12, 0)
-    else if (a.reste) { p.pave(X + 6, y + 7, 33, h - 14, 4, A.CASE); mraEffigie(p, X + 8.5, y + (h - 42) / 2, 1.5, a) } // le papier derrière : le visage est sombre
-    else p.contour(X + 6, y + 7, 33, h - 14, 4, 0.8, A.BORD)
-    let u = X + 45, b = y + h / 2
-    p.ecrire(1, 9.7, p.court(1, 9.7, cpaMot(a.nom), w - 49), u, b - 9, A.OR)
+    if (!mraPortrait(p, a, X + 6, y + 7, portrait, h - 14, 4)) {
+      if (a.reste || a.permanent) {
+        p.pave(X + 6, y + 7, portrait, h - 14, 4, A.CASE)
+        let n = (portrait - 6) / 18
+        mraEffigie(p, X + 9, y + (h - 28 * n) / 2, n, a)
+      } else p.contour(X + 6, y + 7, portrait, h - 14, 4, 0.8, A.BORD)
+    }
+    let u = X + texte, b = y + h / 2
+    p.ecrire(1, 9.7, p.court(1, 9.7, cpaMot(a.nom), disponible), u, b - 9, A.OR)
     if (!a.reste && !a.permanent) { p.ecrire(0, 9, 'Libre', u, b + 5, A.DOUX); return }
-    p.ecrire(0, 9, a.tombe ? 'À terre' : d.rangs[a.rang].nom, u, b + 4, a.tombe ? 0xffffa090 | 0 : A.CRAIE)
+    p.ecrire(0, 9, p.court(0, 9, a.tombe ? 'À terre' : d.rangs[a.rang].nom, disponible), u, b + 4, a.tombe ? 0xffffa090 | 0 : A.CRAIE)
     if (a.permanent) { p.ecrire(1, 9, 'Niv. ' + a.niveau, u, b + 17, A.OR); return }
-    for (let k = 0; k < d.duree; k++) p.pave(u + k * 13, b + 11, 10, 4, 2, k < a.reste ? A.LAITON : A.VIDE) // une pastille par attaque encore due
+    let pas = Math.min(13, (disponible + 2) / d.duree)
+    for (let k = 0; k < d.duree; k++) p.pave(u + k * pas, b + 11, pas - 3, 4, 2, k < a.reste ? A.LAITON : A.VIDE) // une pastille par attaque encore due
   })
 }
 function mraRangs(p, x, y, l, h) {
@@ -220,9 +248,10 @@ function mraRangs(p, x, y, l, h) {
   d.rangs.forEach((r, i) => {
     let X = x + i * (w + 8), cx = X + w / 2, cher = r.prix > mercDisponible(d)
     cpaCarte(p, 'r' + i, X, y, w, h, mercChoix == i, false, () => mraChoisir(i))
-    p.objet($MraAppli.objet('minecraft:' + r.arme), cx - 26, y + 15, 52)
-    p.centrer(1, 11, MRA_RANGS[i] + ' · ' + cpaMot(r.nom), cx, y + 84, A.ENCRE)
-    p.centrer(0, 9, r.vie + ' PV · ' + r.coup + ' dégâts', cx, y + 99, A.ENCRE_DOUCE)
+    let icone = Math.min(52, h - 72)
+    p.objet($MraAppli.objet('minecraft:' + r.arme), cx - icone / 2, y + 15, icone)
+    p.centrer(1, 11, MRA_RANGS[i] + ' · ' + cpaMot(r.nom), cx, y + icone + 32, A.ENCRE)
+    p.centrer(0, 9, r.vie + ' PV · ' + r.coup + ' dégâts', cx, y + icone + 47, A.ENCRE_DOUCE)
     let bas = y + h - 10
     cpaSomme(p, r.prix, X + 8, bas, 11.5, cher ? CPA.rouge : A.ENCRE)
     if (r.insignes) p.droite(0, 9, '+ ' + r.insignes + (r.insignes > 1 ? ' insignes' : ' insigne'), X + w - 9, bas - 0.4, A.BRUN_FONCE)
@@ -231,13 +260,15 @@ function mraRangs(p, x, y, l, h) {
 function mraFiche(p, x, y, l, h) {
   let A = $MraAppli, P = $MraPeintre, d = mercVueClient, r = d.rangs[mercChoix], cx = x + l / 2, etat = mraEtat(d, r), ok = etat[1] || mercEnvoi
   p.ombre(x, y + 4, l, h, 5, 10, 0x70000000 | 0); p.pave(x, y, l, h, 5, A.PAPIER)
-  p.lueur(cx, y + 45, 58, 42, P.alpha(A.LAITON, 0.3))
-  p.objet(A.objet('minecraft:' + r.arme), cx - 28, y + 17, 56)
-  p.centrer(3, 14, cpaMot(r.nom), cx, y + 92, A.ENCRE)
-  p.centrer(0, 9.7, 'Contrat de ' + d.duree + ' attaques', cx, y + 109, A.ENCRE_DOUCE)
-  let b = y + 121
+  let decal = Math.min(0, (h - 248) / 2)
+  p.lueur(cx, y + 45 + decal, 58, 42, P.alpha(A.LAITON, 0.3))
+  p.objet(A.objet('minecraft:' + r.arme), cx - 28, y + 17 + decal, 56)
+  p.centrer(3, 14, cpaMot(r.nom), cx, y + 92 + decal, A.ENCRE)
+  p.centrer(0, 9.7, 'Contrat de ' + d.duree + ' attaques', cx, y + 109 + decal, A.ENCRE_DOUCE)
+  let b = y + 121 + decal
   p.aplat(x + 14, b, l - 28, 0.7, A.FILET)
-  let ligne = (nom, t, couleur, somme) => { b += 16; p.ecrire(0, 9.7, nom, x + 14, b, A.ENCRE_DOUCE); if (somme) cpaSomme(p, t, x + l - 14 - cpaSommeL(p, t, 10.5), b, 10.5, couleur); else p.droite(1, 10.5, String(t), x + l - 14, b, couleur) }
+  let pas = Math.min(16, (h - 188 - decal) / 5)
+  let ligne = (nom, t, couleur, somme) => { b += pas; p.ecrire(0, 9.7, nom, x + 14, b, A.ENCRE_DOUCE); if (somme) cpaSomme(p, t, x + l - 14 - cpaSommeL(p, t, 10.5), b, 10.5, couleur); else p.droite(1, 10.5, String(t), x + l - 14, b, couleur) }
   ligne('Vie', r.vie + ' PV', A.ENCRE, false)
   ligne('Dégâts', r.coup, A.ENCRE, false)
   if (r.insignes) ligne(r.insignes > 1 ? 'Insignes de bande' : 'Insigne de bande', r.insignes, A.ENCRE, false)
@@ -338,8 +369,9 @@ function mraPeindre(p) {
     }
     p.ecrire(2, 10, 'Vos gardes', x + 2, y + 9, A.CRAIE)
     mraPostes(p, x, y + 17, g, 62)
-    p.ecrire(2, 10, 'Engager un garde', x + 2, y + 99, A.CRAIE)
-    mraRangs(p, x, y + 107, g, h - 107)
+    p.ecrire(0, 9.7, MERC_CHUTE.join(' '), x + 2, y + 96, A.CRAIE)
+    p.ecrire(0, 9.7, MERC_ATTAQUE, x + 2, y + 112, A.CRAIE)
+    mraRangs(p, x, y + 124, g, h - 124)
     mraFiche(p, x + g + CPA.marge, y, CPA.fiche, h)
   }
   p.voile(0, 0, 1)

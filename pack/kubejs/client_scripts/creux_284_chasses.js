@@ -21,7 +21,7 @@ function clDessinerCarnet(a,p) {
   p.ecrire(3,15,p.court(3,15,titre,disponible),x,y+14,A.CRAIE)
   p.ecrire(0,9.7,p.court(0,9.7,lieu,disponible),x,y+27,A.OR)
   if (contrat) a.bouton('chasses_contrat',x+largeur-132,y+4,132,22,
-    'Contrat du jour  '+contrat.n+' / '+contrat.but,A.STYLE_LAITON,null,true,() => a.detour('contrats'))
+    'Contrat du jour  '+contrat.n+' / '+contrat.but,A.STYLE_LAITON,null,true,() => { if (contrat.choisir) contrat.choisir(); a.detour('contrats') })
   y += entete
   let l = (largeur-16)/3
   clPages.forEach(g => {

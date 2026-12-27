@@ -50,6 +50,8 @@ function chPlace(n) { return n.place ? 'À poser ' + n.place : 'Prêt à poser' 
 function chCompte(n, c) { return avNombre(n) + ' ' + c.mots[n > 1 ? 1 : 0] }
 /** Ce qu'il faut encore apporter. */
 function chReste(c) { return Math.max(0, c.but - c.n) }
+/** Assez à l'entrepôt : dire quoi en faire. Sinon, où trouver la matière. */
+function chOu(c) { let r = chReste(c), sac = Math.max(0, c.sac || 0); return r > sac && c.stock > 0 && sac + c.stock >= r ? 'À prendre là-bas, puis à donner au tableau' : c.source || null }
 function chDonneurs(gens) { return gens.length ? (gens.length == 1 ? 'Dons : ' : '') + gens.map(g => g.n + ' ' + avNombre(g.q)).join(' · ') : 'Personne n’a encore donné' }
 /** Déposer, ou se faire guider : [mots, commande]. */
 function chDeposer(v, n) {
@@ -104,7 +106,7 @@ function chFeteGain(q) { return q[2] ? q[2] + ' lingots de fer' + (q[3] ? ' et '
 function chLigneFete(a, p, v) {
   let A = $AvAppli, t = v.travaux, q = t.paliers[t.fait], y = a.y + a.h - 18, b = y + 12.5
   let vise = a.zone('ch_fete', a.x, y, a.l, 18, chSi(() => chMontrer(a, 'fete'))), k = vise ? A.CRAIE : A.OR
-  let nom = q ? CH_FETE + ' : ' + chFeteGain(q) : CH_FETE, g = p.largeur(1, A.CORPS, nom) + 14, mot = q ? avNombre(t.total) + ' dons sur ' + avNombre(q[0]) + ' ›' : 'Toutes les fêtes ont eu lieu ›'
+  let nom = q ? CH_FETE + ' : ' + chFeteGain(q) : CH_FETE, g = p.largeur(1, A.CORPS, nom) + 14, mot = q ? 'Chaque don compte : ' + avNombre(t.total) + ' sur ' + avNombre(q[0]) + ' ›' : 'Toutes les fêtes ont eu lieu ›'
   p.ecrire(1, A.CORPS, nom, a.x, b, vise ? A.CRAIE : A.DOUX)
   p.droite(1, A.CORPS, mot, a.x + a.l, b, k)
   if (q) p.jauge(a.x + g, y + 7.5, a.l - g - p.largeur(1, A.CORPS, mot) - 14, 4, t.total / q[0], A.LIGNE, A.LAITON)
@@ -174,7 +176,7 @@ function chEnCours(a, p, v, n) {
   let X = x + m, w = l - 2 * m, k = n.cout.length, col = (w - (k - 1) * 2 * m) / k
   let encore = 'Encore ' + v.chantier.manque, tw = p.ecrire(3, 13, 'À apporter', X, py + 19, A.ENCRE) - X
   p.droite(1, 10.7, p.court(1, 10.7, encore, w - (tw || 0) - 20), X + w, py + 19, A.BRUN_FONCE)
-  n.cout.forEach((c, i) => $AvT.apportDetail(a, p, 'ch_c' + i, X + i * (col + 2 * m), py + 25, col, A.objet(c.icone), c.nom, c.n, c.but, c.sac || 0, c.stock || 0, c.source || null))
+  n.cout.forEach((c, i) => $AvT.apportDetail(a, p, 'ch_c' + i, X + i * (col + 2 * m), py + 25, col, A.objet(c.icone), c.nom, c.n, c.but, c.sac || 0, c.stock || 0, chOu(c)))
   let ou = !v.depot && v.tableau ? p.court(0, A.NOTE, 'Le tableau est ' + v.tableau, w * 0.45) : ''
   if (ou) p.droite(0, A.NOTE, ou, X + w, py + 81, A.ENCRE_DOUCE)
   p.ecrire(1, 9.3, p.court(1, 9.3, chDonneurs(n.gens || []), w - (ou ? p.largeur(0, A.NOTE, ou) + 12 : 0)), X, py + 81, A.ENCRE_DOUCE)
@@ -188,7 +190,7 @@ function chEnCours(a, p, v, n) {
 function chChoisir(a, p, v, retour) {
   let A = $AvAppli, c = v.chantier, fini = avNoeudDe(v, c.fini), attend = chAttend(v)[0], poser = fini && attend && attend.geste == 'poser ' + fini.cle
   let attaque = chAttaque(v)
-  chTitre(a, p, 'On bâtit quoi ?', attaque ? attaque + '.' : fini && !retour.length ? (poser ? chPlace(fini) + ' : ' + fini.nom : 'C’est bâti ! ' + fini.nom + ' : ' + fini.gain.charAt(0).toLowerCase() + fini.gain.substring(1) + '.') : 'On peut changer quand on veut : rien n’est perdu.', attaque ? CH_ROUGE : fini && !retour.length ? A.OR : A.DOUX, chLiens(a, v, true))
+  chTitre(a, p, 'On prépare quoi ?', attaque ? attaque + '.' : fini && !retour.length ? (poser ? chPlace(fini) + ' : ' + fini.nom : (fini.objet || fini.lot > 0 ? 'C’est prêt ! ' : 'C’est bâti ! ') + fini.nom + ' : ' + fini.gain.charAt(0).toLowerCase() + fini.gain.substring(1) + '.') : 'On peut changer quand on veut : rien n’est perdu.', attaque ? CH_ROUGE : fini && !retour.length ? A.OR : A.DOUX, chLiens(a, v, true))
   chCartes(a, p, v, c.affiches.map(cle => {
     let n = avNoeudDe(v, cle), manque = n.cout.filter(q => chReste(q))
     return { cle: cle, nom: n.nom, gain: n.gain + '.', mot: cle == c.choisi ? 'En cours' : 'Choisir', fort: cle != c.choisi, agir: cle == c.choisi ? null : () => { if (avAgir('choisir ' + cle)) chMontrer(a, '') },

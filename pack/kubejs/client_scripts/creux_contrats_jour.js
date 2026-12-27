@@ -7,8 +7,16 @@ function cdjDisponible() { return !!cdjDonnees && !!$CdjAppli }
 function cdjOuvrir() { if (cdjDisponible()) $CdjAppli.ouvrir('contrats') }
 function cdjChasseVue() {
   if (!cdjDisponible()) return null
-  let l = cdjDonnees.lignes[5]
-  return { titre: l.titre, n: l.n, but: l.but, avec: l.avec }
+  let l = null
+  cdjDonnees.lignes.forEach((r, i) => {
+    let chasse = cdjParOnglets() ? r.section == 'chasse' : i != 8 && r.chasse
+    if (chasse && !r.fini && r.n < r.but && (!l || r.n * l.but > l.n * r.but)) l = r
+  })
+  if (!l) return null
+  return { titre: l.titre, n: l.n, but: l.but, avec: l.avec, choisir: () => {
+    if (cdjParOnglets()) cdjSelection(l.section, l.id)
+    else if (cdjDonnees && cdjDonnees.lignes.indexOf(l) >= 0) cdjChoix = cdjDonnees.lignes.indexOf(l)
+  } }
 }
 let cdjChoix = 0
 // Les trois cartes de « Ce soir » que ce joueur vient d'aider à remplir. Cochées 2,6 s dès qu'il les voit, oubliées après cinq minutes.
@@ -27,6 +35,7 @@ function cdjDans(v, quoi) { return !v.heures ? '' : quoi + ' dans ' + (v.heures 
 function cdjDessiner(a, p) {
   let v = cdjDonnees, A = $CdjAppli
   if (!v) { a.aller('quetes'); return }
+  if (v.mode == 'onglets') return cdjTableauOnglets(a, p, v)
   let l = a.l - 209, x = a.x, y = a.y, h = a.h
   let titre = 'Le tableau de la taverne', reste = v.resteContrats
   let budget = reste ? 'Encore ' + reste + (reste == 1 ? ' méreau' : ' méreaux') + ' pour toute la ville aujourd’hui' : 'XP et objets seulement'
@@ -72,15 +81,108 @@ function cdjDessiner(a, p) {
   if (v.plafondTravail) p.ecrire(1, 9.7, 'Travail · ' + v.travail + '/' + v.plafondTravail + '   Ville · ' + v.paie + '/' + v.plafond, X, y + 219, A.BRUN_FONCE)
   a.finDefiler()
 }
+// D-361. Le rang dans « Ce soir » peut changer à chaque message.
+let cdjSection = '', cdjId = '', cdjFiltre = false, cdjCadrer = false, cdjAnnonces = {}
+function cdjParOnglets() { return !!cdjDonnees && cdjDonnees.mode == 'onglets' }
+function cdjSelection(section, id) {
+  cdjSection = section
+  cdjId = id || ''
+  cdjFiltre = false
+  cdjCadrer = true
+}
+function cdjGeste(quoi, touche) {
+  if (quoi != 'touche' || touche != 86 || !cdjParOnglets()) return false
+  let liste = cdjDonnees.onglets
+  if (!liste.length) return false
+  let i = 0
+  liste.forEach((o, j) => { if (o.id == cdjSection) i = j })
+  let sens = Java.loadClass('net.minecraft.client.gui.screens.Screen').hasShiftDown() ? -1 : 1
+  cdjSelection(liste[(i + sens + liste.length) % liste.length].id)
+  return true
+}
+function cdjValide(r) {
+  return r && typeof r.titre == 'string' && typeof r.objet == 'string' && typeof r.but == 'number' && r.but > 0 && typeof r.n == 'number' && r.n >= 0
+}
+function cdjLire(texte, A) {
+  if (!texte) return null
+  let v = JSON.parse(texte)
+  if (!v || typeof v != 'object') return null
+  if (v.mode != 'onglets') return Array.isArray(v.lignes) && v.lignes.length == 10 &&
+    v.lignes.every(r => cdjValide(r) && typeof r.lot == 'string' && typeof r.duree == 'string' && typeof r.lieu == 'string') ? v : null
+  if (!Array.isArray(v.onglets) || !Array.isArray(v.soir)) return null
+  v.lignes = []
+  v.index = {}
+  for (let o of v.onglets) {
+    if (!o || !o.id || typeof o.nom != 'string' || !Array.isArray(o.lignes)) return null
+    if (o.id == 'mois' && v.mois && v.mois.attente > 0) o.lignes = []
+    for (let r of o.lignes) {
+      if (!cdjValide(r) || typeof r.duree != 'string' || typeof r.xp != 'number' ||
+          typeof r.prix != 'number' || typeof r.verse != 'number' || !r.id || v.index['@' + r.id] || !Array.isArray(r.lot) || !Array.isArray(r.jauges) ||
+          !r.jauges.every(j => j && j.but > 0 && j.n >= 0 && typeof j.nom == 'string') ||
+          !r.lot.every(l => l && typeof l.objet == 'string' && typeof l.nom == 'string' && l.n > 0)) return null
+      r.section = o.id
+      r.icone = A.objet(r.objet)
+      r.lot.forEach(l => { l.pile = A.objet(l.objet) })
+      if (o.id == 'mois') {
+        r.surprise = r.lot.find(l => l.objet == 'minecraft:chest')
+        r.lot = r.lot.filter(l => l != r.surprise)
+      }
+      v.index['@' + r.id] = r
+      v.lignes.push(r)
+    }
+  }
+  return v
+}
+function cdjActualiser(v, avant) {
+  if (!v.onglets.some(o => o.id == cdjSection)) cdjSection = v.onglets.length ? v.onglets[0].id : ''
+  v.lignes.forEach(r => {
+    let cle = '@' + r.id, ancien = avant && avant.index[cle]
+    if (!r.fini || cdjAnnonces[cle]) return
+    cdjAnnonces[cle] = true
+    if (!ancien || ancien.fini) return
+    if (r.avec && (avant.soir.indexOf(r.id) >= 0 || v.soir.indexOf(r.id) >= 0))
+      cdjRemplis[cle] = { recu: Date.now(), ligne: r }
+    if (typeof CREUX_UI != 'undefined' && CREUX_UI.annoncer)
+      CREUX_UI.annoncer(r.titre, r.verse ? '+' + cdjMonnaie(r.verse) + ' pour la ville' : 'Contrat rempli', 'palier', 4200, r.objet)
+  })
+}
+function cdjSoir() {
+  let v = cdjDonnees, lignes = []
+  function ajouter(r) {
+    if (r && lignes.length < 3 && !lignes.some(l => l.id == r.id)) lignes.push(r)
+  }
+  Object.keys(cdjRemplis).forEach(cle => {
+    if (lignes.length >= 3) return
+    let coche = cdjRempli(cle)
+    if (coche && v.index[cle]) ajouter(coche.ligne)
+  })
+  v.soir.forEach(id => ajouter(v.index['@' + id]))
+  return lignes
+}
 function cdjRecevoir(texte, ouvrir) {
   let A = $CdjAppli, avant = cdjDonnees
   if (!A) return
-  try { cdjDonnees = texte ? JSON.parse(texte) : null }
+  try { cdjDonnees = cdjLire(texte, A) }
   catch (err) { cdjDonnees = null; console.error('[Contrats] ' + err) }
-  A.montrer('contrats', !!cdjDonnees)
-  if (!cdjDonnees) { cdjChoix = 0; cdjRemplis = {}; return }
   let v = cdjDonnees
-  if (avant && avant.jour != v.jour) cdjRemplis = {}
+  A.montrer('contrats', !!v)
+  if (!v || !avant || avant.mode != v.mode) {
+    cdjChoix = 0
+    cdjSelection('', '')
+    A.volet('quetes', 'contrats', cdjParOnglets() ? 'Contrats' : 'Contrats du jour')
+    avant = null
+  }
+  if (!avant || avant.jour != v.jour) {
+    cdjRemplis = {}
+    cdjAnnonces = {}
+    avant = null
+  }
+  if (!v) return
+  if (cdjParOnglets()) {
+    cdjActualiser(v, avant)
+    if (ouvrir) cdjOuvrir()
+    return
+  }
   v.lignes.forEach((r, i) => {
     r.icone = A.objet(r.objet)
     r.pile = A.objet(r.lot)
@@ -95,6 +197,7 @@ function cdjRecevoir(texte, ouvrir) {
 if ($CdjAppli) {
   $CdjAppli.volet('quetes', 'contrats', 'Contrats du jour')
   $CdjAppli.page('contrats', cdjDessiner)
+  if (typeof $CdjAppli.fond == 'function') $CdjAppli.fond('contrats', null, cdjGeste)
   $CdjAppli.montrer('contrats', false)
   NetworkEvents.dataReceived('creux_contrats_jour', event => cdjRecevoir(String(event.data.getString('texte')), event.data.getBoolean('ouvrir')))
   ClientEvents.loggedOut(() => cdjRecevoir('', false))

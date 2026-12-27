@@ -1,0 +1,8 @@
+name = "creux_wiki-0.5.15.jar"
+filename = "creux_wiki-0.5.15.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_wiki-0.5.15/creux_wiki-0.5.15.jar"
+hash-format = "sha512"
+hash = "748f1ccbdf948c3f3dc08b4ae649d7be44cfc1117affcb75c824943925b6573f8f6d0bd9475964e27da4f2dedeacc30a6d26870049365888af2904f3c93d15a7"
