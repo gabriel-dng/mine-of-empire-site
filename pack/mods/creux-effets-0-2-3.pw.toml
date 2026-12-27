@@ -1,0 +1,8 @@
+name = "creux_effets-0.2.3.jar"
+filename = "creux_effets-0.2.3.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_effets-0.2.3/creux_effets-0.2.3.jar"
+hash-format = "sha512"
+hash = "e0d36463705623b68421d916a00ecbbe72aa98cf08f5e9f806f7b8c80b15aa3eeb254b54e975198f4bd5c78b80a6ee507e5cc5693c13419da40fc43453fda2e8"

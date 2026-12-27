@@ -37,9 +37,11 @@ function qtDonnees() {
   return d && !d.isLocked() ? { f: f, d: d, moi: Client.player.uuid } : null
 }
 /** Le mod laisse avancer une quête avant les précédentes (mode souple) : « ouverte » veut dire ici que rien ne la précède plus. */
+function qtVisible(q, d) { return q.isVisible(d) && !(typeof mqRelaisMasque == 'function' && mqRelaisMasque(q, d)) }
 function qtOuverte(d, q) { return d.canStartTasks(q) && d.areDependenciesComplete(q) }
 function qtLireQuete(q, d, moi) {
   let T = QT.T, v = { id: qtCode(q), o: q, nom: qtNu(q.getTitle().getString()), objet: qtObjet(q) || QT.A.objet('minecraft:paper'), fini: d.isCompleted(q), ouvert: qtOuverte(d, q), prendre: d.hasUnclaimedRewards(moi, q), part: d.getRelativeProgress(q) / 100, facultatif: q.isOptional() }
+  if (typeof mqAvance == 'function') v.part = mqAvance(q, v.fini, v.part)
   if (v.fini && typeof qmLot == 'function') v.coffre = qmLotHistoire(q)
   v.etat = v.prendre || v.coffre ? T.PRET : v.fini ? T.FAIT : !v.ouvert ? T.FERME : v.part > 0 ? T.EN_COURS : T.LIBRE
   return v
@@ -57,7 +59,7 @@ function qtLire() {
   let d = s.d, moi = s.moi, prises = 0
   let chapitres = qtListe(s.f.getVisibleChapters(d)).map(c => {
     // Le pourcentage du mod compte aussi les quêtes cachées : il les trahirait. On compte celles qu'on voit.
-    let quetes = qtListe(c.getQuests()).filter(q => q.isVisible(d)), g = c.getGroup()
+    let quetes = qtListe(c.getQuests()).filter(q => qtVisible(q, d)), g = c.getGroup()
     let v = { id: qtCode(c), o: c, nom: qtNu(c.getTitle().getString()), groupe: g.isDefaultGroup() ? '' : qtNu(g.getTitle().getString()), quetes: quetes, faites: 0, prendre: 0 }
     quetes.forEach(q => { if (d.isCompleted(q)) v.faites++; if (d.hasUnclaimedRewards(moi, q)) v.prendre++ })
     if (typeof qmLot == 'function' && qsMenuActif()) v.coffre = quetes.some(q => d.isCompleted(q) && !!qmLotHistoire(q))
@@ -68,7 +70,11 @@ function qtLire() {
   if (!c) return qtVue = null
   qtChapitre = c.id
   let quetes = c.quetes.map(q => qtLireQuete(q, d, moi))
-  let q = quetes.filter(v => v.id == qtQuete)[0] || qtPremiere(quetes)
+  let q = quetes.find(v => v.id == qtQuete)
+  if (!q) {
+    if (qtQuete && typeof mqActive == 'function' && mqActive() && qtQuete.slice(-6).toUpperCase() == MQ_RELAIS) qtMontree = ''
+    q = qtPremiere(quetes)
+  }
   qtQuete = q ? q.id : ''
   let sous = qtListe(c.o.getRawSubtitle()).map(t => qtNu(t)).filter(t => t).join(' ')
   qtVue = { chapitres: chapitres, quetes: quetes, chapitre: c, sous: sous, prises: prises, quete: q ? qtDetailler(q, c, d, moi) : null }
@@ -100,7 +106,7 @@ function qtArbre(vue, d) {
     if (v.etat == QT.T.EN_COURS) n.part(v.part)
     if (Number(v.o.getSize()) > 1.2) n.grand()
   })
-  l.forEach(v => { if (!v.o.shouldHideDependencyLines()) qtListe(v.o.streamDependencies().toList()).forEach(q => { if (q.isVisible(d)) r.lien(qtCode(q), v.id) }) })
+  l.forEach(v => { if (!v.o.shouldHideDependencyLines()) qtListe(v.o.streamDependencies().toList()).forEach(q => { if (qtVisible(q, d)) r.lien(qtCode(q), v.id) }) })
   if (qtMontree != vue.chapitre.id) { qtMontree = vue.chapitre.id; r.choisir(qtQuete); r.recadrer() }
 }
 
@@ -115,7 +121,7 @@ function qtLieux(nom) {
   return l
 }
 /** Une quête voisine, si le joueur a le droit de la voir. */
-function qtVoisine(o, d) { let q = o.getRelatedQuest(); return q && q.isVisible(d) ? { id: qtCode(q), chapitre: qtCode(q.getChapter()), nom: qtNu(q.getTitle().getString()), fini: d.isCompleted(q) } : null }
+function qtVoisine(o, d) { let q = o.getRelatedQuest(); return q && qtVisible(q, d) ? { id: qtCode(q), chapitre: qtCode(q.getChapter()), nom: qtNu(q.getTitle().getString()), fini: d.isCompleted(q) } : null }
 /** Le jeu mesure en centimètres et en vingtièmes de cœur : on écrit des pas et des cœurs, comme le titre de la tâche. */
 let qtMesures = {}
 function qtMesure(t) {
@@ -168,6 +174,14 @@ function qtDetailler(v, c, d, moi) {
     let e = d.getClaimType(moi, r), bloque = d.isRewardBlocked(r)
     v.dons.push({ o: r, nom: qtNu(r.getTitle().getString()), objet: qtObjet(r), prendre: e.canClaim() && !bloque, recu: e.isClaimed(), bloque: bloque, choix: r instanceof QT.choix, equipe: r.isTeamReward() })
   })
+  if (typeof mqFiche == 'function') mqFiche(v, tu)
+  if (!tu && typeof qsConsigneMairie == 'function') {
+    let mairie = qsConsigneMairie(qtCode(q).slice(-6).toUpperCase(), false, v.fini)
+    if (mairie) {
+      v.textes = [{ t: mairie, agir: true }]
+      v.mairieLien = true
+    }
+  }
   if (typeof qsFiche == 'function') qsFiche(v, tu)
   return v
 }
@@ -194,7 +208,7 @@ function qtToutPrendre() {
   let s = qtDonnees()
   if (!s || !qtUneFois('tout')) return
   qtListe(s.f.getVisibleChapters(s.d)).forEach(c => qtListe(c.getQuests()).forEach(q => {
-    if (!q.isVisible(s.d) || !s.d.isCompleted(q)) return
+    if (!qtVisible(q, s.d) || !s.d.isCompleted(q)) return
     qtListe(q.getRewards()).forEach(r => {
       if (!r.getExcludeFromClaimAll() && !s.d.isRewardBlocked(r) && s.d.getClaimType(s.moi, r).canClaim()) qtEnvoyer(new QT.prise(r.getId(), r instanceof QT.don))
     })
@@ -209,7 +223,7 @@ function qtAller(chapitre, quete) { qtChapitre = chapitre; qtQuete = quete; qtVu
 /** Pour les autres pages : la quête de ce code sera choisie à l'ouverture de l'onglet. Rend faux si le joueur ne la voit pas. */
 function qtMontrer(code) {
   let s = qtDonnees(), ici = ''
-  if (s) qtListe(s.f.getVisibleChapters(s.d)).forEach(c => qtListe(c.getQuests()).forEach(q => { if (qtCode(q) == String(code) && q.isVisible(s.d)) ici = qtCode(c) }))
+  if (s) qtListe(s.f.getVisibleChapters(s.d)).forEach(c => qtListe(c.getQuests()).forEach(q => { if (qtCode(q) == String(code) && qtVisible(q, s.d)) ici = qtCode(c) }))
   if (ici) { qtMot = ''; qtAller(ici, String(code)) }
   return !!ici
 }
@@ -330,7 +344,7 @@ function qtFiche(a, p, A, q, x, y, l, h) {
     if (prendre) T.principal(a, 'qt_prendre', x, y, l, h, 'Prendre', true, () => qtPrendre(q))
     else if (remettre || q.projets) {
       let reste = q.fini ? 0 : q.suivie ? 78 : 54
-      a.bouton('qt_geste', X, y + h - 36, g - (reste ? reste + 6 : 0), 24, remettre ? 'Remettre' : 'Voir à Port-Sec', A.STYLE_LAITON, null, true, () => { if (remettre) qtRemettre(q); else a.detour('ville') })
+      a.bouton('qt_geste', X, y + h - 36, g - (reste ? reste + 6 : 0), 24, remettre ? 'Remettre' : 'Voir à Port-Sec', A.STYLE_LAITON, null, true, () => { if (remettre) qtRemettre(q); else a.detour(q.mairieProjet || q.mairieLien ? 'travaux' : 'ville') })
       if (reste) suivre('qt_suivre', X + g - reste, reste, A.STYLE_PAPIER)
     } else suivre('qt_suivre', X, g, q.suivie || !q.ouvert ? A.STYLE_PAPIER : A.STYLE_LAITON)
   }
@@ -393,6 +407,10 @@ function qtFiche(a, p, A, q, x, y, l, h) {
     })
     t.lieux.forEach((o, j) => ajouter(24, ty => a.bouton('qt_l' + i + '_' + j, X + 17, ty, g - 17, 19, t.lieux.length > 1 && o.mot ? o.mot + ' sur la carte' : 'Voir sur la carte', A.STYLE_PAPIER, null, true, () => qtSurLaCarte(a, o))))
   })
+  if (q.noteMairie) {
+    let lignes = qtListe(p.lignes(0, 9.7, q.noteMairie, g, 4))
+    ajouter(lignes.length * 12 + 5, ty => lignes.forEach((s, i) => p.ecrire(0, 9.7, s, X, ty + 10 + i * 12, A.ENCRE_DOUCE)))
+  }
   if (q.livre) ajouter(24, ty => a.bouton('qt_lire', X, ty + 1, g, 19, 'Lire la suite dans le livre', A.STYLE_PAPIER, null, true, () => qtDansLeLivre(q.o.getId())))
   if (q.apres.length) voisines('Mène à', q.apres, 'qt_ap')
   let d = a.defiler((q.coffre ? 'qm_f' : 'qt_f') + q.id, X, haut, g, place, total)

@@ -1,6 +1,49 @@
 [
   {
     "date": "2026-12-27",
+    "titre": "Le livre, la table et les fours",
+    "points": [
+      "Appuyez sur E, puis sur « Recettes » : le livre prend la place de votre personnage.",
+      "Recettes : le même livre à la table et aux fours. « epee » trouve bien « épée ».",
+      "« Déposer » : range d'un clic ce qui va dans le four.",
+      "Contrats : cinq activités par jour, et des contrats pour la semaine.",
+      "Métiers : onze métiers progressent quand vous travaillez.",
+      "Triomphes : une page compte vos récoltes et vos combats. Des récompenses vous y attendent."
+    ],
+    "numero": 31,
+    "accroche": "Le livre de recettes a refait sa reliure. Du coup, la table et les fours ont exigé la même allure.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur E, puis sur « Recettes » : le livre prend la place de votre personnage."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Recettes : le même livre à la table et aux fours. « epee » trouve bien « épée ».",
+          "« Déposer » : range d'un clic ce qui va dans le four.",
+          "Contrats : cinq activités par jour, et des contrats pour la semaine.",
+          "Métiers : onze métiers progressent quand vous travaillez.",
+          "Triomphes : une page compte vos récoltes et vos combats. Des récompenses vous y attendent."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Pas encore joué avec la 29 ? Avant de relancer, copiez ailleurs les dossiers journeymap/data/mp et creux_exploration de votre jeu : ce sont vos cartes.",
+          "Fermez le jeu, puis relancez-le.",
+          "Les nouveaux contrats peuvent n'arriver que demain.",
+          "Wyatt, le bâtisseur, peut manquer quelques minutes après votre arrivée. Prévenez-nous s'il ne revient pas.",
+          "Un objet disparu ou en double ? Prévenez-nous tout de suite."
+        ]
+      }
+    ],
+    "fin": "Le livre connaît toutes les recettes. Il ne sait toujours pas où vous avez mis le fer."
+  },
+  {
+    "date": "2026-12-27",
     "titre": "Un vrai sac",
     "points": [
       "Appuyez sur E : votre personnage est au centre de son équipement, le sac à droite.",

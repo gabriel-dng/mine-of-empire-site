@@ -1,6 +1,6 @@
 // Le pack joueur ne reçoit pas les données du serveur. Même liste de clés à fermer
 // des deux côtés, y compris si une recette disparaît des réglages.
-global.creuxButinObjets = ['creux:pioche_ferrailleur', 'creux:arc_erable', 'creux:baton_brume']
+global.creuxButinObjets = ['creux:pioche_ferrailleur', 'creux:arc_erable', 'creux:baton_brume', 'creux:caparacon_senechal']
 
 // D-307. Le constructeur de pioche reprend les propriétés du fer, y compris sa réparation.
 StartupEvents.registry('item', event => {

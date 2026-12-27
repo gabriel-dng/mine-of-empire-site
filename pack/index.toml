@@ -126,8 +126,8 @@ hash = "03d462ead6524c689ad1a3eab70ba516437a8c90705c9a372a47a1020ce952b1"
 metafile = true
 
 [[files]]
-file = "mods/creux-ecrans-0-21-0.pw.toml"
-hash = "1fe6e7651486688706fc7e4bbca2e10731f66587b67d5f9984733c0690e4de61"
+file = "mods/creux-ecrans-0-23-0.pw.toml"
+hash = "84109d741be49cd29581f60170eea9b69959423efd757b2d46ce065264a1c7ac"
 metafile = true
 
 [[files]]
@@ -156,8 +156,8 @@ hash = "29bfbb27707e0a48aea92165374d9448deb9a78d76b9dd8429de4040de61409b"
 metafile = true
 
 [[files]]
-file = "mods/creux-tenues-0-2-0.pw.toml"
-hash = "03f7a7d5b0dc80080accd7de7a561a3656ea16c7dbab3d8fb78e1fd58e593065"
+file = "mods/creux-tenues-0-3-0.pw.toml"
+hash = "6cb55c269ab3844f04622b77e3eceab2d894a66945755d8cc56040f5344daabd"
 metafile = true
 
 [[files]]
@@ -586,18 +586,18 @@ hash = "97856c52978b65cfbad78bcf31a62aaf4cad9a4ddd51e437fb2b3fdd1db4bccf"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-7-1.pw.toml"
-hash = "1190d3b467335db7f821a9966f677898a24ae1b9b296c29be615e80ab50ac3d6"
+file = "mods/creux-colonie-0-8-2.pw.toml"
+hash = "534abd732471553fe4d13340d338290be0a60256fa5ef46bbe1f294db8fa54cc"
 metafile = true
 
 [[files]]
-file = "mods/creux-effets-0-2-2.pw.toml"
-hash = "62d85795a6e7ea340f45ac8a684d0d2662f8918afe782535401937f6fc767afe"
+file = "mods/creux-effets-0-2-3.pw.toml"
+hash = "3f48c43e9296b2e6bf81b605dad43a3d46c153dfee0b26d7efc9060a5b30a637"
 metafile = true
 
 [[files]]
-file = "mods/creux-exploration-1-0-4.pw.toml"
-hash = "74f27995c08cb28e4f0cc7030db84997e434fc7505c0c9633ee8c9ce452c8f72"
+file = "mods/creux-exploration-1-0-6.pw.toml"
+hash = "3952997b1056ad5ef3da9a5341d98b80c3b651263f400ab9bde9d00f40142536"
 metafile = true
 
 [[files]]
@@ -1415,15 +1415,15 @@ hash = "d9d0c399472d0f33c25809d7c192234221099f74f235e502099e02fcf7fbcd8f"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/braise_diamond.json"
-hash = "6ba46eac1068c23706616b2c0e0ba134be0d6fb2109d7499d94480464907ad34"
+hash = "706435b3e588083dc55e00290432f82802a007ebededeaa50d85adc03a550e72"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/braise_iron.json"
-hash = "51a45615610e653acf0ee1ddce59a16e380a4ae98d299361d16085c76030180f"
+hash = "102cf75804d59deb1417afff278b521730905d23d5798214bc2a41fb6cee632c"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/braise_netherite.json"
-hash = "c9943a567c1e6722d3973e940a341b21e6b301af636bd1bdbfb9faf5ef8132af"
+hash = "2b21c3add672bcd96fe5638b610cdc515d2cccecccfc0bdee6bf4c33901d3153"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/diamond_sword_ordinaire.json"
@@ -1500,6 +1500,10 @@ hash = "5cf4be449f9c4e94446268b69888e8d3c6a8c85ecb84e02dff2dd1b0c9e8b0dd"
 [[files]]
 file = "kubejs/assets/creux/textures/entity/banner/tour.png"
 hash = "c974e35f6872f72607599038d9313a40d26ad05f1dfd794177e9e5c7b521ccfa"
+
+[[files]]
+file = "kubejs/assets/creux/textures/entity/horse/armor/horse_armor_caparacon_senechal.png"
+hash = "cef881619f1cb17c9c30424db888b62db1cbabc9b186d7c92a76c0502846df68"
 
 [[files]]
 file = "kubejs/assets/creux/textures/entity/shield/tour.png"
@@ -2318,6 +2322,10 @@ file = "kubejs/assets/creux/textures/item/braise_netherite_veine.png.mcmeta"
 hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/caparacon_senechal.png"
+hash = "bb85c2e1a072ee75cabbbffb6306c0a9fefa362aa635ccc456ecaf42012e1271"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/cocon.png"
 hash = "d5a8e2aba46671d91360261d989588b49be63eff64970ae94fcc2e35bc1bf90a"
 
@@ -2632,6 +2640,38 @@ hash = "4eef1021a694981278b2efa92d2da20befc1b8884d9e62b32bb84a72c15ebf1c"
 [[files]]
 file = "kubejs/assets/icys-better-horses/lang/fr_fr.json"
 hash = "181342c5f40509596dc50b7f991467aba58e9731e65a92cce1f406a9d291d99e"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/belgian/armor/creux/caparacon_senechal.png"
+hash = "013de75ecaa4e44a17a1c32593b3c34cbfa248eb62db43b07213ab73fee640fb"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/friesian/armor/creux/caparacon_senechal.png"
+hash = "9c908544791721bf94311eac5cfa0c253ee66befaeb12a0c190b5c1d2ba62745"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/haflinger/armor/creux/caparacon_senechal.png"
+hash = "e7a5734bd25122a777f90ce61689f70e530e057fdcc171ef594344370f26bb95"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/icelandic/armor/creux/caparacon_senechal.png"
+hash = "4c00c26c3ed90bc9e7fe17e308cfd00d88463cb821f6605bb0179607db6a8426"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/medium/armor/creux/caparacon_senechal.png"
+hash = "9c908544791721bf94311eac5cfa0c253ee66befaeb12a0c190b5c1d2ba62745"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/percheron/armor/creux/caparacon_senechal.png"
+hash = "d0adeb9a20a68cf912938aa9cfaed999ff1e5baeb35cd95b77da699de7ebf84d"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/shire/armor/creux/caparacon_senechal.png"
+hash = "d0adeb9a20a68cf912938aa9cfaed999ff1e5baeb35cd95b77da699de7ebf84d"
+
+[[files]]
+file = "kubejs/assets/icys-better-horses/textures/entity/horse/small/armor/creux/caparacon_senechal.png"
+hash = "3a20fa3228b9ea87bfa0ef0665a12e6f9fb2ce35e2433e8e8160ebf10e25ac3a"
 
 [[files]]
 file = "kubejs/assets/immersive_armors/lang/fr_fr.json"
@@ -4823,11 +4863,11 @@ hash = "ce0f8e0b60b2cca7f8e869022cde19e34ff84615f14465e36b6aaa7b1bd4513b"
 
 [[files]]
 file = "kubejs/client_scripts/creux_236_quetes.js"
-hash = "0c68cd66c9dcacac1ecd32a60e38f9845f7628ff236cab60261b1093688a5e70"
+hash = "837faab3b8c1c1ef00463c0312592844cb3cac7dc5ba3b82049d57f5874c0ae3"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_arbre.js"
-hash = "140f87b5b385caf1e9dde291db244f0e6370b01199d796eadd6dbaffff6a6465"
+hash = "3d8f167a39e0a51fd5cf91d2d799b5293377ebd202e9e7dd4aa5401d605206c0"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_camps.js"
@@ -4911,7 +4951,15 @@ hash = "5e7e7be2d957b65667db05b47ecc9c56abda1aaa444dc87f7f41d92864c5ce31"
 
 [[files]]
 file = "kubejs/client_scripts/creux_252_accueil.js"
-hash = "69a737a32f2852134e5aeb7b2dbdbcf42b95fdc43c723cf06b8d1680949c2552"
+hash = "b50a945430800a80f1de563ded20dedcd9aae56402db8857350be958ce7277a8"
+
+[[files]]
+file = "kubejs/client_scripts/creux_252_mairie.js"
+hash = "79d4187c8e75093a6857eb24238cb14671aa194778e66604175b4f7be09a9eaa"
+
+[[files]]
+file = "kubejs/client_scripts/creux_253_mairie_quetes.js"
+hash = "7ab3cdd6d1c6266baf52217c47c907d3c40b30bdcfef9cc909c65f59bcebc687"
 
 [[files]]
 file = "kubejs/client_scripts/creux_260_classes.js"
@@ -4927,7 +4975,7 @@ hash = "79665b5a0f32386579b4950fa6b67b0b7e17d0503df0110debb9be1c43452e22"
 
 [[files]]
 file = "kubejs/client_scripts/creux_268_tailleur.js"
-hash = "9cb1b790812cffa63fdc9945effb42d89223e958003383036c0982a1810bd0c7"
+hash = "39b5ee4186baa8126d3269e548073a6926ff56031834b91e554cbbec13ccc846"
 
 [[files]]
 file = "kubejs/client_scripts/creux_269_boucliers_tank.js"
@@ -5026,6 +5074,10 @@ file = "kubejs/client_scripts/creux_98_presence.js"
 hash = "859f6dbd83b2a4517497af7e751de03dd129dd71396b5f2667619dacb677a06f"
 
 [[files]]
+file = "kubejs/client_scripts/creux_caparacon_senechal.js"
+hash = "ca02ba581463567d2c09079c5a0303c19be681ae4383e1cb8208ec64cdc72e54"
+
+[[files]]
 file = "kubejs/client_scripts/creux_contrats_ecran.js"
 hash = "4bf3951f66a8d6a3d524016d1922255f742d279749b955983b0882ba062d548a"
 
@@ -5059,7 +5111,7 @@ hash = "b32e7576dc5f56629e1b86ddae9ba8e170fca15dedd25e6e76d15555dda335f3"
 
 [[files]]
 file = "kubejs/client_scripts/creux_quetes_soir.js"
-hash = "37b0e9c73e092b12e95be280995b009f6314623629aec485dea1ba87151acafa"
+hash = "b213ca4bf44303bc14fec22fc4016c4cb5062574d5c27d5ccc769680388edcd7"
 
 [[files]]
 file = "kubejs/client_scripts/creux_triomphes.js"
@@ -5079,7 +5131,11 @@ hash = "e3b8ca7d1c1da267d01c6f54e7ed5825dcbc7167dfd23c782f0d21e6cf0f41f5"
 
 [[files]]
 file = "kubejs/startup_scripts/creux_273_butin_regions.js"
-hash = "6c23bbe863631b9e1fd8c139b00f72dff8b372b1b141f3502800763af11065a1"
+hash = "3ce4d91b8ae03fcf4d68cb7c812d3421c73bb3c562e5a132c0046bddfb5ee3d6"
+
+[[files]]
+file = "kubejs/startup_scripts/creux_caparacon_senechal.js"
+hash = "e8d62ddd605c0373136ab36951065d5d7cb5832c3d831c347c439eb052d4b721"
 
 [[files]]
 file = "kubejs/startup_scripts/creux_lanterne_lavoirs.js"
@@ -5095,7 +5151,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "be9a5e04aee7d8af0db28497f40785f5dc5d3bc7dabb010fe4c81e63055d8e02"
+hash = "ceee1eddbaa0959421b8566da992c5a6911d914a896fa07e1cea610d5df90e46"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -5420,8 +5476,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "b8f40dd4ad5aa290dee6ec00e3ff507d0be30bfeeffeaca22ca195187134bee3"
+hash = "26ac4fdfd8f0c10cfc0b5953723dce9096b106c5458877f83131d5990368813f"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "eec05c7e49a1cfef104b074c2b574b51d9a3a47c23b757bb2fa2c471d6c3642b"
+hash = "d7a1460c4cad80c2aca9770e22333b500bb812b182a6ec48c96438c09ca22683"

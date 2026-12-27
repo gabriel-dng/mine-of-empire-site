@@ -1,6 +1,9 @@
 {
   "parent": "minecraft:item/handheld",
-  "loader": "neoforge:item_layers",
+  "loader": {
+    "id": "creux_effets:empreinte_animee",
+    "optional": true
+  },
   "textures": {
     "layer0": "creux:item/braise_iron",
     "layer1": "creux:item/braise_iron_veine"

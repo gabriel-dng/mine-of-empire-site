@@ -56,7 +56,14 @@ const QS_CHANTIER = {
   E70008: ['Au tableau du chantier, en ville, choisissez un ouvrage, pas un lot d’équipement. Apportez ce qu’il demande. S’il ne se bâtit pas tout seul, posez-le là où le tableau l’indique.',
     'Au tableau du chantier, faites bâtir un ouvrage en ville.']
 }
-function qsConsigne(k, court) {
+function qsConsigneMairie(k, court, fini) {
+  if (k != 'E70008' || fini || typeof mqActive != 'function' || !mqActive()) return ''
+  if (mqFermee()) return MQ_FERMEE + (court ? '' : ' À son retour, achetez-y un ouvrage à poser.')
+  return (court ? 'Achetez à la mairie un ouvrage pour la ville.' : 'À la mairie, achetez un ouvrage à poser, pas un lot d’équipement. Il s’installe en ville.')
+}
+function qsConsigne(k, court, fini) {
+  let mairie = qsConsigneMairie(k, court, fini)
+  if (mairie) return mairie
   let c = qsDonnees && qsDonnees.chantier && QS_CHANTIER[k]
   return c ? c[court ? 1 : 0] : (court ? QS_RESUMES : QS_BUTS)[k]
 }
@@ -74,11 +81,11 @@ function qsFiche(v, tu) {
   if (!s || tu) return
   let k = qsCode(v.o), gain = s.gains[k], t = v.taches[0]
   if (gain && v.dons.length) v.dons[0].nom = gain[0] + (gain[0] == 1 ? ' méreau' : ' méreaux') + (gain[1] ? ' · ' + gain[1] + ' XP · coffre' : ' pour la ville')
-  if (!s.ouvert || !t) return
+  if (!s.ouvert || !t || v.mairieProjet) return
   if (s.histoire && s.histoire[k] && v.ouvert && !v.dons.length) v.dons.push({ nom: '+' + s.histoire[k] + ' XP', objet: QT.A.objet('minecraft:experience_bottle'), equipe: true })
-  let phrase = qsConsigne(k)
+  let phrase = qsConsigne(k, false, v.fini)
   if (phrase) {
-    v.resume = qsConsigne(k, true)
+    v.resume = qsConsigne(k, true, v.fini)
     v.livre = true
     v.textes = [{ t: phrase, agir: true }]
   }
@@ -151,7 +158,9 @@ function qsSelection(vue) {
       // Lanternes fabriquées et teintures sont des totaux de carrière. Les tontes
       // antérieures à la première vue peuvent également dater de Port-Sec.
       let k = qsCode(q), m = qsDonnees.mesures[k]
-      a.commence = s.d.getRelativeProgress(q) > 0 || !!(m && m[0] > (k == 'E70006' ? qsTontes : 0))
+      let part = s.d.getRelativeProgress(q) / 100
+      if (typeof mqAvance == 'function') part = mqAvance(q, false, part)
+      a.commence = part > 0 || !!(m && m[0] > (k == 'E70006' ? qsTontes : 0))
       if (g == 'E7') {
         a.racines = qsRacines(q)
         if (a.racines.some(k => QS_DEPARTS.indexOf(k) >= 0)) lavoirs.push(a); else combats.push(a)
@@ -185,6 +194,7 @@ function qsAller(a, chapitre, quete) {
 function qsObjectif(q) {
   if (q.prendre) return { phrase: 'Récupérez votre récompense dans la fiche.', part: 1, compte: 'Terminé' }
   let t = q.taches.find(e => !e.fini), texte = q.textes.find(e => e.agir)
+  if (q.mairieProjet && (t || q.noteMairie)) return { phrase: t ? t.nom : q.noteMairie, part: null, compte: q.mot }
   if (!t) return { phrase: texte ? texte.t : 'Consultez la fiche de la quête.', part: q.part, compte: q.mot }
   let multiple = q.taches.length > 1, phrase = !multiple && texte ? q.resume || texte.t : t.nom
   if (t.estObjet) phrase = (t.remettre ? 'Remettre ' : 'Obtenir ') + t.nom
@@ -533,7 +543,7 @@ function qsAnnoncer() {
   for (let g of ['E7','E3','E6','E4','E1','E2','C3','E5','D1']) {
     if (qsDonnees.vus.indexOf(g) >= 0) continue
     let c = liste.find(b => qsCode(b).slice(0, 2) == g)
-    if (!c || !qtListe(c.getQuests()).some(q => q.isVisible(s.d) && !s.d.isCompleted(q) && qtOuverte(s.d, q))) continue
+    if (!c || !qtListe(c.getQuests()).some(q => qtVisible(q, s.d) && !s.d.isCompleted(q) && qtOuverte(s.d, q))) continue
     if (!titre) titre = g == 'D1' ? 'L’histoire continue' : qtNu(c.getTitle().getString())
     nouveaux.push(g)
   }

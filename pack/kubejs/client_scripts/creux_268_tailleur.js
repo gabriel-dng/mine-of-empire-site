@@ -6,7 +6,7 @@ const $TaComposants = Java.loadClass('net.minecraft.core.component.DataComponent
 const $TaHabitant = Platform.isLoaded('minecolonies') ? Java.loadClass('com.minecolonies.api.entity.citizen.AbstractEntityCitizen') : null
 const TA = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
 const $TaPeintre = TA ? Java.loadClass('fr.creux.ecrans.Peintre') : null
-const TA_L = 394, TA_H = 176, TA_ZONE = TA_L - 24
+function taLarge(d) { return d.liste.length > 4 || d.solveig }
 let taMetier = '', taColonie = 0, taApprises = [], taVue = null, taDossier = null, taBoutons = [], taPeintre = null
 
 function taFermer() {
@@ -20,7 +20,7 @@ NetworkEvents.dataReceived('creux_tailleur', event => {
     taColonie = event.data.getInt('colonie')
   }
   taApprises = TA && event.data.contains('liste') ? JSON.parse(String(event.data.getString('liste'))) : []
-  if (!taMetier || event.data.getBoolean('recharger')) taFermer()
+  if ((!taMetier && !(taDossier && taDossier.solveig)) || event.data.getBoolean('recharger')) taFermer()
 })
 function taAccepte(q) {
   return q && !q.isEmpty() && q.getCount() == 1 && /^minecraft:(iron|diamond)_(helmet|chestplate|leggings|boots)$/.test(String(q.id))
@@ -29,7 +29,7 @@ function taMarque(q) {
   if (!taAccepte(q)) return ''
   let d = q.get($TaComposants.CUSTOM_DATA)
   if (!d) return ''
-  if (!d.contains('creux_facon')) return d.contains('creux_tailleur_nom') ? null : ''
+  if (!d.contains('creux_facon')) return d.contains('creux_tailleur_nom') || d.contains('creux_facon_allure') ? null : ''
   return String(d.copyTag().getString('creux_facon')) || null
 }
 // Laisser partir le clic serveur, retenir seulement la fenêtre locale de l'habitant.
@@ -44,26 +44,29 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.
 })
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemTooltipEvent'), event => {
   if (!taApprises.length || !Client.player) return
-  let k = taMarque(event.getItemStack())
+  let q = event.getItemStack(), k = taMarque(q)
   if (!k) return
   let f = taApprises.find(a => a && a.cle == k)
   if (!f) return
   let complet = ['head', 'chest', 'legs', 'feet'].every(slot => taMarque(Client.player.getItemBySlot(slot)) == k)
-  event.getToolTip().add(Text.of(f.effet + (complet ? '' : ' · 4 pièces')).gold())
+  let allure = q.get($TaComposants.CUSTOM_DATA).contains('creux_facon_allure')
+  event.getToolTip().add(Text.of((allure ? 'Effet · ' + f.nom + ' · ' : '') + f.effet + (complet ? '' : ' · 4 pièces')).gold())
 })
 
 function taSon(nom) { if (typeof CREUX_UI != 'undefined') CREUX_UI.son(nom) }
 function taCadre() {
+  let large = taLarge(taDossier), l = large ? 466 : 394, h = large ? 184 : 176
   let f = Client.getWindow(), u = Math.max(1, Math.min(f.getWidth() / 640, f.getHeight() / 360))
-  return { x: (f.getWidth() / u - TA_L) / 2, y: (f.getHeight() / u - TA_H) / 2, k: u / f.getGuiScale() }
+  return { x: (f.getWidth() / u - l) / 2, y: (f.getHeight() / u - h) / 2, k: u / f.getGuiScale(), l: l, h: h }
 }
 NetworkEvents.dataReceived('creux_tailleur_ouvrir', event => {
-  if (!taMetier || !Client.player) return
+  if (!TA || !Client.player || (!taMetier && !event.data.getBoolean('solveig'))) return
   let n = event.data, liste = JSON.parse(String(n.getString('liste'))), actuelle = String(n.getString('actuelle'))
   let cout = JSON.parse(String(n.getString('cout')))
+  let solveig = n.getBoolean('solveig'), allure = String(n.getString('allure')) || actuelle
   cout.forEach(l => { l.objet = TA.objet(l.id); l.nom = String(l.objet.getHoverName().getString()) })
-  taDossier = { jeton: String(n.getString('jeton')), liste: liste, actuelle: actuelle, cout: cout, manque: cout.some(l => l.sac < l.n),
-    choix: liste.find(f => f && (!actuelle || f.cle == actuelle)), attente: false, refus: '', piece: Client.player.getMainHandItem().copy() }
+  taDossier = { jeton: String(n.getString('jeton')), liste: liste, actuelle: actuelle, allure: allure, solveig: solveig, cout: cout, manque: cout.some(l => l.sac < l.n),
+    choix: liste.find(f => f && (!actuelle || f.cle == (solveig ? allure : actuelle))), attente: false, refus: '', piece: Client.player.getMainHandItem().copy() }
   if (!taPeintre) taPeintre = new $TaPeintre()
   taPeintre.placer('ouvert', 0)
   taVue = new $TaEcran(taFermer, Text.of(''), Text.of(''), Text.of(''), true)
@@ -78,6 +81,7 @@ NetworkEvents.dataReceived('creux_tailleur_fini', event => {
 })
 function taAction(d) {
   if (d.refus || !d.choix || d.attente) return ''
+  if (d.solveig) return !d.manque && d.choix.cle != d.allure ? 'Changer l’allure' : ''
   if (d.choix.cle == d.actuelle) return 'Retirer'
   return d.manque ? '' : d.actuelle ? 'Changer' : 'Façonner'
 }
@@ -89,7 +93,7 @@ function taEnvoyer() {
   Client.player.sendData('creux_tailleur_faire', { jeton: d.jeton, choix: action == 'Retirer' ? 'retirer' : d.choix.cle })
 }
 // Le même découpage pour les boutons natifs et leur dessin, y compris avec une ancienne liste.
-function taPas(d) { return (TA_ZONE + 6) / d.liste.length }
+function taPas(d) { return (taCadre().l - 18) / d.liste.length }
 function taActualiser() {
   let d = taDossier
   taBoutons.forEach((b, i) => {
@@ -108,23 +112,23 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
     let b = $TaBouton.builder(Text.of(texte), clic).bounds(Math.floor((c.x + x) * c.k), Math.floor((c.y + y) * c.k), Math.ceil(w * c.k), Math.ceil(h * c.k)).build()
     taBoutons.push(b); event.addListener(b)
   }
-  d.liste.forEach((f, i) => bouton(12 + i * taPas(d), 62, taPas(d) - 6, 22, f ? f.nom : '?', () => {
+  d.liste.forEach((f, i) => bouton(12 + i * taPas(d), 62, taPas(d) - 6, 22, f ? f.nom : taLarge(d) ? 'Inconnue' : '?', () => {
     if (f && !d.attente && !d.refus) { d.choix = f; taActualiser(); taSon('clic') }
   }))
-  bouton(12, 142, TA_ZONE, 22, '', taEnvoyer)
-  bouton(TA_L - 24, 8, 16, 16, 'Fermer', taFermer)
+  bouton(12, 142, c.l - 24, 22, '', taEnvoyer)
+  bouton(c.l - 24, 8, 16, 16, 'Fermer', taFermer)
   taActualiser()
 })
 function taDessiner(p, d) {
-  let c = taCadre(), x = c.x, y = c.y, k = p.suivre('ouvert', 1, 0.16)
+  let c = taCadre(), x = c.x, y = c.y, zone = c.l - 24, k = p.suivre('ouvert', 1, 0.16)
   p.aplat(0, 0, p.l, p.h, Math.round(k * 90) << 24)
   p.voile(0, 0, k)
-  p.ombre(x, y + 4, TA_L, TA_H, 5, 10, 0x70000000)
-  p.pave(x, y, TA_L, TA_H, 5, TA.PAPIER)
+  p.ombre(x, y + 4, c.l, c.h, 5, 10, 0x70000000)
+  p.pave(x, y, c.l, c.h, 5, TA.PAPIER)
   p.pave(x + 12, y + 12, 40, 40, 4, TA.CASE)
   p.objet(d.piece, x + 16, y + 16, 32)
-  p.ecrire(1, 9.7, 'Tailleur', x + 62, y + 23, TA.ENCRE_DOUCE)
-  p.ecrire(3, 13, p.court(3, 13, String(d.piece.getHoverName().getString()), TA_L - 93), x + 62, y + 42, TA.ENCRE)
+  p.ecrire(1, 9.7, d.solveig ? 'Solveig' : 'Tailleur', x + 62, y + 23, TA.ENCRE_DOUCE)
+  p.ecrire(3, 13, p.court(3, 13, String(d.piece.getHoverName().getString()), c.l - 93), x + 62, y + 42, TA.ENCRE)
   let touche = (i, a, b, w, h, mot, or, choisi) => {
     let q = taBoutons[i], vise = q.active && (q.isFocused() || p.dans(a, b, w, h))
     p.pave(a, b, w, h, 4, or ? (vise ? TA.LAITON_VISE : TA.LAITON) : (vise || choisi ? TA.CLAIR : TA.CASE))
@@ -132,19 +136,20 @@ function taDessiner(p, d) {
     if (q.active && q.isFocused()) p.contour(a - 2, b - 2, w + 4, h + 4, 6, 1, TA.BRUN)
     p.centrer(1, 10, p.court(1, 10, mot, w - 4), a + w / 2, b + h / 2, q.active ? TA.ENCRE : TA.ENCRE_DOUCE)
   }
-  touche(d.liste.length + 1, x + TA_L - 24, y + 8, 16, 16, '×', false, false)
-  d.liste.forEach((f, i) => touche(i, x + 12 + i * taPas(d), y + 62, taPas(d) - 6, 22, f ? f.nom : '?', false, !!f && f == d.choix))
-  let retrait = d.choix && d.choix.cle == d.actuelle
-  if (d.choix) p.centrer(1, 9.7, p.court(1, 9.7, d.choix.effet + ' · 4 pièces', TA_ZONE), x + TA_L / 2, y + 99, TA.BRUN_FONCE)
-  if (retrait) p.centrer(0, 9.7, 'Gratuit · aucun matériau rendu', x + TA_L / 2, y + 123, TA.ENCRE_DOUCE)
+  touche(d.liste.length + 1, x + c.l - 24, y + 8, 16, 16, '×', false, false)
+  d.liste.forEach((f, i) => touche(i, x + 12 + i * taPas(d), y + 62, taPas(d) - 6, 22, f ? f.nom : taLarge(d) ? 'Inconnue' : '?', false, !!f && f == d.choix))
+  let retrait = !d.solveig && d.choix && d.choix.cle == d.actuelle
+  let effet = d.solveig && d.liste.find(f => f && f.cle == d.actuelle)
+  if (effet || d.choix) p.centrer(1, 9.7, p.court(1, 9.7, effet ? 'Effet conservé · ' + effet.nom + ' · ' + effet.effet : d.choix.effet + ' · 4 pièces', zone), x + c.l / 2, y + 99, TA.BRUN_FONCE)
+  if (retrait) p.centrer(0, 9.7, 'Gratuit · aucun matériau rendu', x + c.l / 2, y + 123, TA.ENCRE_DOUCE)
   else if (d.choix) d.cout.forEach((l, i) => {
-    let a = x + 12 + i * (TA_ZONE / 2 + 2)
+    let a = x + 12 + i * (zone / 2 + 2)
     p.objet(l.objet, a, y + 114, 16)
-    p.ecrire(1, 9.7, p.court(1, 9.7, l.nom + '  ' + l.sac + '/' + l.n, TA_ZONE / 2 - 24), a + 20, y + 126, l.sac < l.n ? 0xffa5382a | 0 : TA.ENCRE)
+    p.ecrire(1, 9.7, p.court(1, 9.7, l.nom + '  ' + l.sac + '/' + l.n, zone / 2 - 24), a + 20, y + 126, l.sac < l.n ? 0xffa5382a | 0 : TA.ENCRE)
   })
   let action = taAction(d)
-  if (action) touche(d.liste.length, x + 12, y + 142, TA_ZONE, 22, action, true, false)
-  else p.centrer(1, 9.7, d.refus || (d.attente ? 'Un instant…' : d.choix ? 'Il manque des matériaux.' : 'Aucune façon apprise.'), x + TA_L / 2, y + 153, TA.ENCRE_DOUCE)
+  if (action) touche(d.liste.length, x + 12, y + 142, zone, 22, action, true, false)
+  else p.centrer(1, 9.7, d.refus || (d.attente ? 'Un instant…' : d.solveig && d.choix && d.choix.cle == d.allure ? 'Allure actuelle' : d.choix ? 'Il manque des matériaux.' : 'Aucune façon apprise.'), x + c.l / 2, y + 153, TA.ENCRE_DOUCE)
   p.voile(0, 0, 1)
 }
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Pre'), event => {

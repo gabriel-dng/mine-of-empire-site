@@ -3,6 +3,8 @@
 let acA = 0, acErreur = false, acPrendre = '', acPrises = 0
 /** « 12 sur 20 » pour la première tâche qui se compte, sinon « En cours » : un pourcentage ne dit pas quoi faire. */
 function acReste(q, d) {
+  let mairie = typeof mqRappel == 'function' && mqRappel(q, d)
+  if (mairie) return mairie
   let dit = ''
   q.getTasks().forEach(t => { if (!dit && !d.isCompleted(t) && Number(t.getMaxProgress()) > 1 && !t.hideProgressNumbers()) dit = String(t.formatProgress(d, d.getProgress(t))) + ' sur ' + String(t.formatMaxProgress()) })
   return dit || 'En cours'
@@ -13,11 +15,13 @@ function acQuetes() {
     let f = QT.livre.getInstance(), d = f.selfTeamData, moi = Client.player.uuid
     if (d) f.getVisibleChapters(d).forEach(c => {
       let gains = d.hasUnclaimedRewards(moi, c), part = d.getRelativeProgress(c)
-      if (!gains && (cours || part <= 0 || part >= 100)) return
+      let projetsMairie = typeof mqActive == 'function' && mqActive() && mqCode(c) == MQ_CHAPITRE
+      if (!gains && (cours || !projetsMairie && (part <= 0 || part >= 100))) return
       c.getQuests().forEach(q => {
-        if (!q.isVisible(d)) return
+        if (!qtVisible(q, d)) return
         if (gains && d.hasUnclaimedRewards(moi, q)) { nb++; if (!prendre) prendre = q }
         let n = d.getRelativeProgress(q)
+        if (typeof mqAvance == 'function') n = mqAvance(q, d.isCompleted(q), n / 100) * 100
         if (!cours && n > 0 && n < 100 && d.canStartTasks(q)) cours = { q: q, dit: acReste(q, d) }
       })
     })
@@ -26,7 +30,7 @@ function acQuetes() {
     let vue = qtLire(), soir = vue && qsSelection(vue)
     if (soir && soir.fiche && !soir.fiche.fini) {
       let q = soir.fiche, t = q.taches.find(e => !e.fini && e.compte && e.but > 1)
-      cours = { q: q.o, dit: t ? t.compte : q.part ? acReste(q.o, QT.livre.getInstance().selfTeamData) : 'À commencer' }
+      cours = { q: q.o, dit: t ? t.compte : q.mairieProjet || q.part ? acReste(q.o, QT.livre.getInstance().selfTeamData) : 'À commencer' }
     }
   }
   let poser = (cle, q, texte, droite) => {

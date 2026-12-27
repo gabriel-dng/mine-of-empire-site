@@ -21,6 +21,7 @@ let avArbre = null, avArbreVu = '', avArbreCadre = 0, avTravail = '', avDon = ''
 function avRecevoir(json, ouvrir) {
   let v = JSON.parse(json)
   if (!v.noeuds.length) return
+  if (!!v.mairie != !!(avVue && avVue.mairie)) maVolets(!!v.mairie)
   avVue = v; avVueA = Date.now()
   // Chantier ouvert (D-351) : un volet de moins, et la page du chantier (creux_237_chantier.js) à la place des Objectifs
   $AvAppli.volet('ville', 'ville', v.chantier ? 'Chantier' : 'Objectifs')
@@ -33,7 +34,7 @@ function avRecevoir(json, ouvrir) {
   $AvAppli.attente('ville_pas', 'ville', attend ? $AvAppli.objet(b.icone) : null, attend ? b.titre : '', 'Port-Sec', null)
   $AvAppli.alerter('ville', attend)
   // La réponse à notre propre demande ne ramène personne de force sur l'onglet.
-  if (!ouvrir || Date.now() - avDemandeA <= 4000) return
+  if (!ouvrir || Date.now() - avDemandeA <= 4000 && !(v.mairie && v.page == 'travaux')) return
   if (v.page == 'travaux' && v.chantier) { chDemande = 'fete'; $AvAppli.ouvrir('ville') }
   else if (v.page == 'travaux') { avTravail = 'million'; $AvAppli.ouvrir('travaux') } else $AvAppli.ouvrir('ville')
 }
@@ -128,6 +129,8 @@ function avDebut(a, p, ici) {
   return v
 }
 function avAller(a, v, b) {
+  if (v.mairie && b.vue == 'arbre' && maProjet(v.mairie, b.cle)) { maChoix = b.cle; a.aller('travaux'); return }
+  if (v.mairie && (b.vue == 'travaux' || b.vue == 'arbre')) { avTravail = b.cle; a.aller('arbre_ville'); return }
   if (b.vue == 'travaux') { avTravail = b.cle; a.aller('travaux') }
   else if (b.vue == 'arbre') { if (avArbre) avArbre.choisir(b.cle); else avChoixArbre = b.cle; a.aller('arbre_ville') }
   else if (b.vue == 'ville') a.aller('gestion_ville')
@@ -314,7 +317,7 @@ function avListe(v) {
   l.push({ cle: 'million', nom: 'Le million', icone: 'minecraft:barrel', sous: v.donsFermes ? 'Historique' : suivant ? 'Encore ' + avNombre(Math.max(0, suivant[0] - v.travaux.total)) + ' points' : 'Atteint', part: suivant ? v.travaux.total / suivant[0] : 1 })
   v.ouvrages.forEach(o => { l.push({ cle: o.cle, nom: o.nom, icone: o.icone, sous: o.fini ? 'Bâtie' : o.attente ? 'En attente d’une place' : 'Étape ' + (o.etape + 1) + ' sur ' + o.etapes, part: o.fini ? 1 : o.total / o.seuils[o.etape] }) })
   // Acheté, pas encore posé ni pris : il reste ici, sinon le don au million prendrait sa place sous le pointeur
-  v.noeuds.filter(n => n.obtenu ? !avFini(n) : !v.donsFermes && !avFerme(n) && n.cout.length).sort((s, t) => (t.obtenu ? 2 : avPart(t)) - (s.obtenu ? 2 : avPart(s))).forEach(n => {
+  v.noeuds.filter(n => n.obtenu ? (v.mairie ? !maProjet(v.mairie, n.cle) : !avFini(n)) : !v.donsFermes && !avFerme(n) && n.cout.length).sort((s, t) => (t.obtenu ? 2 : avPart(t)) - (s.obtenu ? 2 : avPart(s))).forEach(n => {
     l.push({ cle: n.cle, nom: n.nom, icone: n.icone, sous: n.effet, livre: avLivre(n), part: avPart(n), porte: avPorte(n), noeud: n })
   })
   return l
@@ -323,6 +326,9 @@ const avPageTravaux = (a, p) => {
   let v = avDebut(a, p, 'travaux'), A = $AvAppli
   if (!v) return
   let l = avListe(v), g = 200, x = a.x, H = 31, ici = l.filter(q => q.cle == avTravail)[0] || l.filter(q => q.cle == v.suivi)[0] || l[0], d = a.l - g - 9, dx = x + g + 9
+  if (v.mairieFermee) {
+    p.ecrire(0, 9.7, v.mairieFermee, dx + 14, a.y - 5, A.CRAIE)
+  }
   avTravail = ici.cle
   a.bois(x, a.y, g, a.h, false)
   let ly = a.y + 6 - a.defiler('av_liste', x + 5, a.y + 6, g - 10, a.h - 12, l.length * H)
@@ -331,7 +337,7 @@ const avPageTravaux = (a, p) => {
     if (la || vise) p.pave(x + 5, ly, g - 10, H - 2, 4, la ? A.PAPIER : A.BOIS_VISE)
     p.objet(A.objet(q.icone), x + 10, ly + 6, 17)
     if (q.porte) p.pave(x + 24, ly + 4, 5, 5, 2.5, A.LAITON) // on a de quoi donner sur soi
-    let etat = !q.noeud ? '' : q.noeud.obtenu ? (q.noeud.objet || q.noeud.lot > 0 ? 'À prendre' : 'À poser') : q.livre ? 'À acheter' : 'Manque ' + avNombre(avReste(q.noeud))
+    let etat = !q.noeud ? '' : q.noeud.obtenu ? (q.noeud.objet || q.noeud.lot > 0 ? 'À prendre' : v.mairie && q.noeud.pose ? 'En place' : 'À poser') : q.livre ? 'À acheter' : 'Manque ' + avNombre(avReste(q.noeud))
     let espace = etat ? p.largeur(0, 9, etat) + 6 : 0
     p.ecrire(1, 9.7, p.court(1, 9.7, q.nom, g - 48 - espace), x + 34, ly + 11, la ? A.ENCRE : A.CRAIE)
     if (etat) p.droite(0, 9, etat, x + g - 14, ly + 11, la ? A.ENCRE_DOUCE : A.DOUX)
@@ -347,7 +353,7 @@ const avPageTravaux = (a, p) => {
 }
 function avTravailProjet(a, p, v, n, x, l) {
   let A = $AvAppli, X = x + 14, w = l - 28, geste = avGeste(v, n)
-  let y = $AvT.detail(a, p, x, a.y, l, a.h, A.objet(n.icone), n.nom, n.obtenu ? (n.lot > 0 || n.objet ? 'C’est prêt. Votre part vous attend.' : 'C’est acheté. Il reste à le poser en ville.') : n.lot > 0 ? n.apport + ' Lot complet : +' + avNombre(n.lot) + ' points pour les améliorations de la ville.' : 'Puis ' + avNombre(n.prix) + ' points pour l’acheter, la ville en a ' + avNombre(v.solde) + '. ' + AV_DONNER) + 4
+  let y = $AvT.detail(a, p, x, a.y, l, a.h, A.objet(n.icone), n.nom, n.obtenu ? (n.lot > 0 || n.objet ? 'C’est prêt. Votre part vous attend.' : v.mairie && n.pose ? n.gain : 'C’est acheté. Il reste à le poser en ville.') : n.lot > 0 ? n.apport + ' Lot complet : +' + avNombre(n.lot) + ' points pour les améliorations de la ville.' : 'Puis ' + avNombre(n.prix) + ' points pour l’acheter, la ville en a ' + avNombre(v.solde) + '. ' + AV_DONNER) + 4
   y = avMatieres(a, p, n, X, y, w) + 14
   avGens(a, p, n.gens || [], X, y, w, 'Objets donnés')
   p.aplat(X, y + 7, w, 0.7, A.FILET)
@@ -384,6 +390,7 @@ function avTravailMillion(a, p, v, x, l) {
   if (!v.donsFermes) y = avPaliers(a, p, v, X, y, w, 2) + 10
   avGens(a, p, t.gens, X, y, w, 'Points donnés')
   y += 7
+  if (v.mairie && v.tableau) avBoutons(a, 'av_guide', x, a.y, l, a.h, ['Me guider au tableau', () => avAgir('repere tableau')], null)
   if (v.donsFermes) { p.ecrire(0, 9.7, 'La mairie remplace les dons.', X, y + 14, A.ENCRE_DOUCE); return }
   // Ce qu'on donne : un objet choisi parmi ceux qu'on porte et que le tableau accepte
   let d = t.sac.filter(q => q.id == avDon)[0] || t.sac[0]
@@ -628,7 +635,7 @@ if ($AvAppli) {
   $AvAppli.volet('ville', 'arbre_ville', 'Arbre')
   $AvAppli.volet('ville', 'gestion_ville', 'La ville')
   $AvAppli.page('ville', avPageObjectifs)
-  $AvAppli.page('travaux', avPageTravaux)
-  $AvAppli.page('arbre_ville', avPageArbre)
+  $AvAppli.page('travaux', (a, p) => avVue && avVue.mairie ? maPage(a, p, avVue) : avPageTravaux(a, p))
+  $AvAppli.page('arbre_ville', (a, p) => avVue && avVue.mairie ? avPageTravaux(a, p) : avPageArbre(a, p))
   $AvAppli.page('gestion_ville', avPageVille)
 }
