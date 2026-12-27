@@ -1,5 +1,62 @@
 [
   {
+    "date": "2026-12-27",
+    "titre": "Demandez, on vous répond",
+    "points": [
+      "Ouvrez Mon profil : « Votre équipement » vous propose la prochaine pièce à améliorer.",
+      "Les Abords : la région se reprend peu à peu, avec un pourcentage à l'écran. Allez-y à trois.",
+      "Menus : l'accueil, les quêtes et la page des chevaux sont refaits.",
+      "La ville : elle nomme les bâtiments où personne ne travaille.",
+      "Liste des joueurs (Tab) : la classe, le niveau et la région de chacun.",
+      "Wiki (H) : une page Enchantements.",
+      "Jour de la ville : change à 1 h → à 5 h, heure de Paris. Une heure de plus l'été.",
+      "Campement et navire de ravitaillement : ils ne se posent plus sur vos maisons.",
+      "Chevaux et charrettes : la raison d'un refus s'affiche sur la case.",
+      "Tir traversant : la flèche passe vos amis et touche l'ennemi derrière."
+    ],
+    "numero": 27,
+    "accroche": "Un bouton qui refuse vous dit enfin pourquoi. Votre profil, lui, a un avis sur votre épée.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Ouvrez Mon profil : « Votre équipement » vous propose la prochaine pièce à améliorer."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Les Abords : la région se reprend peu à peu, avec un pourcentage à l'écran. Allez-y à trois.",
+          "Menus : l'accueil, les quêtes et la page des chevaux sont refaits.",
+          "La ville : elle nomme les bâtiments où personne ne travaille.",
+          "Liste des joueurs (Tab) : la classe, le niveau et la région de chacun.",
+          "Wiki (H) : une page Enchantements."
+        ]
+      },
+      {
+        "titre": "Équilibrage",
+        "points": [
+          "Jour de la ville : change à 1 h → à 5 h, heure de Paris. Une heure de plus l'été."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Campement et navire de ravitaillement : ils ne se posent plus sur vos maisons.",
+          "Chevaux et charrettes : la raison d'un refus s'affiche sur la case.",
+          "Tir traversant : la flèche passe vos amis et touche l'ennemi derrière."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez et relancez le jeu, sinon la forge refuse les paiements. Rien n'est perdu."
+        ]
+      }
+    ],
+    "fin": "Le navire voulait se garer place de l'hôtel. On lui a trouvé de l'eau."
+  },
+  {
     "date": "2026-12-26",
     "titre": "Ça se fête",
     "points": [
