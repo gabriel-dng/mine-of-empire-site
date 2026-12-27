@@ -6,22 +6,34 @@ function mercDisponible(d) { return d.solde - (d.reserve || 0) }
 function mercCadre(e) { return [Math.floor((e.width - 286) / 2), Math.floor((e.height - 176) / 2)] }
 function mercQuitter() {
   mercEcran = null
+  mercEnvoi = false
   mraVif = false
   mraRang = -1
   mraMenu = false
   mraTaverne = false
   mraLong = mraConfirme = false
+  if (typeof tavOublier == 'function') tavOublier()
 }
 function mercFermer() { mercQuitter(); Client.setScreen(null) }
 NetworkEvents.dataReceived('creux_recrues', e => {
   if (!Client.player) return
+  // Une réponse tardive ne remplace ni l'écran de mort, ni le menu, ni un écran fermé. L'achat, lui, s'annonce dans le chat.
+  if (!e.data.getBoolean('ouvre') && (!mercEcran || Client.screen != mercEcran)) { mercQuitter(); return }
   mercVueClient = JSON.parse(String(e.data.getString('vue')))
   mercVueClient.jeton = String(e.data.getString('jeton'))
+  // Dépenses ou Expédition ouverte entre-temps : la vue est à jour pour le retour, la page ne change pas.
+  if (!e.data.getBoolean('ouvre') && typeof tavPage != 'undefined' && tavPage) {
+    mraConfirme = mraLong = mercEnvoi = false; mraIndex = 0
+    mercVueClient.message = '' // l'achat s'est annoncé dans le chat
+    if (tavVue) tavVue.solde = mercVueClient.solde
+    return
+  }
   mraConfirme = false
+  if (typeof tavOublier == 'function') tavOublier()
   if (!mercVueClient.compagnie || !mercEnvoi || Client.screen != mercEcran) { mraLong = false; mraIndex = 0 }
   // Seul le clic sur Gaspard donne une réplique. Une réponse à la signature reste sur la fiche.
   if (!mercEnvoi || !mercEcran || Client.screen != mercEcran) {
-    mraTaverne = !!mercVueClient.accueil && mraContrats()
+    mraTaverne = !!mercVueClient.accueil && mraMenuUtile()
     mraMenu = mraTaverne
   }
   mercChoix = -1
@@ -140,6 +152,10 @@ function mraMontrer() {
   let d = mercVueClient, payables = [0, 1, 2].filter(i => d.rangs[i] && d.rangs[i].prix <= mercDisponible(d))
   mercChoix = mraRang >= 0 ? mraRang : payables.length ? payables[0] : 0 // après une signature, le même équipement reste choisi
   mraRang = mercChoix
+  return mraOuvrir()
+}
+function mraOuvrir() {
+  if (!$MraPeintre || mraPanne || typeof cpaZone != 'function') return false
   if (mraVif && Client.screen == mercEcran) return true
   try {
     if (!mraP) mraP = new $MraPeintre()
@@ -188,7 +204,7 @@ function mraPostes(p, x, y, l, h) {
     p.pave(X, y, w, h, 5, A.BOIS)
     p.contour(X, y, w, h, 5, 0.7, a.tombe ? A.ALERTE : A.BORD)
     if (!ouvert) { p.centrer(1, 9.7, 'Poste fermé', m, y + h / 2, A.ETEINT); return }
-    if (a.permanent) { p.pave(X + 6, y + 7, 33, h - 14, 4, A.CASE); mraPortrait(p, X + 9, y + 15, 2, a) }
+    if (a.permanent && typeof tavImage == 'function') tavImage(p, TAV_GARDES[a.portrait], X + 6, y + 7, 33, h - 14, 4, 0.12, 0)
     else if (a.reste) { p.pave(X + 6, y + 7, 33, h - 14, 4, A.CASE); mraEffigie(p, X + 8.5, y + (h - 42) / 2, 1.5, a) } // le papier derrière : le visage est sombre
     else p.contour(X + 6, y + 7, 33, h - 14, 4, 0.8, A.BORD)
     let u = X + 45, b = y + h / 2
@@ -237,6 +253,8 @@ function mraFiche(p, x, y, l, h) {
 function mraContrats() {
   return typeof cdjDisponible == 'function' && typeof cdjOuvrir == 'function' && cdjDisponible()
 }
+// D-343. Le menu de Gaspard sert dès qu'il y a un choix à faire : contrats ou dépenses.
+function mraMenuUtile() { return mraContrats() || typeof tavPeindre == 'function' && !!(mercVueClient && mercVueClient.depenses) }
 function mraChanger(menu) {
   mraMenu = menu
   if (!menu) mraA = Date.now() // le second clic sur une carte ne doit jamais engager
@@ -247,9 +265,10 @@ function mraChanger(menu) {
   CREUX_UI.son('clic')
 }
 function mraRetour() {
+  if (typeof tavPage != 'undefined' && tavPage) { tavRetour(); return }
   if (mraConfirme && !mercEnvoi) { mraConfirme = false; return }
   if (mraLong && !mercEnvoi) { mraMode(false); return }
-  if (mraTaverne && !mraMenu && !mercEnvoi && mraContrats()) mraChanger(true)
+  if (mraTaverne && !mraMenu && !mercEnvoi && mraMenuUtile()) mraChanger(true)
   else mercFermer()
 }
 function mraAccueil(p) {
@@ -262,30 +281,14 @@ function mraAccueil(p) {
     p.centrer(3, 14, nom, x + 73, cy + 40, A.ENCRE)
     p.centrer(0, 10, detail, x + 73, cy + 62, A.ENCRE_DOUCE)
   }
-  carte('contrats', cx - 152, 'writable_book', 'Contrats', 'Voir les objectifs', () => {
-    if (!mraContrats()) { mraChanger(false); return }
+  let cartes = [['mercenaires', 'iron_sword', 'Mercenaires', 'Défendre la ville', () => mraChanger(false)]]
+  if (mraContrats()) cartes.unshift(['contrats', 'writable_book', 'Contrats', 'Voir les objectifs', () => {
     // Navigation empilerait sinon l’AlertScreen de Gaspard et le restaurerait vide sur Échap.
     mercFermer()
     cdjOuvrir()
-  })
-  carte('mercenaires', cx + 6, 'iron_sword', 'Mercenaires', 'Défendre la ville', () => mraChanger(false))
-}
-// Quatre visages fixes, comme les quatre tenues et les noms de la garde.
-function mraPortrait(p, x, y, n, a) {
-  let i = a.portrait, cheveux = [0xffae5128,0xff603b27,0xff2e211d,0xff44372d][i] | 0
-  let peau = [0xfff3bd8e,0xffb87546,0xff88513c,0xffedb988][i] | 0
-  let or = $MraAppli.LAITON, t = 0xff000000 | a.couleur
-  function pose(u,v,l,h,c) { p.aplat(x+u*n,y+v*n,l*n,h*n,c) }
-  pose(2,1,10,9,cheveux); pose(3,3,8,7,peau)
-  pose(3,2,i == 2 ? 3 : 6,2,cheveux)
-  pose(4,5,1,1,MERC_ENCRE); pose(9,5,1,1,MERC_ENCRE)
-  pose(6,8,2,1,0xff913f30 | 0)
-  pose(1,11,12,5,t); pose(4,10,6,2,or); pose(5,10,4,1,peau)
-  if (i == 0) { pose(2,4,2,9,cheveux); pose(10,8,2,4,cheveux); pose(2,12,2,1,or) }
-  if (i == 1) { pose(3,7,2,3,cheveux); pose(9,7,2,3,cheveux); pose(4,9,6,2,cheveux) }
-  if (i == 2) { pose(1,0,4,4,cheveux); pose(9,0,4,4,cheveux); pose(2,2,10,1,t) }
-  if (i == 3) { pose(1,0,12,3,0xff839896 | 0); pose(1,2,12,1,or); pose(6,0,2,3,or) }
-  for (let j = 0; j < (a.permanent ? a.niveau : 0); j++) pose(9,12+j,3,0.65,or)
+  }])
+  if (typeof tavPeindre == 'function' && mercVueClient.depenses) cartes.push(['depenses', 'bell', 'Dépenses', 'Choisir un projet', () => tavDemander('ouvrir')])
+  cartes.forEach((q, i) => carte(q[0], cx + 6 + (i - cartes.length / 2) * 158, q[1], q[2], q[3], q[4]))
 }
 function mraMode(compagnie) {
   if (mercEnvoi) return
@@ -307,68 +310,16 @@ function mraEngagement() {
   CREUX_UI.son('valider')
   Client.player.sendData('creux_garder', {jeton:d.jeton, poste:mraIndex, confirme:true})
 }
-function mraCompagnie(p, x, y, g, h) {
-  let A = $MraAppli, d = mercVueClient, cfg = d.compagnie
-  let w = (g - 8) / 2, hauteur = (h - 36) / 2
-  p.ecrire(2, 11, 'À demeure', x, y + 13, A.OR)
-  d.postes.forEach((a,i) => {
-    let u = x + (i % 2) * (w + 8), v = y + 28 + Math.floor(i / 2) * (hauteur + 8)
-    if (i >= d.places && !a.permanent && !a.reste) {
-      p.pave(u,v,w,hauteur,5,A.BOIS)
-      p.centrer(0,10,'Poste fermé',u+w/2,v+hauteur/2,A.DOUX)
-      return
-    }
-    cpaCarte(p,'poste'+i,u,v,w,hauteur,i == mraIndex,false,() => {
-      if (mercEnvoi) return
-      mraIndex = i; mraConfirme = false; d.message = ''
-      if (cpaClavier) cpaVise = 'agir'
-      CREUX_UI.son('clic')
-    })
-    mraPortrait(p,u+8,v+9,3,a)
-    p.ecrire(3,12,a.nom,u+58,v+22,A.ENCRE)
-    p.ecrire(0,9.7,a.reste ? 'Contrat · ' + a.reste + '/' + d.duree : a.permanent ? d.rangs[a.rang].nom : 'Disponible',u+58,v+37,A.ENCRE_DOUCE)
-    p.ecrire(1,9.7,'Niveau ' + a.niveau,u+58,v+52,A.BRUN_FONCE)
-    let j = a.niveau-1, fait = a.services-cfg.services[j], besoin = j == 2 ? 0 : cfg.services[j+1]-cfg.services[j]
-    p.pave(u+12,v+hauteur-35,w-24,4,2,A.CASE)
-    if (j == 2 || fait > 0) p.pave(u+12,v+hauteur-35,(w-24)*(j == 2 ? 1 : fait/besoin),4,2,CPA.vert)
-    let info = j == 2 ? 'Niveau maximal' : fait + '/' + besoin + ' services · +' + (cfg.bonusVie[j+1]-cfg.bonusVie[j]) + ' PV'
-    p.centrer(0,9.7,info,u+w/2,v+hauteur-17,A.ENCRE)
-  })
-  let a = d.postes[mraIndex], o = a.offre, j = a.niveau-1, rang = o ? o.rang : a.rang
-  let r = d.rangs[rang], l = CPA.fiche, u = x+g+CPA.marge, cx = u+l/2
-  p.pave(u,y,l,h,5,A.PAPIER)
-  mraPortrait(p,cx-21,y+12,3,a)
-  p.centrer(3,14,a.nom,cx,y+77,A.ENCRE)
-  p.centrer(0,10,a.reste ? 'Finir le contrat en cours' : !o ? 'Équipement complet' : o.rang ? 'Équiper · '+r.nom : 'Garder à demeure',cx,y+94,A.ENCRE_DOUCE)
-  p.aplat(u+12,y+106,l-24,1,A.FILET)
-  function ligne(t,b,v) { p.ecrire(0,9.7,t,u+12,y+b,A.ENCRE_DOUCE); p.droite(1,9.7,String(v),u+l-12,y+b,A.ENCRE) }
-  ligne('Vie',124,(r.vie + (a.reste ? 0 : cfg.bonusVie[j]))+' PV')
-  ligne('Dégâts',140,r.coup)
-  let insigne = o && o.insignes ? ' + '+o.insignes+' insigne'+(o.insignes > 1 ? 's' : '') : ''
-  if (o) {
-    ligne('Prix',156,o.prix+' méreaux'+insigne)
-    ligne('Bourse',172,mercDisponible(d) >= o.prix ? d.solde+' → '+(d.solde-o.prix) : d.solde)
-  }
-  if (j < 2) p.centrer(0,9.7,'Niv. '+(j+2)+' · +'+(cfg.bonusVie[j+1]-cfg.bonusVie[j])+' PV, galon',cx,y+191,A.BRUN_FONCE)
-  let by = y+h-36, refus = d.refusPoste || (!o ? a.reste ? 'Sous contrat' : 'Tout équipé' : mercDisponible(d) < o.prix ? cpaManque(o.prix-mercDisponible(d)) : '')
-  let titre = mercEnvoi ? 'Un instant…' : refus || (mraConfirme ? 'Confirmer · '+o.prix+insigne : o.rang ? 'Équiper' : 'Engager à demeure')
-  if (d.message && d.message != refus) {
-    let ok = d.message == 'Équipement reçu' || d.message == 'Engagement à demeure'
-    p.centrer(1,9.7,p.court(1,9.7,cpaMot(d.message),l-20),cx,by-13,ok ? CPA.vert : CPA.rouge)
-  }
-  let vise = cpaZone(p,'agir',u+12,by,l-24,24,mraEngagement)
-  p.pave(u+12,by,l-24,24,4,refus ? A.CASE : vise ? A.LAITON_VISE : A.LAITON)
-  p.centrer(1,10,p.court(1,10,titre,l-32),cx,by+12,refus ? A.ENCRE_DOUCE : A.ENCRE)
-}
 function mraPeindre(p) {
   let A = $MraAppli, P = $MraPeintre, d = mercVueClient
   cpaBouger(p)
   cpaZones = []
+  if (typeof tavPage != 'undefined' && (tavPage || mraLong && !mraMenu)) { tavPeindre(p); return } // les grandes images, creux_219_taverne.js
   let l = Math.min(p.l, 760) - 37.4, x = (p.l - l) / 2, h = Math.min(p.h - 92, 290), y = 49 + (p.h - 92 - h) / 2
   p.aplat(0, 0, p.l, p.h, A.FOND)
   p.lueur(p.l * 0.44, p.h * 0.47, 370, 260, P.alpha(A.LUEUR, 0.9))
   p.aplat(0, 0, p.l, 34.7, CPA.barre); p.aplat(0, 34.7, p.l, 0.7, CPA.ligne)
-  if (mraMenu && !mraContrats()) mraChanger(false)
+  if (mraMenu && !mraMenuUtile()) mraChanger(false)
   p.ecrire(2, 10, mraMenu ? 'Taverne de Port-Sec' : 'Garde de Port-Sec', x, 20.6, 0xffffe9b5 | 0)
   if (!mraTaverne && d.accueil) p.centrer(0, 10, p.court(0, 10, cpaMot(d.accueil), l - 270), p.l / 2, 20.6, A.CRAIE)
   let solde = String(Math.round(p.suivre('solde', d.solde, 0.3))), w = p.largeur(2, 10, solde)
@@ -378,9 +329,8 @@ function mraPeindre(p) {
   let k = p.suivre('page', 1, 0.16), g = l - CPA.fiche - CPA.marge
   p.voile(0, (1 - k) * 9, k)
   if (mraMenu) mraAccueil(p)
-  else if (mraLong) mraCompagnie(p,x,y,g,h)
   else {
-    if (d.compagnie) {
+    if (d.compagnie && typeof tavPeindre == 'function') {
       let u = x+g-112, v = y-7
       let sur = cpaZone(p,'compagnie',u,v,112,20,() => mraMode(true))
       p.pave(u,v,112,20,4,sur ? A.CLAIR : A.PAPIER)
@@ -393,18 +343,19 @@ function mraPeindre(p) {
     mraFiche(p, x + g + CPA.marge, y, CPA.fiche, h)
   }
   p.voile(0, 0, 1)
-  let retour = mercEnvoi ? 'Fermer' : mraConfirme ? 'Annuler' : mraLong || mraTaverne && !mraMenu && mraContrats() ? 'Retour' : 'Fermer'
+  let retour = mercEnvoi ? 'Fermer' : mraTaverne && !mraMenu && mraMenuUtile() ? 'Retour' : 'Fermer'
   let cy = p.h - 16.5, e = Math.max(12, p.largeur(1, 7.7, 'Échap') + 7), fin = e + 5 + p.largeur(0, 9, retour)
   if (cpaZone(p, 'fermer', x - 4, cy - 9, fin + 9, 18, mraRetour)) p.contour(x - 4, cy - 9, fin + 9, 18, 4, 0.7, A.BORD)
   cpaCle(p, 'Échap', x, cy); p.ecrire(0, 9, retour, x + e + 5, cy + 2.9, A.DOUX)
 }
+function mraPremiere() { return mraContrats() ? 'contrats' : 'mercenaires' }
 function mraTouche(k) {
-  if (CPA_SENS[k]) cpaViser(CPA_SENS[k][0], CPA_SENS[k][1], mraMenu ? 'contrats' : mraLong ? 'poste' + mraIndex : 'r' + mercChoix)
+  if (CPA_SENS[k]) cpaViser(CPA_SENS[k][0], CPA_SENS[k][1], typeof tavPage != 'undefined' && tavPage ? tavDepart() : mraMenu ? mraPremiere() : mraLong ? 'poste' + mraIndex : 'r' + mercChoix)
   else if (k == 258) cpaSuivante()
   else if (k == 256 || k == 259) mraRetour()
   else if (k == 257 || k == 335 || k == 32) {
     if (mraMenu && !cpaClavier) {
-      if (!cpaTenue) { cpaTenue = true; cpaClavier = true; cpaVise = 'contrats' }
+      if (!cpaTenue) { cpaTenue = true; cpaClavier = true; cpaVise = mraPremiere() }
     } else cpaValider()
   }
   else return false
@@ -427,7 +378,7 @@ if ($MraPeintre) {
   })
   ClientEvents.tick(() => {
     if (!mraVif) return
-    if (mraPanne) { mraVif = false; if (Client.screen == mercEcran && mercVueClient) { mercChoix = -1; mercMontrer() } return } // l'ancien dessin prend la suite
+    if (mraPanne) { mraVif = false; if (typeof tavPage != 'undefined' && tavPage) { mercFermer(); return }; if (Client.screen == mercEcran && mercVueClient) { mercChoix = -1; mercMontrer() } return } // l'ancien dessin prend la suite
     if (!Client.screen || !Client.player) mercQuitter()
   })
 }

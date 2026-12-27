@@ -1,0 +1,6 @@
+{
+ "parent": "creux:item/tableau/plan",
+ "textures": {
+  "image": "creux:item/tableau/or"
+ }
+}

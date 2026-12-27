@@ -1085,6 +1085,7 @@ const CREUX_UI = (function () {
     combatJusqua: 0,
     combatHauteur: 0,
     banniereActive: false,
+    region: 0, // hauteur du panneau de la région, en unités d'interface ; 0 quand il est caché
     signalerCombat: function (actif, hauteur) {
       if (actif) {
         this.combatJusqua = temps() + 3200
@@ -1123,9 +1124,10 @@ const CREUX_UI = (function () {
     zoneProjet: function (guiW, guiH) {
       let ecranOuvert = typeof Client != 'undefined' && Client && !!Client.screen
       let y = blocs() ? Math.round(blocs().panneauY()) : Math.max(M.BORD_ECRAN, this.hauteurEffets() + 6)
-      let maxL = Math.max(120, Math.min(220, Math.floor(guiW * 0.42)))
+      let maxL = Math.max(120, Math.min(220, Math.floor(guiW * 0.42))), libre = !this.enCombat() && !ecranOuvert
+      // Le panneau de la région (creux_271) prend la place de la ligne ; les quêtes suivies passent dessous.
       // La place reste donnée même masquée : la ligne s'efface sur place au lieu de sauter en haut.
-      return { visible: !this.enCombat() && !ecranOuvert, x: blocs() ? Math.round(blocs().panneauX(maxL)) : M.BORD_ECRAN, y: y, maxL: maxL }
+      return { visible: libre && !this.region, quetes: libre, x: blocs() ? Math.round(blocs().panneauX(maxL)) : M.BORD_ECRAN, y: y, maxL: maxL }
     },
     // Position réservée pour les bannières de victoire / palier / territoire (haut-centre, sous Jade, jamais sur le viseur).
     // Sur fenêtre étroite ou échelle 4 en plein combat, passe sous le viseur (au-dessus des barres) pour ne jamais toucher le panneau d'attaque.
@@ -1158,12 +1160,14 @@ const CREUX_UI = (function () {
     // de fenêtre, sans suivre l'échelle : à l'échelle 2 elle descend bien plus bas qu'à l'échelle 4. 0 si elle est cachée.
     carteVal: 0,
     carteA: -1000,
+    carteTexte: null, // { centre, demi, bas } de la carte et de ses lignes, en parts de l'écran ; null si elle est cachée
     basMiniCarte: function (guiH) {
       if (typeof Java == 'undefined' || typeof Platform == 'undefined' || typeof Client == 'undefined' || !Client) return 0
       let t = temps()
       if (t - this.carteA >= 500 || t < this.carteA) {
         this.carteA = t
         this.carteVal = 0
+        this.carteTexte = null
         let boite = null
         garde('minicarte', () => {
           // Taille du texte de la carte, lue chez JourneyMap : ses deux lignes grandissent avec lui.
@@ -1176,6 +1180,8 @@ const CREUX_UI = (function () {
           let bas = Number(dv.minimapHeight) + 10 + 24 * mcTexte(), sw = Math.max(1, Number(Client.window.getScreenWidth())), sh = Math.max(1, Number(Client.window.getScreenHeight()))
           this.carteVal = (Number(dv.textureY) + bas) / sh
           boite = [Number(dv.textureX) / sw, Number(dv.textureY) / sh, Number(dv.minimapWidth) / sw, bas / sh]
+          // La ligne des coordonnées (33 signes au plus, 7,8 points chacun) dépasse souvent la carte.
+          this.carteTexte = { centre: boite[0] + boite[2] / 2, demi: Math.max(boite[2] / 2, 129 * mcTexte() / sw), bas: boite[1] + boite[3] }
         })
         if (blocs()) { if (boite) blocs().carte(boite[0], boite[1], boite[2], boite[3]); else blocs().carte(0, 0, 0, 0) }
       }

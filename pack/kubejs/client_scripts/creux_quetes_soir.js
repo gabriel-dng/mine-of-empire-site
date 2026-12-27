@@ -8,7 +8,7 @@ const QS_BUTS = {
   C10004: 'Montez par la tourelle, manivelle en main. Clic droit maintenu sur la vanne pour l’ouvrir. Laissez courir l’eau un moment puis refermez-la de même.',
   C10005: 'Passez deux nuits à moins de 450 pas du bassin. Dormir compte.',
   C10006: 'Broyez 48 pavés à la meule du bassin, à la manivelle. Déposez la pierre broyée dans le coffre du bassin.',
-  C10007: 'Après vos deux nuits, laissez 32 pierres broyées au coffre du bassin. Portez les 32 mortiers au coffre de l’arche. Posez enfin la clé, en main, clic droit sous la brèche.',
+  C10007: 'Après vos deux nuits, laissez 32 pierres broyées au coffre du bassin. Portez les 32 mortiers au coffre de l’arche. Prenez-y enfin la clé et posez-la, clic droit sous la brèche.',
   C10008: 'Passez la grille à l’est du bassin. Manivelle en main, clic droit maintenu sur la vanne centrale pour quatre crans. Battez ensuite les dernières bêtes.',
   C10009: 'Ouvrez la vanne en haut de la tourelle à la manivelle.',
   C10010: 'Dès l’aube suivante, rejoignez le visiteur au pied de l’arche.',
@@ -46,10 +46,19 @@ const QS_RESUMES = {
   E70004: 'De la mairie à la scierie, posez 6 lanternes et touchez-les, accroupi, main vide.',
   E70005: 'De nuit, touchez les 6 lanternes dans l’ordre, accroupi, main vide.',
   E70006: 'Faites 6 tontes et fabriquez 3 teintures de couleurs différentes.',
-  E70007: 'En ville, suspendez 3 bannières de couleurs différentes sous 4 laines assorties.',
+  E70007: 'En ville, touchez 3 bannières de 3 couleurs sous 4 laines, accroupi, main vide.',
   E70008: 'Installez en ville un ouvrage à poser des Grands travaux.',
   E70010: 'De nuit, battez 6 monstres entre 240 et 500 pas du bassin, 2 par coin.',
   E70011: 'Battez 4 squelettes à moins de 160 pas de la scierie, 2 par coin.'
+}
+// D-351. Chantier ouvert, la page des Grands travaux est cachée : la consigne mène au tableau.
+const QS_CHANTIER = {
+  E70008: ['Au tableau du chantier, en ville, choisissez un ouvrage, pas un lot d’équipement. Apportez ce qu’il demande. S’il ne se bâtit pas tout seul, posez-le là où le tableau l’indique.',
+    'Au tableau du chantier, faites bâtir un ouvrage en ville.']
+}
+function qsConsigne(k, court) {
+  let c = qsDonnees && qsDonnees.chantier && QS_CHANTIER[k]
+  return c ? c[court ? 1 : 0] : (court ? QS_RESUMES : QS_BUTS)[k]
 }
 const QS_POINTS = {
   C10001: [-34, -8989], C10002: [0, -9000], C10003: [80, -8960], C10004: [-81, -9000],
@@ -63,12 +72,12 @@ function qsFiche(v, tu) {
   let s = qsDonnees
   if (!s || tu) return
   let k = qsCode(v.o), gain = s.gains[k], t = v.taches[0]
-  if (gain && v.dons.length) v.dons[0].nom = gain[0] + (gain[0] == 1 ? ' méreau' : ' méreaux') + (gain[1] ? ' · ' + gain[1] + ' XP · coffre' : ' en bourse')
+  if (gain && v.dons.length) v.dons[0].nom = gain[0] + (gain[0] == 1 ? ' méreau' : ' méreaux') + (gain[1] ? ' · ' + gain[1] + ' XP · coffre' : ' pour la ville')
   if (!s.ouvert || !t) return
   if (s.histoire && s.histoire[k] && v.ouvert && !v.dons.length) v.dons.push({ nom: '+' + s.histoire[k] + ' XP', objet: QT.A.objet('minecraft:experience_bottle'), equipe: true })
-  let phrase = QS_BUTS[k]
+  let phrase = qsConsigne(k)
   if (phrase) {
-    v.resume = QS_RESUMES[k]
+    v.resume = qsConsigne(k, true)
     v.livre = true
     v.textes = [{ t: phrase, agir: true }]
   }
@@ -98,22 +107,26 @@ function qsFiche(v, tu) {
 // Les trois départs des Lavoirs, dans l'ordre du livre. Une piste porte le code de son départ.
 const QS_DEPARTS = ['E70001', 'E70004', 'E70006']
 // Le ou les départs d'une étape, remontés dans les dépendances du livre. Les combats partent d'une autre porte.
-function qsRacines(q) {
-  let l = []
+function qsRacines(q, vus) {
+  let l = [], k = qsCode(q), parents = 0
+  vus = vus || {}
+  if (vus[k]) return l
+  vus[k] = true
   qtListe(q.streamDependencies().toList()).forEach(o => {
     let d = o.getRelatedQuest()
-    if (d && qsCode(d).slice(0, 2) == 'E7') qsRacines(d).forEach(k => { if (l.indexOf(k) < 0) l.push(k) })
+    if (d && qsCode(d).slice(0, 2) == 'E7') { parents++; qsRacines(d, vus).forEach(r => { if (l.indexOf(r) < 0) l.push(r) }) }
   })
-  return l.length ? l : [qsCode(q)]
+  return parents ? l : [k]
 }
 // Un choix explicite : un départ, ou « Suivre » sur une étape d'une seule piste. Le serveur le garde pour ce joueur.
-function qsChoisir(q) {
+// « Ne plus suivre » un combat rend la main aux pistes.
+function qsChoisir(q, lacher) {
   if (!qsActif() || qsCode(q).slice(0, 2) != 'E7') return
   let l = qsRacines(q)
-  if (l.length != 1 || l[0] == qsChoix) return
-  qsChoix = l[0]
+  if (l.length != 1 || !!lacher != (l[0] == qsChoix) || lacher && l[0] != 'E70012') return
+  qsChoix = lacher ? '' : l[0]
   qsCache = null
-  Client.player.sendData('creux_quetes_soir', { piste: qsChoix })
+  Client.player.sendData('creux_quetes_soir', { piste: qsChoix || 'aucune' })
 }
 // La piste choisie. Si elle n'a rien à faire pour l'instant, la suivante dans l'ordre du livre, sans regarder qui y travaille.
 function qsPiste(etapes) {
@@ -156,7 +169,7 @@ function qsSelection(vue) {
   // L'étape du moment de chaque piste. Toujours à un clic, même si le groupe a déjà commencé.
   let pistes = QS_DEPARTS.map(k => lavoirs.find(b => b.racines.length == 1 && b.racines[0] == k)).filter(b => b)
   let departs = neuf && !choix && a == lavoirs[0] && pistes.length > 1 ? pistes : []
-  return qsCache = { vue: vue, neuf: neuf, fiche: fiche, chapitre: a.c, departs: departs, pistes: pistes.length > 1 ? pistes : [], histoire: histoire.length }
+  return qsCache = { vue: vue, neuf: neuf, fiche: fiche, chapitre: a.c, departs: departs, pistes: pistes.length > 1 || combats.indexOf(a) >= 0 ? pistes : [], histoire: histoire.length }
 }
 function qsAller(a, chapitre, quete) {
   qsDeparts = false
@@ -185,6 +198,8 @@ function qsObjectif(q) {
 }
 // D-341. Remplacer la vue provisoire de Port-Sec ici quand son dessin sera prêt.
 const QS_VUES = {
+  ville: { chemin: 'creux:textures/gui/objectifs/ville.png' },
+  pays: { chemin: 'creux:textures/gui/pays/2_1_0.png' },
   soir: { chemin: 'creux_ecrans:textures/soir.png', rapport: 1024 / 784, centre: 0.54 },
   lavoir: { chemin: 'creux:textures/gui/quetes/lavoir.png', rapport: 3, centre: 0.553, axe: 0.91 }
 }
@@ -197,6 +212,8 @@ function qsImage(nom) {
   return QS_IMAGES[nom]
 }
 // Le même cadrage pour les deux fondus. Le dessin reste discret derrière la consigne.
+// Part du bandeau, à gauche, où le texte se lit. Jamais moins large que la consigne la plus étroite.
+function qsSombre(l) { return Math.min(1, Math.max(l < 485 ? 0.58 : 0.445, 260 / l)) }
 function qsBande(p, x, y, l, h, nom) {
   let vue = QS_VUES[nom], image = qsImage(nom)
   let u = Math.min(1, l / h / vue.rapport), v = Math.min(1, h / l * vue.rapport)
@@ -204,7 +221,7 @@ function qsBande(p, x, y, l, h, nom) {
   p.pave(x, y, l, h, 5, 0xff160f09 | 0)
   p.image(image, x, y, l, h, 5, gauche, haut, gauche + u, haut + v, 0.655)
   p.pave(x, y, l, h, 5, 0xab1a110c | 0)
-  let debut = l < 485 ? 0.58 : 0.445
+  let debut = qsSombre(l)
   p.image(image, x + l * debut, y, l * (1 - debut), h, 5, gauche + u * debut, haut, gauche + u, haut + v, 0.38)
 }
 function qsVedette(a, p, r, x, y, l, h) {
@@ -214,27 +231,33 @@ function qsVedette(a, p, r, x, y, l, h) {
   let etat = q ? r.chapitre.nom + '   ·   ' + (q.prendre ? 'Récompense à prendre' : r.histoire ? 'Histoire en cours' : r.neuf ? 'Nouveau' : 'En cours') : 'Ce soir'
   let taille = p.largeur(3, 24, titre) > w * 0.6 ? 18 : 24
   let objectif = q && qsObjectif(q)
-  let lignes = objectif ? qtListe(p.lignes(0, 12, objectif.phrase, Math.min(w * 0.82, Math.max(236, w * 0.55)), 2)) : []
-  let Y = y + (h - 151) / 2 - (lignes.length > 1 ? 7 : 0)
-  p.ecrire(1, 11, p.court(1, 11, etat, w), X, Y + 25, A.OR)
-  p.ecrire(3, taille, p.court(3, taille, titre, w), X, Y + 54, A.CRAIE)
+  let ecrire = large => qtListe(p.lignes(0, 12, objectif.phrase, Math.min(w * 0.82, Math.max(236, large)), 2))
+  let lignes = objectif ? ecrire(l * qsSombre(l) - marge - 4) : []
+  if (lignes.some(t => String(t).endsWith('…'))) lignes = ecrire(w * (l < 485 ? 0.82 : 0.55)) // mieux vaut déborder un peu que couper une consigne
+  // Avec les trois cartes dessous, le bandeau est plus bas : mêmes lignes, moins d'air.
+  let m = h < 140 ? { etat: 19, titre: 42, ligne: 59, jauge: 68, bouton: 83, haut: 119 } : { etat: 25, titre: 54, ligne: 75, jauge: 88, bouton: 108, haut: 151 }
+  let Y = y + (h - m.haut) / 2 - (lignes.length > 1 ? 7 : 0)
+  p.ecrire(1, 11, p.court(1, 11, etat, w), X, Y + m.etat, A.OR)
+  p.ecrire(3, taille, p.court(3, taille, titre, w), X, Y + m.titre, A.CRAIE)
   if (!q) {
-    a.bouton('qs_chapitres', X, Y + 78, 126, 26, 'Voir les chapitres', A.STYLE_LAITON, null, true, () => a.detour('chapitres'))
+    a.bouton('qs_chapitres', X, Y + m.ligne + 3, 126, 26, 'Voir les chapitres', A.STYLE_LAITON, null, true, () => a.detour('chapitres'))
     return
   }
-  lignes.forEach((t, i) => p.ecrire(0, 12, t, X, Y + 75 + 14 * i, A.CRAIE))
+  lignes.forEach((t, i) => p.ecrire(0, 12, t, X, Y + m.ligne + 14 * i, A.CRAIE))
   if (lignes.length > 1) Y += 14
   let compte = p.court(1, 11, objectif.compte, w * 0.5)
   let barre = Math.min(190, w - p.largeur(1, 11, compte) - 9)
-  if (objectif.part != null) p.jauge(X, Y + 88, barre, 4, objectif.part, 0xff796147 | 0, A.LAITON)
-  p.ecrire(1, 11, compte, X + (objectif.part != null ? barre + 9 : 0), Y + 94, A.OR)
-  let bouton = r.departs.length ? 'Voir les ' + r.departs.length + ' départs' : q.prendre ? 'Voir le gain' : 'Voir la quête'
-  a.bouton('qs_ouvrir', X, Y + 108, 126, 26, bouton, A.STYLE_LAITON, null, true, () => {
+  if (objectif.part != null) p.jauge(X, Y + m.jauge, barre, 4, objectif.part, 0xff796147 | 0, A.LAITON)
+  p.ecrire(1, 11, compte, X + (objectif.part != null ? barre + 9 : 0), Y + m.jauge + 6, A.OR)
+  let bouton = r.departs.length ? 'Choisir parmi ' + r.departs.length + ' pistes' : q.prendre ? 'Voir le gain' : 'Voir la quête'
+  a.bouton('qs_ouvrir', X, Y + m.bouton, 126, 26, bouton, A.STYLE_LAITON, null, true, () => {
     if (r.departs.length) qsDeparts = true
     else qsAller(a, r.chapitre.id, q.id)
   })
-  if (!r.departs.length && r.pistes.length)
-    a.bouton('qs_pistes', X + 136, Y + 108, 156, 26, r.histoire ? 'Pistes des Lavoirs' : 'Choisir une autre piste', A.STYLE_SOMBRE, null, true, () => { qsDeparts = true })
+  if (!r.departs.length && r.pistes.length) {
+    a.bouton('qs_pistes', X + 136, Y + m.bouton, 156, 26, r.histoire ? 'Pistes des Lavoirs' : 'Choisir une autre piste', A.STYLE_SOMBRE, null, true, () => { qsDeparts = true })
+    if (!A.ILLUSTRE) p.contour(X + 136, Y + m.bouton, 156, 26, 4, 0.7, A.LAITON)
+  }
 }
 function qsPistes(a, p, r) {
   let x = a.x, l = a.l, A = QT.A, y = a.y + 5 - a.defiler('qs_', x, a.y, l, a.h, 56 + 56 * r.pistes.length)
@@ -248,30 +271,128 @@ function qsPistes(a, p, r) {
     p.pave(x, haut, l, 50, 5, vise ? A.BOIS_VISE : A.BOIS)
     p.objet(qtObjet(b.q) || A.objet('minecraft:paper'), x + 10, haut + 13, 24)
     p.ecrire(2, 12, p.court(2, 12, qtNu(b.q.getTitle().getString()), l - 72), x + 45, haut + 20, A.CRAIE)
-    p.ecrire(0, 10, p.court(0, 10, QS_RESUMES[qsCode(b.q)] || QS_BUTS[qsCode(b.q)] || 'Voir la quête', l - 72), x + 45, haut + 36, A.DOUX)
+    p.ecrire(0, 10, p.court(0, 10, qsConsigne(qsCode(b.q), true) || qsConsigne(qsCode(b.q)) || 'Voir la quête', l - 72), x + 45, haut + 36, A.DOUX)
     p.droite(2, 15, '›', x + l - 12, haut + 29, A.OR)
   })
   a.finDefiler()
+}
+// Ce que rapporte un contrat, calé à droite : la pièce et l'objet, un chiffre chacun. Plafond atteint : l'objet seul.
+function qsGain(p, b, prix, droite, base) {
+  let gains = []
+  if (b.qte) gains.push([b.pile, b.qte])
+  if (prix) gains.push([QT.A.objet('creux:mereau'), prix])
+  gains.forEach(g => {
+    p.droite(1, 10.7, String(g[1]), droite, base, QT.A.CRAIE)
+    droite -= p.largeur(1, 10.7, String(g[1])) + 16
+    p.objet(g[0], droite, base - 10, 12)
+    droite -= 8
+  })
+  return droite
+}
+const QS_VERT = 0xff8fc46f | 0
+// La coche en carrés, comme les dessins du jeu, sur le coin de l'image.
+function qsCoche(p, x, y) {
+  p.pave(x, y, 15, 15, 7.5, QS_VERT)
+  ;[[3, 7], [4.5, 8.5], [6, 10], [7.5, 8.5], [9, 7], [10.5, 5.5]].forEach(c => p.aplat(x + c[0], y + c[1] - 1, 1.6, 2.4, 0xff160f09 | 0))
 }
 function qsCourts(a, p, lignes, x, y, l) {
   let A = QT.A, etroit = l < 485, w = etroit ? l : (l - 20) / 3, h = etroit ? 49 : 61
   let vise = a.zone('qs_contrats', x, y + 4, l, 29, () => a.detour('contrats'))
   p.ecrire(3, 14.7, 'Contrats du jour', x, y + 25, A.CRAIE)
   p.droite(1, 11, 'Tout voir  ›', x + l - 1, y + 25, vise ? A.CRAIE : A.OR)
-  lignes.forEach((b, i) => {
+  lignes.forEach((suivant, i) => {
+    // Un contrat rempli reste coché un instant sous les yeux du joueur, puis le suivant prend sa place.
+    let rempli = typeof cdjRempli == 'function' ? cdjRempli(i) : null, b = rempli || suivant, fini = b.n >= b.but
     let X = x + (etroit ? 0 : (w + 10) * i), Y = y + 35 + (etroit ? 55 * i : 0)
-    let actif = a.zone('qs_c' + i, X, Y, w, h, () => { cdjChoix = i; a.detour('contrats') })
+    let actif = a.zone('qs_c' + i, X, Y, w, h, () => { if (rempli) delete cdjRemplis[i]; cdjChoix = i; a.detour('contrats') })
     p.pave(X, Y, w, h, 5, actif ? 0xff5d402c | 0 : 0xff463022 | 0)
+    if (fini) p.contour(X, Y, w, h, 5, 1.2, QS_VERT)
     let cote = etroit ? 26 : 30, tx = X + cote + 19
     let image = ['cultures', 'minage', 'epee'][i]
     if (i == 0 && b.objet != 'minecraft:wheat' && b.objet != 'minecraft:carrot') p.objet(b.icone, X + 10, Y + (etroit ? 7 : 11), cote)
     else p.imageRonde(qsImage(image), X + 10, Y + (etroit ? 7 : 11), cote, cote, 3)
     let titre = p.largeur(2, 12, b.titre) <= w - cote - 27 ? 12 : 9.5
     p.ecrire(2, titre, p.court(2, titre, b.titre, w - cote - 27), tx, Y + (etroit ? 16 : 21), A.CRAIE)
-    p.ecrire(1, 10.7, b.n >= b.but ? 'Fait' : b.n + ' / ' + b.but, tx, Y + (etroit ? 30 : 37), A.OR)
-    p.jauge(X + 10, Y + h - (etroit ? 8 : 13), w - 20, 3, b.n / b.but, 0xff664a34 | 0, A.LAITON)
+    if (fini) qsCoche(p, X + cote + 1, Y + cote - (etroit ? 6 : 2))
+    p.ecrire(1, 10.7, fini ? 'Fait' : b.n + ' / ' + b.but, tx, Y + (etroit ? 30 : 37), fini ? QS_VERT : A.OR)
+    qsGain(p, b, fini ? b.verse : b.prix, X + w - 10, Y + (etroit ? 30 : 37))
+    p.jauge(X + 10, Y + h - (etroit ? 8 : 13), w - 20, 3, b.n / b.but, 0xff664a34 | 0, fini ? QS_VERT : A.LAITON)
   })
 }
+// D-351. Trois cartes : le chantier de la ville, les contrats du jour, la conquête. Seulement quand le chantier est ouvert.
+const QS_LARGE = 3600 // blocs montrés ; l'image va de -12800 à 0 et de -10080 à 2720
+function qsCadre(a, p, id, X, Y, w, h, clic) {
+  let vise = a.zone(id, X, Y, w, h, clic)
+  p.pave(X, Y, w, h, 5, vise ? 0xff5d402c | 0 : 0xff463022 | 0)
+  p.contour(X, Y, w, h, 5, 0.7, vise ? QT.A.LAITON : 0xff664a34 | 0)
+}
+// Dessin en haut, puis le nom, l'effet sur deux lignes au plus et l'avancée. « dessin » est la hauteur de l'image, 0 en fenêtre étroite.
+function qsCarte(p, c, X, Y, w, h, dessin) {
+  let A = QT.A, y = Y + dessin, compte = c.but ? c.fait + ' / ' + c.but + (c.unite ? ' ' + c.unite : '') : ''
+  if (p.largeur(1, 10.7, compte) > w * 0.55) compte = c.fait + ' / ' + c.but
+  p.ecrire(3, 13, p.court(3, 13, c.nom, w - 20), X + 10, y + 16, A.CRAIE)
+  qtListe(p.lignes(0, 10.5, c.effet, w - 20, 2)).forEach((t, i) => p.ecrire(0, 10.5, t, X + 10, y + 30 + 12 * i, A.DOUX))
+  if (!c.but) return
+  let large = p.largeur(1, 10.7, compte)
+  p.jauge(X + 10, Y + h - 13, w - 29 - large, 3, Math.min(1, c.fait / c.but), 0xff664a34 | 0, c.fait >= c.but ? QS_VERT : A.LAITON)
+  p.droite(1, 10.7, compte, X + w - 10, Y + h - 8, A.OR)
+}
+function qsDessinVille(p, c, X, Y, w, h) {
+  let t = Math.min(1, 3 * h / w)
+  p.portrait(qsImage('ville'), X + 1, Y + 1, w - 2, h, 4, 0, (1 - t) / 2, 1, (1 + t) / 2)
+  if (c.objet) p.objet(QT.A.objet(c.objet), X + w - 48, Y + h - 42, 36)
+}
+function qsDessinPays(p, c, X, Y, w, h) {
+  let o = c.lieu, k = QS_LARGE / (w - 2), x = Math.max(-12800, Math.min(-QS_LARGE, o[0] - QS_LARGE / 2)), z = Math.max(-10080, Math.min(2720 - h * k, o[1] - h * k / 2)), u = v => (v + 12800) / 12800, t = v => (v + 10080) / 12800
+  p.portrait(qsImage('pays'), X + 1, Y + 1, w - 2, h, 4, u(x), t(z), u(x + QS_LARGE), t(z + h * k))
+  let px = X + 1 + (o[0] - x) / k, py = Y + 1 + (o[1] - z) / k
+  if (px < X + 8 || px > X + w - 8 || py < Y + 8 || py > Y + h - 8) return // hors de l'image du pays : la carte, sans point
+  p.pave(px - 6, py - 6, 12, 12, 6, QT.A.CRAIE)
+  p.pave(px - 4.5, py - 4.5, 9, 9, 4.5, [0xff8a5cc7 | 0, 0xffef992e | 0, 0xff388fe3 | 0][c.etat])
+}
+// Les trois contrats dans une seule carte : le titre entier, puis la jauge, le compte et le gain sur la même ligne.
+function qsListe(a, p, lignes, X, Y, w, h) {
+  let A = QT.A, pas = (h - 27) / 3
+  let vise = a.zone('qs_contrats', X, Y, w, 25, () => a.detour('contrats'))
+  p.pave(X, Y, w, h, 5, 0xff463022 | 0)
+  if (vise) p.pave(X + 3, Y + 3, w - 6, 21, 4, 0xff5d402c | 0)
+  p.contour(X, Y, w, h, 5, 0.7, 0xff664a34 | 0)
+  p.ecrire(3, 13, 'Contrats du jour', X + 10, Y + 17, A.CRAIE)
+  p.droite(1, 12, '›', X + w - 10, Y + 17, A.OR)
+  lignes.forEach((suivant, i) => {
+    let rempli = typeof cdjRempli == 'function' ? cdjRempli(i) : null, b = rempli || suivant, fini = b.n >= b.but, y = Y + 25 + pas * i, tx = X + 39, fin = X + w - 10
+    if (a.zone('qs_c' + i, X + 3, y, w - 6, pas, () => { if (rempli) delete cdjRemplis[i]; cdjChoix = i; a.detour('contrats') })) p.pave(X + 3, y, w - 6, pas, 4, 0xff5d402c | 0)
+    if (i == 0 && b.objet != 'minecraft:wheat' && b.objet != 'minecraft:carrot') p.objet(b.icone, X + 10, y + 4, 22)
+    else p.imageRonde(qsImage(['cultures', 'minage', 'epee'][i]), X + 10, y + 4, 22, 22, 3)
+    if (fini) qsCoche(p, X + 21, y + 14)
+    let taille = p.largeur(2, 11, b.titre) <= fin - tx ? 11 : 9.5
+    p.ecrire(2, taille, p.court(2, taille, b.titre, fin - tx), tx, y + 13, A.CRAIE)
+    let compte = fini ? 'Fait' : b.n + ' / ' + b.but, bout = qsGain(p, b, fini ? b.verse : b.prix, fin, y + 26), large = p.largeur(1, 10, compte)
+    p.droite(1, 10, compte, bout, y + 26, fini ? QS_VERT : A.OR)
+    if (bout - large - 6 - tx > 12) p.jauge(tx, y + 21, bout - large - 6 - tx, 3, Math.min(1, b.n / b.but), 0xff664a34 | 0, fini ? QS_VERT : A.LAITON)
+  })
+}
+function qsTrois(a, p, lignes, x, y, l, h) {
+  let v = qsDonnees, etroit = l < 491, X = x, cartes = [], dessin = etroit ? 0 : h - 71
+  cartes.push((X, Y, w, h) => {
+    qsCadre(a, p, 'qs_chantier', X, Y, w, h, () => { if (typeof chDemande != 'undefined') chDemande = 'chantier'; a.detour('ville') })
+    if (dessin) qsDessinVille(p, v.chantier, X, Y, w, dessin)
+    qsCarte(p, v.chantier, X, Y, w, h, dessin)
+  })
+  if (lignes.length) cartes.push((X, Y, w, h) => qsListe(a, p, lignes, X, Y, w, h))
+  if (v.conquete) cartes.push((X, Y, w, h) => {
+    qsCadre(a, p, 'qs_conquete', X, Y, w, h, () => { if (typeof cnRegion == 'function') cnRegion(v.conquete.i, v.conquete.cle); a.detour('conquete') })
+    if (dessin) qsDessinPays(p, v.conquete, X, Y, w, dessin)
+    qsCarte(p, v.conquete, X, Y, w, h, dessin)
+  })
+  let w = etroit ? l : (l - 10 * (cartes.length - 1)) / cartes.length
+  cartes.forEach((f, i) => {
+    let haut = etroit ? qsHaut(lignes, i) : h
+    f(X, y, w, haut)
+    if (etroit) y += haut + 8; else X += w + 10
+  })
+}
+function qsHaut(lignes, i) { return lignes.length && i == 1 ? 117 : 66 }
 function qsPage(a, p) {
   if (!qsActif()) return qtPage(a, p)
   let vue = qtGarde('lecture', qtLire), r = vue && qtGarde('soir', () => qsSelection(vue))
@@ -281,6 +402,14 @@ function qsPage(a, p) {
   if (qsDeparts && r && r.pistes.length) return qsPistes(a, p, r)
   qsDeparts = false
   let lignes = typeof cdjDisponible == 'function' && cdjDisponible() ? cdjDonnees.lignes.slice(0, 3) : []
+  if (qsDonnees.chantier) {
+    let etroit = a.l < 491, dessous = etroit ? 66 + 8 + (lignes.length ? 125 : 0) + (qsDonnees.conquete ? 74 : 0) : Math.max(123, Math.min(160, (a.h - 8) / 2)), bande = etroit ? 151 : Math.max(122, a.h - 8 - dessous)
+    let total = bande + 8 + dessous, y = a.y - a.defiler('qs_', a.x, a.y, a.l, a.h, total)
+    qsVedette(a, p, r, a.x, y, a.l, bande)
+    qsTrois(a, p, lignes, a.x, y + bande + 8, a.l, dessous)
+    a.finDefiler()
+    return
+  }
   let h = lignes.length ? 151 : Math.max(151, a.h)
   let total = h + (lignes.length ? a.l < 485 ? 35 + 55 * lignes.length : 102 : 0)
   let y = a.y + (lignes.length ? 4 : 0) + Math.max(0, (a.h - total) / 2) - a.defiler('qs_', a.x, a.y, a.l, a.h, total)
@@ -316,7 +445,8 @@ function qsRecevoir(texte) {
   let ouvert = qsActif(), lot = qsDonnees && qsDonnees.lot
   if (!lot || qsPlein != lot.cle) qsPlein = ''
   if (!ouvert) { qsDeparts = false; qsChoix = ''; qsRecherche = false; qsSuivant = 0 }
-  else if (!qsChoix && /^E700(01|04|06|12)$/.test(qsDonnees.piste || '')) qsChoix = qsDonnees.piste
+  // À l'ouverture seulement : ensuite, un paquet déjà en route ne défait pas le choix du joueur.
+  else if (!ancien && /^E700(01|04|06|12)$/.test(qsDonnees.piste || '')) qsChoix = qsDonnees.piste
   if (!ouvert || !qsDonnees.suite) qsTontes = null
   else if (qsTontes == null && qsDonnees.mesures.E70006) qsTontes = qsDonnees.mesures.E70006[0]
   if (ancien != ouvert) {

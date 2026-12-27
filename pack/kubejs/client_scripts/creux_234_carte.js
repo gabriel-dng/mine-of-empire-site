@@ -13,7 +13,7 @@ const GC = {
   zones: [0xffc39bff | 0, 0xfffff3c4 | 0, 0xff7fc4ff | 0], // bandes, affaiblie, à nous : jamais les couleurs du danger
   etats: ['Aux mains des bandes', 'Affaiblie', 'À nous'],
   fond: 0xff1e130e | 0, encre: 0xff1e130e | 0, craie: 0xfffffaee | 0,
-  ville: [-43, -8922], bandeau: 35.4, pied: 33, volet: 178, // en unités de l'application
+  ville: [-43, -8922], bandeau: 35.4, pied: 33, volet: 178, bande: 38, // en unités de l'application
   fonds: [0xff5d9148 | 0, 0xffe8be46 | 0, 0xffdb7028 | 0, 0xff9e262c | 0] // pastille du danger, sur le papier
 }
 const $GcAppli = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
@@ -282,6 +282,7 @@ function gcPlacer(c, e) {
     pris.push([ici[0] - k, ici[1], ici[0] + l + k, ici[1] + h])
   })
   if (gcVue.zoom >= 2 && typeof cqPays != 'undefined' && cqPays) cqPays.contours.forEach((t, i) => {
+    if (!t.length) return
     let sx = 0, sz = 0
     t.forEach(v => { sx += v[0]; sz += v[1] })
     let nom = cqPays.noms[i], l = (M(nom) + 13) * k, h = 11 * k, X = sx / t.length * e, Y = sz / t.length * e, mieux = null
@@ -360,6 +361,7 @@ function gcDessinerZones(g, c, e) {
   if (!gcZonesVisibles()) return
   let p = g.pose()
   cqPays.contours.forEach((t, i) => {
+    if (!t.length) return
     let coul = GC.zones[Number(gcZones.charAt(i)) || 0], pale = CREUX_UI.alpha(coul, gcZoneDessus == i ? 0.95 : 0.7)
     p.pushPose()
     CREUX_UI.poseTranslater(p, gcX(c, e, 0), gcZ(c, e, 0), 0)
@@ -499,9 +501,22 @@ const gcPage = (a, p) => {
   let pastille = dit >= 0 || etat >= 0, h = 21 + titres.length * 17 + (pastille ? 21 : 0)
   lignes.forEach(q => { h += 12 + q.s })
   let y = a.y, ty = y + 21
+  // D-341 : le nom sur le dessin de la région, si elle est racontée et si tous les amis gardent leur ligne dessous.
+  let bande = GC.bande + titres.length * 17, plus = GC.bande - 1
+  let dessin = A.ILLUSTRE && dit >= 0 && CARTE_PAYS.terres[k].p ? A.dessinObjectif('regions/' + k, 'region') : null
+  if (dessin && h + plus + 8 + (gcAmis.length ? 16 + Math.min(gcAmis.length, 4) * 18 : 0) > a.h - A.BOUTON - A.INTERVALLE - A.PRINCIPAL) dessin = null
+  if (dessin) h += plus
   a.papier(x, y, vol, h)
   gcPlein(x, y, vol, h)
-  titres.forEach(s => { p.ecrire(3, 15, s, x + 12, ty, A.ENCRE); ty += 17 })
+  if (dessin) {
+    // Image 3:1 : on coupe les côtés, ou le haut et le bas ; jamais étirée. Un voile garde le nom lisible.
+    let u = Math.min(1, vol / (3 * bande)), t = Math.min(1, 3 * bande / vol)
+    p.portrait(dessin, x, y, vol, bande, 5, (1 - u) / 2, (1 - t) / 2, (1 + u) / 2, (1 + t) / 2)
+    p.pave(x, y, vol, bande, 5, 0x9017100c | 0)
+    ty = y + bande - 12 - (titres.length - 1) * 17
+  }
+  titres.forEach(s => { p.ecrire(3, 15, s, x + 12, ty, dessin ? A.CRAIE : A.ENCRE); ty += 17 })
+  if (dessin) ty = y + bande + 20
   if (pastille) {
     let mot = dit >= 0 ? GC.mots[dit] : GC.etats[etat], n = dit >= 0 ? (dit ? 1 + 8 * dit : 9) + 5 : 0, py = ty - 10
     p.pave(x + 12, py, 14 + n + p.largeur(1, 9.7, mot), 16, 4, dit >= 0 ? GC.fonds[dit] : GC.zones[etat])
@@ -514,16 +529,18 @@ const gcPage = (a, p) => {
 
   // Boutons, en bas. Leur touche est écrite dessus.
   let aJm = Platform.isLoaded('journeymap'), aCq = typeof cqOuvrir == 'function' && typeof cqPays != 'undefined' && !!cqPays
-  let by = a.y + a.h - 22, moitie = (vol - 6) / 2, tout = gcBut.zoom > 1.3
-  let sombre = (id, bx, l, mot, agir) => { a.bouton(id, bx, by, l, 22, mot, A.STYLE_SOMBRE, null, true, agir); p.contour(bx, by, l, 22, 4, 0.7, A.BORD); gcPlein(bx, by, l, 22) }
+  // Grammaire commune : 22 pour les commandes, 24 pour la principale, 4 entre deux commandes.
+  let B = A.BOUTON, P = A.PRINCIPAL, I = A.INTERVALLE
+  let by = a.y + a.h - B, moitie = (vol - I) / 2, tout = gcBut.zoom > 1.3
+  let sombre = (id, bx, l, mot, agir) => { a.bouton(id, bx, by, l, B, mot, A.STYLE_SOMBRE, null, true, agir); if (!A.ILLUSTRE) p.contour(bx, by, l, B, 4, 0.7, A.BORD); gcPlein(bx, by, l, B) }
   if (aCq) sombre('gc_cq', x, aJm ? moitie : vol, 'Zones à prendre', () => cqOuvrir(-1, true))
-  if (aJm) sombre('gc_jm', aCq ? x + moitie + 6 : x, aCq ? moitie : vol, 'Lieux explorés', gcOuvrirExploree)
-  if (aCq || aJm) by -= 28
-  a.bouton('gc_tout', x, by, vol, 22, tout ? 'Voir tout le pays' : 'Revenir sur moi', A.STYLE_LAITON, null, true, gcBasculer)
-  gcPlein(x, by, vol, 22)
+  if (aJm) sombre('gc_jm', aCq ? x + moitie + I : x, aCq ? moitie : vol, 'Lieux explorés', gcOuvrirExploree)
+  by -= P + (aCq || aJm ? I : 0) - (aCq || aJm ? 0 : B)
+  a.bouton('gc_tout', x, by, vol, P, tout ? 'Voir tout le pays' : 'Revenir sur moi', A.STYLE_LAITON, null, true, gcBasculer)
+  gcPlein(x, by, vol, P)
   let te = p.largeur(1, 7.7, 'Espace') + 7
-  p.contour(x + vol - te - 6, by + 5, te, 12, 2.5, 0.7, A.BRUN_FONCE)
-  p.centrer(1, 7.7, 'Espace', x + vol - te / 2 - 6, by + 11, 0xff24170f | 0)
+  p.contour(x + vol - te - 6, by + (P - 12) / 2, te, 12, 2.5, 0.7, A.BRUN_FONCE)
+  p.centrer(1, 7.7, 'Espace', x + vol - te / 2 - 6, by + P / 2, 0xff24170f | 0)
 
   // Amis : un clic centre la carte sur eux
   let nb = Math.min(gcAmis.length, 4, Math.floor((by - 8 - y - 8) / 18))
@@ -607,6 +624,9 @@ ClientEvents.tick(() => {
 // ---- JourneyMap : les mêmes territoires et les zones de conquête, sur sa grande carte (J) et sur la mini-carte ----
 // Sur la mini-carte : contour net et teinte du danger, sans nom. Celui de la région est écrit dessous (creux_79_minicarte.js).
 let gcCalquesFaits = '', gcArrivee = 0, gcMiniLieu = null
+NetworkEvents.dataReceived('creux_conquete_pays', () => {
+  gcPlaces = null; gcHachures = {}; gcZoneDessus = -1; gcCalquesFaits = ''
+})
 // JourneyMap 6.0.11 garde la mini-carte à l'endroit de sa dernière mise à jour : au-delà de 512 blocs, il croit nos contours hors de vue
 // et ne les dessine plus, jusqu'à ce qu'on ouvre J. On lui rend sa position par le même chemin : inactive, puis active.
 function gcMiniSuivre() {
@@ -650,6 +670,7 @@ function gcCalques() {
       poser(t.t, coul, 0.10, trait, Ou.Minimap, '', 1)
     })
     zones.forEach((c, i) => {
+      if (!c.length) return
       let coul = GC.zones[Number(etats.charAt(i)) || 0] & 0xffffff
       poser(c, coul, 0.12, 2, Ou.Fullscreen, '', 2)
       poser(c, coul, 0.16, trait, Ou.Minimap, '', 2)

@@ -3,9 +3,14 @@
 // Dessinées aussi hors du jeu par scripts/maquette_fiches.mjs : elles ne touchent au jeu que par FP_JEU.
 
 // ---- Ce qui dépend du jeu ----
-let FP_JEU = null, FP_PROFIL = null, fpErreurTete = false
+let FP_JEU = null, FP_PROFIL = null, fpErreurTete = false, fpWiki = null
 if (typeof Platform != 'undefined' && Platform.isLoaded('creux_ecrans')) {
   FP_PROFIL = Java.loadClass('net.minecraft.core.component.DataComponents').PROFILE
+  // Le wiki sait ouvrir une recette depuis la 0.5.10 ; avant, Rhino lève une erreur ici et la ligne « Votre équipement » se lit sans se cliquer.
+  try {
+    if (Platform.isLoaded('creux_wiki')) fpWiki = Java.loadClass('fr.creux.wiki.Wiki')
+    if (fpWiki && typeof fpWiki['ouvrir(java.lang.String)'] != 'function') fpWiki = null
+  } catch (err) { fpWiki = null; console.warn('[fiches] wiki : ' + err) }
   FP_JEU = {
     A: Java.loadClass('fr.creux.ecrans.Appli'),
     moi: () => Client.player,
@@ -16,6 +21,9 @@ if (typeof Platform != 'undefined' && Platform.isLoaded('creux_ecrans')) {
     // Noms, objets et nombre de compétences viennent de leur propre page : ici, rien à changer quand il s'en ajoute.
     pratiques: () => typeof CP_PRATIQUES == 'undefined' ? [] : CP_PRATIQUES.map((q, i) => ({ nom: q.nom, objet: q.objet, niveau: cpEtats[i] ? cpEtats[i].niveau : 0 })),
     coeurs: () => Client.player.getMaxHealth() / 2,
+    wiki: () => !!fpWiki,
+    lien: l => fpWiki['ouvrir(java.lang.String)'](l),
+    forge: () => { Java.loadClass('fr.creux.ecrans.Navigation').quitter(); if (Client.player) Client.player.sendData('creux_conseil_forge', {}) },
     // Le jeu a cherché l'apparence et n'en a pas trouvé : on montre l'initiale. Pendant la recherche, la tête ordinaire.
     sansVisage: tete => {
       try { let r = tete.get(FP_PROFIL); return !!r && r.isResolved() && !r.gameProfile().getProperties().containsKey('textures') }
@@ -71,6 +79,7 @@ const fpProfil = (a, p) => {
   if (sous) p.ecrire(0, 9.7, p.court(0, 9.7, sous, g - 26), x + 13, y + 40, A.DOUX)
   p.lueur(x + g / 2, y + a.h - 38, g * 0.3, 10, 0xb0000000 | 0)
   p.pose(FP_JEU.moi(), x + g / 2, y + a.h - 38, a.h * 0.285, 28, 8, x + 1, y + 44, g - 2, a.h - 72)
+  if (m.equipement) fpEquipement(a, p, m.equipement, x + 8, y + 46, g - 16)
   let c = FP_JEU.coeurs()
   p.centrer(1, 10.7, (c % 1 ? Math.floor(c) + ',5' : c) + ' cœurs', x + g / 2, y + a.h - 15, A.OR)
   // Le niveau et sa barre
@@ -123,6 +132,23 @@ const fpProfil = (a, p) => {
   })
 }
 // Les choix d'une récompense, à la place des compétences. Un clic sur ce qu'on porte le retire.
+// Le conseil d'équipement du serveur (conseilProfil) : une icône, deux lignes, sous le nom et au-dessus de la tête.
+function fpSuite(q) {
+  if (q.clic == 'forge') return () => FP_JEU.forge()
+  let sorte = q.clic == 'recette' ? 'recette:' : q.clic == 'trouver' ? 'ressource:' : ''
+  return sorte && q.cible && FP_JEU.wiki() ? () => FP_JEU.lien(sorte + q.cible) : null
+}
+function fpEquipement(a, p, q, x, y, l) {
+  let A = FP_JEU.A, suite = fpSuite(q)
+  if (suite) {
+    let vise = a.zone('fp_equipement', x, y, l, 29, suite)
+    p.pave(x, y, l, 29, 4, vise ? A.BOIS_VISE : A.CREUX)
+    p.contour(x, y, l, 29, 4, 0.7, vise ? A.LAITON : A.BORD)
+  }
+  if (q.objet) p.objet(A.objet(q.objet), x + 6, y + 6.5, 16)
+  p.ecrire(2, 10.7, p.court(2, 10.7, q.titre || '', l - 34), x + 28, y + 12, A.CRAIE)
+  p.ecrire(0, 9.7, p.court(0, 9.7, q.etape || '', l - 34), x + 28, y + 24, A.DOUX)
+}
 function fpChoix(a, p, m, q, X, y, l, h) {
   let A = FP_JEU.A, w = (l - (q.choix.length - 1) * 6) / q.choix.length
   q.choix.forEach((c, i) => {
@@ -194,22 +220,73 @@ function fpTrier(l) {
     return u == v ? (a.nom < b.nom ? -1 : 1) : (u < v ? -1 : 1) * s
   })
 }
+// Les trois portraits suivent le tri. Au-delà, on peut feuilleter sans perdre le tableau.
+let fpDebut = 0
+function fpPortraits(a, p, joueurs) {
+  let A = FP_JEU.A, pas = (a.l + A.GOUTTIERE) / 3, w = pas - A.GOUTTIERE
+  let h = Math.min(109, a.h - 154), y = a.y, plusieurs = joueurs.length > 3
+  if (plusieurs) {
+    let fin = Math.floor((joueurs.length - 1) / 3) * 3
+    fpDebut = Math.min(fpDebut, fin)
+    a.bouton('fp_prec', a.x, y, 80, 20, 'Précédents', A.STYLE_SOMBRE, null, fpDebut > 0, () => { fpDebut -= 3 })
+    a.bouton('fp_suiv', a.x + a.l - 80, y, 80, 20, 'Suivants', A.STYLE_SOMBRE, null, fpDebut < fin, () => { fpDebut += 3 })
+    p.centrer(1, A.CORPS, (fpDebut + 1) + ' – ' + Math.min(fpDebut + 3, joueurs.length) + ' sur ' + joueurs.length, a.x + a.l/2, y + 10, A.DOUX)
+    y += 24
+  } else fpDebut = 0
+  let vue = joueurs.slice(fpDebut, fpDebut + 3)
+  vue.forEach((f, i) => {
+    let x = a.x + ((3 - vue.length) / 2 + i) * pas, dx = x + 92, l = w - 102
+    a.bois(x, y, w, h, false)
+    p.lueur(x + 43, y + h/2, 45, h/2, 0xff76502f | 0)
+    // Seules les entités reçues dans ce monde peuvent montrer une tenue fidèle.
+    if (!f.ici || !p.tenue(f.u, x + 4, y + 4, 79, h - 8)) {
+      if (FP_JEU.sansVisage && FP_JEU.sansVisage(fpTete(f))) p.centrer(3, 26, f.nom.charAt(0).toUpperCase(), x + 43, y + h/2, A.CRAIE)
+      else p.objet(fpTete(f), x + 15, y + h/2 - 28, 56)
+    }
+    let voie = [f.voie, f.niv ? (f.voie ? '' : 'Niveau ') + f.niv : ''].filter(n => n).join(' · ')
+    p.ecrire(3, 16, p.court(3, 16, f.nom, l), dx, y + 24, A.CRAIE)
+    if (voie) p.ecrire(1, 10.7, p.court(1, 10.7, voie, l), dx, y + 42, A.OR)
+    let metier = f.metier && typeof MET_LISTE != 'undefined' && MET_LISTE.filter(m => m[0] == f.metier)[0]
+    let bas = metier ? metier[1] + ' · ' + f.rang : !f.ici ? 'Absent' : f.titre
+    if (bas) {
+      p.aplat(dx, y + 53, l, .7, 0xff8a6a43 | 0)
+      if (metier) p.ecrire(0, A.CORPS, 'Meilleur métier', dx, y + 70, A.DOUX)
+      p.ecrire(2, 11, p.court(2, 11, bas, l), dx, y + (metier ? 88 : 74), A.CRAIE)
+    }
+  })
+  return y + h + A.GOUTTIERE
+}
 const fpGroupe = (a, p) => {
   if (fpAttente(a, p)) return
   let A = FP_JEU.A, x = a.x, y = a.y, marge = 12, haut = 30
+  let l = fpTrier(fpDonnees.joueurs)
+  if (A.ILLUSTRE && l.length) y = fpPortraits(a, p, l)
+  let disponible = a.h - (y - a.y)
   let cols = FP_COLONNES.filter(c => c.cle != 'niv' || fpDonnees.joueurs.some(f => f.niv))
   // Chaque colonne à la largeur de son texte le plus long ; le même écart entre toutes.
-  let larges = cols.map(c => c.cle == 'nom' ? 150 : fpDonnees.joueurs.reduce((v, f) => Math.max(v, p.largeur(1, 11, c.dit(f)), c.sous ? p.largeur(0, 8.7, c.sous(f)) : 0), p.largeur(1, 9.7, c.nom)) + 6)
-  let ecart = Math.max(0, (a.l - 2 * marge - larges.reduce((v, w) => v + w, 0)) / (cols.length - 1))
+  let larges = cols.map(c => c.cle == 'nom' ? 150 : fpDonnees.joueurs.reduce((v, f) => Math.max(v, p.largeur(1, 11, c.dit(f)), c.sous ? Math.min(90, p.largeur(0, 9, c.sous(f))) : 0), p.largeur(1, 9.7, c.nom)) + 6)
+  let reste = a.l - 2 * marge - larges.reduce((v, w) => v + w, 0)
+  if (reste < 0) {
+    let pris = Math.min(46, -reste)
+    larges[0] -= pris
+    reste += pris
+    // Garder tous les titres, même quand les compteurs ont beaucoup de chiffres.
+    if (reste < 0) {
+      let mini = cols.map((c, i) => i ? p.largeur(1, 9.7, c.nom) + 8 : larges[0])
+      let budget = a.l - 2 * marge - mini.reduce((v, n) => v + n, 0)
+      larges = larges.map((n, i) => mini[i] + Math.max(0, n - mini[i]) * budget / (budget - reste))
+    }
+  }
+  let ecart = Math.max(0, reste / (cols.length - 1))
   larges = larges.map((w, i) => i ? w + ecart : w)
-  let l = fpTrier(fpDonnees.joueurs), ligne = Math.max(38, Math.min(62, (a.h - haut - 8) / Math.max(1, l.length)))
-  let vu = Math.min(a.h - haut - 8, ligne * l.length)
+  let ligne = Math.max(38, Math.min(62, (disponible - haut - 8) / Math.max(1, l.length)))
+  let vu = Math.min(disponible - haut - 8, ligne * l.length)
   a.papier(x, y, a.l, haut + vu + 8)
   // Les titres trient : un clic, puis l'autre sens.
   let cx = x + marge
   cols.forEach((c, n) => {
     let w = larges[n], tri = fpTri.cle == c.cle, nom = c.cle == 'nom'
-    let v = a.zone('fp_tri_' + c.cle, cx - 2, y + 5, w - 2, 20, () => { fpTri = { cle: c.cle, sens: tri ? -fpTri.sens : nom ? 1 : -1 } })
+    let v = a.zone('fp_tri_' + c.cle, cx - 2, y + 5, w - 2, 20, () => { fpDebut = 0; fpTri = { cle: c.cle, sens: tri ? -fpTri.sens : nom ? 1 : -1 } })
     if (nom) p.ecrire(1, 9.7, c.nom, cx + 2, y + 18.5, tri || v ? A.ENCRE : A.ENCRE_DOUCE)
     else p.droite(1, 9.7, c.nom, cx + w - 6, y + 18.5, tri || v ? A.ENCRE : A.ENCRE_DOUCE)
     if (tri) { let t = p.largeur(1, 9.7, c.nom); p.pave(nom ? cx + 2 : cx + w - 6 - t, y + 22.5, t, 2, 1, A.BRUN) }
@@ -231,8 +308,10 @@ const fpGroupe = (a, p) => {
         if (f.titre || f.voie || !f.ici) p.ecrire(0, 9, p.court(0, 9, [f.titre, f.voie, f.ici ? '' : 'Absent'].filter(t => t).join(' · '), w - 44), cx + 38, my + 12, A.ENCRE_DOUCE)
       } else {
         let sous = c.sous ? c.sous(f) : ''
-        p.droite(c.cle == 'niv' ? 3 : 1, c.cle == 'niv' ? 14 : 11, c.dit(f), cx + w - 6, my + (sous ? 0 : 4), c.cle == 'niv' ? A.BRUN_FONCE : A.ENCRE)
-        if (sous) p.droite(0, 8.7, p.court(0, 8.7, sous, w - 4), cx + w - 6, my + 11, A.ENCRE_DOUCE)
+        let police = c.cle == 'niv' ? 3 : 1, corps = c.cle == 'niv' ? 14 : 11, valeur = c.dit(f)
+        if (p.largeur(police, corps, valeur) > w - 8) corps = 9
+        p.droite(police, corps, p.court(police, corps, valeur, w - 8), cx + w - 6, my + (sous ? 0 : 4), c.cle == 'niv' ? A.BRUN_FONCE : A.ENCRE)
+        if (sous) p.droite(0, 9, p.court(0, 9, sous, w - 8), cx + w - 6, my + 11, A.ENCRE_DOUCE)
       }
       cx += w
     })
@@ -257,5 +336,5 @@ if (FP_JEU) {
   FP_JEU.A.page('groupe', fpGroupe)
   // Fermé côté serveur : les deux onglets n'existent pas.
   FP_JEU.A.montrer('profil', false); FP_JEU.A.montrer('groupe', false)
-  ClientEvents.loggedOut(() => { fpDonnees = null; fpDemandeA = 0; FP_JEU.A.montrer('profil', false); FP_JEU.A.montrer('groupe', false) })
+  ClientEvents.loggedOut(() => { fpDebut = 0; fpTetes = {}; fpDonnees = null; fpDemandeA = 0; FP_JEU.A.montrer('profil', false); FP_JEU.A.montrer('groupe', false) })
 }

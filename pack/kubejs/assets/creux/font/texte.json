@@ -1,0 +1,18 @@
+{
+ "providers": [
+  {
+   "type": "ttf",
+   "file": "creux:texte_gras.ttf",
+   "size": 11.0,
+   "oversample": 6.0,
+   "shift": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

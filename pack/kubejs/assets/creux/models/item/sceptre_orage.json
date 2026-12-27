@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": { "layer0": "creux:item/sceptre_orage" },
+  "display": {
+    "firstperson_righthand": { "rotation": [0, -90, -15], "translation": [0.8, 2.2, -2.5], "scale": [1.01, 1.01, 1.01] },
+    "firstperson_lefthand": { "rotation": [0, 90, 15], "translation": [0.8, 2.2, -2.5], "scale": [1.01, 1.01, 1.01] },
+    "thirdperson_righthand": { "rotation": [0, -90, 12], "translation": [0, 3.2, 0.5], "scale": [2.28, 2.28, 2.28] },
+    "thirdperson_lefthand": { "rotation": [0, 90, -12], "translation": [0, 3.2, 0.5], "scale": [2.28, 2.28, 2.28] },
+    "gui": { "rotation": [0, 0, -40], "translation": [-0.5, 0.4, 0], "scale": [1.1, 1.1, 1.1] }
+  }
+}

@@ -47,6 +47,7 @@ if ($EcVue) {
     return JSON.stringify({
       rangs: rangs, longe: ecRanger(menu, rangs), pieces: Number(menu.bh_getGearStartIndex()),
       banniere: Number(menu.bh_getBannerSlotIndex()), banniereFermee: !!menu.bh_isBannerSlotLocked(),
+      selleFermee: !!menu.bh_isSaddleSlotLocked(), charretteFermee: !!menu.bh_isCartSlotLocked(),
       harnais: !!$EcReglages.stabilizerEnabled() && c instanceof $EcCheval, attele: !!$EcDonnees.of(c).bh_hasCartGear(),
       vitesse: ecDire(c.getAttributeValue($EcAttributs.MOVEMENT_SPEED) * 43.2), saut: ecDire($EcSaut.blocks(c.getAttributeValue($EcAttributs.JUMP_STRENGTH)))
     })

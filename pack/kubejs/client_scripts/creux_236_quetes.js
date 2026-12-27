@@ -201,7 +201,7 @@ function qtToutPrendre() {
 function qtSuivre(v) {
   if (!qtUneFois('s' + v.id)) return
   qtEnvoyer(new QT.epingle(v.o.getId()))
-  if (!v.suivie && typeof qsChoisir == 'function') qsChoisir(v.o) // sa piste devient celle de « Ce soir »
+  if (typeof qsChoisir == 'function') qsChoisir(v.o, v.suivie) // sa piste devient celle de « Ce soir »
 }
 function qtAller(chapitre, quete) { qtChapitre = chapitre; qtQuete = quete; qtVueA = 0; qtMontree = '' }
 /** Pour les autres pages : la quête de ce code sera choisie à l'ouverture de l'onglet. Rend faux si le joueur ne la voit pas. */
@@ -255,7 +255,7 @@ const qtPage = (a, p) => {
   // Seulement s'il y en a ailleurs que dans la fiche : sinon « Prendre » suffit.
   if (vue.prises > (vue.quete && vue.quete.prendre ? 1 : 0)) {
     a.bouton('qt_tout', x2 + 6, a.y + a.h - 24, 92, 18, 'Tout prendre (' + vue.prises + ')', A.STYLE_SOMBRE, null, true, qtToutPrendre)
-    p.contour(x2 + 6, a.y + a.h - 24, 92, 18, 4, 0.7, A.LAITON)
+    if (!A.ILLUSTRE) p.contour(x2 + 6, a.y + a.h - 24, 92, 18, 4, 0.7, A.LAITON)
   }
   if (vue.quete) qtFiche(a, p, A, vue.quete, x2 + l2 + e, a.y, l3, a.h)
 }
@@ -277,7 +277,7 @@ function qtSommaire(a, p, A, vue, x, y, l, h, actif) {
     let groupe = ''
     vue.chapitres.forEach(c => {
       if (c.groupe != groupe) { groupe = c.groupe; if (groupe) rangs.push({ h: rangs.length ? 21 : 15, titre: groupe }) }
-      rangs.push({ h: 18, nom: c.nom, c: c, la: c.id == (actif || qtChapitre), agir: () => { qtLien(a, c.id, '') } })
+      rangs.push({ h: 18, nom: c.nom, c: c, la: c.id == (actif || qtChapitre), agir: () => { if (c.id != qtChapitre) qtLien(a, c.id, '') } })
     })
   }
   if (a.validee('qt_mot') && cle && rangs.length) qtApres = rangs[0].agir // Entrée ouvre le premier résultat, à l'image suivante : l'arbre dessiné ensuite remettrait l'ancien choix

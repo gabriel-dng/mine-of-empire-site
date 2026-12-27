@@ -10,7 +10,7 @@ const FORGE_MOTIFS = {
   version: 'La forge doit être mise à jour.',
   niveau: 'Le forgeron doit d’abord agrandir son atelier.', matiere: 'Il manque la matière.', plus_tard: 'Ce palier viendra plus tard.', matiere_inconnue: 'La matière de ce palier reste à trouver.',
   reserve: 'La bourse garde sa réserve.', fini: 'Rien de mieux à en tirer.', piece: 'Gardez la pièce en main.',
-  nommee: 'Une pièce nommée ne se détruit pas.', particuliere: 'Cette vieille pièce ne se détruit pas.', change: 'La pièce a changé.'
+  nommee: 'Une pièce nommée ne se détruit pas.', particuliere: 'Cette vieille pièce ne se détruit pas.', facon: 'Cette façon ne passe pas sur la pièce neuve.', change: 'La pièce a changé.'
 }
 let forgeVue = null, forgeInfos = null, forgeAttente = 0, forgeBoutons = [], forgePinceau = null, forgeEclat = 0, forgeErreur = false
 // Un double clic ou une touche tenue ne compte qu'une fois ; détruire une pièce demande un second geste, comme les gros achats du comptoir.
@@ -27,7 +27,8 @@ function forgeOuvrir() {
   Client.setScreen(forgeVue)
 }
 const FORGE_ECUS = { vert: 0xff8dd374 | 0, jaune: 0xffffdb51 | 0, orange: 0xffff9949 | 0, rouge: 0xffff6655 | 0 }
-function forgeCorps() { return forgeInfos && forgeInfos.report ? 170 : forgeInfos && forgeInfos.region ? 150 : 134 }
+function forgePlus(d) { return d.bilan && d.bilan.enclume ? 13 : 0 } // une ligne de plus au report
+function forgeCorps() { return forgeInfos && forgeInfos.report ? 170 + forgePlus(forgeInfos) : forgeInfos && forgeInfos.region ? 150 : 134 }
 function forgeHaut() { return forgeCorps() + (forgeInfos && forgeInfos.ville ? 40 : 0) }
 function forgeChoixX(i) { return FORGE_L - 12 - (forgeInfos.ville.choix.length - i) * 44 + 4 }
 function forgeRetirer(couleur) {
@@ -100,13 +101,45 @@ function forgePastilles(p, x, y, n, dernier, suite) {
     if (i == suite) p.contour(x + i * 21, y, 17, 6, 3, 1, FA.BRUN)
   }
 }
+// Le serveur ne sait que les noms anglais : il envoie l'identifiant, on traduit ici.
+function forgeNomEnchant(a) {
+  let cle = 'enchantment.' + a.id.replace(':', '.').replace(/\//g, '.'), nom = String(Text.translate(cle).getString())
+  return nom == cle ? '' : nom + (a.reste ? ' ' + a.n + ' → ' + a.reste : '')
+}
+// Ce que devient la neuve : la première phrase qui tient dans la largeur, une perte toujours avant le reste.
+function forgeSuite(p, d) {
+  let b = d.bilan, monte = b.palier > d.palier, debut = b.palier ? 'Palier ' + b.palier : '', phrases = [], n = b.pertes.length
+  if (n) {
+    let noms = b.pertes.map(forgeNomEnchant), baisses = b.pertes.filter(a => a.reste).length
+    let nombre = (!baisses ? 'Perd ' : baisses == n ? 'Baisse ' : 'Perd ou baisse ') + n + (n > 1 ? ' enchantements' : ' enchantement')
+    let dits = noms.every(a => a) ? [(!baisses ? 'Perd : ' : baisses == n ? 'Baisse : ' : 'Perd ou baisse : ') + noms.join(', '), nombre] : [nombre]
+    dits.forEach(t => {
+      if (b.facon) phrases.push((debut ? debut + ', façon gardée. ' : 'Façon gardée. ') + t)
+      if (debut) phrases.push(debut + '. ' + t)
+      phrases.push(t)
+    })
+  } else {
+    let g = []
+    if (b.facon) g.push('façon')
+    if (b.gardes) g.push(b.gardes > 1 ? 'enchantements' : 'enchantement')
+    if (b.ornement) g.push('ornement')
+    if (!g.length) phrases.push('Passe au palier ' + b.palier + ', garde tout le reste')
+    else {
+      let t = (g.length > 1 ? g.slice(0, -1).join(', ') + ' et ' : '') + g[g.length - 1] + (g.length > 1 || b.gardes > 1 ? ' gardés' : b.facon ? ' gardée' : ' gardé')
+      if (monte) phrases.push('Passe au palier ' + b.palier + ', ' + t)
+      phrases.push(debut ? debut + ', ' + t : t.charAt(0).toUpperCase() + t.slice(1))
+      if (!d.ornement) phrases.push((debut ? debut + ', tout' : 'Tout') + ' est gardé')
+    }
+  }
+  return phrases.find(t => p.largeur(1, 9.7, t) <= FORGE_L - 72) || phrases[phrases.length - 1]
+}
 // Le report : la pièce détruite, puis celle qui reçoit.
 function forgeDeux(p, d, neuve, x, y) {
-  let perdu = []
-  if (d.enchantements) perdu.push(d.enchantements + (d.enchantements > 1 ? ' enchantements' : ' enchantement'))
+  let perdu = [], b = d.bilan // sans bilan : l'ancien report, le palier seul
+  if (!b && d.enchantements) perdu.push(d.enchantements + (d.enchantements > 1 ? ' enchantements' : ' enchantement'))
   if (d.ornement) perdu.push('ornement')
   ;[[Client.player.getOffhandItem(), d.vieux, 'Détruite' + (perdu.length ? ', avec : ' + perdu.join(', ') : ''), FORGE_MANQUE],
-    [neuve, d.palier, 'Passe au palier ' + d.vieux + ', garde tout le reste', FA.BRUN_FONCE]].forEach((q, i) => {
+    [neuve, b ? b.palier : d.palier, b ? forgeSuite(p, d) : 'Passe au palier ' + d.vieux + ', garde tout le reste', b && b.pertes.length ? FORGE_MANQUE : FA.BRUN_FONCE]].forEach((q, i) => {
     let v = y + 12 + i * 46
     p.pave(x + 12, v, 38, 38, 4, FA.CASE)
     p.objet(q[0], x + 15, v + 3, 32)
@@ -114,7 +147,8 @@ function forgeDeux(p, d, neuve, x, y) {
     forgePastilles(p, x + 60, v + 17, q[1], d.dernier, -1)
     if (!d.refus || d.refus == 'reserve') p.ecrire(1, 9.7, p.court(1, 9.7, q[2], FORGE_L - 72), x + 60, v + 35, q[3])
   })
-  p.aplat(x + 12, y + 104, FORGE_L - 24, 0.7, FA.FILET)
+  if (b && b.enclume) p.ecrire(1, 9.7, 'L’enclume coûtera plus cher sur la neuve', x + 60, y + 106, FORGE_MANQUE)
+  p.aplat(x + 12, y + 104 + forgePlus(d), FORGE_L - 24, 0.7, FA.FILET)
 }
 function forgeEcu(p, x, y, couleur) {
   // Filet brun pour détacher les couleurs claires du papier.
@@ -144,7 +178,7 @@ function forgeReserve(p, d, x, y, change) {
   p.ecrire(1, 9.7, action, x + 12, y + 27, refus ? FORGE_MANQUE : FA.ENCRE_DOUCE)
 }
 function forgeDessiner(p, d, pile) {
-  let c = forgeCadre(), x = c.x, y = c.y, H = forgeHaut(), k = p.suivre('ouvert', 1, 0.16), fini = d.palier >= d.dernier, change = Date.now() < d.changeJusqua
+  let c = forgeCadre(), x = c.x, y = c.y, H = forgeHaut(), k = p.suivre('ouvert', 1, 0.16), fini = !d.complet && d.palier >= d.dernier, change = Date.now() < d.changeJusqua
   let actif = !change && !d.refus && !forgeAttente
   p.aplat(0, 0, p.l, p.h, Math.round(k * 90) << 24)
   p.voile(0, (1 - k) * 8, k)
@@ -208,10 +242,12 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   let n = event.data, ouvrir = n.getBoolean('ouvrir'), d = {}
   ;['seance', 'reponse', 'genre', 'matiere', 'refus'].forEach(k => { d[k] = String(n.getString(k)) })
   ;['palier', 'dernier', 'prix', 'n', 'en_sac', 'solde', 'vieux', 'enchantements'].forEach(k => { d[k] = n.getInt(k) })
-  d.gain = n.getDouble('gain'); d.report = n.getBoolean('report'); d.ornement = n.getBoolean('ornement')
+  d.gain = n.getDouble('gain'); d.report = n.getBoolean('report'); d.ornement = n.getBoolean('ornement'); d.complet = n.getBoolean('complet')
+  let bilan = String(n.getString('bilan') || '')
+  if (d.report && bilan) d.bilan = JSON.parse(bilan)
   // Une réponse tardive ne rouvre pas un écran que le joueur vient de fermer.
   if (!ouvrir && (!forgeInfos || forgeInfos.seance != d.seance || Client.screen != forgeVue)) return
-  d.jeton = String(n.getString('jeton_v2') || '')
+  d.jeton = String(n.getString('jeton_v3') || '')
   if (!d.jeton) d.refus = 'version'
   let region = String(n.getString('region')), ville = String(n.getString('ville') || '')
   if (d.matiere && !d.report && FORGE_ECUS[region]) d.region = region

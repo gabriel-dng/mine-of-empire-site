@@ -44,10 +44,10 @@ element {
   element_type = image
   instance_identifier = titre
   anchor_point = mid-left
-  x = 28
+  x = 25
   y = -112
-  width = 136
-  height = 77
+  width = 120
+  height = 68
   appearance_delay = no_delay
   source = [source:local]/config/fancymenu/assets/titre.png
   element_loading_requirement_container_identifier = cond_74
@@ -59,7 +59,7 @@ vanilla_button {
   instance_identifier = pause_return_to_game_button
   anchor_point = mid-left
   x = 28
-  y = -28
+  y = -36
   width = 150
   height = 26
   appearance_delay = no_delay
@@ -75,7 +75,7 @@ vanilla_button {
   instance_identifier = pause_options_button
   anchor_point = mid-left
   x = 28
-  y = 4
+  y = -4
   width = 73
   height = 20
   appearance_delay = no_delay
@@ -91,7 +91,7 @@ element {
   instance_identifier = affichage
   anchor_point = mid-left
   x = 105
-  y = 4
+  y = -4
   width = 73
   height = 20
   appearance_delay = no_delay
@@ -111,7 +111,7 @@ vanilla_button {
   instance_identifier = pause_disconnect_button
   anchor_point = mid-left
   x = 28
-  y = 28
+  y = 20
   width = 150
   height = 20
   appearance_delay = no_delay
@@ -128,8 +128,8 @@ element {
   instance_identifier = wiki
   anchor_point = mid-left
   x = 28
-  y = 51
-  width = 65
+  y = 44
+  width = 73
   height = 20
   appearance_delay = no_delay
   button_element_executable_block_identifier = bloc_81
@@ -147,9 +147,9 @@ element {
   element_type = custom_button
   instance_identifier = souci
   anchor_point = mid-left
-  x = 97
-  y = 51
-  width = 81
+  x = 105
+  y = 44
+  width = 73
   height = 20
   appearance_delay = no_delay
   button_element_executable_block_identifier = bloc_84
@@ -163,25 +163,42 @@ element {
   [loading_requirement_container_meta:cond_86] = [groups:][instances:]
 }
 
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = pause_player_reporting_button
+  anchor_point = mid-left
+  x = 28
+  y = 68
+  width = 150
+  height = 20
+  appearance_delay = no_delay
+  backgroundnormal = [source:local]/config/fancymenu/assets/bouton.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/bouton_survol.png
+  is_hidden = false
+  label = Interactions sociales
+  element_loading_requirement_container_identifier = cond_87
+  [loading_requirement_container_meta:cond_87] = [groups:][instances:]
+}
+
 element {
   element_type = text_v2
   instance_identifier = lent
   anchor_point = mid-left
   x = 28
-  y = 78
-  width = 160
+  y = 92
+  width = 150
   height = 26
   appearance_delay = no_delay
   markdown_style_text_color = #F6D68C
   source = {"placeholder":"fps"} images/s : essayez Léger, dans Affichage.
   enable_scrolling = false
   interactable = false
-  element_loading_requirement_container_identifier = cond_87
-  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_88] = ["mode":"bigger-than","number":"{"placeholder":"fps"}","compare_with":"0"]$
-  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_89] = ["mode":"smaller-than","number":"{"placeholder":"fps"}","compare_with":"40"]$
-  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_90] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"leger"]$
-  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_91] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
-  [loading_requirement_container_meta:cond_87] = [groups:][instances:req_88;req_89;req_90;req_91;]
+  element_loading_requirement_container_identifier = cond_88
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_89] = ["mode":"bigger-than","number":"{"placeholder":"fps"}","compare_with":"0"]$
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:req_90] = ["mode":"smaller-than","number":"{"placeholder":"fps"}","compare_with":"40"]$
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:req_91] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"niveau"}}","compare_with":"leger"]$
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_92] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"0"]$
+  [loading_requirement_container_meta:cond_88] = [groups:][instances:req_89;req_90;req_91;req_92;]
 }
 
 element {
@@ -189,35 +206,35 @@ element {
   instance_identifier = rappel_travaux
   anchor_point = mid-left
   x = 28
-  y = 78
-  width = 156
-  height = 30
+  y = 92
+  width = 150
+  height = 28
   appearance_delay = no_delay
   markdown_style_text_color = #F6D68C
   source = Grands travaux en cours.
   enable_scrolling = false
   interactable = false
-  element_loading_requirement_container_identifier = cond_92
-  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_93] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"travaux"]$
-  [loading_requirement_container_meta:cond_92] = [groups:][instances:req_93;]
+  element_loading_requirement_container_identifier = cond_93
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_94] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"travaux"]$
+  [loading_requirement_container_meta:cond_93] = [groups:][instances:req_94;]
 }
 
 element {
   element_type = text_v2
   instance_identifier = rappel_photo
   anchor_point = mid-left
-  x = 28
-  y = 78
-  width = 156
-  height = 30
+  x = 23
+  y = 92
+  width = 160
+  height = 28
   appearance_delay = no_delay
   markdown_style_text_color = #F6D68C
   source = Mode photo : F1 cache l'interface, F2 prend la photo.
   enable_scrolling = false
   interactable = false
-  element_loading_requirement_container_identifier = cond_94
-  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_95] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"photo"]$
-  [loading_requirement_container_meta:cond_94] = [groups:][instances:req_95;]
+  element_loading_requirement_container_identifier = cond_95
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:req_96] = ["mode":"equals","text":"{"placeholder":"getvariable","values":{"name":"mode"}}","compare_with":"photo"]$
+  [loading_requirement_container_meta:cond_95] = [groups:][instances:req_96;]
 }
 
 vanilla_button {
@@ -278,13 +295,6 @@ vanilla_button {
 
 vanilla_button {
   element_type = vanilla_button
-  instance_identifier = pause_player_reporting_button
-  is_hidden = true
-  anchor_point = vanilla
-}
-
-vanilla_button {
-  element_type = vanilla_button
   instance_identifier = 398348
   is_hidden = true
   anchor_point = vanilla
@@ -312,6 +322,8 @@ element {
   is_async = false
   tick_mode = on_menu_load
   tick_delay = 0
+  element_loading_requirement_container_identifier = cond_97
+  [loading_requirement_container_meta:cond_97] = [groups:][instances:]
 }
 
 element {
@@ -323,9 +335,11 @@ element {
   width = 1
   height = 1
   appearance_delay = no_delay
-  target_elements = [{"targetElementId":"titre","timingOffsetMs":0},{"targetElementId":"pause_return_to_game_button","timingOffsetMs":0},{"targetElementId":"pause_options_button","timingOffsetMs":0},{"targetElementId":"affichage","timingOffsetMs":0},{"targetElementId":"pause_disconnect_button","timingOffsetMs":0},{"targetElementId":"wiki","timingOffsetMs":0},{"targetElementId":"souci","timingOffsetMs":0}]
-  keyframes = [{"timestamp":0,"posOffsetX":-14,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_0"},{"timestamp":80,"posOffsetX":-6,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_80"},{"timestamp":160,"posOffsetX":-1,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_160"},{"timestamp":240,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"pause_240"}]
+  target_elements = [{"targetElementId":"titre","timingOffsetMs":0},{"targetElementId":"pause_return_to_game_button","timingOffsetMs":0},{"targetElementId":"pause_options_button","timingOffsetMs":0},{"targetElementId":"affichage","timingOffsetMs":0},{"targetElementId":"pause_disconnect_button","timingOffsetMs":0},{"targetElementId":"wiki","timingOffsetMs":0},{"targetElementId":"souci","timingOffsetMs":0},{"targetElementId":"pause_player_reporting_button","timingOffsetMs":0}]
+  keyframes = [{"timestamp":0,"posOffsetX":-14,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_0"},{"timestamp":80,"posOffsetX":-6,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_80"},{"timestamp":160,"posOffsetX":-1,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_160"},{"timestamp":240,"posOffsetX":0,"posOffsetY":0,"baseWidth":0,"baseHeight":0,"anchorPoint":{"name":"top-left"},"stickyAnchor":false,"uniqueIdentifier":"image_240"}]
   loop = false
   offset_mode = true
   ignore_size = true
+  element_loading_requirement_container_identifier = cond_98
+  [loading_requirement_container_meta:cond_98] = [groups:][instances:]
 }

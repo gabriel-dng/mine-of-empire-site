@@ -11,7 +11,19 @@ function cdjChasseVue() {
   return { titre: l.titre, n: l.n, but: l.but, avec: l.avec }
 }
 let cdjChoix = 0
+// Les trois cartes de « Ce soir » que ce joueur vient d'aider à remplir. Cochées 2,6 s dès qu'il les voit, oubliées après cinq minutes.
+let cdjRemplis = {}
+function cdjRempli(i) {
+  let r = cdjRemplis[i]
+  if (!r) return null
+  let t = Date.now()
+  if (!r.vu && t - r.recu < 300000) r.vu = t
+  if (r.vu && t - r.vu < 2600) return r
+  delete cdjRemplis[i]
+  return null
+}
 const CDJ_LOTS = { bread: 'pains', torch: 'torches', iron_ingot: 'lingots de fer', gold_ingot: 'lingots d’or', arrow: 'flèches' }
+function cdjDans(v, quoi) { return !v.heures ? '' : quoi + ' dans ' + (v.heures == 1 ? 'moins d’une heure' : v.heures + ' h') }
 function cdjDessiner(a, p) {
   let v = cdjDonnees, A = $CdjAppli
   if (!v) { a.aller('quetes'); return }
@@ -21,7 +33,7 @@ function cdjDessiner(a, p) {
   let empiler = p.largeur(2, 12, titre) + p.largeur(1, 9.5, budget) + 22 > l
   let entete = empiler ? 39 : 24, ligne = Math.min(28, Math.max(21, (h - entete - 6) / 10))
   p.ecrire(2, 12, titre, x + 5, y + 15, A.CRAIE)
-  if (empiler) p.ecrire(1, 9.5, budget, x + 5, y + 30, A.OR)
+  if (empiler) p.ecrire(1, 9.5, p.court(1, 9.5, budget, l - 10), x + 5, y + 30, A.OR)
   else p.droite(1, 9.5, budget, x + l - 5, y + 15, A.OR)
   let d = a.defiler('cdj_liste', x, y + entete, l, h - entete, ligne * 10)
   v.lignes.forEach((r, i) => {
@@ -49,9 +61,13 @@ function cdjDessiner(a, p) {
   p.ecrire(0, 9.5, cdjChoix == 9 ? 'Pour vous' : r.avec ? 'Vous avez participé.' : 'Pour chaque participant', X, y + 107, A.ENCRE_DOUCE)
   p.objet(r.pile, X, y + 114, 16)
   p.ecrire(1, 10, r.qte + ' ' + CDJ_LOTS[r.lot.slice(10)] + ' · +' + r.xp + ' XP', X + 21, y + 126, A.ENCRE)
-  p.ecrire(1, 10, prix ? '+' + prix + (prix == 1 ? ' méreau' : ' méreaux') + ' en bourse' : fini ? 'Terminé sans méreaux' : 'Plafond du jour atteint', X, y + 146, A.BRUN_FONCE)
+  p.ecrire(1, 10, prix ? '+' + prix + (prix == 1 ? ' méreau' : ' méreaux') + ' pour la ville' : fini ? 'Terminé sans méreaux' : 'Plafond du jour atteint', X, y + 146, A.BRUN_FONCE)
   p.aplat(X, y + 157, 174, 0.6, A.FILET)
-  ;['Chasse · 2 prises par coin de 48 pas.', 'Les contrats courts et moyens se', 'renouvellent dès la fin. Jour à 4 h UTC.'].forEach((t, i) =>
+  // Seulement ce qui vaut pour ce contrat : la chasse, puis ce qui le remplace et quand.
+  let notes = [cdjChoix == 8 ? 'Change chaque semaine.' : cdjDans(v, cdjChoix == 9 ? 'Repart à zéro' : 'Nouveaux contrats')]
+  if (cdjChoix < 7) notes.unshift('Fini, un autre le remplace aussitôt.')
+  if (r.chasse) notes.unshift('2 prises par jour et par coin de 48 pas.')
+  notes.filter(t => t).forEach((t, i) =>
     p.ecrire(0, 9.4, t, X, y + 174 + i * 13, A.ENCRE_DOUCE))
   if (v.plafondTravail) p.ecrire(1, 9.7, 'Travail · ' + v.travail + '/' + v.plafondTravail + '   Ville · ' + v.paie + '/' + v.plafond, X, y + 219, A.BRUN_FONCE)
   a.finDefiler()
@@ -62,14 +78,17 @@ function cdjRecevoir(texte, ouvrir) {
   try { cdjDonnees = texte ? JSON.parse(texte) : null }
   catch (err) { cdjDonnees = null; console.error('[Contrats] ' + err) }
   A.montrer('contrats', !!cdjDonnees)
-  if (!cdjDonnees) { cdjChoix = 0; return }
+  if (!cdjDonnees) { cdjChoix = 0; cdjRemplis = {}; return }
   let v = cdjDonnees
+  if (avant && avant.jour != v.jour) cdjRemplis = {}
   v.lignes.forEach((r, i) => {
     r.icone = A.objet(r.objet)
     r.pile = A.objet(r.lot)
-    if (avant && avant.jour == v.jour && avant.lignes[i].finis < r.finis &&
-        typeof CREUX_UI != 'undefined' && CREUX_UI.annoncer)
-      CREUX_UI.annoncer(r.dernier, r.verse ? '+' + r.verse + (r.verse == 1 ? ' méreau' : ' méreaux') + ' en bourse' : 'Contrat rempli', 'palier', 4200, avant.lignes[i].objet)
+    if (!avant || avant.jour != v.jour || avant.lignes[i].finis >= r.finis) return
+    if (i < 3 && r.dernierAvec) cdjRemplis[i] = { recu: Date.now(), titre: r.dernier, objet: r.dernierObjet, icone: A.objet(r.dernierObjet), pile: r.pile, qte: r.qte, n: 1, but: 1, verse: r.verse }
+    else delete cdjRemplis[i]
+    if (typeof CREUX_UI != 'undefined' && CREUX_UI.annoncer)
+      CREUX_UI.annoncer(r.dernier, r.verse ? '+' + r.verse + (r.verse == 1 ? ' méreau' : ' méreaux') + ' pour la ville' : 'Contrat rempli', 'palier', 4200, r.dernierObjet || avant.lignes[i].objet)
   })
   if (ouvrir) cdjOuvrir()
 }

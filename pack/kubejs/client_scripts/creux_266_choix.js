@@ -91,7 +91,7 @@ function klPage(a, p, sous) {
   let fin = p.ecrire(3, 15, sous ? KL[e.classe].nom + ' et ' + ici : q.nom, x, a.y + 20, A.ENCRE), y = a.y + 32.5
   if (!sous) p.ecrire(1, 9.3, q.arme, fin + 9, a.y + 19.5, A.BRUN_FONCE)
   p.droite(0, 8.8, !sous && q.etat ? klTouches('Une touche : {key.kubejs.etat}') : sous ? 'Aucune touche en plus' : 'Aucune touche à attribuer', x + l, a.y + 19.5, A.ENCRE_DOUCE)
-  if (!sous && q.atout && !q.protection) { klLignes(p, 9.3, klMajuscule(klTouches(q.atout)), l, 2, (s, j) => { p.ecrire(0, 9.3, s, x, y, A.ENCRE); y += 11 }); y += q.etat ? 1 : 3 }
+  if (!sous && q.atout && !q.protection && !q.styles) { klLignes(p, 9.3, klMajuscule(klTouches(q.atout)), l, 2, (s, j) => { p.ecrire(0, 9.3, s, x, y, A.ENCRE); y += 11 }); y += q.etat ? 1 : 3 }
   else y += 1.5
   // Chaque pouvoir : son nom, comment il part, ce qu'il fait. En pâle : pas encore acquis.
   let bas = a.y + a.h, z = bas - 69
@@ -112,6 +112,10 @@ function klPage(a, p, sous) {
   let sens = sous && F.deux_sens && F.deux_sens.some(k => k.cle == e.classe + '+' + ici) ? F.deux_sens : null
   if (q.protection) {
     klStyles25(p, A, F, q, x, a.y + 32, l, z, mien ? e.style : '')
+  } else if (!sous && q.sceptre) {
+    klStylesMage(p, A, F, q, x, a.y + 29, l, z, mien)
+  } else if (!sous && q.styles) {
+    klStylesArcher(p, A, F, q, x, a.y + 29, l, z, mien)
   } else if (sens) { // guerrier et tank : les deux sens côte à côte, celui qu'on regarde sur fond clair
     let c = (l - 10) / 2
     sens.forEach((k, i) => {

@@ -23,7 +23,7 @@ function majBoutonsRetour() {
   boutonsRetour.forEach(b => {
     b.bouton.visible = !!etatRetours
     let raison = etatRetours ? etatRetours[b.choix] : null
-    b.bouton.setMessage(Text.of(typeof CREUX_UI != 'undefined' ? '' : raison ? b.nom + ' · ' + raison : b.nom)) // CREUX_UI écrit le texte ; deux fois, il bave
+    b.bouton.setMessage(Text.of(typeof CREUX_UI != 'undefined' && !mortPlein ? '' : raison ? b.nom + ' · ' + raison : b.nom)) // CREUX_UI écrit le texte ; deux fois, il bave
     b.bouton.active = raison === '' && ouvertDepuis >= 20 && attenteRetour == 0
   })
 }
@@ -38,6 +38,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
     ouvertTempsMs = Date.now()
     if (typeof CREUX_UI != 'undefined') CREUX_UI.panneauOuvrir('mort_retours')
   }
+  mortPlein = false; mortPositions = null; mortCause = null
   let liste = event.getListenersList(), texte = String(Text.translate('deathScreen.respawn').getString()), sortie = String(Text.translate('deathScreen.titleScreen').getString())
   boutonJeu = boutonTitre = null
   ticksDepuisMiseEnPlace = 0
@@ -54,6 +55,70 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
     return { choix: r.choix, nom: r.nom, icone: r.icone, objet: r.objet, y: r.y, bouton: bouton }
   })
   majBoutonsRetour()
+})
+
+// Le monde reste à l'écran. Les mêmes quatre boutons reçoivent souris, clavier et narration.
+let mortPlein = false, mortCause = null, mortPositions = null
+// FancyMenu impose sa propre place aux deux boutons du jeu (death_screen.txt) : la sienne doit suivre, sinon setRectangle ne se voit pas.
+function mortPlacer(b, l, h, x, y) {
+  b.setRectangle(l, h, x, y)
+  if (typeof b.setCustomXFancyMenu != 'function' || b.getCustomXFancyMenu() == null) return
+  b.setCustomXFancyMenu(x); b.setCustomYFancyMenu(y); b.setCustomWidthFancyMenu(l); b.setCustomHeightFancyMenu(h)
+}
+function mortVue(a, p, k, A, P, mx, my) {
+  let court = p.h < 320, x = Math.min(48, Math.floor(p.l * .075)), w = 220
+  let y = court ? (p.h - 240) / 2 : (p.h - 360) / 2
+  let place = Math.min(300, p.l - x - 12), corps = court ? 20 : 25
+  p.assombrir(x + place)
+  p.ecrire(3, corps, 'Relevez-vous.', x, y + (court ? 26 : 77), A.CRAIE)
+  let lignes = p.lignes(0, 10.7, mortCause, place, 2)
+  for (let i = 0; i < lignes.size(); i++) p.ecrire(0, 10.7, String(lignes.get(i)), x, y + (court ? 43 : 99) + 12 * i, A.CRAIE)
+  p.ecrire(1, 10, 'Cherchez vos affaires dans votre tombe.', x, y + (court ? 70 : 116 + (lignes.size() > 1 ? 12 : 0)), A.OR)
+  let haut = court ? 22 : 24, debut = y + (court ? 81 : 139), pas = court ? 26 : 29
+  let poser = (b, i, nom, objet, raison) => {
+    let by = debut + i * pas + (i == 3 ? (court ? 5 : 13) : 0)
+    // Arrondir les bornes seulement, puis peindre aux coordonnées réelles du widget.
+    let gx = Math.round(x / k), gy = Math.round(by / k)
+    mortPlacer(b, Math.round((x + w) / k) - gx, Math.round((by + haut) / k) - gy, gx, gy)
+    let X = b.getX() * k, Y = b.getY() * k, l = b.getWidth() * k, h = b.getHeight() * k
+    let vise = b.active && (b.isMouseOver(mx, my) || b.isFocused()), or = i == 0
+    let fond = !b.active ? A.CREUX : or ? (vise ? A.LAITON_VISE : A.LAITON) : vise ? A.BOIS_VISE : A.BOIS
+    p.pave(X, Y, l, h, 4, fond)
+    p.contour(X, Y, l, h, 4, .8, vise || or ? A.OR : b.active ? 0xff9f7e55 | 0 : A.BORD)
+    if (b.isFocused()) p.contour(X - 1.5, Y - 1.5, l + 3, h + 3, 5, 1, A.OR)
+    let encre = !b.active ? A.ETEINT : or ? A.ENCRE : A.CRAIE
+    if (objet) {
+      p.objet(A.objet(objet), X + 9, Y + h / 2 - 8, 16)
+      if (!b.active) p.aplat(X + 8, Y + h / 2 - 9, 18, 18, 0x871c130e | 0)
+      p.ecrire(1, 10, nom, X + 32, Y + h / 2 + 3.3, encre)
+      if (raison) p.droite(0, 9.3, raison, X + l - 10, Y + h / 2 + 3.1, b.active ? A.OR : A.DOUX)
+    } else p.centrer(1, or ? 11 : 10, nom, X + l / 2, Y + h / 2, encre)
+    if (or && ouvertDepuis < 20) p.aplat(X + 6, Y + h - 4, (l - 12) * ouvertDepuis / 20, 1.4, A.LAITON)
+  }
+  poser(boutonJeu, 0, etatRetours.ville ? 'À la ville' : 'Au campement')
+  boutonsRetour.forEach((b, i) => poser(b.bouton, i + 1, b.nom, b.objet,
+    etatRetours[b.choix] || (b.choix == 'feu' && etatRetours.provision ? 'Retour déjà payé' : '')))
+  poser(boutonTitre, 3, String(boutonTitre.getMessage().getString()))
+  if (conseilMort) {
+    let conseil = p.lignes(1, 9.7, conseilMort, place, 2)
+    for (let i = 0; i < conseil.size(); i++) p.ecrire(1, 9.7, String(conseil.get(i)), x, y + (court ? 213 : 302) + i * 12, A.CRAIE)
+  }
+}
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Pre'), event => {
+  let e = event.getScreen()
+  if (!(e instanceof $EcranMort)) return
+  mortPlein = false
+  if (e == ecranRetour && boutonJeu && boutonTitre && etatRetours && typeof $AtAppli != 'undefined' && $AtAppli && $AtAppli.ILLUSTRE) {
+    if (mortCause === null) {
+      let cause = $AtPeintre.causeMort(e)
+      mortCause = cause == null ? false : String(cause)
+    }
+    if (mortCause === false) return
+    if (!mortPositions) mortPositions = [boutonJeu, boutonTitre].concat(boutonsRetour.map(b => b.bouton)).map(b => [b, b.getWidth(), b.getHeight(), b.getX(), b.getY()])
+    mortPlein = atelierSur(event.getGuiGraphics(), 'mort_26', (p, k, A, P) => mortVue(e, p, k, A, P, event.getMouseX(), event.getMouseY()))
+    if (mortPlein) { event.setCanceled(true); return }
+  }
+  if (mortPositions) { mortPositions.forEach(r => mortPlacer(r[0], r[1], r[2], r[3], r[4])); mortPositions = null }
 })
 
 // « L'atelier » : les vrais boutons restent dessous et font tout (clic, Tab, Entrée) ; ceci ne fait que les couvrir, à leur place exacte, sans attente ni fondu.
@@ -88,6 +153,7 @@ function mortAtelier(ecran, g, mx, my) {
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Post'), event => {
   let ecran = event.getScreen()
   if (!(ecran instanceof $EcranMort)) return
+  if (mortPlein) return
   if (mortAtelier(ecran, event.getGuiGraphics(), event.getMouseX(), event.getMouseY())) return
   if (!etatRetours || typeof CREUX_UI == 'undefined') return
   CREUX_UI.garde('mort_rendu', () => {
@@ -128,7 +194,7 @@ let conseilMort = '', conseilMortA = 0
 NetworkEvents.dataReceived('creux_mort_conseil', event => { conseilMort = String(event.data.getString('t')); conseilMortA = Date.now() })
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$Render$Post'), event => {
   let ecran = event.getScreen()
-  if (!conseilMort || !(ecran instanceof $EcranMort)) return
+  if (mortPlein || !conseilMort || !(ecran instanceof $EcranMort)) return
   if (typeof atelierSur == 'function' && atelierSur(event.getGuiGraphics(), 'conseil', (p, k, A) => {
     let q = p.lignes(1, 9.7 * k, conseilMort, 324 * k, 2), n = q.size(), h = (n * 12 + 9) * k, x = (ecran.width / 2 - 170) * k, y = 40 * k - h
     p.pave(x, y, 340 * k, h, 4 * k, A.CREUX); p.aplat(x + 8 * k, y + h - 1.4 * k, 324 * k, 1.4 * k, A.LAITON)
@@ -155,7 +221,7 @@ ClientEvents.tick(event => {
 })
 
 NetworkEvents.dataReceived('creux_retours', event => {
-  etatRetours = { lit: String(event.data.getString('lit')), feu: String(event.data.getString('feu')), ville: String(event.data.getString('ville')) }
+  etatRetours = { provision: event.data.getBoolean('provision'), lit: String(event.data.getString('lit')), feu: String(event.data.getString('feu')), ville: String(event.data.getString('ville')) }
   majBoutonsRetour()
 })
 NetworkEvents.dataReceived('creux_retour_pret', () => { if (Client.player && Client.player.isDeadOrDying()) Client.player.respawn() })

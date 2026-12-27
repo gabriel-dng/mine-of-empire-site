@@ -20,12 +20,13 @@ function cqGarde(nom, f) {
 function cqDemander(zone, action) {
   if (!Client.player) return
   cqDemandeA = Date.now()
-  Client.player.sendData('creux_conquete_demande', { zone: zone, action: action })
+  Client.player.sendData('creux_conquete_demande', action && action != 'pays' ? { cle: cqVue.cle, action: action } : { zone: zone, action: action })
 }
 
 NetworkEvents.dataReceived('creux_conquete_pays', e => {
   cqPays = JSON.parse(String(e.data.getString('vue')))
-  cqPieces = {}
+  cqPieces = {}; cqVue = null; cqBoutons = []
+  if (cqOuvert() && cqPays.noms.length) cqDemander(-1, '')
 })
 NetworkEvents.dataReceived('creux_conquete', e => {
   cqEtats = String(e.data.getString('etats'))
@@ -55,7 +56,7 @@ function cqFermer() {
   }
 }
 function cqOuvrir(zone, direct) { // sans zone : celle où l'on se trouve ; direct : depuis un autre écran, sans repasser par le jeu
-  if ((!psLibre() && direct !== true) || !cqPays) return false
+  if ((!psLibre() && direct !== true) || !cqPays || !cqPays.noms.length) return false
   if (typeof $CnAppli != 'undefined' && $CnAppli && $CnAppli.visible('conquete')) { // la page a remplacé cet écran
     if (zone >= 0) cnRegion(zone)
     if (Client.screen instanceof $CnAppli) Client.screen.detour('conquete')
@@ -90,7 +91,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
     if (cqTouche() && cqTouche().matches(k, e.getScanCode())) { cqFermer(); e.setCanceled(true) }
     else if ((k == 263 || k == 262) && cqVue) {
       if (typeof CREUX_UI != 'undefined') CREUX_UI.son('page')
-      cqDemander((cqVue.i + (k == 262 ? 1 : 2)) % 3, '')
+      cqDemander((cqVue.i + (k == 262 ? 1 : cqPays.noms.length - 1)) % cqPays.noms.length, '')
       e.setCanceled(true)
     }
   })
@@ -175,7 +176,7 @@ function cqDessinerCarte(g, x0, y0, sx, sy, survol, ui, a) {
   cqEcrire(g, 'N', nx, ny, ui ? ui.alpha(ui.C.CRAIE, a) : CQ.gris)
   g.fill((nx + 2) | 0, (ny + 9) | 0, (nx + 3) | 0, (ny + 14) | 0, ui ? ui.alpha(ui.C.LAITON_SOMBRE, a) : CQ.gris)
 
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < cqPays.contours.length; i++) {
     let col = CQ.zones[Number(cqEtats.charAt(i)) || 0], choisie = vue && vue.i == i, dessus = cqDansZone(i, sx - x0, sy - y0)
     let r = cqRangees(i)
     if (!r.length) continue
@@ -259,7 +260,7 @@ function cqDessinerContenu(g, x0, y0, sx, sy, ui, a) {
     ui.bouton(g, 'cq_pays', bx, by, 38, 14, 'Pays', { survol: dans(bx, by, 38, 14), alpha: a, style: 'laiton' })
     cqBoutons.push({ id: 'cq_pays', x: bx, y: by, l: 38, h: 14, ok: true, pays: true })
   }
-  for (let i = 0; i < 3; i++) if (cqDansZone(i, sx - x0, sy - y0)) cqBoutons.push({ id: 'cq_carte_' + i, x: sx - 1, y: sy - 1, l: 3, h: 3, ok: true, zone: i })
+  for (let i = 0; i < cqPays.contours.length; i++) if (cqDansZone(i, sx - x0, sy - y0)) cqBoutons.push({ id: 'cq_carte_' + i, x: sx - 1, y: sy - 1, l: 3, h: 3, ok: true, zone: i })
   if (!vue) return
 
   // Transition douce au changement de zone (ongletEtat 180 ms)
@@ -271,11 +272,11 @@ function cqDessinerContenu(g, x0, y0, sx, sy, ui, a) {
   }
 
   let encre = CQ.encres[vue.etat]
-  ;[['‹', x, 2, 'cq_prev'], ['›', x + l - 32, 1, 'cq_next']].forEach(f => {
+  ;[['‹', x, cqPays.noms.length - 1, 'cq_prev'], ['›', x + l - 32, 1, 'cq_next']].forEach(f => {
     let ov = dans(f[1], y0 + 14, 14, 14)
     if (ui) ui.bouton(g, f[3], f[1], y0 + 14, 14, 14, f[0], { survol: ov, alpha: a, style: 'papier' })
     else cqBoutonSecours(g, f[1], y0 + 14, 14, 14, f[0], true, ov)
-    cqBoutons.push({ id: f[3], x: f[1], y: y0 + 14, l: 14, h: 14, ok: true, zone: (vue.i + f[2]) % 3 })
+    cqBoutons.push({ id: f[3], x: f[1], y: y0 + 14, l: 14, h: 14, ok: true, zone: (vue.i + f[2]) % cqPays.noms.length })
   })
   let centreTitre = x + (l - 18) / 2 + dxZone
   cqEcrire(g, vue.nom, centreTitre - cqLarge(vue.nom) / 2, y0 + 14, ui ? ui.alpha(ui.C.ENCRE, aZone) : CQ.noir)
@@ -286,7 +287,7 @@ function cqDessinerContenu(g, x0, y0, sx, sy, ui, a) {
     let y = y0 + 46 + j * 27, fait = !!t.fait, lx = x + dxZone
     g.fill(lx | 0, (y + 2) | 0, (lx + 20) | 0, (y + 22) | 0, (fait ? 0xff385f3b : 0xff8a6f4c) | 0)
     g.fill((lx + 1) | 0, (y + 3) | 0, (lx + 19) | 0, (y + 21) | 0, (survol == j ? 0xffdfc496 : fait ? 0xffc6d6b4 : 0xffcbb082) | 0)
-    let pile = Item.of('minecraft:' + t.icone, t.nb)
+    let pile = Item.of(t.icone.indexOf(':') < 0 ? 'minecraft:' + t.icone : t.icone, t.nb)
     g['renderItem(net.minecraft.world.item.ItemStack,int,int)'](pile, (lx + 2) | 0, (y + 4) | 0)
     if (t.nb > 1) g['renderItemDecorations(net.minecraft.client.gui.Font,net.minecraft.world.item.ItemStack,int,int)'](Client.font, pile, (lx + 2) | 0, (y + 4) | 0)
 

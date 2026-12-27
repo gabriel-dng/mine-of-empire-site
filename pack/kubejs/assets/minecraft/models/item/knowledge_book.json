@@ -1,0 +1,56 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/knowledge_book"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 351001
+   },
+   "model": "creux:item/tableau/un"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 351002
+   },
+   "model": "creux:item/tableau/deux"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 351003
+   },
+   "model": "creux:item/tableau/choix"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 351004
+   },
+   "model": "creux:item/tableau/fini"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 351005
+   },
+   "model": "creux:item/tableau/uni"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 351006
+   },
+   "model": "creux:item/tableau/or"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 351007
+   },
+   "model": "creux:item/tableau/creux"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 351008
+   },
+   "model": "creux:item/tableau/poser"
+  }
+ ]
+}
