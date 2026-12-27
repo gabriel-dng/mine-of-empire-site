@@ -586,8 +586,8 @@ hash = "aa3f95f98a08a562d15536d42bec961ded7534fbff7e0fbc024e52954ef34122"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-6-1.pw.toml"
-hash = "7682c3d3c78382ae57d66497d2c84905c9af35ea3ad39a073fd9d1e71db29241"
+file = "mods/creux-colonie-0-6-2.pw.toml"
+hash = "e0972e15b1dd51815b0a258cb812a4e3cb26d664451f1f3b55c306ec8fa00248"
 metafile = true
 
 [[files]]
@@ -5068,7 +5068,7 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "e423a8ddaeaa0bce86fd218ec30edb71ce4c1f30c3a313e50b6998eee78e54bc"
+hash = "ae0009a55576f9225c5df8c3a3de796a02d7a22d25bff9a24f4dbc85ebb1537d"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
