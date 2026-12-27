@@ -476,6 +476,11 @@ hash = "322ecb867cf690994a64c1e77df2cb33840d8c4eb8dc934c4aa7618f2b54d535"
 metafile = true
 
 [[files]]
+file = "mods/yungscavebiomes-1-21-1-neoforge-3-1-1.pw.toml"
+hash = "54b61aa4123dae8b89ba9ceb65cefb4f5edd22d565bc6040f62a781cbc49c40e"
+metafile = true
+
+[[files]]
 file = "mods/alexscaves-1-1-3-neoforge-1-21-1.pw.toml"
 hash = "cd14c3a77321ca1512bb1ee5ba73e8b1c24417101d405e7eb3ee9ba902e00d77"
 metafile = true
@@ -808,6 +813,11 @@ metafile = true
 [[files]]
 file = "mods/multipiston-1-2-58-1-21-1.pw.toml"
 hash = "0a4e5d3e32346ab231cef0532c35e9fbaaaf680e0e351078a00e917a2e424254"
+metafile = true
+
+[[files]]
+file = "mods/naturalist-2-0-7-neoforge-1-21-1.pw.toml"
+hash = "cd821ff485dcb4b30b135e9200f9662ace560ee213c645d287d3e488e9d7dc05"
 metafile = true
 
 [[files]]
@@ -4758,6 +4768,10 @@ file = "kubejs/assets/yet_another_config_lib_v3/lang/fr_fr.json"
 hash = "766f2c3f3d6ba96ca41f20aa98e6ce01d00127374185565ddc96b2b8f5805c55"
 
 [[files]]
+file = "kubejs/assets/yungscavebiomes/lang/fr_fr.json"
+hash = "1ac917592e7f73671f2e5ceec9354f3b8f440417b06261724781f1e9848a0fa3"
+
+[[files]]
 file = "kubejs/client_scripts/creux_00_interface.js"
 hash = "2bbb80c7e48f90e5fcc6241051cbcee123483d1224b79f8d6960f69b1289e22b"
 
@@ -5151,7 +5165,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "ceee1eddbaa0959421b8566da992c5a6911d914a896fa07e1cea610d5df90e46"
+hash = "73ac4ad769045c0d2b4621afb115011bc87269214d80af15ccdb4d911b5135ad"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -5476,8 +5490,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "26ac4fdfd8f0c10cfc0b5953723dce9096b106c5458877f83131d5990368813f"
+hash = "89e5c95f5d23d8df0926ecaba5a5d8fa220058e6d254ed55765e5d5aee77516f"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "d7a1460c4cad80c2aca9770e22333b500bb812b182a6ec48c96438c09ca22683"
+hash = "b07056132f2b1dc04c63157c0b5a092f6a17ae59352f7ca74ecb3feb5c340959"

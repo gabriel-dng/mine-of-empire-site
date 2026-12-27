@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-28",
+    "titre": "Le nouveau pays",
+    "points": [
+      "Sortez de Port-Sec et marchez jusqu'à la première colline.",
+      "Pays : un terrain neuf tout autour de la ville, avec d'autres paysages à parcourir.",
+      "Animaux : de nouvelles espèces vivent dehors.",
+      "Cavernes : de nouvelles grottes sous terre."
+    ],
+    "numero": 32,
+    "accroche": "Passé la porte de Port-Sec, tout a changé. La ville, elle, n'a pas bougé d'une brique.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Sortez de Port-Sec et marchez jusqu'à la première colline."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Pays : un terrain neuf tout autour de la ville, avec d'autres paysages à parcourir.",
+          "Animaux : de nouvelles espèces vivent dehors.",
+          "Cavernes : de nouvelles grottes sous terre."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le.",
+          "Port-Sec, vos sacs, vos coffres en ville et vos progrès sont gardés.",
+          "Les constructions du dehors ont disparu ; les objets retrouvés dans vos coffres vous attendent dans des coffres à Port-Sec.",
+          "Carte : l'ancien pays s'efface tout seul. Le nouveau se dessine en marchant.",
+          "Facultatif : l'ancien pays se voit encore au loin ? Jeu fermé, renommez son dossier Distant_Horizons_server_data en Distant_Horizons_ancien.",
+          "Un objet disparu ou en double ? Prévenez-nous tout de suite."
+        ]
+      }
+    ],
+    "fin": "Les cartographes ont demandé une augmentation."
+  },
+  {
     "date": "2026-12-27",
     "titre": "Le livre, la table et les fours",
     "points": [
@@ -8,7 +48,8 @@
       "« Déposer » : range d'un clic ce qui va dans le four.",
       "Contrats : cinq activités par jour, et des contrats pour la semaine.",
       "Métiers : onze métiers progressent quand vous travaillez.",
-      "Triomphes : une page compte vos récoltes et vos combats. Des récompenses vous y attendent."
+      "Triomphes : une page compte vos récoltes et vos combats. Récompenses à la clé.",
+      "Port-Sec : le marchand tient son étal et Gaspard s'installe à la taverne."
     ],
     "numero": 31,
     "accroche": "Le livre de recettes a refait sa reliure. Du coup, la table et les fours ont exigé la même allure.",
@@ -26,7 +67,8 @@
           "« Déposer » : range d'un clic ce qui va dans le four.",
           "Contrats : cinq activités par jour, et des contrats pour la semaine.",
           "Métiers : onze métiers progressent quand vous travaillez.",
-          "Triomphes : une page compte vos récoltes et vos combats. Des récompenses vous y attendent."
+          "Triomphes : une page compte vos récoltes et vos combats. Récompenses à la clé.",
+          "Port-Sec : le marchand tient son étal et Gaspard s'installe à la taverne."
         ]
       },
       {
@@ -35,12 +77,12 @@
           "Pas encore joué avec la 29 ? Avant de relancer, copiez ailleurs les dossiers journeymap/data/mp et creux_exploration de votre jeu : ce sont vos cartes.",
           "Fermez le jeu, puis relancez-le.",
           "Les nouveaux contrats peuvent n'arriver que demain.",
-          "Wyatt, le bâtisseur, peut manquer quelques minutes après votre arrivée. Prévenez-nous s'il ne revient pas.",
+          "Wyatt, le bâtisseur, peut manquer quelques minutes. Toujours absent ? Prévenez-nous.",
           "Un objet disparu ou en double ? Prévenez-nous tout de suite."
         ]
       }
     ],
-    "fin": "Le livre connaît toutes les recettes. Il ne sait toujours pas où vous avez mis le fer."
+    "fin": "Le livre connaît toutes les recettes. Pas où vous avez mis le fer."
   },
   {
     "date": "2026-12-27",
