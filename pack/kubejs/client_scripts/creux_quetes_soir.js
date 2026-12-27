@@ -66,6 +66,7 @@ const QS_POINTS = {
   C10009: [-81, -9000], C10010: [-64, -9000], C100F2: [0, -9399], C100F3: [0, -9391], C100F4: [170, -8860],
   E70010: [0, -9300], E40010: [329, -9393]
 }
+function qsMenuActif() { return !!qsDonnees && !!qsDonnees.menu }
 function qsActif() { return !!qsDonnees && qsDonnees.ouvert }
 function qsCode(o) { return qtCode(o).slice(-6).toUpperCase() }
 function qsFiche(v, tu) {
@@ -175,7 +176,8 @@ function qsAller(a, chapitre, quete) {
   qsDeparts = false
   qtMot = ''
   qtAller(chapitre, quete)
-  a.detour('chapitres')
+  if (qsMenuActif()) { if (!QT.A.montre('quetes')) a.detour('quetes'); qmDetail = !!quete }
+  else a.detour('chapitres')
 }
 
 // D-336. Le chiffre et la jauge décrivent le même objectif, en unités du livre.
@@ -224,6 +226,10 @@ function qsBande(p, x, y, l, h, nom) {
   let debut = qsSombre(l)
   p.image(image, x + l * debut, y, l * (1 - debut), h, 5, gauche + u * debut, haut, gauche + u, haut + v, 0.38)
 }
+function qsVoirPistes(a) {
+  if (qsMenuActif()) a.detour('quetes')
+  qsDeparts = true
+}
 function qsVedette(a, p, r, x, y, l, h) {
   let A = QT.A, q = r && r.fiche, marge = l < 440 ? 12 : 20, X = x + marge, w = l - marge * 2
   qsBande(p, x, y, l, h, r && qsCode(r.chapitre.o).slice(0, 2) == 'E7' ? 'lavoir' : 'soir')
@@ -240,7 +246,7 @@ function qsVedette(a, p, r, x, y, l, h) {
   p.ecrire(1, 11, p.court(1, 11, etat, w), X, Y + m.etat, A.OR)
   p.ecrire(3, taille, p.court(3, taille, titre, w), X, Y + m.titre, A.CRAIE)
   if (!q) {
-    a.bouton('qs_chapitres', X, Y + m.ligne + 3, 126, 26, 'Voir les chapitres', A.STYLE_LAITON, null, true, () => a.detour('chapitres'))
+    a.bouton('qs_chapitres', X, Y + m.ligne + 3, 126, 26, 'Voir les chapitres', A.STYLE_LAITON, null, true, () => a.detour(qsMenuActif() ? 'quetes' : 'chapitres'))
     return
   }
   lignes.forEach((t, i) => p.ecrire(0, 12, t, X, Y + m.ligne + 14 * i, A.CRAIE))
@@ -251,18 +257,18 @@ function qsVedette(a, p, r, x, y, l, h) {
   p.ecrire(1, 11, compte, X + (objectif.part != null ? barre + 9 : 0), Y + m.jauge + 6, A.OR)
   let bouton = r.departs.length ? 'Choisir parmi ' + r.departs.length + ' pistes' : q.prendre ? 'Voir le gain' : 'Voir la quête'
   a.bouton('qs_ouvrir', X, Y + m.bouton, 126, 26, bouton, A.STYLE_LAITON, null, true, () => {
-    if (r.departs.length) qsDeparts = true
+    if (r.departs.length) qsVoirPistes(a)
     else qsAller(a, r.chapitre.id, q.id)
   })
   if (!r.departs.length && r.pistes.length) {
-    a.bouton('qs_pistes', X + 136, Y + m.bouton, 156, 26, r.histoire ? 'Pistes des Lavoirs' : 'Choisir une autre piste', A.STYLE_SOMBRE, null, true, () => { qsDeparts = true })
+    a.bouton('qs_pistes', X + 136, Y + m.bouton, 156, 26, r.histoire ? 'Pistes des Lavoirs' : 'Choisir une autre piste', A.STYLE_SOMBRE, null, true, () => qsVoirPistes(a))
     if (!A.ILLUSTRE) p.contour(X + 136, Y + m.bouton, 156, 26, 4, 0.7, A.LAITON)
   }
 }
 function qsPistes(a, p, r) {
   let x = a.x, l = a.l, A = QT.A, y = a.y + 5 - a.defiler('qs_', x, a.y, l, a.h, 56 + 56 * r.pistes.length)
   p.ecrire(3, 16, r.departs.length ? 'Par où commencer ?' : 'Choisir une piste', x, y + 20, A.CRAIE)
-  a.bouton('qs_retour', x + l - 105, y, 105, 23, 'Retour à ce soir', A.STYLE_SOMBRE, null, true, () => { qsDeparts = false })
+  a.bouton('qs_retour', x + l - 105, y, 105, 23, qsMenuActif() ? 'Retour' : 'Retour à ce soir', A.STYLE_SOMBRE, null, true, () => { qsDeparts = false })
   r.pistes.forEach((b, i) => {
     let haut = y + 38 + i * 56, vise = a.zone('qs_dep' + i, x, haut, l, 50, () => {
       qsChoisir(b.q)
@@ -296,17 +302,17 @@ function qsCoche(p, x, y) {
   ;[[3, 7], [4.5, 8.5], [6, 10], [7.5, 8.5], [9, 7], [10.5, 5.5]].forEach(c => p.aplat(x + c[0], y + c[1] - 1, 1.6, 2.4, 0xff160f09 | 0))
 }
 function qsContratsOnglets() { return typeof cdjParOnglets == 'function' && cdjParOnglets() }
-function qsCourts(a, p, lignes, x, y, l) {
-  if (qsContratsOnglets()) return qsNouveauxContrats(a, p, lignes, x, y, l, 0)
-  let A = QT.A, etroit = l < 485, w = etroit ? l : (l - 20) / 3, h = etroit ? 49 : 61
-  let vise = a.zone('qs_contrats', x, y + 4, l, 29, () => a.detour('contrats'))
+function qsCourts(a, p, lignes, x, y, l, espace) {
+  if (qsContratsOnglets()) return qsNouveauxContrats(a, p, lignes, x, y, l, 0, espace)
+  let A = QT.A, etroit = l < 485, e = espace || 10, w = etroit ? l : (l - 2 * e) / 3, h = etroit ? 49 : 61
+  let vise = a.zone('qs_contrats', x, y + (espace ? 0 : 4), l, 29, () => { if (typeof qmRegistre != 'undefined') qmRegistre = false; a.detour('contrats') })
   p.ecrire(3, 14.7, 'Contrats du jour', x, y + 25, A.CRAIE)
   p.droite(1, 11, 'Tout voir  ›', x + l - 1, y + 25, vise ? A.CRAIE : A.OR)
   lignes.forEach((suivant, i) => {
     // Un contrat rempli reste coché un instant sous les yeux du joueur, puis le suivant prend sa place.
     let rempli = typeof cdjRempli == 'function' ? cdjRempli(i) : null, b = rempli || suivant, fini = b.n >= b.but
-    let X = x + (etroit ? 0 : (w + 10) * i), Y = y + 35 + (etroit ? 55 * i : 0)
-    let actif = a.zone('qs_c' + i, X, Y, w, h, () => { if (rempli) delete cdjRemplis[i]; cdjChoix = i; a.detour('contrats') })
+    let X = x + (etroit ? 0 : (w + e) * i), Y = y + (espace ? 29 + e : 35) + (etroit ? (espace ? h + e : 55) * i : 0)
+    let actif = a.zone('qs_c' + i, X, Y, w, h, () => { if (rempli) delete cdjRemplis[i]; if (typeof qmRegistre != 'undefined') qmRegistre = false; cdjChoix = i; a.detour('contrats') })
     p.pave(X, Y, w, h, 5, actif ? 0xff5d402c | 0 : 0xff463022 | 0)
     if (fini) p.contour(X, Y, w, h, 5, 1.2, QS_VERT)
     let cote = etroit ? 26 : 30, tx = X + cote + 19
@@ -356,7 +362,7 @@ function qsDessinPays(p, c, X, Y, w, h) {
 function qsListe(a, p, lignes, X, Y, w, h) {
   if (qsContratsOnglets()) return qsNouveauxContrats(a, p, lignes, X, Y, w, h)
   let A = QT.A, pas = (h - 27) / 3
-  let vise = a.zone('qs_contrats', X, Y, w, 25, () => a.detour('contrats'))
+  let vise = a.zone('qs_contrats', X, Y, w, 25, () => { if (typeof qmRegistre != 'undefined') qmRegistre = false; a.detour('contrats') })
   p.pave(X, Y, w, h, 5, 0xff463022 | 0)
   if (vise) p.pave(X + 3, Y + 3, w - 6, 21, 4, 0xff5d402c | 0)
   p.contour(X, Y, w, h, 5, 0.7, 0xff664a34 | 0)
@@ -364,7 +370,7 @@ function qsListe(a, p, lignes, X, Y, w, h) {
   p.droite(1, 12, '›', X + w - 10, Y + 17, A.OR)
   lignes.forEach((suivant, i) => {
     let rempli = typeof cdjRempli == 'function' ? cdjRempli(i) : null, b = rempli || suivant, fini = b.n >= b.but, y = Y + 25 + pas * i, tx = X + 39, fin = X + w - 10
-    if (a.zone('qs_c' + i, X + 3, y, w - 6, pas, () => { if (rempli) delete cdjRemplis[i]; cdjChoix = i; a.detour('contrats') })) p.pave(X + 3, y, w - 6, pas, 4, 0xff5d402c | 0)
+    if (a.zone('qs_c' + i, X + 3, y, w - 6, pas, () => { if (rempli) delete cdjRemplis[i]; if (typeof qmRegistre != 'undefined') qmRegistre = false; cdjChoix = i; a.detour('contrats') })) p.pave(X + 3, y, w - 6, pas, 4, 0xff5d402c | 0)
     if (i == 0 && b.objet != 'minecraft:wheat' && b.objet != 'minecraft:carrot') p.objet(b.icone, X + 10, y + 4, 22)
     else p.imageRonde(qsImage(['cultures', 'minage', 'epee'][i]), X + 10, y + 4, 22, 22, 3)
     if (fini) qsCoche(p, X + 21, y + 14)
@@ -376,18 +382,18 @@ function qsListe(a, p, lignes, X, Y, w, h) {
   })
 }
 // Même identifiant pour la carte, la coche temporaire et la ligne de destination.
-function qsNouveauxContrats(a, p, lignes, x, y, l, h) {
-  let A = QT.A, colonne = !!h, empiler = l < 485, w = colonne || empiler ? l : (l - 20) / 3
-  let pas = colonne ? (h - 27) / 3 : empiler ? 55 : 61
+function qsNouveauxContrats(a, p, lignes, x, y, l, h, espace) {
+  let A = QT.A, colonne = !!h, empiler = l < 485, e = espace || 10, w = colonne || empiler ? l : (l - 2 * e) / 3
+  let pas = colonne ? (h - 27) / 3 : empiler ? (espace ? 49 + e : 55) : 61
   if (colonne) p.pave(x, y, l, h, 5, A.BOIS)
   let bouton = colonne ? l - 8 : 122, X = x + l - bouton - (colonne ? 4 : 0)
-  if (!colonne) cdjTexte(p, 3, 14, 'Contrats du jour', x, y + 24, l - bouton - 6, A.CRAIE)
-  a.bouton('qs_contrats', X, y + (colonne ? 3 : 6), bouton, colonne ? 19 : 23,
-    'Tous les contrats', A.STYLE_LAITON, null, true, () => { cdjFiltre = false; a.detour('contrats') })
+  if (!colonne) cdjTexte(p, 3, 14, 'Contrats du jour', x, y + (espace ? 17 : 24), l - bouton - 6, A.CRAIE)
+  a.bouton('qs_contrats', X, y + (espace ? 0 : colonne ? 3 : 6), bouton, colonne ? 19 : 23,
+    'Tous les contrats', A.STYLE_LAITON, null, true, () => { if (typeof qmRegistre != 'undefined') qmRegistre = false; cdjFiltre = false; a.detour('contrats') })
   lignes.forEach((r, i) => {
-    let gauche = x + (empiler || colonne ? 0 : (w + 10) * i)
-    let haut = y + (colonne ? 25 : 35) + (empiler || colonne ? pas * i : 0)
-    let hauteur = colonne ? pas : empiler ? 49 : 61, cote = colonne ? 20 : 26
+    let gauche = x + (empiler || colonne ? 0 : (w + e) * i)
+    let haut = y + (espace ? 23 + e : colonne ? 25 : 35) + (empiler || colonne ? pas * i : 0)
+    let hauteur = colonne ? pas : empiler ? 49 : espace ? 53 : 61, cote = colonne ? 20 : 26
     let vise = a.zone('qs_c' + i, gauche, haut, w, hauteur, () => {
       delete cdjRemplis['@' + r.id]
       cdjSelection(r.section, r.id)
@@ -418,24 +424,25 @@ function qsNouveauxContrats(a, p, lignes, x, y, l, h) {
     if (!colonne) cdjBarre(p, r, gauche + 9, haut + hauteur - 10, w - 18, false)
   })
 }
-function qsTrois(a, p, lignes, x, y, l, h) {
+function qsTrois(a, p, lignes, x, y, l, h, paysSeul) {
   let v = qsDonnees, etroit = l < 491, X = x, cartes = [], dessin = etroit ? 0 : h - 71
   cartes.push((X, Y, w, h) => {
     qsCadre(a, p, 'qs_chantier', X, Y, w, h, () => { if (typeof chDemande != 'undefined') chDemande = 'chantier'; a.detour('ville') })
     if (dessin) qsDessinVille(p, v.chantier, X, Y, w, dessin)
     qsCarte(p, v.chantier, X, Y, w, h, dessin)
   })
-  if (lignes.length || qsContratsOnglets()) cartes.push((X, Y, w, h) => qsListe(a, p, lignes, X, Y, w, h))
+  if (!paysSeul && (lignes.length || qsContratsOnglets())) cartes.push((X, Y, w, h) => qsListe(a, p, lignes, X, Y, w, h))
   if (v.conquete) cartes.push((X, Y, w, h) => {
     qsCadre(a, p, 'qs_conquete', X, Y, w, h, () => { if (typeof cnRegion == 'function') cnRegion(v.conquete.i, v.conquete.cle); a.detour('conquete') })
     if (dessin) qsDessinPays(p, v.conquete, X, Y, w, dessin)
     qsCarte(p, v.conquete, X, Y, w, h, dessin)
   })
-  let w = etroit ? l : (l - 10 * (cartes.length - 1)) / cartes.length
+  let e = paysSeul ? QT.A.GOUTTIERE : 10
+  let w = etroit ? l : (l - e * (cartes.length - 1)) / cartes.length
   cartes.forEach((f, i) => {
-    let haut = etroit ? qsHaut(lignes, i) : h
+    let haut = etroit ? (paysSeul ? 66 : qsHaut(lignes, i)) : h
     f(X, y, w, haut)
-    if (etroit) y += haut + 8; else X += w + 10
+    if (etroit) y += haut + (paysSeul ? e : 8); else X += w + e
   })
 }
 function qsHaut(lignes, i) { return (lignes.length || qsContratsOnglets()) && i == 1 ? 117 : 66 }
@@ -488,17 +495,25 @@ function qsCoffrePage(a, p) {
   })
 }
 function qsRecevoir(texte) {
-  let ancien = qsActif()
+  let ancien = qsActif(), menuAvant = qsMenuActif()
   qsDonnees = texte ? JSON.parse(texte) : null
   qsCache = null; qtVueA = 0
   let ouvert = qsActif(), lot = qsDonnees && qsDonnees.lot
-  if (!lot || qsPlein != lot.cle) qsPlein = ''
+  if (qsMenuActif() ? !qmLot(qsPlein) : !lot || qsPlein != lot.cle) qsPlein = ''
   if (!ouvert) { qsDeparts = false; qsChoix = ''; qsRecherche = false; qsSuivant = 0 }
   // À l'ouverture seulement : ensuite, un paquet déjà en route ne défait pas le choix du joueur.
   else if (!ancien && /^E700(01|04|06|12)$/.test(qsDonnees.piste || '')) qsChoix = qsDonnees.piste
   if (!ouvert || !qsDonnees.suite) qsTontes = null
   else if (qsTontes == null && qsDonnees.mesures.E70006) qsTontes = qsDonnees.mesures.E70006[0]
-  if (ancien != ouvert) {
+  if (menuAvant != qsMenuActif()) {
+    qmBascule()
+    qsDeparts = false
+  }
+  if (qsMenuActif()) {
+    QT.A.alerter('contrats', !!qsDonnees.registre.length)
+    return
+  }
+  if (ancien != ouvert || menuAvant) {
     QT.A.volet('quetes', 'quetes', ouvert ? 'Ce soir' : 'Quêtes')
     QT.A.page('quetes', ouvert ? qsPage : qtPage)
     QT.A.montrer('chapitres', ouvert)
@@ -524,7 +539,7 @@ function qsAnnoncer() {
   }
   if (!nouveaux.length) return
   let suite = nouveaux.length == 1 ? 'Nouvelles quêtes' : '+' + (nouveaux.length - 1) + ' autres groupes'
-  CREUX_UI.annoncer(titre, suite + ' · Ce soir', 'palier', 4500, 'minecraft:book')
+  CREUX_UI.annoncer(titre, suite + (qsMenuActif() ? ' · Histoire' : ' · Ce soir'), 'palier', 4500, 'minecraft:book')
   qsDonnees.vus = qsDonnees.vus.concat(nouveaux)
   Client.player.sendData('creux_quetes_soir', { vu: nouveaux.join(',') })
 }
@@ -532,7 +547,14 @@ if (QT.A) {
   QT.A.volet('quetes', 'chapitres', 'Chapitres')
   // Les touches directes de l’application passent avant ce geste. Pas de champ invisible.
   QT.A.fond('quetes', null, (quoi, touche) => {
-    if (quoi == 'ouvrir') { qsDeparts = false; qsRecherche = false }
+    if (quoi == 'ouvrir') { if (typeof qmRegistre != 'undefined') qmRegistre = false; qsDeparts = false; qsRecherche = false; if (qsMenuActif()) qmDetail = false }
+    if (qsMenuActif()) {
+      if (quoi == 'touche' && touche == 70 && (qsDeparts || qmDetail)) {
+        qsDeparts = false; qmDetail = false; qsRecherche = true
+        return true
+      }
+      return false
+    }
     if (quoi != 'touche' || !qsActif()) return false
     if (touche != 70) return false
     qsDeparts = false
@@ -556,9 +578,10 @@ if (QT.A) {
   QT.A.montrer('coffres', false)
   NetworkEvents.dataReceived('creux_coffre_plein', e => { qsPlein = String(e.data.getString('cle')) })
   NetworkEvents.dataReceived('creux_quetes_soir', e => qtGarde('soir_paquet', () => qsRecevoir(String(e.data.getString('texte')))))
+  NetworkEvents.dataReceived('creux_quetes_version', () => { qsRelu = false })
   ClientEvents.tick(() => {
     if (!Client.player) return
-    if (!qsRelu) { qsRelu = true; Client.player.sendData('creux_quetes_soir', { vu: 'relire' }) }
+    if (!qsRelu) { qsRelu = true; Client.player.sendData('creux_quetes_soir', { vu: 'relire', menu: typeof qmCompatible == 'function' && qmCompatible() ? '1' : '0' }) }
     if (qsActif() && Date.now() >= qsSuivant) qtGarde('soir_avis', qsAnnoncer)
   })
   ClientEvents.loggedOut(() => { qsRelu = false; qsRecevoir('') })

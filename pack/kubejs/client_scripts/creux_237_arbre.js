@@ -86,6 +86,7 @@ function avGeste(v, n) {
     if (n.pose) return ['Ranger', 'ranger ' + n.cle]
     return [n.actif && n.cle == 'relais' ? 'Placer le relais' : 'Poser en ville', 'poser ' + n.cle]
   }
+  if (v.donsFermes) return ['La mairie remplace les dons.', '']
   if (n.lot > 0 || !avLivre(n)) return !v.depot ? ['Me guider au tableau', v.tableau ? 'repere tableau' : ''] : avPorte(n) ? ['Déposer ce que j’ai', 'livrer ' + n.cle] : ['Rien à déposer sur vous', '']
   if (v.solde < n.prix) return ['Il manque ' + avNombre(n.prix - v.solde) + ' points', '']
   return ['Acheter · ' + avNombre(n.prix) + ' points', 'acheter ' + n.cle]
@@ -310,10 +311,10 @@ function avEnsuite(a, p, v, sx, sl, pleine) {
 // ---- Grands travaux : la liste, puis un ouvrage en entier ----
 function avListe(v) {
   let l = [], suivant = v.travaux.paliers[v.travaux.fait]
-  l.push({ cle: 'million', nom: 'Le million', icone: 'minecraft:barrel', sous: suivant ? 'Encore ' + avNombre(Math.max(0, suivant[0] - v.travaux.total)) + ' points' : 'Atteint', part: suivant ? v.travaux.total / suivant[0] : 1 })
+  l.push({ cle: 'million', nom: 'Le million', icone: 'minecraft:barrel', sous: v.donsFermes ? 'Historique' : suivant ? 'Encore ' + avNombre(Math.max(0, suivant[0] - v.travaux.total)) + ' points' : 'Atteint', part: suivant ? v.travaux.total / suivant[0] : 1 })
   v.ouvrages.forEach(o => { l.push({ cle: o.cle, nom: o.nom, icone: o.icone, sous: o.fini ? 'Bâtie' : o.attente ? 'En attente d’une place' : 'Étape ' + (o.etape + 1) + ' sur ' + o.etapes, part: o.fini ? 1 : o.total / o.seuils[o.etape] }) })
   // Acheté, pas encore posé ni pris : il reste ici, sinon le don au million prendrait sa place sous le pointeur
-  v.noeuds.filter(n => n.obtenu ? !avFini(n) : !avFerme(n) && n.cout.length).sort((s, t) => (t.obtenu ? 2 : avPart(t)) - (s.obtenu ? 2 : avPart(s))).forEach(n => {
+  v.noeuds.filter(n => n.obtenu ? !avFini(n) : !v.donsFermes && !avFerme(n) && n.cout.length).sort((s, t) => (t.obtenu ? 2 : avPart(t)) - (s.obtenu ? 2 : avPart(s))).forEach(n => {
     l.push({ cle: n.cle, nom: n.nom, icone: n.icone, sous: n.effet, livre: avLivre(n), part: avPart(n), porte: avPorte(n), noeud: n })
   })
   return l
@@ -374,15 +375,16 @@ function avTravailOuvrage(a, p, v, o, x, l, h) {
   let A = $AvAppli, X = x + 14, w = l - 28, y = $AvT.detail(a, p, x, a.y, l, h, A.objet(o.icone), o.nom, o.gain) + 4
   y = avOuvrage(a, p, o, X, y, w) + 8
   avGens(a, p, o.gens, X, y, w, 'Objets donnés')
-  let un = o.fini || !o.donner && o.total >= o.seuils[o.etape] ? null : !v.depot ? ['Me guider au tableau', v.tableau ? () => avAgir('repere tableau') : null] : o.donner ? ['Donner ' + avNombre(o.donner[1]) + ' · ' + avNom(o.donner[0]), () => avAgir('donner ' + o.donner[0])] : ['Rien à donner sur vous', null]
+  let un = v.donsFermes || o.fini || !o.donner && o.total >= o.seuils[o.etape] ? null : !v.depot ? ['Me guider au tableau', v.tableau ? () => avAgir('repere tableau') : null] : o.donner ? ['Donner ' + avNombre(o.donner[1]) + ' · ' + avNom(o.donner[0]), () => avAgir('donner ' + o.donner[0])] : ['Rien à donner sur vous', null]
   avBoutons(a, 'av_ouv', x, a.y, l, h, un, o.ou ? [v.chantier ? 'Voir sa place' : 'Voir le chantier', () => avAgir('repere ' + o.cle)] : null)
 }
 function avTravailMillion(a, p, v, x, l) {
   let A = $AvAppli, T = $AvT, t = v.travaux, X = x + 14, w = l - 28
-  let y = T.detail(a, p, x, a.y, l, a.h, A.objet('minecraft:barrel'), 'Le million de Port-Sec', avNombre(t.total) + ' points donnés, acheter n’en retire pas' + (t.denree && t.prime > 0 ? '. Compte triple aujourd’hui : ' + t.denree.toLowerCase() + ', encore ' + avNombre(t.prime) : '')) + 2
-  y = avPaliers(a, p, v, X, y, w, 2) + 10
+  let y = T.detail(a, p, x, a.y, l, a.h, A.objet('minecraft:barrel'), 'Le million de Port-Sec', v.donsFermes ? avNombre(t.total) + ' points donnés · historique' : avNombre(t.total) + ' points donnés, acheter n’en retire pas' + (t.denree && t.prime > 0 ? '. Compte triple aujourd’hui : ' + t.denree.toLowerCase() + ', encore ' + avNombre(t.prime) : '')) + 2
+  if (!v.donsFermes) y = avPaliers(a, p, v, X, y, w, 2) + 10
   avGens(a, p, t.gens, X, y, w, 'Points donnés')
   y += 7
+  if (v.donsFermes) { p.ecrire(0, 9.7, 'La mairie remplace les dons.', X, y + 14, A.ENCRE_DOUCE); return }
   // Ce qu'on donne : un objet choisi parmi ceux qu'on porte et que le tableau accepte
   let d = t.sac.filter(q => q.id == avDon)[0] || t.sac[0]
   t.sac.slice(0, 12).forEach((q, i) => {
@@ -453,7 +455,7 @@ function avFiche(a, p, v, n, x, l) {
     return
   }
   // Tant qu'il reste à livrer, le détail (sur vous, à l'entrepôt, où trouver) est dans Grands travaux
-  if (!n.obtenu && (n.lot > 0 || !avLivre(n))) geste = ['Voir la livraison', () => { avTravail = n.cle; a.aller('travaux') }]
+  if (!v.donsFermes && !n.obtenu && (n.lot > 0 || !avLivre(n))) geste = ['Voir la livraison', () => { avTravail = n.cle; a.aller('travaux') }]
   // La commande à part : au clic, « geste » serait déjà le bouton, pas ce texte.
   else { let commande = geste[1]; geste = geste[0] ? [geste[0], commande ? () => avAgir(commande) : null] : null }
   avBoutons(a, 'av_f', x, a.y, l, a.h, geste, e != $AvT.FAIT ? [v.suivi == n.cle ? 'Ne plus suivre' : 'Suivre à l’écran', () => avSuivre(v, n)] : null)

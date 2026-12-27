@@ -1,6 +1,52 @@
 [
   {
     "date": "2026-12-27",
+    "titre": "Un vrai sac",
+    "points": [
+      "Appuyez sur E : votre personnage est au centre de son équipement, le sac à droite.",
+      "Coffres : le coffre et le sac côte à côte, avec trois façons de trier.",
+      "Compléter : range d'un clic ce que le coffre contient déjà. Rien d'autre ne part.",
+      "Tout prendre : vide le coffre dans votre sac, tant qu'il y a de la place.",
+      "Sauvegardes : quêtes et bourse résistent mieux à un arrêt brutal du serveur."
+    ],
+    "numero": 29,
+    "accroche": "Avant de relancer le jeu, copiez ailleurs les dossiers journeymap/data/mp et creux_exploration de votre jeu : ce sont vos cartes. Votre inventaire a enfin sa belle page, coffres compris. Le désordre dedans, lui, reste le vôtre.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur E : votre personnage est au centre de son équipement, le sac à droite."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Coffres : le coffre et le sac côte à côte, avec trois façons de trier.",
+          "Compléter : range d'un clic ce que le coffre contient déjà. Rien d'autre ne part.",
+          "Tout prendre : vide le coffre dans votre sac, tant qu'il y a de la place."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Sauvegardes : quêtes et bourse résistent mieux à un arrêt brutal du serveur."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, copiez vos cartes, puis relancez.",
+          "Carte : la première fois, entrez en jeu normal, pas en spectateur.",
+          "Restez alors connecté cinq minutes : elle se met à jour.",
+          "Vous préférez l'ancien inventaire ? Menu, Affichage, « Inventaire de Port-Sec » sur Non.",
+          "Un objet disparu ou en double ? Prévenez-nous tout de suite."
+        ]
+      }
+    ],
+    "fin": "Vos 400 pavés ont maintenant un cadre digne d'eux."
+  },
+  {
+    "date": "2026-12-27",
     "titre": "Les bâtisseurs font la queue",
     "points": [
       "À la mairie, ouvrez la file des chantiers : mettez-en un en pause, puis reprenez-le.",

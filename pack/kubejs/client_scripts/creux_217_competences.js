@@ -150,6 +150,7 @@ const CREUX_COMPETENCES = {
   section: s => { cpSections = cpSections.filter(o => o.id != s.id); cpSections.push(s) },
   recoltes: f => { cpFamilles = f },
   montrer: id => {
+    if (typeof metVueOuvrir == 'function' && metVueOuvrir(id)) return
     let i = CP_CLES.indexOf(id)
     cpSection = i < 0 ? id : ''
     if (i >= 0) { cpChoix = i; cpNoeud = null }
@@ -334,7 +335,8 @@ function cpFamilleLigne(a, p, A, f, x, y, l, h) {
   p.jauge(x + 34, y + 19.5, l - 43, 4, t ? Math.min(1, f.total / t.but) : 1, A.CREUX, A.LAITON)
   p.ecrire(0, 9, f.attend ? 'Votre sac est plein' : t ? 'Encore ' + cpMilliers(Math.max(0, t.but - f.total)) : 'Tout est atteint', x + 34, y + 33, f.attend ? A.OR : A.DOUX)
   let q = CP_PRATIQUES[CP_CLES.indexOf(String(f.competence))]
-  if (q) p.droite(0, 9, q.nom, x + l - 9, y + 33, A.ETEINT)
+  let nom = typeof metNomRecolte == 'function' && metNomRecolte(f.id)
+  if (nom || q) p.droite(0, 9, nom || q.nom, x + l - 9, y + 33, A.ETEINT)
 }
 function cpRecolteListe(a, p, A, familles, x, y, l, h) {
   let pas = 43, d = a.defiler('cpfamille', x, y, l, h, familles.length * pas - 4)
@@ -419,6 +421,7 @@ function cpRangeeSection(a, p, A, s, x, y, l, h) {
 }
 
 const cpPage = (a, p) => {
+  if (typeof metVuePage == 'function' && metVuePage(a, p)) return
   let A = $CpAppli, n = CP_PRATIQUES.length, sections = cpOuvertes(), pret = cpEtats.length >= n && cpBareme.length >= n
   let moi = typeof CREUX_NIVEAUX == 'undefined' ? null : CREUX_NIVEAUX.moi()
   if (!pret && !sections.length) { p.centrer(2, 14, 'Pas encore disponibles ici', a.x + a.l / 2, a.y + a.h / 2, A.DOUX); return }
@@ -497,6 +500,7 @@ ClientEvents.tick(() => {
     // Plusieurs messages peuvent arriver pendant le même tour du client.
     let montees = []
     for (; montee >= 0 && montees.length < CP_PRATIQUES.length; montee = Number($CpSuivi.montee())) montees.push(montee)
+    if (typeof metVueActive == 'function' && metVueActive()) return
     if (avant < 0 || !cpEtats.length) return
     if (gagnee >= 0) cpNoter(gagnee, anciens[gagnee], cpEtats[gagnee])
     // Le seul message : un niveau gagné. L'arbre s'ouvrira dessus.

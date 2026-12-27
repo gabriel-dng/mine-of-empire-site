@@ -352,11 +352,13 @@ const CREUX_UI = (function () {
       if (obj) obj.keySet().forEach(k => { if (String(k) != 'animations_reduites') reglages[String(k)] = String(obj.get(k)) })
     })
   }
-  function sauverConfig() {
+  function sauverConfig(cle, valeur) {
     if (typeof JsonIO == 'undefined') return
     garde('config_ecrire', () => {
-      let tout = { animations_reduites: !!reduire }
-      Object.keys(reglages).forEach(k => { tout[k] = reglages[k] })
+      let tout = JsonIO.readJson(FICHIER)
+      if (!tout || tout.isJsonNull()) tout = JsonIO.parseRaw('{}').getAsJsonObject()
+      else tout = tout.getAsJsonObject()
+      tout.addProperty(cle, valeur)
       JsonIO.write(FICHIER, tout)
     })
   }
@@ -370,7 +372,7 @@ const CREUX_UI = (function () {
     if (!configChargee) chargerConfig()
     if (reglages[cle] === String(valeur)) return
     reglages[cle] = String(valeur)
-    sauverConfig()
+    sauverConfig(cle, typeof valeur == 'boolean' ? valeur : reglages[cle])
   }
 
   // ---- Taille des indications à l'écran : la même part de l'écran partout, quelle que soit l'échelle d'interface ----
@@ -398,9 +400,9 @@ const CREUX_UI = (function () {
     return !!reduire
   }
   function definirReduit(valeur, sauver) {
+    if (!configChargee) chargerConfig()
     reduire = !!valeur
-    configChargee = true
-    if (sauver !== false) sauverConfig()
+    if (sauver !== false) sauverConfig('animations_reduites', reduire)
     return reduire
   }
   function basculerReduit() {
@@ -1243,5 +1245,14 @@ if (typeof ClientEvents != 'undefined' && ClientEvents && typeof ClientEvents.ti
     let ok = typeof Client != 'undefined' && !!Client.player
     if (ok && !creuxUiConnecte) { creuxUiConnecte = true; CREUX_UI.estReduit() }
     else if (!ok && creuxUiConnecte) { creuxUiConnecte = false; CREUX_UI.reinitialiser() }
+  })
+}
+
+if (typeof Platform != 'undefined' && Platform.isLoaded('creux_ecrans')) {
+  CREUX_UI.garde('reglage_inventaire', () => {
+    const appli = Java.loadClass('fr.creux.ecrans.Appli')
+    appli.interrupteur('inventaire_port_sec', 'Inventaire de Port-Sec',
+      () => CREUX_UI.reglage('inventaire_port_sec', 'true') == 'true',
+      oui => CREUX_UI.definirReglage('inventaire_port_sec', oui))
   })
 }

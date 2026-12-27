@@ -22,7 +22,7 @@ const FORGE_PASSAGERS = { vite: true, indispo: true, reserve_fermee: true, creat
 let forgeVue = null, forgeInfos = null, forgeAttente = 0, forgeBoutons = [], forgePinceau = null, forgeEclat = 0, forgeErreur = false
 // Un double clic ou une touche tenue ne compte qu'une fois ; détruire une pièce demande un second geste, comme les gros achats du comptoir.
 const FORGE_REPOS = 600, FORGE_VALIDE = { 32: true, 257: true, 335: true } // espace, Entrée, Entrée du pavé
-let forgeGeste = 0, forgeTenue = false, forgeSur = false
+let forgeGeste = 0, forgeTenue = false, forgeSur = false, forgeEmpreinte = false
 
 // La phrase à montrer à la place du bouton, ou rien.
 function forgeArret(d) { return d && d.arret && (!d.arretFin || Date.now() < d.arretFin) ? FORGE_ARRETS[d.arret] || FORGE_ARRETS.indispo : '' }
@@ -35,7 +35,7 @@ function forgeSon(nom) { if (typeof CREUX_UI != 'undefined') CREUX_UI.son(nom) }
 function forgeOuvrir() {
   if (!forgePinceau) forgePinceau = new $ForgePeintre()
   forgePinceau.placer('ouvert', 0)
-  forgeEclat = 0; forgeGeste = 0; forgeTenue = false; forgeSur = false
+  forgeEclat = 0; forgeGeste = 0; forgeTenue = false; forgeSur = false; forgeEmpreinte = false
   forgeSon('ouvrir')
   forgeVue = new $ForgeEcran(() => Client.setScreen(null), Text.of(''), Text.of(''), Text.of(''), true)
   Client.setScreen(forgeVue)
@@ -43,7 +43,10 @@ function forgeOuvrir() {
 const FORGE_ECUS = { vert: 0xff8dd374 | 0, jaune: 0xffffdb51 | 0, orange: 0xffff9949 | 0, rouge: 0xffff6655 | 0 }
 function forgePlus(d) { return d.bilan && d.bilan.enclume ? 13 : 0 } // une ligne de plus au report
 function forgeCorps() { return forgeInfos && forgeInfos.report ? 170 + forgePlus(forgeInfos) : forgeInfos && forgeInfos.region ? 150 : 134 }
-function forgeHaut() { return forgeCorps() + (forgeInfos && forgeInfos.ville ? 40 : 0) }
+function forgeHaut() {
+  if (forgeEmpreinte) return 134
+  return forgeCorps() + (forgeInfos && forgeInfos.ville ? 40 : 0) + (forgeInfos && forgeInfos.braise ? 26 : 0)
+}
 function forgeChoixX(i) { return FORGE_L - 12 - (forgeInfos.ville.choix.length - i) * 44 + 4 }
 function forgeRetirer(couleur) {
   let d = forgeInfos, t = Date.now(), trop = t - forgeGeste < FORGE_REPOS
@@ -61,7 +64,17 @@ function forgeCadre() {
 function forgeEnvoi() {
   let t = Date.now(), trop = t - forgeGeste < FORGE_REPOS
   forgeGeste = t
-  if (trop || !forgeInfos || forgeInfos.refus || t < forgeInfos.changeJusqua || forgeAttente || forgeArret(forgeInfos)) return
+  if (trop || !forgeInfos || t < forgeInfos.changeJusqua || forgeAttente || forgeArret(forgeInfos)) return
+  if (forgeEmpreinte) {
+    if (!forgeInfos.braise || forgeInfos.braise.refus) return
+    let d = forgeInfos.braise
+    if ((d.action == 'Retirer' || d.action != 'Apprendre' && d.prix > 0) && !forgeSur) { forgeSur = true; forgeSon('alerte'); return }
+    forgeSur = false
+    forgeAttente = 60
+    Client.player.sendData('creux_forge_braise', { jeton: forgeInfos.jeton })
+    return
+  }
+  if (forgeInfos.refus) return
   if (forgeInfos.report && !forgeSur) { forgeSur = true; forgeSon('alerte'); return }
   forgeSur = false
   forgeAttente = 60
@@ -77,10 +90,14 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
     event.addListener(b)
     return b
   }
-  forgeBoutons = [bouton(FORGE_L - 24, 22, 'Forger', forgeEnvoi), bouton(16, 16, 'Fermer', () => Client.setScreen(null))]
-  if (forgeInfos.ville) forgeInfos.ville.choix.forEach(a => {
+  forgeBoutons = [bouton(FORGE_L - 24, 22, forgeEmpreinte ? forgeInfos.braise.action : 'Forger', forgeEnvoi), bouton(16, 16, 'Fermer', () => Client.setScreen(null))]
+  if (!forgeEmpreinte && forgeInfos.ville) forgeInfos.ville.choix.forEach(a => {
     forgeBoutons.push(bouton(40, 24, 'Prendre · région ' + a.couleur, () => forgeRetirer(a.couleur)))
   })
+  if (forgeInfos.braise) forgeBoutons.push(bouton(68, 16, forgeEmpreinte ? 'Retour' : 'Empreinte', () => {
+    forgeEmpreinte = !forgeEmpreinte; forgeSur = false
+    forgeVue.resize(Client, forgeVue.width, forgeVue.height)
+  }))
   forgePlacer()
 })
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyPressed$Pre'), event => {
@@ -92,14 +109,15 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyReleased$Pre'), event => { if (FORGE_VALIDE[Number(event.getKeyCode())]) forgeTenue = false })
 // La hauteur change quand le report est fait : les boutons suivent.
 function forgePlacer() {
-  let c = forgeCadre(), places = [[12, forgeCorps() - 34], [FORGE_L - 24, 8]]
-  if (forgeInfos.ville) forgeInfos.ville.choix.forEach((a, i) => places.push([forgeChoixX(i), forgeCorps() + 5]))
+  let c = forgeCadre(), places = [[12, (forgeEmpreinte ? 134 : forgeCorps()) - 34], [FORGE_L - 24, 8]]
+  if (!forgeEmpreinte && forgeInfos.ville) forgeInfos.ville.choix.forEach((a, i) => places.push([forgeChoixX(i), forgeCorps() + 5]))
+  if (forgeInfos.braise) places.push([forgeEmpreinte ? FORGE_L - 102 : 12, forgeEmpreinte ? 8 : forgeHaut() - 23])
   places.forEach((q, i) => {
     let b = forgeBoutons[i]
     if (!b) return
     b.setX(Math.floor((c.x + q[0]) * c.k))
     b.setY(Math.floor((c.y + q[1]) * c.k))
-    if (i >= 2) b.active = !!forgeInfos.ville.n
+    if (i >= 2) b.active = forgeInfos.braise && i == places.length - 1 || !!(forgeInfos.ville && forgeInfos.ville.n)
   })
 }
 function forgeGain(d) {
@@ -198,11 +216,32 @@ function forgeDessiner(p, d, pile) {
   p.voile(0, (1 - k) * 8, k)
   p.ombre(x, y + 4, FORGE_L, H, 5, 10, 0x70000000)
   p.pave(x, y, FORGE_L, H, 5, FA.PAPIER)
-  if (d.report) forgeDeux(p, d, pile, x, y)
-  else forgeUne(p, d, pile, x, y)
+  if (!forgeEmpreinte) {
+    if (d.report) forgeDeux(p, d, pile, x, y)
+    else forgeUne(p, d, pile, x, y)
+  }
   let v = forgeVise(forgeBoutons[1], p, x + FORGE_L - 24, y + 8, 16, 16)
   p.pave(x + FORGE_L - 24, y + 8, 16, 16, 4, v ? FA.CLAIR : FA.CASE)
   p.centrer(1, 11, '×', x + FORGE_L - 16, y + 16, FA.ENCRE_DOUCE)
+  if (d.braise) {
+    let ex = x + (forgeEmpreinte ? FORGE_L - 102 : 12), ey = y + (forgeEmpreinte ? 8 : forgeHaut() - 23)
+    let vise = forgeVise(forgeBoutons[forgeBoutons.length - 1], p, ex, ey, 68, 16)
+    p.pave(ex, ey, 68, 16, 4, vise ? FA.CLAIR : FA.CASE)
+    p.centrer(1, 9.7, forgeEmpreinte ? 'Retour' : 'Empreinte', ex + 34, ey + 8, FA.ENCRE)
+  }
+  if (forgeEmpreinte) {
+    let e = d.braise, active = !e.refus && !change && !forgeAttente && !arret && !!d.jeton
+    let refus = arret || (change ? FORGE_MOTIFS.change : d.reponse == 'braise_erreur' ? 'Échange annulé' : e.refus)
+    p.ecrire(3, 14, 'Braise', x + 12, y + 23, FA.ENCRE)
+    p.objet(pile, x + 12, y + 35, 44)
+    p.ecrire(1, 10.5, e.prix ? e.prix + ' méreaux · Solde ' + d.solde : 'Gratuit', x + 66, y + 49, FA.ENCRE)
+    if (e.matieres.length) p.ecrire(1, 10, e.matieres[0][1] + ' charbons · ' + e.matieres[1][1] + ' fers', x + 66, y + 67, FA.ENCRE_DOUCE)
+    p.pave(x + 12, y + 100, FORGE_L - 24, 22, 4, active ? (forgeSur ? FORGE_MANQUE : FA.LAITON) : FA.CASE)
+    p.centrer(1, 10, forgeAttente ? 'Un instant…' : refus || (forgeSur ? 'Confirmer · ' + e.action : e.action), x + FORGE_L / 2, y + 111, forgeSur ? FA.PAPIER : FA.ENCRE)
+    if (forgeBoutons[0]) forgeBoutons[0].active = active
+    p.voile(0, 0, 1)
+    return
+  }
   if (!fini && d.refus != 'plus_tard') {
     let cy = y + forgeCorps() - 50 - (d.region ? 16 : 0)
     // Le coût : ce qui manque est en rouge.
@@ -268,11 +307,17 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   d.ordinaire = !!d.matiere && d.refus == 'matiere' && n.getBoolean('ordinaire')
   if (d.jeton && ville) d.ville = JSON.parse(ville)
   if (d.reponse == 'plein' || d.reponse == 'indisponible') { d.refusJusqua = Date.now() + 1600; forgeSon('refus') }
-  if (d.reponse == 'prise') forgeSon('valider')
+  if (d.reponse == 'prise' || d.reponse == 'braise_ok') forgeSon('valider')
+  if (d.reponse == 'braise_erreur' || d.reponse == 'braise_refus') forgeSon('refus')
   // Si les couleurs proposées changent pendant la séance, refaire les boutons dans le même écran :
   // un second écran laisserait le premier dans la pile de creux_ecrans, vide à la fermeture.
   let couleurs = i => i && i.ville ? i.ville.choix.map(a => a.couleur + a.id).join() : ''
-  let refaire = couleurs(forgeInfos) != couleurs(d)
+  let empreinte = String(n.getString('braise') || '')
+  if (d.jeton && empreinte) d.braise = JSON.parse(empreinte)
+  let actionBraise = i => i && i.braise ? i.braise.action : ''
+  let refaire = couleurs(forgeInfos) != couleurs(d) ||
+    !!actionBraise(forgeInfos) != !!actionBraise(d) || (forgeEmpreinte && actionBraise(forgeInfos) != actionBraise(d))
+  if (!d.braise) forgeEmpreinte = false
   forgeInfos = d; forgeAttente = 0; forgeSur = false
   if (ouvrir) forgeOuvrir()
   else if (refaire) forgeVue.resize(Client, forgeVue.width, forgeVue.height)

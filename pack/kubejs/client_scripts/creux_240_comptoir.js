@@ -4,7 +4,7 @@ const CPC_L = 340, CPC_H = 200, CPC_ONGLETS = ['Acheter', 'Gagner', 'Comptoir']
 const CPC_MOTS = {
   livre: 'C\'est à vous.', vendu: 'Vendu.', paye: 'Commande payée.', livraison: 'Déposé.', agrandi: 'Le comptoir est agrandi.',
   epuise: 'Épuisé.', reserve: 'La réserve de la ville est intouchable.', plein: 'Inventaire plein.', nouveau: 'Les offres ont changé.', quota: 'Plus de reprise avant le prochain arrivage.', absent: 'Rien à donner.', erreur: 'Achat annulé.',
-  suspendu: 'Vente à vérifier. Prévenez l’opérateur.'
+  suspendu: 'Transaction à vérifier. Prévenez l’opérateur.'
 }
 const CPC_BONS = ['livre', 'vendu', 'paye', 'livraison', 'agrandi']
 const CPC_PILES = {}, CPC_BARRE = 26, CPC_RETOUR = 24
@@ -38,10 +38,21 @@ function cpcPayer(cle, prix, nom, plus) {
   cpcSur = ''; plus.confirme = gros; cpcEnvoyer(nom, plus)
 }
 // Les zones cliquables de l'onglet : x, y, largeur, hauteur, nom, action.
+function cpcOffresRepli() { return cpcD.rarete ? [cpcD.rarete].concat(cpcD.offres) : cpcD.offres }
 function cpcFaireZones(x, y) {
   let z = CPC_ONGLETS.map((n, i) => ({ x: x + 14 + i * 76, y: 0, w: 76, h: CPC_BARRE, nom: n, sorte: 'onglet', i: i, f: () => cpcAller(i) }))
   z.push({ x: 8, y: cpcEcran.height - CPC_RETOUR, w: 88, h: 18, nom: 'Retour', sorte: 'retour', f: () => cpcRetour() })
-  if (cpcOnglet == 0) cpcD.offres.forEach((o, i) => z.push({ x: x + 10 + (i % 4) * 81, y: y + 50 + Math.floor(i / 4) * 59, w: 77, h: 55, nom: o.cle == 'carte' ? 'Carte : une cachette' : String(cpcPile(o.objet).getHoverName().getString()), sorte: 'offre', o: o, f: () => { let c = cpcD.offres[i]; if (c && !c.refus) cpcPayer(c.cle, c.prix, 'acheter', { cle: c.cle, rotation: cpcD.rotation }) } }))
+  if (cpcOnglet == 0) {
+    let offres = cpcOffresRepli(), court = cpcD.etal && offres.length > 8, h = court ? 36 : 55
+    offres.forEach((o, i) => z.push({
+      x: x + 10 + (i % 4) * 81, y: y + 50 + Math.floor(i / 4) * (h + 4), w: 77, h: h,
+      nom: o.nom || (o.cle == 'carte' ? 'Carte : une cachette' : String(cpcPile(o.objet).getHoverName().getString())),
+      sorte: 'offre', o: o, f: () => {
+        let c = cpcOffresRepli().find(v => v.cle == o.cle)
+        if (c && !c.refus) cpcPayer(c.cle, c.prix, 'acheter', { cle: c.cle, rotation: cpcD.rotation })
+      }
+    }))
+  }
   if (cpcOnglet == 1) {
     cpcD.commandes.forEach((o, i) => z.push({ x: x + 10, y: y + 50 + i * 38, w: 156, h: 34, nom: o.objet ? String(cpcPile(o.objet).getHoverName().getString()) : 'Commande à venir', sorte: 'commande', o: o, f: () => { if (cpcD.commandes[i] && cpcD.commandes[i].objet && !cpcTropTot()) cpcEnvoyer('livrer', { place: i }) } }))
     cpcD.trouvailles.forEach((o, i) => z.push({ x: x + 174, y: y + 62 + i * 20, w: 156, h: 18, nom: o.nom, sorte: 'trouvaille', o: o, f: () => { if (cpcD.trouvailles[i].sac && cpcD.reprises > 0 && !cpcTropTot()) cpcEnvoyer('vendre', { cle: o.cle }) } }))
@@ -92,15 +103,16 @@ function cpcRendre(g, x, y, mx, my) {
       if (vif) ui.remp(g, z.x, z.y, z.x + z.w, z.y + z.h, CPC_A.LIGNE)
       let l = cpcToucheDessin(g, z.x + 4, z.y + 3, 'Échap'); ui.ecrire(g, cpcSur ? 'Annuler' : 'Fermer', z.x + 9 + l, z.y + 5, C.CRAIE_DOUCE, false)
     } else if (z.sorte == 'offre') {
-      o = d.offres.filter(q => q.cle == z.o.cle)[0]; if (!o) return
+      o = cpcOffresRepli().find(q => q.cle == z.o.cle); if (!o) return
       let choisi = cpcSur == o.cle, ok = !o.refus
       cpcCase(g, z, vif && ok, ok, choisi)
       cpcObjet(g, cpcPile(o.objet), cx - 8, z.y + 6 - (vif && ok && !ui.estReduit() ? 1 : 0))
       if (o.n > 1) ui.ecrire(g, '×' + o.n, cx + 11, z.y + 13, C.ENCRE_DOUCE, false)
       for (let i = 0; i < o.reste; i++) ui.remp(g, z.x + z.w - 7 - i * 5, z.y + 4, z.x + z.w - 4 - i * 5, z.y + 7, C.LAITON_SOMBRE)
-      if (choisi) { ui.remp(g, z.x + 3, z.y + 36, z.x + z.w - 3, z.y + 51, C.VERT); ui.centrer(g, 'Payer ' + o.prix, cx, z.y + 40, C.CRAIE, false) }
-      else if (o.refus == 'epuise') ui.centrer(g, 'Épuisé', cx, z.y + 35, C.ETEINT_TEXTE, false)
-      else { let lp = ui.largeurTexte(String(o.prix)); ui.icone(g, 'mereau', cx - (lp + 10) / 2, z.y + 36, ok ? C.AMBRE : C.ROUGE); ui.ecrire(g, String(o.prix), cx - (lp + 10) / 2 + 10, z.y + 35, ok ? C.AMBRE_SOMBRE : C.ROUGE, false) }
+      let prixY = z.h < 55 ? 23 : 35
+      if (choisi) { ui.remp(g, z.x + 3, z.y + prixY + 1, z.x + z.w - 3, z.y + Math.min(z.h - 1, prixY + 16), C.VERT); ui.centrer(g, 'Payer ' + o.prix, cx, z.y + prixY + 5, C.CRAIE, false) }
+      else if (o.refus == 'epuise') ui.centrer(g, o.vendue ? 'Déjà vendue' : 'Épuisé', cx, z.y + prixY, C.ETEINT_TEXTE, false)
+      else { let lp = ui.largeurTexte(String(o.prix)); ui.icone(g, 'mereau', cx - (lp + 10) / 2, z.y + prixY + 1, ok ? C.AMBRE : C.ROUGE); ui.ecrire(g, String(o.prix), cx - (lp + 10) / 2 + 10, z.y + prixY, ok ? C.AMBRE_SOMBRE : C.ROUGE, false) }
       if (vif) { pied = (o.n > 1 ? o.n + ' × ' : '') + z.nom; if (ok) apres = d.solde - o.prix; else if (o.refus == 'reserve') pied = 'La ville garde ' + d.reserve + ' méreaux.' }
     } else if (z.sorte == 'commande') {
       o = d.commandes[z.o.place]; cpcCase(g, z, vif && !!o.objet, !!o.objet, false)
@@ -159,6 +171,9 @@ NetworkEvents.dataReceived('creux_comptoir_etat', event => {
     d.jour = n.getInt('jour')
     d.surplusReste = n.getInt('surplusReste')
     d.surplus = JSON.parse(String(n.getString('surplus')))
+    let rarete = n.getString('rarete')
+    if (rarete) d.rarete = JSON.parse(String(rarete))
+    d.etalGrandit = n.getBoolean('etalGrandit')
   }
   if (avant && avant.rotation != d.rotation) cpcSur = '' // un arrivage annule le gros achat en cours
   cpcD = d
@@ -171,7 +186,7 @@ NetworkEvents.dataReceived('creux_comptoir_etat', event => {
     cpeReinitialiser()
   } else if (d.etal) cpeActualiser(reponse, avant)
   if (ouvrir) { cpcOnglet = 0; cpcSur = ''; cpcAttente = 0; cpcMot = ''; CREUX_UI.panneauOuvrir('comptoir'); CREUX_UI.son('ouvrir'); cpcMontrer() }
-  else if (avant.rotation != d.rotation || avant.offres.length != d.offres.length || avant.niveau != d.niveau || avant.commandes.some((c, i) => c.objet != d.commandes[i].objet)) cpcMontrer()
+  else if (avant.rotation != d.rotation || avant.offres.length != d.offres.length || !!avant.rarete != !!d.rarete || avant.niveau != d.niveau || avant.commandes.some((c, i) => c.objet != d.commandes[i].objet)) cpcMontrer()
 })
 NetworkEvents.dataReceived('creux_comptoir_fermer', event => { if (cpcD && cpcD.jeton == String(event.data.getString('jeton'))) cpcFermer() })
 ClientEvents.tick(() => {

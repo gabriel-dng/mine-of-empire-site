@@ -61,6 +61,7 @@ function fpAttente(a, p) {
 }
 
 // ---- Mon profil ----
+let fpTitresOuverts = false
 const FP_SOURCES = { monstres: 'Monstre', boss: 'Boss', zones: 'Zone', attaques: 'Attaque repoussée', quetes: 'Quête', recolte: 'Récolte', construction: 'Construction', livraisons: 'Livraison', exploration: 'Découverte' }
 const fpProfil = (a, p) => {
   // Une page rouverte repart des compétences, pas du dernier choix.
@@ -80,8 +81,12 @@ const fpProfil = (a, p) => {
   p.lueur(x + g / 2, y + a.h - 38, g * 0.3, 10, 0xb0000000 | 0)
   p.pose(FP_JEU.moi(), x + g / 2, y + a.h - 38, a.h * 0.285, 28, 8, x + 1, y + 44, g - 2, a.h - 72)
   if (m.equipement) fpEquipement(a, p, m.equipement, x + 8, y + 46, g - 16)
-  let c = FP_JEU.coeurs()
-  p.centrer(1, 10.7, (c % 1 ? Math.floor(c) + ',5' : c) + ' cœurs', x + g / 2, y + a.h - 15, A.OR)
+  let c = FP_JEU.coeurs(), titres = m.titres && m.titres.length
+  if (titres) {
+    a.bouton('fp_titres', x + 9, y + a.h - 22, g - 18, 18, fpTitresOuverts ? 'Fermer les titres' : 'Titres gagnés',
+      A.STYLE_SOMBRE, null, true, () => { fpTitresOuverts = !fpTitresOuverts; fpOuverte = 0 })
+  }
+  p.centrer(1, 10.7, (c % 1 ? Math.floor(c) + ',5' : c) + ' cœurs', x + g / 2, y + a.h - (titres ? 30 : 15), A.OR)
   // Le niveau et sa barre
   a.papier(X, y, l, h1)
   // Sans gain récent, le bloc se centre dans sa carte.
@@ -111,7 +116,7 @@ const fpProfil = (a, p) => {
   r.forEach(q => {
     let eu = acquis(q), la = q == suivante, k = 9.5, qx = lieu(q.n)
     // Gagnée et à choisir : elle s'ouvre d'un clic.
-    let vise = eu && q.type && a.zone('fp_rec' + q.n, qx - k, ly - k, 2 * k, 2 * k, () => { fpNote = ''; if (q.type == 'tenue') FP_JEU.choisir('tenue', ''); else fpOuverte = fpOuverte == q.n ? 0 : q.n })
+    let vise = eu && q.type && a.zone('fp_rec' + q.n, qx - k, ly - k, 2 * k, 2 * k, () => { fpNote = ''; fpTitresOuverts = false; if (q.type == 'tenue') FP_JEU.choisir('tenue', ''); else fpOuverte = fpOuverte == q.n ? 0 : q.n })
     if (vise || eu && fpOuverte == q.n) p.contour(qx - k - 2.5, ly - k - 2.5, 2 * k + 5, 2 * k + 5, k + 2.5, 1.2, A.BRUN_FONCE)
     p.pave(qx - k, ly - k, 2 * k, 2 * k, k, eu ? A.BRUN : la ? A.CLAIR : A.CASE)
     p.contour(qx - k, ly - k, 2 * k, 2 * k, k, 1.2, eu || la ? A.BRUN : A.FILET)
@@ -122,6 +127,7 @@ const fpProfil = (a, p) => {
   let y3 = y2 + h2 + e, ouverte = r.filter(q => q.n == fpOuverte && (q.choix || q.type == 'portrait'))[0]
   if (ouverte && ouverte.type == 'portrait') { fpPortrait(a, p, m, X, y3, l, h3); return }
   if (ouverte) { fpChoix(a, p, m, ouverte, X, y3, l, h3); return }
+  if (fpTitresOuverts && m.titres && m.titres.length) { fpTitres(a, p, m, X, y3, l, h3); return }
   // Les compétences, en résumé
   let etats = FP_JEU.pratiques(), w = (l - (etats.length - 1) * 6) / etats.length, pas = Math.min(10.5, (w - 8) / 5)
   etats.forEach((q, i) => {
@@ -130,6 +136,20 @@ const fpProfil = (a, p) => {
     p.objet(A.objet(q.objet), bx + w / 2 - 12, y3 + 9, 24)
     p.centrer(2, Math.min(10, 10 * (w - 5) / p.largeur(2, 10, q.nom)), q.nom, bx + w / 2, y3 + h3 - 29, v ? A.OR : A.CRAIE)
     for (let j = 0; j < 5; j++) p.pave(bx + w / 2 - pas * 2.5 + j * pas + 0.75, y3 + h3 - 15, pas - 1.5, 4, 2, j < q.niveau ? A.LAITON : A.CREUX)
+  })
+}
+// Titres gagnés aux Triomphes : le profil reçu confirme le titre porté.
+function fpTitres(a, p, m, x, y, l, h) {
+  let A = FP_JEU.A, pas = 22
+  a.papier(x, y, l, h)
+  let X = x + 10, L = l - 20, haut = y + 6
+  let de = a.defiler('fp_titre_', X, haut, L, h - 12, m.titres.length * pas)
+  m.titres.forEach((nom, i) => {
+    let Y = haut + i * pas - de, porte = m.titre == nom, action = porte ? 'Retirer' : 'Porter'
+    if (Y + 20 <= haut || Y >= y + h - 6) return
+    p.ecrire(1, 10.7, p.court(1, 10.7, nom, L - 61), X, Y + 13, A.ENCRE)
+    a.bouton('fp_titre_' + i, X + L - 54, Y, 54, 19, action,
+      porte ? A.STYLE_LAITON : A.STYLE_PAPIER, null, true, () => FP_JEU.choisir('titre', porte ? '' : nom))
   })
 }
 // Les choix d'une récompense, à la place des compétences. Un clic sur ce qu'on porte le retire.
@@ -330,12 +350,12 @@ if (FP_JEU) {
     try { fpDonnees = JSON.parse(String(event.data.getString('json'))); if (event.data.contains('note')) fpNote = String(event.data.getString('note')) } catch (err) { console.error('[fiches] ' + err) }
   })
   NetworkEvents.dataReceived('creux_fiches_etat', event => {
-    fpDonnees = null; fpDemandeA = 0; fpOuverte = 0; fpNote = ''
+    fpDonnees = null; fpDemandeA = 0; fpOuverte = 0; fpTitresOuverts = false; fpNote = ''
     FP_JEU.A.montrer('profil', event.data.getBoolean('profil')); FP_JEU.A.montrer('groupe', event.data.getBoolean('page'))
   })
   FP_JEU.A.page('profil', fpProfil)
   FP_JEU.A.page('groupe', fpGroupe)
   // Fermé côté serveur : les deux onglets n'existent pas.
   FP_JEU.A.montrer('profil', false); FP_JEU.A.montrer('groupe', false)
-  ClientEvents.loggedOut(() => { fpDebut = 0; fpTetes = {}; fpDonnees = null; fpDemandeA = 0; FP_JEU.A.montrer('profil', false); FP_JEU.A.montrer('groupe', false) })
+  ClientEvents.loggedOut(() => { fpTitresOuverts = false; fpDebut = 0; fpTetes = {}; fpDonnees = null; fpDemandeA = 0; FP_JEU.A.montrer('profil', false); FP_JEU.A.montrer('groupe', false) })
 }

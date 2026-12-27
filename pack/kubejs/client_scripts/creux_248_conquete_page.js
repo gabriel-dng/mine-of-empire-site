@@ -16,6 +16,7 @@ let cnVue = null, cnVueA = 0, cnDemandeA = 0, cnZone = -1, cnChoix = '', cnOuver
 
 let cnVoulue = '', cnVoulueA = 0 // la région demandée depuis une carte et l'heure du clic ; au-delà de CN_VOULOIR ms, on prend ce que le serveur montre
 const CN_VOULOIR = 1800
+let cnVeillee = false
 let cnZoom = 0, cnRelief = null, cnDemandee = '', cnDirect = '', cnGain = '', cnCadrer = false
 function cnBastion(v) {
   let b = v.bastion
@@ -28,6 +29,7 @@ function cnBastion(v) {
   return ligne ? ligne.cle : ''
 }
 function cnVisiter(cle, bastion, action, gain) {
+  if (!cnVue || !cnVue.region || cnVue.region.cle != cle || bastion) cnVeillee = false
   cnGain = gain || ''
   cnDirect = ''
   cnDemandee = bastion
@@ -76,6 +78,7 @@ function cnRecevoir(json) {
     cnGain = ''
   }
   cnDemandee = ''
+  if (!v.region || !v.region.veillee || v.bastion || !precedent || precedent.cle != v.region.cle) cnVeillee = false
   cnVue = v; cnVueA = Date.now(); cnZone = typeof v.i == 'number' ? v.i : -1
   if (v.note) { cnMot = String(v.note); cnMotA = cnVueA }
 }
@@ -328,6 +331,7 @@ if (Platform.isLoaded('journeymap')) ClientEvents.tick(() => {
 
 function cnVider() {
   cnVue = null; cnVoulue = ''; cnDirect = ''; cnDemandee = ''; cnGain = ''; cnCadrer = false; cnMot = ''; cnZone = -1
+  cnVeillee = false
   cnChoix = ''; cnOuverte = -1; cnFormes = {}; cnRelief = null; cnZoom = 0
   cnVueA = 0; cnMotA = 0; cnDemandeA = 0
 }
@@ -578,6 +582,45 @@ function cnFiche(a, p, A, v, x, y, l, h, but, note) {
   if (note) p.ecrire(1, 9.7, p.court(1, 9.7, note, l), x, y + debut + place + 16, A.BRUN_FONCE)
   else cnLots(p, A, b.gains, x, y + debut + place + 4, l, true)
 }
+function cnPreparatifs(a, p, A, v, x, y, l, h, note) {
+  let liste = v.region.veillee, dons = liste.some(q => q.matieres.length)
+  let debut = dons ? 46 : 34, haut = y + debut, place = h - 64 - debut, largeurBouton = 62
+  let total = 0
+  liste.forEach(q => { total += 35 + (q.geste ? 19 : q.matieres.length * 43) })
+  p.ecrire(3, 17, 'Veillée d’armes', x, y + 23, A.ENCRE)
+  if (note) p.droite(1, 9.7, p.court(1, 9.7, note, l - 160), x + l, y + 23, A.BRUN_FONCE)
+  if (dons) p.droite(0, 9.7, 'Inachevé à la victoire : dons rendus', x + l, y + 38, A.ENCRE_DOUCE)
+  let Y = haut - a.defiler('cn_veillee_don_', x, haut, l, place, total)
+  liste.forEach(q => {
+    p.aplat(x, Y, l, .65, A.FILET)
+    p.objet(A.objet(q.icone), x, Y + 6, 16)
+    p.ecrire(2, 11, p.court(2, 11, q.nom, l - 38), x + 23, Y + 14, A.ENCRE)
+    if (q.fait) cnCoche(p, x + l - 10, Y + 10, CN.vert)
+    p.ecrire(0, 9.7, p.court(0, 9.7, q.effet, l - 23), x + 23, Y + 27, A.ENCRE_DOUCE)
+    Y += 35
+    if (q.geste) {
+      p.ecrire(1, 9.7, p.court(1, 9.7, q.geste, l - 23), x + 23, Y + 11, A.ENCRE)
+      Y += 19
+    }
+    q.matieres.forEach(m => {
+      let id = q.cle + ':' + m.cle
+      let nom = m.nom.charAt(0).toUpperCase() + m.nom.slice(1)
+      let compte = ' ' + m.donne + ' / ' + m.but, manque = 'il en manque ' + m.manque
+      let ligne = nom + compte + (m.manque ? ' · ' + manque : '')
+      let tient = p.largeur(1, 9.7, ligne) <= l - 23
+      if (!tient) ligne = p.court(1, 9.7, nom, l - 23 - p.largeur(1, 9.7, compte)) + compte
+      p.ecrire(1, 9.7, ligne, x + 23, Y + 11, A.ENCRE)
+      if (!tient && m.manque) p.ecrire(0, 9.7, manque, x + 23, Y + 23, A.ENCRE_DOUCE)
+      p.ecrire(0, 9.7, 'Dans le sac : ' + m.sac, x + 23, Y + (!tient && m.manque ? 35 : 24), A.ENCRE_DOUCE)
+      if (m.manque) a.bouton('cn_veillee_don_' + id, x + l - largeurBouton, Y + 13, largeurBouton, 24, 'Donner', A.STYLE_LAITON, null, m.ok, () => {
+        if (cnVeillee && cnVue && cnVue.region && !cnVue.bastion && cnVue.region.cle == v.region.cle)
+          cnVisiter(v.region.cle, '', 'veillee:' + id)
+      })
+      Y += 43
+    })
+  })
+  a.finDefiler()
+}
 function cnTerritoire(a, p, A, v) {
   let x = a.x, y = a.y, h = a.h, g = 313, l = a.l - g - 35, X = x + g + 22
   let local = v.bastion && cnBut(v.bastion), but = local || v.region.prochain
@@ -589,10 +632,20 @@ function cnTerritoire(a, p, A, v) {
   a.papier(X - 13, y, l + 26, h)
   let bas = y + h, note = Date.now() - cnMotA < 4000 ? cnMot : ''
   if (v.bastion) cnFiche(a, p, A, v, X, y, l, h, but, note)
+  else if (cnVeillee && v.region.veillee) {
+    if (typeof a.retourInterne == 'function') a.retourInterne('Retour à la région', () => { cnVeillee = false; return true })
+    cnPreparatifs(a, p, A, v, X, y, l, h, note)
+  }
   else cnListe(a, p, A, v, X, y, l, h, note)
   p.aplat(X, bas - 59, l, .65, A.FILET)
   let sous = p.court(1, 10, but.sous || '', l * .4)
   p.ecrire(1, 11, p.court(1, 11, but.texte, l - p.largeur(1, 10, sous) - 6), X, bas - 42, A.ENCRE)
   p.droite(1, 10, sous, X + l, bas - 42, A.BRUN_FONCE)
-  cnAction(a, p, A, local ? v : { region: v.region, guide: v.guide }, but, X, bas - 34, l)
+  let volet = !v.bastion && v.region.veillee, w = 115
+  if (volet) {
+    let n = volet.filter(q => q.fait).length
+    a.bouton('cn_veillee', X + l - w, bas - 34, w, 24, cnVeillee ? 'Retour à la région' : 'Veillée  ' + n + ' / ' + volet.length,
+      A.STYLE_PAPIER, null, true, () => { cnVeillee = !cnVeillee })
+  }
+  cnAction(a, p, A, local ? v : { region: v.region, guide: v.guide }, but, X, bas - 34, volet ? l - w - 6 : l)
 }

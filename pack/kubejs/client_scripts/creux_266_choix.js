@@ -2,6 +2,14 @@
 // Le serveur (creux_266_choix.js) envoie l'état et refait toutes les vérifications ; ici, on montre et on demande.
 const $KlAppli = Java.loadClass('fr.creux.ecrans.Appli'), $KlRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 // Noms, textes et chiffres viennent du serveur (creux_267_fiche.js), qui les tire des réglages : rien à recopier ici.
+let $KlInventaire = null
+try { $KlInventaire = Java.loadClass('fr.creux.ecrans.Inventaire') } catch (e) {}
+function klProfilInventaire() {
+  if (!$KlInventaire || !('joueur' in $KlInventaire) || !Client.player) return
+  let classe = klEtat.ouvert && KL[klEtat.classe]
+  $KlInventaire.joueur(String(Client.player.getGameProfile().getName()), Number(klEtat.niveau || 0),
+    classe ? String(classe.nom) : '')
+}
 const KL_ROUGE = 0xffa8321f | 0
 let KL = {}, klRegles = null
 const KL_CLES = ['tank', 'guerrier', 'archer', 'magicien']
@@ -224,7 +232,7 @@ function klRanger() {
 ;[['ma_classe', 'Ma classe', false], ['ma_sous_classe', 'Ma sous-classe', true]].forEach(v => {
   $KlAppli.volet('competences', v[0], v[1]); $KlAppli.page(v[0], klDessiner(v[2])); $KlAppli.montrer(v[0], false)
 })
-NetworkEvents.dataReceived('creux_classe_fiche', event => { klRegles = JSON.parse(String(event.data.getString('texte'))); KL = klRegles.classes })
+NetworkEvents.dataReceived('creux_classe_fiche', event => { klRegles = JSON.parse(String(event.data.getString('texte'))); KL = klRegles.classes; klProfilInventaire() })
 NetworkEvents.dataReceived('creux_classe_etat', event => {
   let d = event.data, n = k => d.getInt(k), t = k => String(d.getString(k)), avant = klEtat
   klEtat = { ouvert: !!d.getBoolean('ouvert'), unique: !!d.getBoolean('unique'), style: t('style'), classe: t('classe'), sous: d.getBoolean('unique') ? '' : t('sous'), niveau: n('niveau'), sous_niveau: n('sous_niveau'), prix: n('prix'), prix_sous: n('prix_sous'), solde: n('solde'), reserve: n('reserve'), combat: !!d.getBoolean('combat') }
@@ -237,6 +245,7 @@ NetworkEvents.dataReceived('creux_classe_etat', event => {
       klEtat.changement_ouvert && (avant.combat != klEtat.combat || (avant.solde - avant.prix < avant.reserve) != (klEtat.solde - klEtat.prix < klEtat.reserve))) klPayer = ''
   if ((avant.changement_ouvert || klEtat.changement_ouvert) && (avant.prix != klEtat.prix || avant.changement_possible != klEtat.changement_possible)) klPayer = ''
   if (avant.unique != klEtat.unique || avant.classe != klEtat.classe || avant.sous != klEtat.sous) { klPayer = ''; klChoix = { classe: '', sous: '' } }
+  klProfilInventaire()
   klRanger()
 })
 ClientEvents.loggedOut(() => { klEtat = { ouvert: false }; klRegles = null; klChoix = { classe: '', sous: '' }; klPayer = ''; klErreur = false; klRanger() })

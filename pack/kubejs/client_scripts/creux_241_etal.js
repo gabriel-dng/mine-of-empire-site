@@ -19,7 +19,7 @@ function cpeActualiser(reponse, avant) {
   cpaZones = [] // les anciennes cibles pouvaient changer de place ou d'objet
   if (avant.rotation != cpcD.rotation) cpeChoix = ''
   if (cpcSur == 'agrandir' && cpcD.niveau) cpcSur = ''
-  if (cpcSur && cpcSur == cpeChoix && !cpcD.offres.some(o => o.cle == cpeChoix && !o.refus)) cpcSur = ''
+  if (cpcSur && cpcSur == cpeChoix && !cpcOffresRepli().some(o => o.cle == cpeChoix && !o.refus)) cpcSur = ''
   if (cpcSur && cpcSur.indexOf('refus:') == 0 &&
       !cpcD.commandes.some(o => o.objet && !o.livre && cpcSur == cpeRefus(o))) cpcSur = ''
   if (!reponse || !cpeEnCours) return
@@ -164,63 +164,89 @@ function cpeCommandes(p, x, y, l, h, s) {
   cpeEtat(p, 'commandes', X, y + h - 4, r, true, 8)
 }
 
+function cpeChoisir(o) {
+  if (cpeChoix != o.cle) cpcSur = ''
+  cpeChoix = o.cle
+  cpeRetour = null
+  if (cpaClavier) cpaVise = 'agir'
+  CREUX_UI.son('clic')
+}
 function cpeAcheter(p, x, y, l, h) {
-  let A = $CpaAppli, d = cpcD, f = d.offres.filter(o => o.cle == cpeChoix)[0] || d.offres.filter(o => !o.refus)[0] || d.offres[0]
+  let A = $CpaAppli, d = cpcD, f = cpcOffresRepli().find(o => o.cle == cpeChoix) || d.rarete || d.offres.find(o => !o.refus) || d.offres[0]
   let arrive = 'Nouvel arrivage dans ' + cpeDuree(d.minutes) + ' de jeu'
   p.ecrire(3, 12, 'À vendre', x, y + 11, A.CRAIE)
   let etroit = l < p.largeur(0, 8.5, arrive) + p.largeur(3, 12, 'À vendre') + 8
   if (etroit) p.ecrire(0, 8.5, arrive, x, y + 23, A.DOUX)
   else p.droite(0, 8.5, arrive, x + l, y + 11, A.DOUX)
-  let compact = l < 200, Y = y + (etroit ? 27 : 18), bande = compact ? 47 : 64
+  let compact = l < 200, Y = y + (etroit ? 27 : 18), bande = compact ? (d.rarete ? 52 : 47) : 64
   p.pave(x, Y, l, bande, 5, A.BOIS_VISE)
   p.contour(x, Y, l, bande, 5, 1, A.LAITON)
   if (f) {
-    let cote = compact ? 24 : 44, bx = x + 8, tx = bx + cote + 7
-    let bw = compact ? 74 : 98, bh = compact ? 16 : 19, by = Y + (compact ? 27 : (bande - bh) / 2), ax = x + l - bw - 8
+    let rare = f == d.rarete, cote = compact ? 24 : 44, bx = x + 8, tx = bx + cote + 7
+    let bw = compact ? 74 : 98, bh = compact ? 16 : 19, by = Y + (compact ? bande - 20 : (bande - bh) / 2), ax = x + l - bw - 8
     let texteL = (compact ? x + l - 6 : ax - 6) - tx, sur = cpcSur == f.cle
     cpeChoix = f.cle
     let iy = Y + ((compact ? 34 : bande) - cote) / 2
     p.objet(cpcPile(f.objet), bx, iy, cote)
     if (p.dans(bx, iy, cote, cote)) cpaBulle = cpcPile(f.objet)
-    p.ecrire(3, 11.5, p.court(3, 11.5, cpaNom(f), texteL), tx, Y + (compact ? 13 : 22), A.CRAIE)
-    p.ecrire(0, 8.5, (f.n > 1 ? 'Lot de ' + f.n + ' · ' : '') + cpaReste(f), tx, Y + (compact ? 24 : 35), A.DOUX)
-    let bourse = (compact ? '' : 'Bourse ') + d.solde + (f.refus ? '' : ' → ' + (d.solde - f.prix))
-    p.ecrire(0, 8.5, p.court(0, 8.5, bourse, compact ? ax - bx - 4 : texteL), compact ? bx : tx, Y + (compact ? 38 : 47), A.DOUX)
-    let t = f.refus == 'epuise' ? 'Épuisé' : f.refus ? 'Trop cher' : sur ? 'Confirmer' : 'Acheter · ' + f.prix
+    if (d.rarete) {
+      let titre = 'La rareté du moment', ry = Y + (compact ? 9 : 13)
+      let tw = p.largeur(1, 8, titre)
+      let vise = cpaZone(p, 'offre:' + d.rarete.cle, tx - 2, ry - 8, Math.min(texteL + 4, tw + 4), 10,
+        () => cpeChoisir(d.rarete))
+      p.ecrire(1, 8, p.court(1, 8, titre, texteL), tx, ry, vise || rare ? A.OR : A.DOUX)
+      if (!rare) p.aplat(tx, ry + 1, Math.min(texteL, tw), 0.6, vise ? A.OR : A.DOUX)
+    }
+    let titre = f.nom || cpaNom(f), ty = Y + (compact ? d.rarete ? 19 : 13 : d.rarete ? 30 : 22)
+    let corps = Math.min(11.5, 11.5 * texteL / Math.max(1, p.largeur(3, 11.5, titre)))
+    p.ecrire(3, Math.max(6, corps), p.court(3, Math.max(6, corps), titre, texteL), tx, ty, A.CRAIE)
+    let detail = rare ? f.vendue ? 'Déjà vendue' : 'Une seule en vente' : (f.n > 1 ? 'Lot de ' + f.n + ' · ' : '') + cpaReste(f)
+    p.ecrire(0, 8, p.court(0, 8, detail, texteL), tx, ty + (compact ? 10 : 13), A.DOUX)
+    if (!rare) {
+      let bourse = (compact ? '' : 'Bourse ') + d.solde + (f.refus ? '' : ' → ' + (d.solde - f.prix))
+      p.ecrire(0, 8.5, p.court(0, 8.5, bourse, compact ? ax - bx - 4 : texteL), compact ? bx : tx,
+        Y + (compact ? bande - 9 : d.rarete ? 55 : 47), A.DOUX)
+    }
+    let t = f.vendue ? 'Déjà vendue' : f.refus == 'epuise' ? 'Épuisé' : f.refus ? 'Trop cher' : sur ? 'Confirmer' : 'Acheter · ' + f.prix
     if (sur && !f.refus) t += ' · ' + f.prix
     cpeBouton(p, 'agir', ax, by, bw, bh, t, !f.refus, () =>
       cpeAction('achats', 'acheter', { cle: f.cle, rotation: d.rotation, confirme: false }, f.prix >= d.gros || sur ? f.cle : ''), !f.refus)
   } else p.centrer(0, 9.7, 'Aucune offre', x + l / 2, Y + bande / 2, A.DOUX)
   let n = d.offres.length, cols = n > 6 ? 4 : 3, tw = (l - 4 * (cols - 1)) / cols
-  let btn = d.niveau ? 0 : 23, grat = y + h - 12 - btn, gy = Y + bande + 6, th = (grat - gy - 5) / 2
+  let rangs = Math.max(2, Math.ceil(n / cols)), gy = Y + bande + 6
+  let btn = d.niveau ? 0 : 21, info = d.etalGrandit ? (compact ? 20 : 16) : 0
+  let grat = y + h - 12 - btn, basGrille = grat - info, th = (basGrille - gy - 4 * (rangs - 1)) / rangs
   d.offres.forEach((o, i) => {
-    let u = x + (i % cols) * (tw + 4), v = gy + Math.floor(i / cols) * (th + 5), cx = u + tw / 2
-    let vise = cpaZone(p, 'offre:' + o.cle, u, v, tw, th, () => {
-      if (cpeChoix != o.cle) cpcSur = ''
-      cpeChoix = o.cle
-      cpeRetour = null
-      if (cpaClavier) cpaVise = 'agir'
-      CREUX_UI.son('clic')
-    })
-    let choisi = o == f, cote = Math.min(tw - 5, Math.max(8, th - 28), 42)
+    let u = x + (i % cols) * (tw + 4), v = gy + Math.floor(i / cols) * (th + 4), cx = u + tw / 2
+    let vise = cpaZone(p, 'offre:' + o.cle, u, v, tw, th, () => cpeChoisir(o))
+    let choisi = o == f, court = th < 43 || tw < 43, cote = court ? Math.min(20, tw - 6, th - 11) : Math.min(tw - 5, th - 29, 42)
     p.pave(u, v, tw, th, 4, vise ? A.BOIS_VISE : A.BOIS)
     p.contour(u, v, tw, th, 4, choisi ? 1.25 : 0.65, choisi ? A.LAITON : A.BORD)
-    p.objet(cpcPile(o.objet), cx - cote / 2, v + Math.max(1, (th - 27 - cote) / 2), cote)
+    p.objet(cpcPile(o.objet), cx - cote / 2, v + (court ? 1 : Math.max(1, (th - 27 - cote) / 2)), cote)
     if (!cpaClavier && vise) cpaBulle = cpcPile(o.objet)
     let nom = cpaNom(o), corps = tw < 56 ? 7.8 : 9
-    p.centrer(1, corps, p.court(1, corps, nom, tw - 5), cx, v + th - 19, A.CRAIE)
-    let base = v + th - 8
-    if (o.n > 1) p.ecrire(0, corps, '×' + o.n, u + 4, base, A.DOUX)
-    if (o.refus == 'epuise') p.droite(0, corps, 'Épuisé', u + tw - 4, base, A.DOUX)
+    if (!court) {
+      let texte = Math.min(corps, corps * (tw - 6) / Math.max(1, p.largeur(1, corps, nom)))
+      if (texte >= 7) p.centrer(1, texte, nom, cx, v + th - 19, A.CRAIE)
+    }
+    let base = v + th - (court ? 3 : 8)
+    if (!court && o.n > 1) p.ecrire(0, corps, '×' + o.n, u + 4, base, A.DOUX)
+    if (o.refus == 'epuise') p.droite(0, corps, p.court(0, corps, 'Épuisé', tw - 5), u + tw - 3, base, A.DOUX)
     else {
       let prix = String(o.prix), bord = u + tw - 4, prixL = p.largeur(1, corps, prix)
-      p.objet(A.objet('creux:mereau'), bord - prixL - 11, base - 8, 9)
+      if (!court) p.objet(A.objet('creux:mereau'), bord - prixL - 11, base - 8, 9)
       p.droite(1, corps, prix, bord, base, o.refus ? A.ALERTE : A.OR)
     }
   })
+  if (d.etalGrandit) {
+    if (compact) {
+      p.ecrire(0, 8, 'Quand la ville grandit,', x, basGrille + 8, A.DOUX)
+      p.ecrire(0, 8, 'son étal aussi.', x, basGrille + 17, A.DOUX)
+    } else p.ecrire(0, 8.5, 'Quand la ville grandit, son étal aussi.', x, basGrille + 12, A.DOUX)
+  }
   if (!d.niveau) {
     let t = cpcSur == 'agrandir' ? 'Confirmer · ' + d.agrandir : 'Agrandir le comptoir · ' + d.agrandir
-    cpeBouton(p, 'agrandir', x, grat + 4, Math.min(155, l), 18, t, d.solde - d.agrandir >= d.reserve,
+    cpeBouton(p, 'agrandir', x, grat + 2, Math.min(155, l), 18, t, d.solde - d.agrandir >= d.reserve,
       () => cpeAction('achats', 'agrandir', {}, 'agrandir'))
   }
   cpeEtat(p, 'achats', x, y + h - 2, l, false, 8.6)

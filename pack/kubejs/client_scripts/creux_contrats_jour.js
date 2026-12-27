@@ -4,7 +4,11 @@ let cdjDonnees = null
 const $CdjAppli = Platform.isLoaded('creux_ecrans') ? Java.loadClass('fr.creux.ecrans.Appli') : null
 // Le recruteur de la taverne peut ouvrir cette même page, sans bloc ni requête serveur.
 function cdjDisponible() { return !!cdjDonnees && !!$CdjAppli }
-function cdjOuvrir() { if (cdjDisponible()) $CdjAppli.ouvrir('contrats') }
+function cdjOuvrir() {
+  if (!cdjDisponible()) return
+  if (typeof qmRegistre != 'undefined') qmRegistre = false
+  $CdjAppli.ouvrir('contrats')
+}
 function cdjChasseVue() {
   if (!cdjDisponible()) return null
   let l = null
@@ -33,6 +37,10 @@ function cdjRempli(i) {
 const CDJ_LOTS = { bread: 'pains', torch: 'torches', iron_ingot: 'lingots de fer', gold_ingot: 'lingots d’or', arrow: 'flèches' }
 function cdjDans(v, quoi) { return !v.heures ? '' : quoi + ' dans ' + (v.heures == 1 ? 'moins d’une heure' : v.heures + ' h') }
 function cdjDessiner(a, p) {
+  if (typeof qsMenuActif == 'function' && qsMenuActif()) return qmContrats(a, p)
+  cdjContenu(a, p)
+}
+function cdjContenu(a, p) {
   let v = cdjDonnees, A = $CdjAppli
   if (!v) { a.aller('quetes'); return }
   if (v.mode == 'onglets') return cdjTableauOnglets(a, p, v)
@@ -85,6 +93,7 @@ function cdjDessiner(a, p) {
 let cdjSection = '', cdjId = '', cdjFiltre = false, cdjCadrer = false, cdjAnnonces = {}
 function cdjParOnglets() { return !!cdjDonnees && cdjDonnees.mode == 'onglets' }
 function cdjSelection(section, id) {
+  if (typeof qmRegistre != 'undefined') qmRegistre = false
   cdjSection = section
   cdjId = id || ''
   cdjFiltre = false
@@ -92,6 +101,7 @@ function cdjSelection(section, id) {
 }
 function cdjGeste(quoi, touche) {
   if (quoi != 'touche' || touche != 86 || !cdjParOnglets()) return false
+  if (typeof qmRegistre != 'undefined') qmRegistre = false
   let liste = cdjDonnees.onglets
   if (!liste.length) return false
   let i = 0
@@ -165,11 +175,12 @@ function cdjRecevoir(texte, ouvrir) {
   try { cdjDonnees = cdjLire(texte, A) }
   catch (err) { cdjDonnees = null; console.error('[Contrats] ' + err) }
   let v = cdjDonnees
-  A.montrer('contrats', !!v)
+  let menu = typeof qsMenuActif == 'function' && qsMenuActif()
+  A.montrer('contrats', !!v || menu)
   if (!v || !avant || avant.mode != v.mode) {
     cdjChoix = 0
     cdjSelection('', '')
-    A.volet('quetes', 'contrats', cdjParOnglets() ? 'Contrats' : 'Contrats du jour')
+    A.volet('quetes', 'contrats', menu || cdjParOnglets() ? 'Contrats' : 'Contrats du jour')
     avant = null
   }
   if (!avant || avant.jour != v.jour) {

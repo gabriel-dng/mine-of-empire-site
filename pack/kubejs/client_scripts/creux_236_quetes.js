@@ -40,7 +40,8 @@ function qtDonnees() {
 function qtOuverte(d, q) { return d.canStartTasks(q) && d.areDependenciesComplete(q) }
 function qtLireQuete(q, d, moi) {
   let T = QT.T, v = { id: qtCode(q), o: q, nom: qtNu(q.getTitle().getString()), objet: qtObjet(q) || QT.A.objet('minecraft:paper'), fini: d.isCompleted(q), ouvert: qtOuverte(d, q), prendre: d.hasUnclaimedRewards(moi, q), part: d.getRelativeProgress(q) / 100, facultatif: q.isOptional() }
-  v.etat = v.prendre ? T.PRET : v.fini ? T.FAIT : !v.ouvert ? T.FERME : v.part > 0 ? T.EN_COURS : T.LIBRE
+  if (v.fini && typeof qmLot == 'function') v.coffre = qmLotHistoire(q)
+  v.etat = v.prendre || v.coffre ? T.PRET : v.fini ? T.FAIT : !v.ouvert ? T.FERME : v.part > 0 ? T.EN_COURS : T.LIBRE
   return v
 }
 /** À regarder d'abord : ce qui est à prendre, puis l'histoire, puis le facultatif. */
@@ -59,6 +60,7 @@ function qtLire() {
     let quetes = qtListe(c.getQuests()).filter(q => q.isVisible(d)), g = c.getGroup()
     let v = { id: qtCode(c), o: c, nom: qtNu(c.getTitle().getString()), groupe: g.isDefaultGroup() ? '' : qtNu(g.getTitle().getString()), quetes: quetes, faites: 0, prendre: 0 }
     quetes.forEach(q => { if (d.isCompleted(q)) v.faites++; if (d.hasUnclaimedRewards(moi, q)) v.prendre++ })
+    if (typeof qmLot == 'function' && qsMenuActif()) v.coffre = quetes.some(q => d.isCompleted(q) && !!qmLotHistoire(q))
     prises += v.prendre
     return v
   }).filter(c => c.quetes.length)
@@ -243,7 +245,14 @@ const qtPage = (a, p) => {
   if (qtApres) { let f = qtApres; qtApres = null; f() }
   let A = QT.A, vue = qtGarde('lecture', qtLire)
   if (!vue) { p.centrer(2, 14, 'Pas encore de quêtes', a.x + a.l / 2, a.y + a.h / 2, A.DOUX); return }
-  let l1 = 124, l3 = 200, e = 9, x2 = a.x + l1 + e, l2 = a.l - l1 - l3 - 2 * e
+  let l1 = 124, l3 = 200, e = typeof qsMenuActif == 'function' && qsMenuActif() ? A.GOUTTIERE : 9, x2 = a.x + l1 + e, l2 = a.l - l1 - l3 - 2 * e
+  let petit = typeof qsMenuActif == 'function' && qsMenuActif() && a.l < 485
+  if (petit && qmDetail && vue.quete) {
+    a.retourInterne('Arbre', () => { qmDetail = false })
+    qtFiche(a, p, A, vue.quete, a.x, a.y, a.l, a.h)
+    return
+  }
+  if (petit) l2 = a.l - l1 - e
   qtSommaire(a, p, A, vue, a.x, a.y, l1, a.h)
   // L'arbre, sur un fond creusé : c'est lui qui se déplace.
   p.pave(x2, a.y, l2, a.h, 5, 0x66120b08)
@@ -257,7 +266,8 @@ const qtPage = (a, p) => {
     a.bouton('qt_tout', x2 + 6, a.y + a.h - 24, 92, 18, 'Tout prendre (' + vue.prises + ')', A.STYLE_SOMBRE, null, true, qtToutPrendre)
     if (!A.ILLUSTRE) p.contour(x2 + 6, a.y + a.h - 24, 92, 18, 4, 0.7, A.LAITON)
   }
-  if (vue.quete) qtFiche(a, p, A, vue.quete, x2 + l2 + e, a.y, l3, a.h)
+  if (petit && vue.quete) a.bouton('qt_detail', x2 + l2 - 68, a.y + a.h - 24, 62, 18, 'Fiche', A.STYLE_LAITON, null, true, () => { qmDetail = true })
+  else if (vue.quete) qtFiche(a, p, A, vue.quete, x2 + l2 + e, a.y, l3, a.h)
 }
 /** Les chapitres, ou ce que la recherche trouve dans tous. */
 function qtLien(a, chapitre, quete) {
@@ -266,7 +276,9 @@ function qtLien(a, chapitre, quete) {
 }
 function qtSommaire(a, p, A, vue, x, y, l, h, actif) {
   qtMot = String(a.recherche('qt_mot', x, y, l, 20, qtMot, 'Chercher'))
-  let b = y + 26, place = h - 26 - 26, rangs = [], cle = qtSimple(qtMot).trim()
+  let menu = typeof qsMenuActif == 'function' && qsMenuActif()
+  let marge = menu ? A.GOUTTIERE : 6, entre = menu ? A.INTERVALLE : 5
+  let b = y + 20 + marge, place = h - 2 * (20 + marge), rangs = [], cle = qtSimple(qtMot).trim()
   if (cle) {
     vue.chapitres.forEach(c => c.quetes.forEach(q => {
       let nom = qtNu(q.getTitle().getString())
@@ -294,16 +306,16 @@ function qtSommaire(a, p, A, vue, x, y, l, h, actif) {
       p.ecrire(0, 9, p.court(0, 9, r.sous, l - 14), x + 7, ry + 21.5, r.la ? A.ENCRE_DOUCE : A.DOUX)
       return
     }
-    let c = r.c, n = c.faites + '/' + c.quetes.length, fini = c.faites == c.quetes.length && !c.prendre
-    p.ecrire(2, 10, p.court(2, 10, r.nom, l - 18 - (fini ? 12 : p.largeur(0, 9, n) + (c.prendre ? 7 : 0))), x + 7, ry + 12, encre)
+    let c = r.c, signal = c.prendre || c.coffre, n = c.faites + '/' + c.quetes.length, fini = c.faites == c.quetes.length && !signal
+    p.ecrire(2, 10, p.court(2, 10, r.nom, l - 18 - (fini ? 12 : p.largeur(0, 9, n) + (signal ? 7 : 0))), x + 7, ry + 12, encre)
     if (fini) qtCoche(p, x + l - 12, ry + 8.5)
     else p.droite(0, 9, n, x + l - 7, ry + 11.8, r.la ? A.ENCRE_DOUCE : A.DOUX)
-    if (c.prendre) p.pave(x + l - 13 - p.largeur(0, 9, n), ry + 6.7, 4, 4, 2, A.ALERTE)
+    if (signal) p.pave(x + l - 13 - p.largeur(0, 9, n), ry + 6.7, 4, 4, 2, A.ALERTE)
   })
   a.finDefiler()
-  let by = y + h - 20, m = (l - 5) / 2
+  let by = y + h - 20, m = (l - entre) / 2
   a.bouton('qt_equipe', x, by, m, 20, 'Équipe', A.STYLE_SOMBRE, null, true, qtEquipe)
-  a.bouton('qt_livre', x + m + 5, by, m, 20, 'Livre', A.STYLE_SOMBRE, null, vue.quete != null, () => qtDansLeLivre(vue.quete.o.getId()))
+  a.bouton('qt_livre', x + m + entre, by, m, 20, 'Livre', A.STYLE_SOMBRE, null, vue.quete != null, () => qtDansLeLivre(vue.quete.o.getId()))
 }
 /** La quête choisie : ce qu'il faut faire, ce qui manque, ce qu'on gagne, et un seul grand bouton. */
 function qtFiche(a, p, A, q, x, y, l, h) {
@@ -322,7 +334,7 @@ function qtFiche(a, p, A, q, x, y, l, h) {
       if (reste) suivre('qt_suivre', X + g - reste, reste, A.STYLE_PAPIER)
     } else suivre('qt_suivre', X, g, q.suivie || !q.ouvert ? A.STYLE_PAPIER : A.STYLE_LAITON)
   }
-  if (q.dons.length) {
+  if (q.dons.length && !q.coffre) {
     let nb = Math.min(3, q.dons.length)
     bas -= nb * 19
     for (let i = 0; i < nb; i++) {
@@ -349,11 +361,25 @@ function qtFiche(a, p, A, q, x, y, l, h) {
     }))
     ajouter(5, () => {})
   }
+  if (q.coffre) {
+    ajouter(21 + A.GOUTTIERE, ty => qmPrise(a, q.coffre, X, ty, g))
+    q.coffre.lignes.forEach(o => ajouter(15 + A.INTERVALLE, ty => qmObjet(p, o, X, ty, g)))
+    ajouter(A.INTERVALLE + A.GOUTTIERE, ty => p.aplat(X, ty + A.INTERVALLE, g, .7, A.FILET))
+    q.dons.forEach(r => ajouter(15 + A.INTERVALLE, ty => {
+      if (r.objet) p.objet(r.objet, X, ty, 15)
+      cdjTexte(p, 1, 9.7, r.nom + (r.recu ? ' · Reçu' : ''), X + 15 + A.INTERVALLE, ty + 11, g - 15 - A.INTERVALLE, A.ENCRE_DOUCE)
+    }))
+  }
+  if (q.coffre && q.dons.length) ajouter(A.INTERVALLE, () => {})
   if (q.avant.length) voisines('À finir d’abord', q.avant, 'qt_av')
   q.textes.forEach(t => {
     let l2 = []
     p.lignes(t.agir ? 1 : 0, 9.7, t.t, g, 12).forEach(s => { l2.push(s) })
-    ajouter(l2.length * 12.3 + 5, ty => l2.forEach((s, i) => { p.ecrire(t.agir ? 1 : 0, 9.7, s, X, ty + 9.5 + i * 12.3, t.agir ? A.ENCRE : A.ENCRE_DOUCE) }))
+    ajouter(l2.length * 12.3 + 5, ty => l2.forEach((s, i) => {
+      let ligne = ty + i * 12.3
+      if (q.coffre && (ligne < haut || ligne + 10 > haut + place)) return
+      p.ecrire(t.agir ? 1 : 0, 9.7, s, X, ligne + 9.5, t.agir ? A.ENCRE : A.ENCRE_DOUCE)
+    }))
   })
   if (q.taches.length && q.textes.length) ajouter(6, ty => p.aplat(X, ty + 1, g, 0.7, A.FILET))
   q.taches.forEach((t, i) => {
@@ -369,7 +395,7 @@ function qtFiche(a, p, A, q, x, y, l, h) {
   })
   if (q.livre) ajouter(24, ty => a.bouton('qt_lire', X, ty + 1, g, 19, 'Lire la suite dans le livre', A.STYLE_PAPIER, null, true, () => qtDansLeLivre(q.o.getId())))
   if (q.apres.length) voisines('Mène à', q.apres, 'qt_ap')
-  let d = a.defiler('qt_f' + q.id, X, haut, g, place, total)
+  let d = a.defiler((q.coffre ? 'qm_f' : 'qt_f') + q.id, X, haut, g, place, total)
   pieces.forEach(s => { let ty = haut + s.y - d; s.f(ty) })
   a.finDefiler()
 }

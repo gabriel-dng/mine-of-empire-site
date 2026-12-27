@@ -7,10 +7,19 @@ if (Platform.isLoaded('creux_hud')) try {
   $HudUUID = Java.loadClass('java.util.UUID')
 } catch (e) { console.warn('[creux] barres de vie : ' + e) }
 
+let $HudInventaire = null
+if (Platform.isLoaded('creux_ecrans')) try {
+  $HudInventaire = Java.loadClass('fr.creux.ecrans.Inventaire')
+} catch (e) {}
+function hudTitreFiche(titre) {
+  if ($HudInventaire && 'titre' in $HudInventaire && Client.player)
+    $HudInventaire.titre(Client.player.uuid, titre)
+}
+
 function hudDonner() {
   let ouvert = !!Client.player && typeof CREUX_NIVEAUX != 'undefined' && !!CREUX_NIVEAUX.actif()
   if (!ouvert) {
-    if (hudOuvert) $HudNiveaux.vider()
+    if (hudOuvert) { $HudNiveaux.vider(); hudTitreFiche('') }
     hudOuvert = false
     return
   }
@@ -24,6 +33,8 @@ function hudDonner() {
   if (moi) $HudNiveaux.joueur(Client.player.uuid, moi.niveau)
   if (moi && 'part' in $HudNiveaux) $HudNiveaux.part(Number(moi.part)) // creux_hud 0.5.0 : la jauge du personnage
   if (moi && 'points' in $HudNiveaux) $HudNiveaux.points(Number(moi.xp), Number(moi.besoin)) // 0.5.4 : ses chiffres
+  let fiche = CREUX_NIVEAUX.joueur(Client.player.uuid)
+  hudTitreFiche(fiche && fiche.titre ? String(fiche.titre) : '')
   let vus = {}
   $HudTetes.coequipiers().forEach(p => { vus[String(p.uuid)] = true })
   $HudGroupe.connus().forEach(u => { vus[String(u)] = true })

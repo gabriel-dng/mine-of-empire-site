@@ -7,10 +7,10 @@ function palMilliers(n) { return String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') 
 function palBut(f, i) { return Math.round(palBaremeVu.paliers[i] * f.facteur) }
 function palMereaux(i) { let n = palBaremeVu.mereaux[i]; return n + (n > 1 ? ' méreaux' : ' méreau') }
 // « 12 cuivres, 4 lapis, +25 d'expérience ». L'expérience ne se dit que si les niveaux sont ouverts.
-function palGain(i, rythme) {
-  let l = palBaremeVu.objets[i].map(o => { let nom = palBaremeVu.noms[o[0]]; return o[1] + ' ' + nom[o[1] > 1 ? 1 : 0] })
+function palGain(i, rythme, sansObjets) {
+  let l = sansObjets ? [] : palBaremeVu.objets[i].map(o => { let nom = palBaremeVu.noms[o[0]]; return o[1] + ' ' + nom[o[1] > 1 ? 1 : 0] })
   if (rythme) l.push('+' + Math.round(palBaremeVu.xp[i] * rythme) + ' d’expérience')
-  return l.join(', ')
+  return l.length ? l.join(', ') : 'Plus de matières ici'
 }
 let palRythme = 0
 function palEtape(but, gain, recu, avant) {
@@ -23,7 +23,7 @@ function palConstruire(vue) {
   return palBaremeVu.familles.map((f, k) => {
     let v = vue.f[k], moi = [], trois = []
     palBaremeVu.paliers.forEach((x, i) => {
-      moi.push(palEtape(palBut(f, i), palGain(i, vue.xp), i < v.r, i < v.d))
+      moi.push(palEtape(palBut(f, i), palGain(i, vue.xp, !!(v.sans & 1 << i) || vue.sansObjetsNeufs && i >= v.a), i < v.r, i < v.d))
       if (palBaremeVu.mereaux[i]) trois.push(palEtape(palBut(f, i), palMereaux(i), i < v.g, !!(v.m & 1 << i)))
     })
     return {
