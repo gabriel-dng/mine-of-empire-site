@@ -268,7 +268,7 @@ function cpPapier(a, p, A, q, e, b, x, y, l, h) {
   if (racine) {
     p.ecrire(3, 15, 'Progresser', X, Y + 12, A.ENCRE)
     Y = cpTexte(p, 9.7, q.faire(b.regles), X, Y + 30, w, 4, A.ENCRE) + 6
-    if (b.regles.length) Y = cpTexte(p, 9, q.borne(b.regles), X, Y, w, 5, A.ENCRE_DOUCE) + 4
+    if (b.regles.length || q.km) Y = cpTexte(p, 9, q.borne(b.regles), X, Y, w, 5, A.ENCRE_DOUCE) + 4
     // Le chemin entier, écrit d'avance.
     for (let n = 2; n <= CP_MAX; n++) {
       let fait = e.niveau >= n

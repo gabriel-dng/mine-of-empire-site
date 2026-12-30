@@ -1,356 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "mods/advancementplaques-1-21-1-neoforge-1-6-8.pw.toml"
-hash = "b56e7a312ea125274051130c4d89d13e5d9ec46fefa4747831cc2be9df11b74e"
-metafile = true
-
-[[files]]
-file = "mods/ambientsounds-neoforge-v6-4-1-mc1-21-1.pw.toml"
-hash = "8c8cf04c913834e2384655bd7f66b1bb863a685e7a63c0c93c3f6eca14555a2c"
-metafile = true
-
-[[files]]
-file = "mods/badoptimizations-3-0-1-1-20-6-1-21-8.pw.toml"
-hash = "e00b85e05398d828cf1bff20f0a6132c745ca7f542c41733f1a5a2bd18d362c2"
-metafile = true
-
-[[files]]
-file = "mods/betterpingdisplay-1-21-1-1-1.pw.toml"
-hash = "983bde5146dbfe675419eb09dc8227dccc951fc2340c7d716a8391ef1e2cca62"
-metafile = true
-
-[[files]]
-file = "mods/controlling-neoforge-1-21-1-19-0-7.pw.toml"
-hash = "1d33b1bfdac3971c1e7ef15e8768cac5b56da3f145875428547adccca4899d3b"
-metafile = true
-
-[[files]]
-file = "mods/craftpresence-2-7-1-1-21-1-neoforge.pw.toml"
-hash = "16c3d684f492951f8b6b5b15afe75bd09049651d084fe441f8fa6d0c2b56e7eb"
-metafile = true
-
-[[files]]
-file = "mods/crashassistant-neoforge-1-20-6-1-21-4-1-11-12.pw.toml"
-hash = "f47a984455c8ddf7423387d2bb2b577326ab7e0b3cf4d8b8d90f0829fe0b2779"
-metafile = true
-
-[[files]]
-file = "mods/enhanced-celestials-2-shaders-neoforge-1-21-1-2-0-0-4.pw.toml"
-hash = "26b69a23c62db586d72e509b9cf0d5cda9b103ac1656971669eb0ffa8dc487c6"
-metafile = true
-
-[[files]]
-file = "mods/euphoriapatcher-1-11-8-r5-10-1-neoforge.pw.toml"
-hash = "90724810a22b3b2d29dd53ac7ebe387f618ee2806833154f5fd54997561f2196"
-metafile = true
-
-[[files]]
-file = "mods/highlighter-1-21-neoforge-1-1-11.pw.toml"
-hash = "408336fdfb310e75643bac3340d3cca8ff9dfe4a1a29aed2786bbf4d96bb4e0c"
-metafile = true
-
-[[files]]
-file = "mods/iceberg-1-21-1-neoforge-1-3-3.pw.toml"
-hash = "3fefd12a29cd73f2a3111ba10065dc27334ebbb2cde6bf0448753e3ea8e5cb58"
-metafile = true
-
-[[files]]
-file = "mods/immediatelyfast-neoforge-1-6-15-1-21-1.pw.toml"
-hash = "1834347bcb7100f98e8775dd6120fa428f52e76a96542159ba9d3b2a97f389f3"
-metafile = true
-
-[[files]]
-file = "mods/inventoryprofilesnext-neoforge-1-21-1-2-2-5.pw.toml"
-hash = "9aef897e8a33c6738c3dd67929be045af8d506593922e89ade7482a4c454477e"
-metafile = true
-
-[[files]]
-file = "mods/justenoughprofessions-neoforge-1-21-1-4-0-5.pw.toml"
-hash = "5c204b98f695790f52101a38533556b09d6fd2e904b2adc96f82028fd9ae65ff"
-metafile = true
-
-[[files]]
-file = "mods/legendarytooltips-1-21-1-neoforge-1-5-5.pw.toml"
-hash = "0e9b2c35f115488256963b27bdccdf8aa7ff9192f56e2d59aa83dbb47b01fb2c"
-metafile = true
-
-[[files]]
-file = "mods/mousetweaks-neoforge-mc1-21-2-26-1.pw.toml"
-hash = "fc45b10783dd287f0d6257eff99dabdb270a3d9bb012ab5e77e7c3920362f85b"
-metafile = true
-
-[[files]]
-file = "mods/pickupnotifier-v21-1-0-1-21-1-neoforge.pw.toml"
-hash = "166ae691ed6f374852412396ed1e82c5a6b96aaab4ca1b3c0edb6192ade130a4"
-metafile = true
-
-[[files]]
-file = "mods/prism-1-21-1-neoforge-1-0-11.pw.toml"
-hash = "dfcad2fd4b50674eac5a938b029978a988765689674abb9a58630b49d8ad3fe3"
-metafile = true
-
-[[files]]
-file = "mods/searchables-neoforge-1-21-1-1-0-2.pw.toml"
-hash = "f45dd0247e7ed564df8bf9260ce75f6c3dadade37d73855c073ab4ef746602bb"
-metafile = true
-
-[[files]]
-file = "mods/stylisheffects-v21-1-2-1-21-1-neoforge.pw.toml"
-hash = "34c68dc3090c6bdde582528abb9388e8218de39d1e64f83f99cb55fb6a58abe4"
-metafile = true
-
-[[files]]
-file = "mods/unilib-1-2-1-1-21-1-neoforge.pw.toml"
-hash = "0ce1d3d3dc926d9dade9c37da420c96041d2dc4d518aa51615f31b97a056024d"
-metafile = true
-
-[[files]]
-file = "mods/athena-neoforge-1-21-1-4-0-6.pw.toml"
-hash = "82a03b60c21cafaa0f4f4196bbe3a2059242d7aebef02942be76e55b11ef76a7"
-metafile = true
-
-[[files]]
-file = "mods/balm-neoforge-1-21-1-21-0-64.pw.toml"
-hash = "f1cc4343d5efd04935c8134df874e55fab02ed8fd0662d18e866cf1b59c54d9d"
-metafile = true
-
-[[files]]
-file = "mods/chat-heads-0-15-7-neoforge-1-21.pw.toml"
-hash = "9508d6a8b3538b267e0697a55afef1ed45fa41e7319cdc56973d0bf672f7e5e5"
-metafile = true
-
-[[files]]
-file = "mods/creux-arbre-1-3-0.pw.toml"
-hash = "03d462ead6524c689ad1a3eab70ba516437a8c90705c9a372a47a1020ce952b1"
-metafile = true
-
-[[files]]
-file = "mods/creux-ecrans-0-23-0.pw.toml"
-hash = "84109d741be49cd29581f60170eea9b69959423efd757b2d46ce065264a1c7ac"
-metafile = true
-
-[[files]]
-file = "mods/creux-hud-0-9-0.pw.toml"
-hash = "8fff0fee62db1a06180ce5dcf7f935e5779787546c8f8573e9de2858736d3e57"
-metafile = true
-
-[[files]]
-file = "mods/creux-infobulles-0-1-3.pw.toml"
-hash = "090481fe917f9ef1d713afc1bf2ec65584c4efa20e068ebebdc3aa24b8afd486"
-metafile = true
-
-[[files]]
-file = "mods/creux-maquettes-1-4-0.pw.toml"
-hash = "9ff4a6cad5f83d53771890b04f72e0d60a027d2918fa0c5fd66297758756fcd2"
-metafile = true
-
-[[files]]
-file = "mods/creux-menage-1-1-0.pw.toml"
-hash = "301e92b97db755d721f5e0d2914787cdf81cbed86569968e10faa317a570717c"
-metafile = true
-
-[[files]]
-file = "mods/creux-ponder-1-0-0.pw.toml"
-hash = "29bfbb27707e0a48aea92165374d9448deb9a78d76b9dd8429de4040de61409b"
-metafile = true
-
-[[files]]
-file = "mods/creux-tenues-0-3-0.pw.toml"
-hash = "6cb55c269ab3844f04622b77e3eceab2d894a66945755d8cc56040f5344daabd"
-metafile = true
-
-[[files]]
-file = "mods/creux-wiki-0-5-15.pw.toml"
-hash = "fdeca70a1ec933acd6c3d12ba24d871ebc4850a6e0ca3c3d5fe03edd5c6fb59d"
-metafile = true
-
-[[files]]
-file = "mods/cwb-5-0-1-1-21-0-neoforge.pw.toml"
-hash = "d1bc7ca87815a30597cfa431092bc1ac841b3df146651b1b586c024813fc407d"
-metafile = true
-
-[[files]]
-file = "mods/defaultoptions-neoforge-1-21-1-21-1-8.pw.toml"
-hash = "08685eab5ea636e75ac0ab2d4bcdaf3c905501daf9d743138165a47cef8f4dc1"
-metafile = true
-
-[[files]]
-file = "mods/drippyloadingscreen-neoforge-3-2-1-mc-1-21-1.pw.toml"
-hash = "16b84af4e0841aa125ea48f94dbb7c3c0a338187d6fae2eff47fa01787c1bc05"
-metafile = true
-
-[[files]]
-file = "mods/dynamic-fps-3-11-4-minecraft-1-21-0-neoforge.pw.toml"
-hash = "03354a4fcaed0c062ea861b90c36a38ab055bd3b2eae836921414a512e003bf3"
-metafile = true
-
-[[files]]
-file = "mods/dynamiccrosshair-9-10-1-21-1-neoforge.pw.toml"
-hash = "739e87ca6e11fbd9e26d81a74fdc61c7fe70d9022aa3a84b0c841195b31b6dee"
-metafile = true
-
-[[files]]
-file = "mods/entity-model-features-3-3-17-1-21-neoforge.pw.toml"
-hash = "e24b1c949c70ad443404aaab6d8aaac8624b8ec19228c84464d36f1f587451e6"
-metafile = true
-
-[[files]]
-file = "mods/entity-texture-features-7-2-11-1-21-neoforge.pw.toml"
-hash = "dd1c056122fe3f185246458032f0d83ae7d515efdf3a974cc3a37436cb25f83d"
-metafile = true
-
-[[files]]
-file = "mods/entityculling-neoforge-1-12-3-mc1-21-1.pw.toml"
-hash = "476467f8453761f688bd0eee9b1ac41cf15fb8aa522f21a943f533828c935f15"
-metafile = true
-
-[[files]]
-file = "mods/fallingleaves-1-21-1-2-6-0.pw.toml"
-hash = "2e6ccbccaf9ced5bb4814c4798e5d2e431a70efebf9dbf520e787ebda3c6a12b"
-metafile = true
-
-[[files]]
-file = "mods/fancymenu-neoforge-3-11-2-mc-1-21-1.pw.toml"
-hash = "826f3b67074b4d08b4547a9ce38aa2b1d6f41305d97949bdf1646ecdcafe76a0"
-metafile = true
-
-[[files]]
-file = "mods/fast-ip-ping-v1-0-13-mc1-21-1-neoforge.pw.toml"
-hash = "454736a417eca18ab7d99af6c75d1094fd70d1b8445a965adb947dd8bba38071"
-metafile = true
-
-[[files]]
-file = "mods/iris-neoforge-1-8-14-beta-1-mc1-21-1.pw.toml"
-hash = "3c2528e228611d93febef0dc96c467edd1c69c673bcb768f1f87fe650f48d742"
-metafile = true
-
-[[files]]
-file = "mods/justzoom-neoforge-3-1-0-mc-1-21-1.pw.toml"
-hash = "49189b5dd71d2a233b1ac871adff21427ea338f6970027a1b8958e8c84719780"
-metafile = true
-
-[[files]]
-file = "mods/konkrete-neoforge-1-9-9-mc-1-21.pw.toml"
-hash = "903c603fba9a66f08a8ec615454f7f27b860a1c811e5aef865310643549ee9e3"
-metafile = true
-
-[[files]]
-file = "mods/libipn-neoforge-1-21-1-6-6-3.pw.toml"
-hash = "92cbae04096bd2dc7591a450f0e9bc04246b43d0e002d8f90025be7c86b634b2"
-metafile = true
-
-[[files]]
-file = "mods/melody-neoforge-1-0-10-mc-1-21.pw.toml"
-hash = "d51293527fd097626f62efef93c519df9cc6897a791db3518fc61fc1dfa91a40"
-metafile = true
-
-[[files]]
-file = "mods/minecraft-cursor-neoforge-3-11-2-1-21-1.pw.toml"
-hash = "bf88973e8415bfab0e9abd98b1920ed0c5907c2d8aba65756601720d7796aa69"
-metafile = true
-
-[[files]]
-file = "mods/modelfix-1-21-1-10.pw.toml"
-hash = "3a6061c4eb6ffd407c690c0df9bf6be6656a08c655e61edff04790a0318fa249"
-metafile = true
-
-[[files]]
-file = "mods/moreculling-neoforge-1-21-1-1-0-11.pw.toml"
-hash = "034e0d984d1ebdaa70b2f918bbcbc3bddbdd6702f291399074da5a641c76d99c"
-metafile = true
-
-[[files]]
-file = "mods/particlerain-4-0-5-1-21-1-neoforge.pw.toml"
-hash = "c41c5aed529e089ac72c58a6b5ae845f57685d804993c7601b219579bca13628"
-metafile = true
-
-[[files]]
-file = "mods/reactivemusic-neoforge-1-3-5-1-21-1.pw.toml"
-hash = "162cfc99cbaaa6af447d81f95e8d0d378ea4b38c45cd899535a4b26c7b350715"
-metafile = true
-
-[[files]]
-file = "mods/screenshot-viewer-1-3-4-neoforge-mc1-21-1.pw.toml"
-hash = "231bab1e63dde9c7b24be9a4a946ab1af881ec8292f2f673df3c5cd7b2e48533"
-metafile = true
-
-[[files]]
-file = "mods/sodium-extra-neoforge-0-9-7-mc1-21-1.pw.toml"
-hash = "714b4be32fa64ee01b0ac46ad709ad1aaf06fe0536928d29026bf51c84ce7092"
-metafile = true
-
-[[files]]
-file = "mods/sodium-neoforge-0-8-15-mc1-21-1.pw.toml"
-hash = "ae188ecc08912817fbca1945b388e925d9af95092c1b43fbfb8c58a0513c4fbb"
-metafile = true
-
-[[files]]
-file = "mods/sodium-dynamic-lights-2-0-2-1-21-1-neoforge.pw.toml"
-hash = "a000368ae6af1d236e6fbe0d2891cece34c0296210c87539665fe94ced2a01fc"
-metafile = true
-
-[[files]]
-file = "mods/sodium-options-api-2-2-0-1-21-1-neoforge.pw.toml"
-hash = "fe3977dd0d5467e5b363beab0f8e04e59b5c2115a2acca78a109b07e3854a0eb"
-metafile = true
-
-[[files]]
-file = "mods/vbe-1-0.pw.toml"
-hash = "196e25ad59dc9b3db8c5f01eb2923cbbf19c2c85220ad895f445a4442108464d"
-metafile = true
-
-[[files]]
-file = "mods/yet-another-config-lib-v3-3-8-2-1-21-1-neoforge.pw.toml"
-hash = "c80d24335728615f05ed573c834e154b10d5eff74d34f8d63c2e8b257ce57630"
-metafile = true
-
-[[files]]
-file = "resourcepacks/better-leaves-9-6.pw.toml"
-hash = "dfcafdcfaa95b07a708d0aa4e2d36b11b39e42211ef9ee8a0241e68dda91eb44"
-metafile = true
-
-[[files]]
-file = "resourcepacks/fa-all-extensions-v1-10-3.pw.toml"
-hash = "5a9a674957bee8c36b78685892ff038b670e40d01c8893d63765ef78e69c5701"
-metafile = true
-
-[[files]]
-file = "resourcepacks/fancy-crops-v1-3.pw.toml"
-hash = "5aa1227a55c698843580d60854b7fda8f1124bffcf5ac3a4fd894a10c5ace5f2"
-metafile = true
-
-[[files]]
-file = "resourcepacks/freshanimations-v1-11-2-1-20.pw.toml"
-hash = "49c20426d49ce0e6ee568b1754366d72cd1c4bd117e10b421307d4f2c96eaf00"
-metafile = true
-
-[[files]]
-file = "resourcepacks/lowonfire-v26-2-8.pw.toml"
-hash = "da9a7cff9c6626d421aa5afecfc06a3879de40ab929ede68ccefd80468fcc2e0"
-metafile = true
-
-[[files]]
-file = "resourcepacks/sodiumtranslations.pw.toml"
-hash = "f8b0970755da3dd7432f4b64bf7f0d73f027ef8694c42a909e3d1601b8beffea"
-metafile = true
-
-[[files]]
-file = "shaderpacks/complementaryreimagined-r5-10-1.pw.toml"
-hash = "7e5396162c239a528a73f7a0d14be1aac2ffd600abd6cc15f9be95839080ebcb"
-metafile = true
-
-[[files]]
-file = "shaderpacks/complementaryunbound-r5-10-1.pw.toml"
-hash = "79cc3d81a62582d91c52cec6a9caecd519ccc6448565de9665bdeeedc18e3a46"
-metafile = true
-
-[[files]]
-file = "shaderpacks/photon-v1-4.pw.toml"
-hash = "c029fa8c004a735c0a6c0fc3a9734a6902232d42adfbc858806fb5227c61cbab"
-metafile = true
-
-[[files]]
 file = "mods/bomd-neoforge-1-21-1-3-3.pw.toml"
 hash = "e54adaf6439729b30fa755f8bdd15c968829e963cc06e5a7f6f318b54592f1c2"
 metafile = true
@@ -591,13 +241,13 @@ hash = "97856c52978b65cfbad78bcf31a62aaf4cad9a4ddd51e437fb2b3fdd1db4bccf"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-8-2.pw.toml"
-hash = "534abd732471553fe4d13340d338290be0a60256fa5ef46bbe1f294db8fa54cc"
+file = "mods/creux-colonie-0-8-3.pw.toml"
+hash = "2241cb921066294ee4d8d0e880726b29759db691c4e13b1bd874a6a470840cff"
 metafile = true
 
 [[files]]
-file = "mods/creux-effets-0-2-3.pw.toml"
-hash = "3f48c43e9296b2e6bf81b605dad43a3d46c153dfee0b26d7efc9060a5b30a637"
+file = "mods/creux-effets-0-2-6.pw.toml"
+hash = "be870d894033390087d2cf43a849b310bd1d02371a8cc6550b9bd1f2e9f08ff3"
 metafile = true
 
 [[files]]
@@ -606,8 +256,8 @@ hash = "3952997b1056ad5ef3da9a5341d98b80c3b651263f400ab9bde9d00f40142536"
 metafile = true
 
 [[files]]
-file = "mods/creux-pratiques-1-6-0.pw.toml"
-hash = "63ca2ed396d698bf577c071cde392a80c4cd8094dbc58bcaa4191cc38a24b2ae"
+file = "mods/creux-pratiques-1-6-4.pw.toml"
+hash = "dc9a32478b381050f3c519cbfde62a8cac76741d1c0ac206224a0a62e9cdadf8"
 metafile = true
 
 [[files]]
@@ -928,6 +578,356 @@ metafile = true
 [[files]]
 file = "mods/variantsandventures-neoforge-1-0-31-mc1-21-1.pw.toml"
 hash = "2e9f32a99474b27eeceef556ac1d74873f5ee6675c36490d6be62cf6d4779d6e"
+metafile = true
+
+[[files]]
+file = "mods/advancementplaques-1-21-1-neoforge-1-6-8.pw.toml"
+hash = "b56e7a312ea125274051130c4d89d13e5d9ec46fefa4747831cc2be9df11b74e"
+metafile = true
+
+[[files]]
+file = "mods/ambientsounds-neoforge-v6-4-1-mc1-21-1.pw.toml"
+hash = "8c8cf04c913834e2384655bd7f66b1bb863a685e7a63c0c93c3f6eca14555a2c"
+metafile = true
+
+[[files]]
+file = "mods/badoptimizations-3-0-1-1-20-6-1-21-8.pw.toml"
+hash = "e00b85e05398d828cf1bff20f0a6132c745ca7f542c41733f1a5a2bd18d362c2"
+metafile = true
+
+[[files]]
+file = "mods/betterpingdisplay-1-21-1-1-1.pw.toml"
+hash = "983bde5146dbfe675419eb09dc8227dccc951fc2340c7d716a8391ef1e2cca62"
+metafile = true
+
+[[files]]
+file = "mods/controlling-neoforge-1-21-1-19-0-7.pw.toml"
+hash = "1d33b1bfdac3971c1e7ef15e8768cac5b56da3f145875428547adccca4899d3b"
+metafile = true
+
+[[files]]
+file = "mods/craftpresence-2-7-1-1-21-1-neoforge.pw.toml"
+hash = "16c3d684f492951f8b6b5b15afe75bd09049651d084fe441f8fa6d0c2b56e7eb"
+metafile = true
+
+[[files]]
+file = "mods/crashassistant-neoforge-1-20-6-1-21-4-1-11-12.pw.toml"
+hash = "f47a984455c8ddf7423387d2bb2b577326ab7e0b3cf4d8b8d90f0829fe0b2779"
+metafile = true
+
+[[files]]
+file = "mods/enhanced-celestials-2-shaders-neoforge-1-21-1-2-0-0-4.pw.toml"
+hash = "26b69a23c62db586d72e509b9cf0d5cda9b103ac1656971669eb0ffa8dc487c6"
+metafile = true
+
+[[files]]
+file = "mods/euphoriapatcher-1-11-8-r5-10-1-neoforge.pw.toml"
+hash = "90724810a22b3b2d29dd53ac7ebe387f618ee2806833154f5fd54997561f2196"
+metafile = true
+
+[[files]]
+file = "mods/highlighter-1-21-neoforge-1-1-11.pw.toml"
+hash = "408336fdfb310e75643bac3340d3cca8ff9dfe4a1a29aed2786bbf4d96bb4e0c"
+metafile = true
+
+[[files]]
+file = "mods/iceberg-1-21-1-neoforge-1-3-3.pw.toml"
+hash = "3fefd12a29cd73f2a3111ba10065dc27334ebbb2cde6bf0448753e3ea8e5cb58"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast-neoforge-1-6-15-1-21-1.pw.toml"
+hash = "1834347bcb7100f98e8775dd6120fa428f52e76a96542159ba9d3b2a97f389f3"
+metafile = true
+
+[[files]]
+file = "mods/inventoryprofilesnext-neoforge-1-21-1-2-2-5.pw.toml"
+hash = "9aef897e8a33c6738c3dd67929be045af8d506593922e89ade7482a4c454477e"
+metafile = true
+
+[[files]]
+file = "mods/justenoughprofessions-neoforge-1-21-1-4-0-5.pw.toml"
+hash = "5c204b98f695790f52101a38533556b09d6fd2e904b2adc96f82028fd9ae65ff"
+metafile = true
+
+[[files]]
+file = "mods/legendarytooltips-1-21-1-neoforge-1-5-5.pw.toml"
+hash = "0e9b2c35f115488256963b27bdccdf8aa7ff9192f56e2d59aa83dbb47b01fb2c"
+metafile = true
+
+[[files]]
+file = "mods/mousetweaks-neoforge-mc1-21-2-26-1.pw.toml"
+hash = "fc45b10783dd287f0d6257eff99dabdb270a3d9bb012ab5e77e7c3920362f85b"
+metafile = true
+
+[[files]]
+file = "mods/pickupnotifier-v21-1-0-1-21-1-neoforge.pw.toml"
+hash = "166ae691ed6f374852412396ed1e82c5a6b96aaab4ca1b3c0edb6192ade130a4"
+metafile = true
+
+[[files]]
+file = "mods/prism-1-21-1-neoforge-1-0-11.pw.toml"
+hash = "dfcad2fd4b50674eac5a938b029978a988765689674abb9a58630b49d8ad3fe3"
+metafile = true
+
+[[files]]
+file = "mods/searchables-neoforge-1-21-1-1-0-2.pw.toml"
+hash = "f45dd0247e7ed564df8bf9260ce75f6c3dadade37d73855c073ab4ef746602bb"
+metafile = true
+
+[[files]]
+file = "mods/stylisheffects-v21-1-2-1-21-1-neoforge.pw.toml"
+hash = "34c68dc3090c6bdde582528abb9388e8218de39d1e64f83f99cb55fb6a58abe4"
+metafile = true
+
+[[files]]
+file = "mods/unilib-1-2-1-1-21-1-neoforge.pw.toml"
+hash = "0ce1d3d3dc926d9dade9c37da420c96041d2dc4d518aa51615f31b97a056024d"
+metafile = true
+
+[[files]]
+file = "mods/athena-neoforge-1-21-1-4-0-6.pw.toml"
+hash = "82a03b60c21cafaa0f4f4196bbe3a2059242d7aebef02942be76e55b11ef76a7"
+metafile = true
+
+[[files]]
+file = "mods/balm-neoforge-1-21-1-21-0-64.pw.toml"
+hash = "f1cc4343d5efd04935c8134df874e55fab02ed8fd0662d18e866cf1b59c54d9d"
+metafile = true
+
+[[files]]
+file = "mods/chat-heads-0-15-7-neoforge-1-21.pw.toml"
+hash = "9508d6a8b3538b267e0697a55afef1ed45fa41e7319cdc56973d0bf672f7e5e5"
+metafile = true
+
+[[files]]
+file = "mods/creux-arbre-1-3-0.pw.toml"
+hash = "03d462ead6524c689ad1a3eab70ba516437a8c90705c9a372a47a1020ce952b1"
+metafile = true
+
+[[files]]
+file = "mods/creux-ecrans-0-23-1.pw.toml"
+hash = "72a6ca57ef55e2866b4a6117c4764650b2d2cca4f2f397ffda004bd30aa46aec"
+metafile = true
+
+[[files]]
+file = "mods/creux-hud-0-9-0.pw.toml"
+hash = "8fff0fee62db1a06180ce5dcf7f935e5779787546c8f8573e9de2858736d3e57"
+metafile = true
+
+[[files]]
+file = "mods/creux-infobulles-0-1-3.pw.toml"
+hash = "090481fe917f9ef1d713afc1bf2ec65584c4efa20e068ebebdc3aa24b8afd486"
+metafile = true
+
+[[files]]
+file = "mods/creux-maquettes-1-4-0.pw.toml"
+hash = "9ff4a6cad5f83d53771890b04f72e0d60a027d2918fa0c5fd66297758756fcd2"
+metafile = true
+
+[[files]]
+file = "mods/creux-menage-1-1-0.pw.toml"
+hash = "301e92b97db755d721f5e0d2914787cdf81cbed86569968e10faa317a570717c"
+metafile = true
+
+[[files]]
+file = "mods/creux-ponder-1-0-0.pw.toml"
+hash = "29bfbb27707e0a48aea92165374d9448deb9a78d76b9dd8429de4040de61409b"
+metafile = true
+
+[[files]]
+file = "mods/creux-tenues-0-3-0.pw.toml"
+hash = "6cb55c269ab3844f04622b77e3eceab2d894a66945755d8cc56040f5344daabd"
+metafile = true
+
+[[files]]
+file = "mods/creux-wiki-0-5-16.pw.toml"
+hash = "e89997f2e00b2f27c110d691de32432eeacf211e1ba2e7d4abc864c6b2934076"
+metafile = true
+
+[[files]]
+file = "mods/cwb-5-0-1-1-21-0-neoforge.pw.toml"
+hash = "d1bc7ca87815a30597cfa431092bc1ac841b3df146651b1b586c024813fc407d"
+metafile = true
+
+[[files]]
+file = "mods/defaultoptions-neoforge-1-21-1-21-1-8.pw.toml"
+hash = "08685eab5ea636e75ac0ab2d4bcdaf3c905501daf9d743138165a47cef8f4dc1"
+metafile = true
+
+[[files]]
+file = "mods/drippyloadingscreen-neoforge-3-2-1-mc-1-21-1.pw.toml"
+hash = "16b84af4e0841aa125ea48f94dbb7c3c0a338187d6fae2eff47fa01787c1bc05"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-fps-3-11-4-minecraft-1-21-0-neoforge.pw.toml"
+hash = "03354a4fcaed0c062ea861b90c36a38ab055bd3b2eae836921414a512e003bf3"
+metafile = true
+
+[[files]]
+file = "mods/dynamiccrosshair-9-10-1-21-1-neoforge.pw.toml"
+hash = "739e87ca6e11fbd9e26d81a74fdc61c7fe70d9022aa3a84b0c841195b31b6dee"
+metafile = true
+
+[[files]]
+file = "mods/entity-model-features-3-3-17-1-21-neoforge.pw.toml"
+hash = "e24b1c949c70ad443404aaab6d8aaac8624b8ec19228c84464d36f1f587451e6"
+metafile = true
+
+[[files]]
+file = "mods/entity-texture-features-7-2-11-1-21-neoforge.pw.toml"
+hash = "dd1c056122fe3f185246458032f0d83ae7d515efdf3a974cc3a37436cb25f83d"
+metafile = true
+
+[[files]]
+file = "mods/entityculling-neoforge-1-12-3-mc1-21-1.pw.toml"
+hash = "476467f8453761f688bd0eee9b1ac41cf15fb8aa522f21a943f533828c935f15"
+metafile = true
+
+[[files]]
+file = "mods/fallingleaves-1-21-1-2-6-0.pw.toml"
+hash = "2e6ccbccaf9ced5bb4814c4798e5d2e431a70efebf9dbf520e787ebda3c6a12b"
+metafile = true
+
+[[files]]
+file = "mods/fancymenu-neoforge-3-11-2-mc-1-21-1.pw.toml"
+hash = "826f3b67074b4d08b4547a9ce38aa2b1d6f41305d97949bdf1646ecdcafe76a0"
+metafile = true
+
+[[files]]
+file = "mods/fast-ip-ping-v1-0-13-mc1-21-1-neoforge.pw.toml"
+hash = "454736a417eca18ab7d99af6c75d1094fd70d1b8445a965adb947dd8bba38071"
+metafile = true
+
+[[files]]
+file = "mods/iris-neoforge-1-8-14-beta-1-mc1-21-1.pw.toml"
+hash = "3c2528e228611d93febef0dc96c467edd1c69c673bcb768f1f87fe650f48d742"
+metafile = true
+
+[[files]]
+file = "mods/justzoom-neoforge-3-1-0-mc-1-21-1.pw.toml"
+hash = "49189b5dd71d2a233b1ac871adff21427ea338f6970027a1b8958e8c84719780"
+metafile = true
+
+[[files]]
+file = "mods/konkrete-neoforge-1-9-9-mc-1-21.pw.toml"
+hash = "903c603fba9a66f08a8ec615454f7f27b860a1c811e5aef865310643549ee9e3"
+metafile = true
+
+[[files]]
+file = "mods/libipn-neoforge-1-21-1-6-6-3.pw.toml"
+hash = "92cbae04096bd2dc7591a450f0e9bc04246b43d0e002d8f90025be7c86b634b2"
+metafile = true
+
+[[files]]
+file = "mods/melody-neoforge-1-0-10-mc-1-21.pw.toml"
+hash = "d51293527fd097626f62efef93c519df9cc6897a791db3518fc61fc1dfa91a40"
+metafile = true
+
+[[files]]
+file = "mods/minecraft-cursor-neoforge-3-11-2-1-21-1.pw.toml"
+hash = "bf88973e8415bfab0e9abd98b1920ed0c5907c2d8aba65756601720d7796aa69"
+metafile = true
+
+[[files]]
+file = "mods/modelfix-1-21-1-10.pw.toml"
+hash = "3a6061c4eb6ffd407c690c0df9bf6be6656a08c655e61edff04790a0318fa249"
+metafile = true
+
+[[files]]
+file = "mods/moreculling-neoforge-1-21-1-1-0-11.pw.toml"
+hash = "034e0d984d1ebdaa70b2f918bbcbc3bddbdd6702f291399074da5a641c76d99c"
+metafile = true
+
+[[files]]
+file = "mods/particlerain-4-0-5-1-21-1-neoforge.pw.toml"
+hash = "c41c5aed529e089ac72c58a6b5ae845f57685d804993c7601b219579bca13628"
+metafile = true
+
+[[files]]
+file = "mods/reactivemusic-neoforge-1-3-5-1-21-1.pw.toml"
+hash = "162cfc99cbaaa6af447d81f95e8d0d378ea4b38c45cd899535a4b26c7b350715"
+metafile = true
+
+[[files]]
+file = "mods/screenshot-viewer-1-3-4-neoforge-mc1-21-1.pw.toml"
+hash = "231bab1e63dde9c7b24be9a4a946ab1af881ec8292f2f673df3c5cd7b2e48533"
+metafile = true
+
+[[files]]
+file = "mods/sodium-extra-neoforge-0-9-7-mc1-21-1.pw.toml"
+hash = "714b4be32fa64ee01b0ac46ad709ad1aaf06fe0536928d29026bf51c84ce7092"
+metafile = true
+
+[[files]]
+file = "mods/sodium-neoforge-0-8-15-mc1-21-1.pw.toml"
+hash = "ae188ecc08912817fbca1945b388e925d9af95092c1b43fbfb8c58a0513c4fbb"
+metafile = true
+
+[[files]]
+file = "mods/sodium-dynamic-lights-2-0-2-1-21-1-neoforge.pw.toml"
+hash = "a000368ae6af1d236e6fbe0d2891cece34c0296210c87539665fe94ced2a01fc"
+metafile = true
+
+[[files]]
+file = "mods/sodium-options-api-2-2-0-1-21-1-neoforge.pw.toml"
+hash = "fe3977dd0d5467e5b363beab0f8e04e59b5c2115a2acca78a109b07e3854a0eb"
+metafile = true
+
+[[files]]
+file = "mods/vbe-1-0.pw.toml"
+hash = "196e25ad59dc9b3db8c5f01eb2923cbbf19c2c85220ad895f445a4442108464d"
+metafile = true
+
+[[files]]
+file = "mods/yet-another-config-lib-v3-3-8-2-1-21-1-neoforge.pw.toml"
+hash = "c80d24335728615f05ed573c834e154b10d5eff74d34f8d63c2e8b257ce57630"
+metafile = true
+
+[[files]]
+file = "resourcepacks/better-leaves-9-6.pw.toml"
+hash = "dfcafdcfaa95b07a708d0aa4e2d36b11b39e42211ef9ee8a0241e68dda91eb44"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fa-all-extensions-v1-10-3.pw.toml"
+hash = "5a9a674957bee8c36b78685892ff038b670e40d01c8893d63765ef78e69c5701"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fancy-crops-v1-3.pw.toml"
+hash = "5aa1227a55c698843580d60854b7fda8f1124bffcf5ac3a4fd894a10c5ace5f2"
+metafile = true
+
+[[files]]
+file = "resourcepacks/freshanimations-v1-11-2-1-20.pw.toml"
+hash = "49c20426d49ce0e6ee568b1754366d72cd1c4bd117e10b421307d4f2c96eaf00"
+metafile = true
+
+[[files]]
+file = "resourcepacks/lowonfire-v26-2-8.pw.toml"
+hash = "da9a7cff9c6626d421aa5afecfc06a3879de40ab929ede68ccefd80468fcc2e0"
+metafile = true
+
+[[files]]
+file = "resourcepacks/sodiumtranslations.pw.toml"
+hash = "f8b0970755da3dd7432f4b64bf7f0d73f027ef8694c42a909e3d1601b8beffea"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementaryreimagined-r5-10-1.pw.toml"
+hash = "7e5396162c239a528a73f7a0d14be1aac2ffd600abd6cc15f9be95839080ebcb"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementaryunbound-r5-10-1.pw.toml"
+hash = "79cc3d81a62582d91c52cec6a9caecd519ccc6448565de9665bdeeedc18e3a46"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon-v1-4.pw.toml"
+hash = "c029fa8c004a735c0a6c0fc3a9734a6902232d42adfbc858806fb5227c61cbab"
 metafile = true
 
 [[files]]
@@ -4821,7 +4821,7 @@ hash = "e871ccdb67c6aa7324077ac11978281dee69759e0e4f2e42b032ac8b378c9a8f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_217_competences.js"
-hash = "0e20bd18e6122b9b13e196136c9ea40a86775683898eee179fe329ceb1b2a7d0"
+hash = "6e3c7c75915c476c3b4ce8eaa9c101d1d6bdb486a2ea4fa1fcc88173cb6a46d2"
 
 [[files]]
 file = "kubejs/client_scripts/creux_219_taverne.js"
@@ -4953,7 +4953,7 @@ hash = "0d7da09028f33b993b17a9460fcc2d6240b11da7b3eb64e50272fa34d85523b6"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_conquete_page.js"
-hash = "dc4679d95fa1763173f6b819e8ddc07129b80b623a37f67ac97e01418013b15a"
+hash = "1486e54d979fc495d3750bc2c7d9c64dfd4b6ef9be7fef7eceb5f53e6fea4113"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_fetes.js"
@@ -4981,7 +4981,7 @@ hash = "f9a3814258487cb7d533aa1b1ad5fc1b357f8aac6e748a2cdcd7f485639dee5c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_266_choix.js"
-hash = "b7f239e520c92830295d7d7c3d4bddf78e96d1ef675fa09985d5f5dd83fda8a0"
+hash = "0b5305c952e9756b3bcce92a72d2399a26b148c5fc8fff62c2792c40a10e190a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_268_baton.js"
@@ -5001,7 +5001,7 @@ hash = "2db1be60f5386364bcacf782ec0c2e682b0495b7c45e1a75219d8d0cc1aabe3d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_271_controle.js"
-hash = "d574965f3e71c1dbdc24ad1e01eaefcebe8d4c88e8a36fb4cc08da17ec4e6182"
+hash = "67aacf0cccf2aab6d8c41d717087b14f20811a97cd8695d74d48e5813b171ba1"
 
 [[files]]
 file = "kubejs/client_scripts/creux_271_etats.js"
@@ -5009,7 +5009,7 @@ hash = "d4daecdac087647adf1c37379307ffebc07754a94146c3deaae19e2ab8722d78"
 
 [[files]]
 file = "kubejs/client_scripts/creux_272_annonces_regions.js"
-hash = "42b8cba15a43457d0f83b93c95c89652e6a57f7e22134ce85c205857a1011776"
+hash = "8915875215fcef3d6ebb8991ea4fc4c5114bdb4d681d4a75a53a8a3bf624ac5d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_272_effets_objets.js"
@@ -5045,7 +5045,7 @@ hash = "94e6fe1d5dbfea2b6d9a9a8e516df9c573c376c22c54ce05d8c1548d39359af3"
 
 [[files]]
 file = "kubejs/client_scripts/creux_319_sceptre.js"
-hash = "086f5dc0039ff2f99475e85af5a1fb5041b3981132f57d9fe5e2335dbdc6fddc"
+hash = "10b3fc5fa7f33a1719883d6adef5cec9c139a7faf281d495b589da72ba6c74e8"
 
 [[files]]
 file = "kubejs/client_scripts/creux_334_catalogue.js"
@@ -5113,7 +5113,7 @@ hash = "943cc394af087edb83d695c340bb0b0e3060dc923fa9cc254f40680bad59a96a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_metiers.js"
-hash = "3380f5d9d2ca1268a4494ff2553f23f0af3b70c9a859629ea77a1b516e848f03"
+hash = "ef1a805c06a597a57c47b2bd4fb4c5d3821f21ae1f27fda4bf5b7c95c4fcbd73"
 
 [[files]]
 file = "kubejs/client_scripts/creux_metiers26.js"
@@ -5165,7 +5165,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "73ac4ad769045c0d2b4621afb115011bc87269214d80af15ccdb4d911b5135ad"
+hash = "b76c7e52f0af93f01806867e3a51648fbc1ebb50f8cd20692cd979ce09c6f564"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -5490,8 +5490,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "89e5c95f5d23d8df0926ecaba5a5d8fa220058e6d254ed55765e5d5aee77516f"
+hash = "b63abb20b0ed91a61eba0fff9a8ab514dfd206b0884124207153e3602a9b5e09"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "b07056132f2b1dc04c63157c0b5a092f6a17ae59352f7ca74ecb3feb5c340959"
+hash = "47dcef23e652b69ee805a362e8e55e84967f04062cb207e80625bae8ec935c6f"

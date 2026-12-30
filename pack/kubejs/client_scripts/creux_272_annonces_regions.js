@@ -42,7 +42,7 @@ function arRecevoir(v) {
     arFile = arFile.filter(q => !q.entree)
   }
   let duree = v.genre == 'region_prise' ? 4000 : v.genre == 'faits' ? 6000 : 2000
-  arFile.push({ v: v, entree: entree, duree: duree, reste: duree, debut: null, panneau: false })
+  arFile.push({ v: v, entree: entree, duree: duree, reste: duree, debut: null })
 }
 function arChoisir(ms) {
   if (arVue && arVue.debut != null) {
@@ -232,8 +232,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
   let ms = Date.now(), q = arChoisir(ms)
   if (!q) return
   if (arPanneauLocal(q.v)) {
-    // Réutiliser le panneau déplaçable. Une progression ultérieure le réveille normalement.
-    if (!q.panneau) { rgVueA = ms + q.reste - RG.calme; q.panneau = true }
+    arVue = null // Le panneau régional l’affiche déjà. Ne pas rejouer la bannière à la sortie.
     return
   }
   let g = e.getGuiGraphics()

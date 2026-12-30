@@ -48,43 +48,53 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ClientT
   Client.gameMode.useItem(p, Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND)
 })
 
-// Deux cartes de même taille. L’arme tenue indique le style, aucun choix à acheter.
-function klDeuxStyles(p, A, styles, x, y, l, h, tenue) {
+// Deux cartes de présentation. L’arme tenue indique le style.
+function klDeuxStyles(p, A, styles, x, y, l, tenue) {
   let w = (l - 8) / 2
-  styles.forEach((style, i) => {
-    let v = [style.titre, style.tenue, style.resume].concat(style.lignes)
+  function carte(P, style, i, hauteur) {
     let b = x + i * (w + 8), actif = tenue(style, i)
-    p.pave(b, y, w, h, 4, actif ? 0xffe6ce9a | 0 : 0xffecdfc3 | 0)
-    if (actif) p.contour(b, y, w, h, 4, 1, A.BRUN_FONCE)
-    p.objet(A.objet(style.image), b + 5, y + 4, 25)
-    p.ecrire(3, 11.6, v[0], b + 34, y + 14, A.ENCRE)
-    p.ecrire(1, 8.6, v[1], b + 34, y + 25, A.BRUN_FONCE)
-    for (let j = 2; j < v.length; j++) {
-      let texte = klMajuscule(klTouches(v[j])), f = j == 5 ? 1 : 0
-      p.ecrire(f, Math.min(8.9, 8.9 * (w - 14) / p.largeur(f, 8.9, texte)), texte, b + 7, y + 40 + (j - 2) * 11.5, j == 5 ? A.BRUN_FONCE : A.ENCRE)
+    if (hauteur) {
+      P.pave(b,y,w,hauteur,4,actif ? 0xffe6ce9a | 0 : 0xffecdfc3 | 0)
+      if (actif) P.contour(b,y,w,hauteur,4,1,A.BRUN_FONCE)
     }
-  })
+    P.objet(A.objet(style.image), b + 5, y + 4, 25)
+    let yy = klTexte(P,3,11.6,style.titre,b+34,y+14,w-40,A.ENCRE)
+    yy = klTexte(P,1,9,style.tenue,b+34,yy,w-40,A.BRUN_FONCE)
+    yy = Math.max(y+40,yy+3)
+    let lignes = [style.resume].concat(style.lignes)
+    lignes.forEach((s,j) => {
+      yy = klTexte(P,j == 3 ? 1 : 0,9,klMajuscule(klTouches(s)),b+7,yy,w-14,j == 3 ? A.BRUN_FONCE : A.ENCRE)
+    })
+    return yy-y-4
+  }
+  let mesure = klMesure(p)
+  let hauteur = styles.reduce((m,s,i) => Math.max(m,carte(mesure,s,i,0)),0)
+  styles.forEach((s,i) => carte(p,s,i,hauteur))
+  return y + hauteur + 7
 }
-function klTroisPassifs(p, A, F, q, x, l, z, note) {
-  q.passifs.forEach((v, i) => {
-    let b = x + i * l / 3, acquis = klEtat.niveau >= F.niveaux[i]
-    let r = klVignette(p, v[2], b, z - 42, 22, acquis)
-    p.ecrire(1, 8.7, v[0], b + r, z - 33, acquis ? A.ENCRE : A.ENCRE_DOUCE)
-    p.ecrire(0, 8.2, 'Niv. ' + F.niveaux[i] + note(i), b + r, z - 22, A.BRUN_FONCE)
+function klTroisPassifs(p, A, F, q, x, l, y, note) {
+  y = klTexte(p,3,10.8,'Passifs',x,y+10,l,A.ENCRE) - 4
+  q.passifs.forEach((v,i) => {
+    let acquis = klEtat.niveau >= F.niveaux[i]
+    y = klBande(p,A,v[0],'Niveau '+F.niveaux[i]+note(i),v[1],x,y,l,
+      acquis ? A.ENCRE : A.ENCRE_DOUCE,v[2],acquis)
   })
+  return y
 }
-function klStylesMage(p, A, F, q, x, y, l, z, mien) {
+function klStylesMage(p, A, F, q, x, y, l, mien) {
   let s = q.sceptre, tenu = mien && Client.player ? String(Client.player.mainHandItem.id) : ''
-  klDeuxStyles(p, A, q.styles, x, y, l, z - y - 64, (style, i) => i ? tenu == style.image : s.batons.indexOf(tenu) >= 0)
+  y = klDeuxStyles(p,A,q.styles,x,y,l,(style,i) => i ? tenu == style.image : s.batons.indexOf(tenu) >= 0)
   let soin = klMajuscule(klTouches(s.soinAccroupi ? '{key.use} pour soigner si la seconde main est libre.' : '{key.use} pour soigner.')) + ' Changement en ' + s.attente + '.'
-  p.ecrire(0, 8.6, soin, x, z - 51, A.ENCRE)
-  klTroisPassifs(p, A, F, q, x, l, z, i => i == 2 ? ' · les deux' : ' · bâton')
-  p.ecrire(0, 8.4, (q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') + 'Détails des sorts et du soin dans le wiki.', x, z - 12, A.ENCRE_DOUCE)
+  y = klTexte(p,0,9,soin,x,y+9,l,A.ENCRE)
+  y = klTroisPassifs(p,A,F,q,x,l,y,i => i == 2 ? ' · les deux' : ' · bâton')
+  return klTexte(p,0,9,(q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') +
+    'Détails des sorts et du soin dans le wiki.',x,y+9,l,A.ENCRE_DOUCE) - 8
 }
-function klStylesArcher(p, A, F, q, x, y, l, z, mien) {
+function klStylesArcher(p, A, F, q, x, y, l, mien) {
   let arme = mien && Client.player ? Client.player.mainHandItem : null
-  klDeuxStyles(p, A, q.styles, x, y, l, z - y - 64, style => !!arme && (style.cle == 'arc' ? String(arme.id) == style.image : arme.hasTag('creux:pratique_arbalete')))
-  p.ecrire(0, 8.6, klTouches('Geste · ' + q.geste.nom + '. ' + q.geste.rappel) + '. ' + q.geste.repos + '.', x, z - 51, A.ENCRE)
-  klTroisPassifs(p, A, F, q, x, l, z, () => '')
-  p.ecrire(0, 8.4, (q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') + 'Tous les détails dans le wiki.', x, z - 12, A.ENCRE_DOUCE)
+  y = klDeuxStyles(p,A,q.styles,x,y,l,style => !!arme && (style.cle == 'arc' ? String(arme.id) == style.image : arme.hasTag('creux:pratique_arbalete')))
+  y = klTexte(p,0,9,klTouches('Geste · ' + q.geste.nom + '. ' + q.geste.rappel) + '. ' + q.geste.repos + '.',x,y+9,l,A.ENCRE)
+  y = klTroisPassifs(p,A,F,q,x,l,y,() => '')
+  return klTexte(p,0,9,(q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') +
+    'Tous les détails dans le wiki.',x,y+9,l,A.ENCRE_DOUCE) - 8
 }

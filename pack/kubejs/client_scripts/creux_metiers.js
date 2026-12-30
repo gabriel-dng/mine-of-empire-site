@@ -6,7 +6,7 @@ const MET_LISTE = [
     'Retour de bataille','retour_de_bataille','Ramasser son butin après le combat.'],
   ['arc','Tireur','touche','bow','Touchez des monstres à l’arc ou à l’arbalète. Trois touches au plus par cible.',
     'Prise lointaine','prise_lointaine','Rapporter le butin de ses tirs.'],
-  ['minage','Mineur','minerai','iron_pickaxe','Extrayez des minerais naturels avec la bonne pioche. Un filon compte pour un geste, avec ou sans la touche.',
+  ['minage','Mineur','point','iron_pickaxe','Seul le bloc naturel visé compte : pierre, terre, sable ou gravier 1 pt, minerai 20, diamant 100, émeraude 300.',
     'Appel du minerai','appel_du_minerai','Ramasser ses minerais à 4 blocs.'],
   ['chasse','Chasseur','prise','leather','Chassez du gibier sauvage. Les animaux d’élevage sont exclus.',
     'Longue piste','longue_piste','Ramasser son gibier à 36 blocs.'],
@@ -165,7 +165,7 @@ function metNiveau(cle) {
 }
 function metVueActive() { return !!metLignes }
 function metNomRecolte(id) {
-  return metLignes && ({minerais:'Mineur',bois:'Bûcheron',cultures:'Fermier',pierre:'Lot seul',terres:'Lot seul'})[id]
+  return metLignes && ({minerais:'Mineur',bois:'Bûcheron',cultures:'Fermier',pierre:'Mineur',terres:'Mineur'})[id]
 }
 function metEffacer() {
   metPoints=false;metG=false;metCombat=[];metTrente=[];metQuarante=[];metCinquante=[];metEquipes={};metStat=-1
@@ -214,9 +214,16 @@ function metLire(d) {
         || e.slice(0,3).some(n=>typeof n!='number'|| !isFinite(n) || n<0)
         || !(e[0] >= 1 && e[0] <= 50 && e[0] == Math.floor(e[0]))
         || !isFinite(e[1]) || e[1] < s[e[0]-1] || e[0] < 50 && e[1] >= s[e[0]]) throw 'Données invalides pour ' + q[0]
-    let n = e[0], bas = s[n-1], haut = s[n], max = n == 50
-    return { n:n, total:e[1], depart:e[2], ouvert15:e[3]===true, ouvert20:e[4]===true, max:max, fait:e[1]-bas, besoin:max ? 0 : haut-bas,
-      reste:max ? 0 : haut-e[1], part:max ? 1 : (e[1]-bas)/(haut-bas), seuils:s }
+    let n = e[0], max = n == 50, total = e[1], depart = e[2]
+    if (q[0] == 'minage') {
+      s = s.map(x => x * 20)
+      total = Math.floor(total * 20 + 1e-8)
+      total = Math.max(s[n-1], max ? total : Math.min(total, s[n]-1))
+      depart *= 20
+    }
+    let bas = s[n-1], haut = s[n]
+    return { n:n, total:total, depart:depart, ouvert15:e[3]===true, ouvert20:e[4]===true, max:max, fait:total-bas, besoin:max ? 0 : haut-bas,
+      reste:max ? 0 : haut-total, part:max ? 1 : (total-bas)/(haut-bas), seuils:s }
   })
   let avant = metLignes
   metLignes = suite; metSeuils = seuils
@@ -398,7 +405,7 @@ function metProgression(a,p,A,i,x,y,w,h) {
     for(let k=0;k<50;k++){
       let n=k+1,Y=y+24+k*pas-d,effet=l.find(o=>o[0]==n),ici=n==v.n
       if ((n==25||n==35) && MET_PROGRES[i]) effet=[n,q[5]+' +',q[6],'minecraft:'+q[3],metRenfort(i,n),v.ouvert15&&v.n>=n,false,v.ouvert15]
-      let vise=a.zone('metNiv'+i+'_'+n,x,Y,w,pas-2,()=>{metDetail=effet||[n,'Niveau '+n,q[0],'minecraft:'+q[3],metUnite(i,v.seuils[k])+' en tout.',false,true]})
+      let vise=a.zone('metNiv'+i+'_'+n,x,Y,w,pas-2,()=>{metDetail=effet||[n,'Niveau '+n,q[0],'minecraft:'+q[3],metUnite(i,v.seuils[n-1])+' en tout.',false,true]})
       if(ici||vise)p.pave(x,Y,w,pas-2,4,A.BOIS_VISE)
       if(ici)p.aplat(x,Y+2,2,pas-6,A.LAITON)
       p.droite(1,10,String(n),x+21,Y+15,n<=v.n?A.OR:A.DOUX)
@@ -449,7 +456,7 @@ function metFichePoints(a,p,A) {
       let label=o[6]?(n==1?'Départ':metPointsGagnes(i,1)):o[1]
       let dx=o[6]?94:117
       p.ecrire(1,9.7,p.court(1,9.7,label,w-dx-70),x+dx,Y+14,k)
-      let etat=o[5]?'Actif':n==v.n?'Atteint':n>=15&&!o[6]&&!o[7]?'Aperçu':n<v.n?'Acquis':n==v.n+1?'En cours':'À venir'
+      let etat=o[5]?'Actif':n>=15&&!o[6]&&!o[7]?'Aperçu':n==v.n?'Atteint':n<v.n?'Acquis':n==v.n+1?'En cours':'À venir'
       p.droite(0,9.7,etat,x+w-11,Y+14,doux)
     })
   } finally { a.finDefiler() }

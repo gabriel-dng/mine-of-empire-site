@@ -1,5 +1,51 @@
 [
   {
+    "date": "2026-12-30",
+    "titre": "À chacun son métier",
+    "points": [
+      "Appuyez sur K : la page Compétences montre vos métiers et leurs pouvoirs.",
+      "Métiers : les pouvoirs, les passifs et les talents sont ouverts.",
+      "Mineur : pierre, terre, sable et gravier naturels font progresser et comptent pour le salaire commun.",
+      "Magicien : se soigner ne coûte plus que du mana, et le troisième trait couvre la cible de givre.",
+      "Ville : le plan montre les bâtiments en volume.",
+      "Sac : la fabrication passe en haut de la fiche.",
+      "Dons aux chantiers : ils attendent quand un casier est hors de vue, et un refus dit pourquoi."
+    ],
+    "numero": 34,
+    "accroche": "Vos métiers ont enfin des pouvoirs. La pierre, elle, n'a pas demandé à être payée.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur K : la page Compétences montre vos métiers et leurs pouvoirs."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Métiers : les pouvoirs, les passifs et les talents sont ouverts.",
+          "Mineur : pierre, terre, sable et gravier naturels font progresser et comptent pour le salaire commun.",
+          "Magicien : se soigner ne coûte plus que du mana, et le troisième trait couvre la cible de givre.",
+          "Ville : le plan montre les bâtiments en volume.",
+          "Sac : la fabrication passe en haut de la fiche."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Dons aux chantiers : ils attendent quand un casier est hors de vue, et un refus dit pourquoi."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Le Mineur demande déjà une pause."
+  },
+  {
     "date": "2026-12-28",
     "titre": "Le nouveau pays",
     "points": [

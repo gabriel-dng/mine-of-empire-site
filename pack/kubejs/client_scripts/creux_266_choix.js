@@ -67,25 +67,94 @@ function klCarte(a, p, A, cle, ici, note, gris, x, y, l, h, agir) {
   }
   if (ici) p.contour(x, y, l, h, 5, 1.4, A.OR)
 }
-// Avec un état, cinq pouvoirs au lieu de quatre : compter les lignes d'abord, puis répartir la place jusqu'à « fin », dernière ligne permise.
-function klCinq(p, A, blocs, x, y, l, fin) {
-  let cote = 21, textes = blocs.map(b => {
-    let retrait = b[4] ? cote + 6 : 0, r = []
-    klLignes(p, 9.3, klMajuscule(klTouches(b[2])), l - retrait, 2, s => r.push(s))
-    return { retrait: retrait, lignes: r }
-  })
-  let tete = 11.5, pas = 11, place = () => (fin - y - textes.reduce((n, t) => n + tete + (t.lignes.length - 1) * pas, 0)) / Math.max(1, blocs.length - 1), vide = place()
-  if (vide < 12) { tete = 10; pas = 9.9; vide = place() } // textes longs : resserrer les lignes plutôt que les titres
-  vide = Math.max(0, Math.min(17, vide))
-  let image = Math.min(cote, tete + 9, tete - 0.5 + vide)
-  blocs.forEach((b, i) => {
-    let t = textes[i], tx = x + t.retrait, k = b[3] ? A.ENCRE : A.ENCRE_DOUCE
-    if (t.retrait && image >= 10) klVignette(p, b[4], x, y - 8.5, image, b[3], b[5])
-    let bout = p.ecrire(3, 10.8, b[0], tx, y, k)
-    p.droite(1, 8.8, p.court(1, 8.8, b[1], x + l - bout - 8), x + l, y, b[3] ? A.BRUN_FONCE : A.ENCRE_DOUCE)
-    t.lignes.forEach((s, j) => p.ecrire(0, 9.3, s, tx, y + tete + j * pas, k))
-    y += tete + (t.lignes.length - 1) * pas + vide
-  })
+// Calcule la place des lignes avant de poser le cadre du texte défilant.
+function klTexte(p, police, taille, texte, x, y, largeur, couleur) {
+  let lignes = p.lignes(police, taille, klTouches(texte), largeur, Math.max(2, texte.length))
+  for (let i = 0; i < lignes.size(); i++) p.ecrire(police, taille, String(lignes.get(i)), x, y + i * 12, couleur)
+  return y + lignes.size() * 12
+}
+function klBande(p, A, titre, note, texte, x, y, largeur, couleur, image, acquis, dossier) {
+  let retrait = image ? klVignette(p, image, x, y, 23, acquis, dossier) : 0
+  let tx = x + retrait, w = largeur - retrait, ligne = y + 9
+  let enLigne = note && p.largeur(3, 10.8, titre) + p.largeur(1, 9, note) + 10 <= w
+  ligne = klTexte(p, 3, 10.8, titre, tx, ligne, w, couleur)
+  if (enLigne) p.droite(1, 9, note, x + largeur, ligne - 12, A.BRUN_FONCE)
+  else if (note) ligne = klTexte(p, 1, 9, note, tx, ligne, w, A.BRUN_FONCE)
+  ligne = klTexte(p, 0, 9.3, texte, tx, ligne, w, couleur)
+  return Math.max(y + (retrait ? 23 : 0), ligne - 6) + 7
+}
+// Rhino refuse « ... » dans les paramètres et les appels : arguments écrits en entier.
+function klMesure(p) {
+  return {
+    lignes: (f,t,texte,large,max) => p.lignes(f,t,texte,large,max), largeur: (f,t,texte) => p.largeur(f,t,texte),
+    court: (f,t,texte,large) => p.court(f,t,texte,large),
+    ecrire: (f,t,texte,x) => x + p.largeur(f,t,texte),
+    droite() {}, centrer() {}, pave() {}, contour() {}, aplat() {}, image() {}, objet() {}
+  }
+}
+function klCorps(p, A, F, e, q, sous, ici, mien, paire, x, y, l) {
+  let bloc = (nom, marque, texte, acquis, teinte, image, dossier) => {
+    y = klBande(p,A,nom,marque,klMajuscule(klTouches(texte)),x,y,l,
+      teinte || (acquis ? A.ENCRE : A.ENCRE_DOUCE),image,acquis,dossier)
+  }
+  let sens = sous && F.deux_sens && F.deux_sens.some(k => k.cle == e.classe + '+' + ici) ? F.deux_sens : null
+  if (q.protection) y = klStyles25(p,A,F,q,x,y,l,mien ? e.style : '')
+  else if (!sous && q.sceptre) y = klStylesMage(p,A,F,q,x,y,l,mien)
+  else if (!sous && q.styles) y = klStylesArcher(p,A,F,q,x,y,l,mien)
+  else if (sens) {
+    let c = (l - 10) / 2
+    let fonds = sens.map(k => {
+      let ici2 = k.cle == e.classe + '+' + ici, seconde = k.cle.split('+')[1]
+      return {k:k, ici2:ici2, seconde:seconde}
+    })
+    let cartes = (P, fond, cx, hauteur) => {
+      if (hauteur) P.pave(cx,y,c,hauteur,3,fond.ici2 ? 0xffe0c98f | 0 : 0xffe8d9b7 | 0)
+      let h = klTexte(P,3,11.5,fond.k.titre,cx+6,y+14,c-12,A.ENCRE)
+      h = klTexte(P,1,9,fond.ici2 ? 'ici' : 'l’inverse',cx+6,h,c-12,A.BRUN_FONCE) - 5
+      fond.k.blocs.forEach((v,j) => {
+        h = klBande(P,A,v[0],'',v[1],cx+6,h,c-12,j == 2 ? KL_ROUGE : A.ENCRE,
+          j == 0 ? KL[fond.seconde].passifs[0][2] : '',true)
+      })
+      return klTexte(P,1,9,fond.k.conseil,cx+6,h+9,c-12,A.BRUN_FONCE) - 4
+    }
+    let h = fonds.reduce((m,f) => Math.max(m,cartes(klMesure(p),f,x,0)),y) - y
+    fonds.forEach((f,i) => cartes(p,f,x+i*(c+10),h))
+    y += h
+  } else if (sous) {
+    bloc('Vous gagnez','',paire.gain,true)
+    bloc(q.passifs[0][0],'Passif, automatique',paire.marque || q.passifs[0][1],true,null,q.passifs[0][2])
+    bloc('Vous n’avez pas','',paire.sans,false)
+    bloc('Ce qui se contredit','',paire.contre,true,KL_ROUGE)
+    if (paire.conseil) y = klTexte(p,1,9.3,paire.conseil,x,y+8,l,A.BRUN_FONCE)
+  } else {
+    if (q.atout) y = klTexte(p,0,9.3,klMajuscule(klTouches(q.atout)),x,y+9,l,A.ENCRE)
+    bloc(q.geste.nom,'Geste · ' + q.geste.repos.charAt(0).toLowerCase() + q.geste.repos.slice(1),q.geste.texte,true,null,q.geste.image)
+    if (q.etat) bloc(q.etat.nom,'État · ' + q.etat.repos,q.etat.texte,true,null,q.etat.image,'etats/')
+    q.passifs.forEach((v,i) => {
+      let acquis = e.niveau >= F.niveaux[i], condition = mien && acquis ? 'acquis' : 'niveau ' + F.niveaux[i]
+      bloc(v[0],'Passif, automatique · ' + condition,v[1],acquis,null,v[2])
+    })
+  }
+  y += 14
+  let armes = sous ? paire.armes : q.armes, colonnes = l >= 330 ? 3 : 2, w = (l - 4 * (colonnes - 1)) / colonnes
+  p.ecrire(3,10.8,'Ce que vous perdez',x,y,KL_ROUGE)
+  y += 8
+  if (F.depannage || armes.some(a => !a.oui && a.dit == 'comme du fer'))
+    y = klTexte(p,0,9,F.explique,x,y+8,l,A.ENCRE_DOUCE) - 2
+  for (let i=0; i<armes.length; i+=colonnes) {
+    let row = armes.slice(i,i+colonnes), hauteur = 0
+    let carteArme = (P, a, ax, h) => {
+      if (h) P.pave(ax,y,w,h,3,a.oui ? 0xffe8d9b7 | 0 : 0xffe6bfa6 | 0)
+      let b = klTexte(P,1,9,a.nom,ax+6,y+11,w-12,A.ENCRE)
+      b = klTexte(P,0,9,a.dit,ax+6,b,w-12,a.oui ? A.ENCRE_DOUCE : KL_ROUGE)
+      return b - y - 5
+    }
+    let mesure = klMesure(p)
+    row.forEach(a => hauteur = Math.max(hauteur,carteArme(mesure,a,x,0)))
+    row.forEach((a,j) => carteArme(p,a,x+j*(w+4),hauteur))
+    y += hauteur+4
+  }
+  return y + 4
 }
 function klPage(a, p, sous) {
   let A = $KlAppli, e = klEtat, cle = sous ? 'sous' : 'classe', F = klRegles
@@ -93,89 +162,42 @@ function klPage(a, p, sous) {
   let cles = F.unique ? ['guerrier', 'archer', 'magicien'] : KL_CLES
   let ici = klChoix[cle] || e[cle]
   if (!ici || cles.indexOf(ici) < 0 || sous && klNon(ici)) ici = cles.filter(c => !sous || !klNon(c))[sous || F.unique ? 0 : 1]
-  let trou = 7, L = 196, h = (a.h - (cles.length - 1) * trou) / cles.length
+  let compact = a.l < 550, trou = 8, L = Math.min(196, a.l * 0.32)
+  let h = (a.h - (cles.length - 1) * trou) / cles.length
   cles.forEach((c, i) => {
     let non = sous ? klNon(c) : '', note = non || (c == e[cle] ? sous ? 'Votre sous-classe' : 'Votre classe' : '')
-    klCarte(a, p, A, c, c == ici, note, non != '', a.x, a.y + i * (h + trou), L, h, () => { if (!non) { klChoix[cle] = c; klPayer = '' } })
+    let choisir = () => { if (!non) { klChoix[cle] = c; klPayer = '' } }
+    if (compact) {
+      let w = (a.l - (cles.length - 1) * 4) / cles.length
+      a.bouton('kl' + c, a.x + i * (w + 4), a.y, w, 23, KL[c].nom,
+        c == ici ? A.STYLE_LAITON : A.STYLE_SOMBRE, null, !non, choisir)
+    } else klCarte(a, p, A, c, c == ici, note, non != '', a.x, a.y + i * (h + trou), L, h, choisir)
   })
-  let q = KL[ici], x = a.x + L + 9, l = a.l - L - 9, prix = sous ? e.prix_sous : e.prix, mien = ici == e[cle], paire = sous ? F.paires[e.classe + '+' + ici] : null
-  a.papier(x, a.y, l, a.h)
-  x += 11; l -= 22
-  let fin = p.ecrire(3, 15, sous ? KL[e.classe].nom + ' et ' + ici : q.nom, x, a.y + 20, A.ENCRE), y = a.y + 32.5
-  if (!sous) p.ecrire(1, 9.3, q.arme, fin + 9, a.y + 19.5, A.BRUN_FONCE)
-  p.droite(0, 8.8, !sous && q.etat ? klTouches('Une touche : {key.kubejs.etat}') : sous ? 'Aucune touche en plus' : 'Aucune touche à attribuer', x + l, a.y + 19.5, A.ENCRE_DOUCE)
-  if (!sous && q.atout && !q.protection && !q.styles) { klLignes(p, 9.3, klMajuscule(klTouches(q.atout)), l, 2, (s, j) => { p.ecrire(0, 9.3, s, x, y, A.ENCRE); y += 11 }); y += q.etat ? 1 : 3 }
-  else y += 1.5
-  // Chaque pouvoir : son nom, comment il part, ce qu'il fait. En pâle : pas encore acquis.
-  let bas = a.y + a.h, z = bas - 69
-  let bloc = (nom, marque, texte, eu, teinte, vignette) => {
-    let debut = y, retrait = 0
-    if (vignette) {
-      let taille = Math.min(29, vignette.pas - 4)
-      retrait = klVignette(p, vignette.image, x, debut - 9, taille, eu)
-      if (retrait) y += (taille - 21) / 2
-    }
-    let t = eu ? A.ENCRE : A.ENCRE_DOUCE, f = p.ecrire(3, 10.8, nom, x + retrait, y, teinte || t)
-    if (marque) p.droite(1, 8.8, p.court(1, 8.8, marque, x + l - f - 8), x + l, y, eu ? A.BRUN_FONCE : A.ENCRE_DOUCE)
-    y += 11.5
-    klLignes(p, 9.3, klMajuscule(klTouches(texte)), l - retrait, 2, s => { p.ecrire(0, 9.3, s, x + retrait, y, t); y += 11 })
-    y += 3.4
-    if (vignette) y = Math.max(y, debut + vignette.pas)
+  let q = KL[ici], x = compact ? a.x : a.x + L + 10, haut = a.y + (compact ? 31 : 0)
+  let l = a.x + a.l - x, prix = sous ? e.prix_sous : e.prix, mien = ici == e[cle], paire = sous ? F.paires[e.classe + '+' + ici] : null
+  let bas = a.y + a.h
+  a.papier(x, haut, l, bas - haut)
+  x += 13; l -= 26
+  let titre = sous ? KL[e.classe].nom + ' et ' + ici : q.nom
+  p.ecrire(3, 17, p.court(3, 17, titre, l), x, haut + 22, A.ENCRE)
+  let rappel = !sous && q.etat ? klTouches('Touche d’état : {key.kubejs.etat}') : ''
+  let aide = rappel ? p.largeur(0, 9.3, rappel) + 10 : 0
+  let armeSurDeuxLignes = !sous && rappel && p.largeur(1, 9.3, q.arme) + aide > l
+  let piedTitre = haut + (armeSurDeuxLignes ? 55 : 43)
+  if (!sous) p.ecrire(1, 9.3, p.court(1, 9.3, q.arme, armeSurDeuxLignes ? l : l - aide), x, haut + 37, A.BRUN_FONCE)
+  if (rappel) {
+    rappel = p.court(0, 9.3, rappel, l)
+    if (armeSurDeuxLignes) p.ecrire(0, 9.3, rappel, x, haut + 49, A.ENCRE_DOUCE)
+    else p.droite(0, 9.3, rappel, x + l, haut + 37, A.ENCRE_DOUCE)
   }
-  let sens = sous && F.deux_sens && F.deux_sens.some(k => k.cle == e.classe + '+' + ici) ? F.deux_sens : null
-  if (q.protection) {
-    klStyles25(p, A, F, q, x, a.y + 32, l, z, mien ? e.style : '')
-  } else if (!sous && q.sceptre) {
-    klStylesMage(p, A, F, q, x, a.y + 29, l, z, mien)
-  } else if (!sous && q.styles) {
-    klStylesArcher(p, A, F, q, x, a.y + 29, l, z, mien)
-  } else if (sens) { // guerrier et tank : les deux sens côte à côte, celui qu'on regarde sur fond clair
-    let c = (l - 10) / 2
-    sens.forEach((k, i) => {
-      let cx = x + i * (c + 10), h = y - 5, ici2 = k.cle == e.classe + '+' + ici
-      p.pave(cx, h, c, 136, 3, ici2 ? 0xffe0c98f | 0 : 0xffe8d9b7 | 0)
-      p.ecrire(3, 11.5, k.titre, cx + 6, h + 13, A.ENCRE); p.droite(1, 8.4, ici2 ? 'ici' : 'l’inverse', cx + c - 6, h + 13, A.BRUN_FONCE); h += 26
-      let seconde = k.cle.split('+')[1]
-      k.blocs.forEach((q, j) => {
-        let retrait = j == 0 ? klVignette(p, KL[seconde].passifs[0][2], cx + 6, h - 7, 27, true) : 0
-        let tx = cx + 6 + retrait, n = 0
-        p.ecrire(1, 9.3, q[0], tx, h, j == 2 ? KL_ROUGE : A.BRUN_FONCE)
-        klLignes(p, 9, q[1], c - 12 - retrait, 3, (s, rang) => { p.ecrire(0, 9, s, tx, h + 10.5 + rang * 10, A.ENCRE); n = rang + 1 })
-        h += Math.max(retrait ? 27 : 0, 10.5 + n * 10) + 4
-      })
-      p.ecrire(1, 9, k.conseil, cx + 6, y + 123, A.BRUN_FONCE)
-    })
-  } else if (sous) {
-    bloc('Vous gagnez', '', paire.gain, true)
-    bloc(q.passifs[0][0], 'Passif, automatique', paire.marque || q.passifs[0][1], true, null, { image: q.passifs[0][2], rang: 0, pas: 34 })
-    bloc('Vous n’avez pas', '', paire.sans, false)
-    bloc('Ce qui se contredit', '', paire.contre, true, KL_ROUGE)
-    if (paire.conseil) klLignes(p, 9.3, paire.conseil, l, 2, s => { p.ecrire(1, 9.3, s, x, y, A.BRUN_FONCE); y += 11 })
-  } else {
-    let geste = 'Geste · ' + q.geste.repos.charAt(0).toLowerCase() + q.geste.repos.slice(1), passif = i => 'Passif, automatique · ' + (mien && e.niveau >= F.niveaux[i] ? 'acquis' : 'niveau ' + F.niveaux[i])
-    if (q.etat) klCinq(p, A, [[q.geste.nom, geste, q.geste.texte, true, q.geste.image], [q.etat.nom, 'État · ' + q.etat.repos, q.etat.texte, true, q.etat.image, 'etats/']]
-      .concat(q.passifs.map((k, i) => [k[0], passif(i), k[1], e.niveau >= F.niveaux[i], k[2]])), x, y + 2, l, z - 12)
-    else {
-      bloc(q.geste.nom, geste, q.geste.texte, true, null, q.geste.image ? { image: q.geste.image, pas: 33 } : null)
-      let pas = Math.min(37, (z - y - 1) / q.passifs.length)
-      q.passifs.forEach((k, i) => bloc(k[0], passif(i), k[1], e.niveau >= F.niveaux[i], null, { image: k[2], rang: i, pas: pas }))
-    }
-  }
-  // La contrepartie, bien visible : ce que devient chaque arme.
-  let armes = sous ? paire.armes : q.armes, w = (l - 15) / 6
-  p.ecrire(3, 10.8, 'Ce que vous perdez', x, z, KL_ROUGE)
-  if (F.depannage || armes.some(k => !k.oui && k.dit == 'comme du fer')) p.droite(0, 8.2, F.explique, x + l, z, A.ENCRE_DOUCE)
-  armes.forEach((k, i) => {
-    let ax = x + i * (w + 3)
-    p.pave(ax, z + 5, w, 26, 3, k.oui ? 0xffe8d9b7 | 0 : 0xffe6bfa6 | 0)
-    if (!k.oui && F.depannage) {
-      p.pave(ax + 4, z + 10, 5, 5, 2, KL_ROUGE)
-      p.pave(ax + 5, z + 11, 3, 3, 1, 0xffe6bfa6 | 0)
-      p.pave(ax + 3, z + 13, 7, 5, 1, KL_ROUGE)
-    }
-    p.centrer(1, 9, k.nom, ax + w / 2 + (!k.oui && F.depannage ? 4 : 0), z + 12.5, A.ENCRE)
-    p.centrer(k.oui ? 0 : 1, 8.2, k.dit, ax + w / 2, z + 23.5, k.oui ? A.ENCRE_DOUCE : KL_ROUGE)
-  })
+  p.aplat(x, piedTitre, l, 0.7, A.FILET)
+  let debut = piedTitre + 6, visible = Math.max(12, bas - 45 - debut)
+  let corps = (p, y) => klCorps(p,A,F,e,q,sous,ici,mien,paire,x,y,l)
+  let contenu = Math.max(visible,corps(klMesure(p),0))
+  let defile = a.defiler('klfiche' + cle + ici, x, debut, l, visible, contenu)
+  corps(p,debut-defile)
+  a.finDefiler()
+  p.aplat(x, bas - 40, l, 0.7, A.FILET)
   let B = 124, g = l - B - 12, bx = x + l - B, by = bas - 31
   let dit = (t, alerte) => klLignes(p, 9, t, g, 2, (s, j) => p.ecrire(alerte ? 1 : 0, 9, s, x, by + 9 + j * 11, alerte ? A.BRUN_FONCE : A.ENCRE_DOUCE))
   if (F.unique) {
@@ -318,20 +340,26 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.living.
 })
 
 // Comparaison toujours visible. Les deux cartes s'allument selon le style serveur.
-function klStyles25(p, A, F, g, x, y, l, z, style) {
-  let w = (l - 8) / 2, h = z - y - 32
-  ;[g, g.protection].forEach((q, i) => {
+function klStyles25(p, A, F, g, x, y, l, style) {
+  let w = (l - 8) / 2
+  const carte = (P,q,i,hauteur) => {
     let cle = i ? 'tank' : 'guerrier', b = x + i * (w + 8), actif = style == cle
-    p.pave(b, y, w, h, 4, actif ? 0xffe6ce9a | 0 : 0xffecdfc3 | 0)
-    if (actif) p.contour(b, y, w, h, 4, 1, A.BRUN_FONCE)
-    klPeinture(p, cle, b + 5, y + 5, 48, 27, false)
-    p.ecrire(3, 12, i ? 'Protection' : 'Attaque', b + 59, y + 15, A.ENCRE)
-    p.ecrire(1, 8.6, i ? 'Bouclier en main' : 'Sans bouclier', b + 59, y + 27, A.BRUN_FONCE)
-    let ligne = (texte, j, gras) => p.ecrire(gras ? 1 : 0, 8.9, texte, b + 6, y + 43 + j * 12, gras ? A.BRUN_FONCE : A.ENCRE)
-    ligne(q.resume, 0, true)
-    ligne(q.geste.nom + (q.etat ? ' · ' + klTouches('{key.kubejs.etat}') + ' ' + q.etat.nom : ''), 1)
-    q.passifs.forEach((v, j) => ligne(F.niveaux[j] + '   ' + v[0], j + 2))
-    if (q.sang) ligne('Soin · ' + q.sang, 5, true)
-  })
-  if (F.soin) p.ecrire(0, 8.4, F.soin, x, z - 17.5, A.ENCRE) // le même écart qu'aux autres classes avant « Ce que vous perdez »
+    if (hauteur) {
+      P.pave(b,y,w,hauteur,4,actif ? 0xffe6ce9a | 0 : 0xffecdfc3 | 0)
+      if (actif) P.contour(b,y,w,hauteur,4,1,A.BRUN_FONCE)
+    }
+    klPeinture(P,cle,b+5,y+5,48,27,false)
+    let yy = klTexte(P,3,12,i ? 'Protection' : 'Attaque',b+59,y+15,w-65,A.ENCRE)
+    yy = klTexte(P,1,9,i ? 'Bouclier en main' : 'Sans bouclier',b+59,yy,w-65,A.BRUN_FONCE)
+    yy = Math.max(yy,y+44)
+    const ligne = (texte,f) => { yy = klTexte(P,f,9,texte,b+6,yy,w-12,f ? A.BRUN_FONCE : A.ENCRE) }
+    ligne(q.resume,1)
+    ligne(q.geste.nom + (q.etat ? ' · ' + klTouches('{key.kubejs.etat}') + ' ' + q.etat.nom : ''),0)
+    q.passifs.forEach((v,j) => ligne(F.niveaux[j] + '   ' + v[0],0))
+    if (q.sang) ligne('Soin · ' + q.sang,1)
+    return yy - y - 5
+  }
+  let mesure = klMesure(p), h = Math.max(carte(mesure,g,0,0),carte(mesure,g.protection,1,0))
+  carte(p,g,0,h); carte(p,g.protection,1,h)
+  return F.soin ? klTexte(p,0,9,F.soin,x,y+h+16,l,A.ENCRE) - 9 : y+h+7
 }

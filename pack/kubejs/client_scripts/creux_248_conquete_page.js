@@ -307,27 +307,45 @@ function cnAction(a, p, A, v, but, X, by, l) {
   else { p.pave(X, by, l, 24, 4, A.CASE); p.centrer(1, 9.7, but.fait ? 'Déjà fait' : but.sous == 'Ici' ? 'Vous y êtes' : but.sous, X + l / 2, by + 12, A.ENCRE_DOUCE) }
 }
 // ---- Me guider : un seul repère, celui de l'objectif suivi. Rien n'est enregistré dans JourneyMap. ----
-let cnRepere = '', cnPose = '', cnTour = 0, cnEntree = 0, cnFaute = false
-function cnMarquer() {
-  let api = Java.loadClass('journeymap.api.client.impl.ClientAPI').INSTANCE
-  api.removeAllWaypoints('creux_guide')
-  if (cnRepere) {
-    let g = JSON.parse(cnRepere), Pos = Java.loadClass('net.minecraft.core.BlockPos')
-    let w = Java.loadClass('journeymap.api.v2.common.waypoint.WaypointFactory')['createClientWaypoint(java.lang.String,net.minecraft.core.BlockPos,java.lang.String,java.lang.String,boolean)']('creux_guide', new Pos(g.x, g.y, g.z), g.nom, 'minecraft:overworld', false)
-    w.setColor(0xf6d68c)
-    w.setShowBeacon(true)
-    api.addWaypoint('creux_guide', w)
-  }
+let cnRepere = '', cnPose = '', cnTour = 0, cnEntree = 0, cnFaute = false, cnNettoyage = false
+function cnAnnulerRepere() {
+  cnNettoyage = cnNettoyage || !!cnPose
+  cnRepere = ''
+}
+function cnMarquer(api) {
+  let g = JSON.parse(cnRepere), Pos = Java.loadClass('net.minecraft.core.BlockPos')
+  let w = Java.loadClass('journeymap.api.v2.common.waypoint.WaypointFactory')['createClientWaypoint(java.lang.String,net.minecraft.core.BlockPos,java.lang.String,java.lang.String,boolean)']('creux_guide', new Pos(g.x, g.y, g.z), g.nom, 'minecraft:overworld', false)
+  w.setColor(0xf6d68c)
+  w.setShowBeacon(true)
+  api.addWaypoint('creux_guide', w)
   cnPose = cnRepere
 }
-NetworkEvents.dataReceived('creux_conquete_guide', e => { cnRepere = String(e.data.getString('vue')) })
-if (Platform.isLoaded('journeymap')) ClientEvents.tick(() => {
-  if (!Client.player) { cnRepere = ''; cnPose = ''; cnEntree = 0; return }
-  if (++cnTour % 10 || cnFaute) return
-  if (!cnEntree) cnEntree = Date.now()
-  if (cnRepere == cnPose || Date.now() - cnEntree < 12000) return // JourneyMap se prépare en entrant dans le monde
-  try { cnMarquer() } catch (err) { cnFaute = true; console.error('[Conquête] repère : ' + err) }
+NetworkEvents.dataReceived('creux_conquete_guide', e => {
+  let vue = String(e.data.getString('vue'))
+  if (vue) cnRepere = vue
+  else cnAnnulerRepere()
 })
+if (Platform.isLoaded('journeymap')) {
+  ClientEvents.loggedOut(() => { cnAnnulerRepere(); cnEntree = 0 })
+  ClientEvents.tick(() => {
+    if (!Client.player) { cnAnnulerRepere(); cnEntree = 0; return }
+    if (++cnTour % 10) return
+    if (!cnEntree) cnEntree = Date.now()
+    let poser = cnRepere && (cnRepere != cnPose || cnNettoyage) && Date.now() - cnEntree >= 12000
+    if (!cnNettoyage && !poser) return
+    try {
+      let api = Java.loadClass('journeymap.api.client.impl.ClientAPI').INSTANCE
+      api.removeAllWaypoints('creux_guide')
+      cnPose = ''
+      cnNettoyage = false
+      if (poser) cnMarquer(api)
+      cnFaute = false
+    } catch (err) {
+      if (!cnFaute) console.error('[Conquête] repère : ' + err)
+      cnFaute = true
+    }
+  })
+}
 
 function cnVider() {
   cnVue = null; cnVoulue = ''; cnDirect = ''; cnDemandee = ''; cnGain = ''; cnCadrer = false; cnMot = ''; cnZone = -1
@@ -425,8 +443,9 @@ function cnPlan(a, p, A, v, x, y, l, h, but) {
   danger(d, milieu - p.largeur(3, 12, r.nom) / 2 - 15, y + 13)
   let index = v.regions.findIndex(q => q.cle == r.cle)
   for (let sens of [-1, 1]) {
+    let pas = sens // Rhino : au clic, « sens » vaudrait toujours 1
     let U = x + l - 21, W = y + (sens < 0 ? 5 : 24)
-    let vise = a.zone('cn_zoom' + sens, U, W, 16, 16, () => { cnZoom = Math.max(-1, Math.min(2, cnZoom + sens)) })
+    let vise = a.zone('cn_zoom' + sens, U, W, 16, 16, () => { cnZoom = Math.max(-1, Math.min(2, cnZoom + pas)) })
     p.pave(U, W, 16, 16, 3, vise ? A.BOIS_VISE : CN.sombre)
     p.centrer(1, 12, sens < 0 ? '−' : '+', U + 8, W + 8, A.CRAIE)
     prendre(U, W, 16, 16)

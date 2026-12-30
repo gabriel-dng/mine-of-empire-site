@@ -1,7 +1,7 @@
 // Le contrôle de la région (D-290) : le serveur dit quoi (creux_271_controle.js), creux_hud le dessine (Region.java), ici on dit quand.
-// Il paraît en entrant, à chaque pas gagné et tant que la bande est au contact ou qu'un meneur est là ; puis il s'efface. L'attaque de la ville et la sortie passent devant.
-const RG = { calme: 8000, gain: 2500 }
-let rgVue = null, rgVueA = 0, rgVis = 0, rgGain = '', rgGainA = 0, rgPanne = false, $RgPanneau = null
+// La vue reste affichée dans la région. L’attaque de la ville et l’expédition prennent la place du panneau.
+const RG_GAIN_MS = 2500
+let rgVue = null, rgVis = 0, rgGain = '', rgGainA = 0, rgPanne = false, $RgPanneau = null
 try { if (Platform.isLoaded('creux_hud')) $RgPanneau = Java.loadClass('fr.creux.hud.Region') } catch (e) { console.warn('[Régions] creux_hud sans Region : pas de panneau') }
 
 let rgNouveau = false
@@ -38,9 +38,6 @@ NetworkEvents.dataReceived('creux_controle', event => {
   let n = v && a && a.region == v.region ? Math.floor(v.pct) - Math.floor(a.pct) : 0
   if (!v || v.genre || !a || a.region != v.region) rgGain = ''
   else if (n > 0) { rgGain = '+' + n + ' %'; rgGainA = ms }
-  // La distance et la vie du meneur changent sans cesse : elles ne le rappellent pas.
-  if (v && (!a || a.region != v.region || a.genre != v.genre || a.nom != v.nom ||
-      v.garnison && (!a.garnison || v.garnison.reste != a.garnison.reste) || a.consigne != v.consigne || a.pct != v.pct || a.faits != v.faits || a.mot != v.mot || v.combat || a.combat)) rgVueA = ms
   rgVue = v
 })
 if ($RgPanneau) NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderGuiEvent$Post'), event => {
@@ -49,14 +46,21 @@ if ($RgPanneau) NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.clie
     let ui = CREUX_UI, ms = Date.now(), v = rgVue
     let cede = typeof attaque != 'undefined' && !!attaque || typeof attaqueVis != 'undefined' && attaqueVis > 0.02 || typeof exVue != 'undefined' && !!exVue
     if (typeof arMasquePanneau == 'function' && arMasquePanneau()) cede = true
-    let actif = !!v && !cede && !Client.screen && (v.vif || v.combat || ms - rgVueA < RG.calme)
-    ui.hud.region = actif || rgVis > 0.02 && !cede ? Number($RgPanneau.hauteur()) : 0
-    // La ligne de projet s'efface d'abord.
-    if (!actif || typeof projetVis == 'undefined' || projetVis < 0.03 || typeof projetErreur != 'undefined' && projetErreur) rgVis = cede ? 0 : ui.estReduit && ui.estReduit() ? (actif ? 1 : 0) : ui.lissage(rgVis, actif ? 1 : 0, actif ? 58 : 44, ui.dt('region'))
-    if (actif && (v.vif || v.combat)) ui.hud.signalerCombat(true, ui.hud.region)
-    if (rgVis < 0.03 || Client.options.hideGui) return
-    let p = Client.player, angle = v && v.fleche ? Math.atan2(v.z - p.z, v.x - p.x) * 180 / Math.PI - 90 - p.yaw : 0
-    $RgPanneau.dessiner(event.getGuiGraphics(), ms - rgGainA < RG.gain ? rgGain : '', angle, ui.easeOutCubic(rgVis))
+    let p = Client.player
+    if (!v || cede || Client.screen || Client.options.hideGui || !p.isAlive()) {
+      rgVis = 0
+      ui.hud.region = 0
+      return
+    }
+    ui.hud.region = Number($RgPanneau.hauteur())
+    let combat = v.vif || v.combat
+    if (combat) ui.hud.signalerCombat(true, ui.hud.region)
+    // En temps calme, laisser à la ligne de projet le temps de s’effacer.
+    if (combat || typeof projetVis == 'undefined' || projetVis < 0.03 || typeof projetErreur != 'undefined' && projetErreur)
+      rgVis = ui.estReduit && ui.estReduit() ? 1 : ui.lissage(rgVis, 1, 58, ui.dt('region'))
+    if (rgVis < 0.03) return
+    let angle = v.fleche ? Math.atan2(v.z - p.z, v.x - p.x) * 180 / Math.PI - 90 - p.yaw : 0
+    $RgPanneau.dessiner(event.getGuiGraphics(), ms - rgGainA < RG_GAIN_MS ? rgGain : '', angle, ui.easeOutCubic(rgVis))
   } catch (err) { rgPanne = true; CREUX_UI.hud.region = 0; console.error('[Régions] ' + err) }
 })
 ClientEvents.loggedOut(() => { rgVue = null; rgVis = 0; rgGain = ''; if (typeof CREUX_UI != 'undefined') CREUX_UI.hud.region = 0 })
