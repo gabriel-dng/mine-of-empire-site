@@ -195,8 +195,7 @@ function klPage(a, p, sous) {
   let corps = (p, y) => klCorps(p,A,F,e,q,sous,ici,mien,paire,x,y,l)
   let contenu = Math.max(visible,corps(klMesure(p),0))
   let defile = a.defiler('klfiche' + cle + ici, x, debut, l, visible, contenu)
-  corps(p,debut-defile)
-  a.finDefiler()
+  try { corps(p,debut-defile) } finally { a.finDefiler() }
   p.aplat(x, bas - 40, l, 0.7, A.FILET)
   let B = 124, g = l - B - 12, bx = x + l - B, by = bas - 31
   let dit = (t, alerte) => klLignes(p, 9, t, g, 2, (s, j) => p.ecrire(alerte ? 1 : 0, 9, s, x, by + 9 + j * 11, alerte ? A.BRUN_FONCE : A.ENCRE_DOUCE))

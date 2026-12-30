@@ -1,6 +1,41 @@
 [
   {
     "date": "2026-12-30",
+    "titre": "Le désert se réveille",
+    "points": [
+      "Désert : vous pouvez croiser des gerboises, des géocoucous et des serpents à sonnette.",
+      "Magicien : un message prévient quand il manque de mana pour lancer un sort.",
+      "Cheval : son niveau se lit dans son portrait, et ses onglets restent accessibles sous les effets.",
+      "Textes : ceux qui étaient coupés s'affichent en entier, dont le gain de l'hôtel de ville au niveau 3."
+    ],
+    "numero": 35,
+    "accroche": "Trois nouveaux habitants dans le désert. L'un d'eux prévient avant de mordre.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Désert : vous pouvez croiser des gerboises, des géocoucous et des serpents à sonnette."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Magicien : un message prévient quand il manque de mana pour lancer un sort.",
+          "Cheval : son niveau se lit dans son portrait, et ses onglets restent accessibles sous les effets.",
+          "Textes : ceux qui étaient coupés s'affichent en entier, dont le gain de l'hôtel de ville au niveau 3."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Regardez où vous marchez."
+  },
+  {
+    "date": "2026-12-30",
     "titre": "À chacun son métier",
     "points": [
       "Appuyez sur K : la page Compétences montre vos métiers et leurs pouvoirs.",

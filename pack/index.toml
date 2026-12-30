@@ -241,8 +241,8 @@ hash = "97856c52978b65cfbad78bcf31a62aaf4cad9a4ddd51e437fb2b3fdd1db4bccf"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-8-3.pw.toml"
-hash = "2241cb921066294ee4d8d0e880726b29759db691c4e13b1bd874a6a470840cff"
+file = "mods/creux-colonie-0-8-4.pw.toml"
+hash = "4b60b105d929256bf5e96a453d16158b2b3e78f1bbaae0993e54d4ac5e1b03a0"
 metafile = true
 
 [[files]]
@@ -706,8 +706,8 @@ hash = "03d462ead6524c689ad1a3eab70ba516437a8c90705c9a372a47a1020ce952b1"
 metafile = true
 
 [[files]]
-file = "mods/creux-ecrans-0-23-1.pw.toml"
-hash = "72a6ca57ef55e2866b4a6117c4764650b2d2cca4f2f397ffda004bd30aa46aec"
+file = "mods/creux-ecrans-0-23-2.pw.toml"
+hash = "ea88f9e755555bfa01885c210341c94d653e609d1a21652c6f208256acd0b14c"
 metafile = true
 
 [[files]]
@@ -4953,7 +4953,7 @@ hash = "0d7da09028f33b993b17a9460fcc2d6240b11da7b3eb64e50272fa34d85523b6"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_conquete_page.js"
-hash = "1486e54d979fc495d3750bc2c7d9c64dfd4b6ef9be7fef7eceb5f53e6fea4113"
+hash = "bd17568c1c7fbd175210cc706f6de8b512759f10439de941c985df2a52039060"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_fetes.js"
@@ -4981,7 +4981,7 @@ hash = "f9a3814258487cb7d533aa1b1ad5fc1b357f8aac6e748a2cdcd7f485639dee5c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_266_choix.js"
-hash = "0b5305c952e9756b3bcce92a72d2399a26b148c5fc8fff62c2792c40a10e190a"
+hash = "bcb3b2ccf2c86f20d96433f1d92b9bcc32d05d5ab9229f5d60d0133274b423d0"
 
 [[files]]
 file = "kubejs/client_scripts/creux_268_baton.js"
@@ -5165,7 +5165,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "b76c7e52f0af93f01806867e3a51648fbc1ebb50f8cd20692cd979ce09c6f564"
+hash = "aa61c7a5932369d888c57d77bed72487e1c39efaedd58f2a729b168f450644de"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -5490,8 +5490,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "b63abb20b0ed91a61eba0fff9a8ab514dfd206b0884124207153e3602a9b5e09"
+hash = "7277db0808ac8acc2ed739812aaa8c7f65190bcbb2e557ee974c5e59ce3389ba"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "47dcef23e652b69ee805a362e8e55e84967f04062cb207e80625bae8ec935c6f"
+hash = "f57510fcee0f37b9fd113b2e4f7a50037f68454df2d354ba962ce5170fe26363"

@@ -528,18 +528,19 @@ function cnListe(a, p, A, v, x, y, l, h, note) {
   // La molette et le clavier font défiler les bastions seuls. Le chef et les gains restent lisibles.
   let place = h - 130 - 21 - 18 - Math.ceil(r.gains.length / 2) * 15
   let Y = y + 69 - a.defiler('cn_ligne_', x, y + 69, l, place, 27 * n)
-  r.bastions.forEach(b => {
-    let vise = a.zone('cn_ligne_' + b.cle, x, Y, l, 24, () => cnVisiter(r.cle, b.cle, ''))
-    p.pave(x, Y, l, 24, 4, vise || b.etat != 'pris' ? A.CLAIR : A.CASE)
-    if (vise || b.etat == 'cours') p.contour(x, Y, l, 24, 4, 1.15, A.LAITON)
-    cnFanion(p, x + 7, Y + 5, .84, b.etat == 'pris')
-    p.ecrire(2, 11.4, p.court(2, 11.4, b.nom, l - 150), x + 28, Y + 16, A.ENCRE)
-    p.droite(1, 9.7, cnEtatBastion(b), x + l - 65, Y + 15, b.etat == 'pris' ? CN.encres[2] : b.etat == 'perdu' ? CN.alerte : A.BRUN_FONCE)
-    p.aplat(x + l - 54, Y + 5, .65, 14, A.FILET)
-    p.ecrire(1, 9.7, 'Détails  >', x + l - 46, Y + 15, A.BRUN_FONCE)
-    Y += 27
-  })
-  a.finDefiler()
+  try {
+    r.bastions.forEach(b => {
+      let vise = a.zone('cn_ligne_' + b.cle, x, Y, l, 24, () => cnVisiter(r.cle, b.cle, ''))
+      p.pave(x, Y, l, 24, 4, vise || b.etat != 'pris' ? A.CLAIR : A.CASE)
+      if (vise || b.etat == 'cours') p.contour(x, Y, l, 24, 4, 1.15, A.LAITON)
+      cnFanion(p, x + 7, Y + 5, .84, b.etat == 'pris')
+      p.ecrire(2, 11.4, p.court(2, 11.4, b.nom, l - 150), x + 28, Y + 16, A.ENCRE)
+      p.droite(1, 9.7, cnEtatBastion(b), x + l - 65, Y + 15, b.etat == 'pris' ? CN.encres[2] : b.etat == 'perdu' ? CN.alerte : A.BRUN_FONCE)
+      p.aplat(x + l - 54, Y + 5, .65, 14, A.FILET)
+      p.ecrire(1, 9.7, 'Détails  >', x + l - 46, Y + 15, A.BRUN_FONCE)
+      Y += 27
+    })
+  } finally { a.finDefiler() }
   Y = y + 69 + Math.min(27 * n, place)
   let chef = r.chef, verrou = chef.etat == 'verrou', couleur = verrou ? A.ENCRE_DOUCE : A.ENCRE
   if (verrou) cnCadenas(p, x + 13, Y + 9, couleur)
@@ -596,8 +597,7 @@ function cnFiche(a, p, A, v, x, y, l, h, but, note) {
     cnCadrer = false
   }
   let Y = y + debut - a.defiler('cn_serie_', x, y + debut, l, place, total)
-  cnEtapes(a, p, A, b, but, x, Y, l)
-  a.finDefiler()
+  try { cnEtapes(a, p, A, b, but, x, Y, l) } finally { a.finDefiler() }
   if (note) p.ecrire(1, 9.7, p.court(1, 9.7, note, l), x, y + debut + place + 16, A.BRUN_FONCE)
   else cnLots(p, A, b.gains, x, y + debut + place + 4, l, true)
 }
@@ -610,35 +610,36 @@ function cnPreparatifs(a, p, A, v, x, y, l, h, note) {
   if (note) p.droite(1, 9.7, p.court(1, 9.7, note, l - 160), x + l, y + 23, A.BRUN_FONCE)
   if (dons) p.droite(0, 9.7, 'Inachevé à la victoire : dons rendus', x + l, y + 38, A.ENCRE_DOUCE)
   let Y = haut - a.defiler('cn_veillee_don_', x, haut, l, place, total)
-  liste.forEach(q => {
-    p.aplat(x, Y, l, .65, A.FILET)
-    p.objet(A.objet(q.icone), x, Y + 6, 16)
-    p.ecrire(2, 11, p.court(2, 11, q.nom, l - 38), x + 23, Y + 14, A.ENCRE)
-    if (q.fait) cnCoche(p, x + l - 10, Y + 10, CN.vert)
-    p.ecrire(0, 9.7, p.court(0, 9.7, q.effet, l - 23), x + 23, Y + 27, A.ENCRE_DOUCE)
-    Y += 35
-    if (q.geste) {
-      p.ecrire(1, 9.7, p.court(1, 9.7, q.geste, l - 23), x + 23, Y + 11, A.ENCRE)
-      Y += 19
-    }
-    q.matieres.forEach(m => {
-      let id = q.cle + ':' + m.cle
-      let nom = m.nom.charAt(0).toUpperCase() + m.nom.slice(1)
-      let compte = ' ' + m.donne + ' / ' + m.but, manque = 'il en manque ' + m.manque
-      let ligne = nom + compte + (m.manque ? ' · ' + manque : '')
-      let tient = p.largeur(1, 9.7, ligne) <= l - 23
-      if (!tient) ligne = p.court(1, 9.7, nom, l - 23 - p.largeur(1, 9.7, compte)) + compte
-      p.ecrire(1, 9.7, ligne, x + 23, Y + 11, A.ENCRE)
-      if (!tient && m.manque) p.ecrire(0, 9.7, manque, x + 23, Y + 23, A.ENCRE_DOUCE)
-      p.ecrire(0, 9.7, 'Dans le sac : ' + m.sac, x + 23, Y + (!tient && m.manque ? 35 : 24), A.ENCRE_DOUCE)
-      if (m.manque) a.bouton('cn_veillee_don_' + id, x + l - largeurBouton, Y + 13, largeurBouton, 24, 'Donner', A.STYLE_LAITON, null, m.ok, () => {
-        if (cnVeillee && cnVue && cnVue.region && !cnVue.bastion && cnVue.region.cle == v.region.cle)
-          cnVisiter(v.region.cle, '', 'veillee:' + id)
+  try {
+    liste.forEach(q => {
+      p.aplat(x, Y, l, .65, A.FILET)
+      p.objet(A.objet(q.icone), x, Y + 6, 16)
+      p.ecrire(2, 11, p.court(2, 11, q.nom, l - 38), x + 23, Y + 14, A.ENCRE)
+      if (q.fait) cnCoche(p, x + l - 10, Y + 10, CN.vert)
+      p.ecrire(0, 9.7, p.court(0, 9.7, q.effet, l - 23), x + 23, Y + 27, A.ENCRE_DOUCE)
+      Y += 35
+      if (q.geste) {
+        p.ecrire(1, 9.7, p.court(1, 9.7, q.geste, l - 23), x + 23, Y + 11, A.ENCRE)
+        Y += 19
+      }
+      q.matieres.forEach(m => {
+        let id = q.cle + ':' + m.cle
+        let nom = m.nom.charAt(0).toUpperCase() + m.nom.slice(1)
+        let compte = ' ' + m.donne + ' / ' + m.but, manque = 'il en manque ' + m.manque
+        let ligne = nom + compte + (m.manque ? ' · ' + manque : '')
+        let tient = p.largeur(1, 9.7, ligne) <= l - 23
+        if (!tient) ligne = p.court(1, 9.7, nom, l - 23 - p.largeur(1, 9.7, compte)) + compte
+        p.ecrire(1, 9.7, ligne, x + 23, Y + 11, A.ENCRE)
+        if (!tient && m.manque) p.ecrire(0, 9.7, manque, x + 23, Y + 23, A.ENCRE_DOUCE)
+        p.ecrire(0, 9.7, 'Dans le sac : ' + m.sac, x + 23, Y + (!tient && m.manque ? 35 : 24), A.ENCRE_DOUCE)
+        if (m.manque) a.bouton('cn_veillee_don_' + id, x + l - largeurBouton, Y + 13, largeurBouton, 24, 'Donner', A.STYLE_LAITON, null, m.ok, () => {
+          if (cnVeillee && cnVue && cnVue.region && !cnVue.bastion && cnVue.region.cle == v.region.cle)
+            cnVisiter(v.region.cle, '', 'veillee:' + id)
+        })
+        Y += 43
       })
-      Y += 43
     })
-  })
-  a.finDefiler()
+  } finally { a.finDefiler() }
 }
 function cnTerritoire(a, p, A, v) {
   let x = a.x, y = a.y, h = a.h, g = 313, l = a.l - g - 35, X = x + g + 22
