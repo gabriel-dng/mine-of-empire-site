@@ -3,8 +3,7 @@ let maChoix = '', maGel = 0, maVisible = false
 const MA_IMAGES = { recolte: 'wheat', defense: 'iron_sword', habitants: 'bricks', decor: 'lantern' }
 function maVolets(ouvert) {
   maVisible = ouvert; maChoix = ''; maGel = 0
-  $AvAppli.volet('ville', 'travaux', ouvert ? 'La mairie' : 'Grands travaux')
-  $AvAppli.volet('ville', 'arbre_ville', ouvert ? 'Ouvrages' : 'Arbre')
+  if (!ouvert) $AvAppli.montrer('arbre_ville', true)
 }
 if ($AvAppli) ClientEvents.loggedOut(() => { if (maVisible) maVolets(false) })
 
@@ -15,8 +14,12 @@ function maProjet(m, cle) {
   }
   return null
 }
+function maLectureSeule(m) {
+  let p = Client.player
+  return m.lectureSeule || !p || p.isCreative() || p.isSpectator()
+}
 function maEnvoyer(v, n) {
-  if (!Client.player || v != avVue || !v.mairie.jeton || Date.now() < maGel) return
+  if (maLectureSeule(v.mairie) || v != avVue || !v.mairie.jeton || Date.now() < maGel) return
   maGel = Date.now() + 700
   Client.player.sendData('creux_mairie', { jeton: v.mairie.jeton, action: n.etat, cle: n.cle, prix: n.prix })
 }
@@ -31,9 +34,9 @@ const MA_COURT = {
   vivres: 'Repas de route pour chacun', trouvailles: 'Quatre objets pour chacun'
 }
 function maLigne(a, p, v, n, x, y, w, h) {
-  let A = $AvAppli, choisi = n.cle == maChoix, e = n.etat, prix = avNombre(n.prix)
-  let prendre = e == 'prendre' && !!v.mairie.jeton
-  let mot = e == 'acheter' || e == 'cher' || e == 'verrou' ? prix : e == 'prendre' ? 'Prendre' : e == 'fait' ? 'Acquis' : e == 'poser' ? 'À poser' : 'En attente'
+  let A = $AvAppli, choisi = n.cle == maChoix, e = n.etat, prix = n.prix === undefined ? '' : avNombre(n.prix)
+  let muet = maLectureSeule(v.mairie), prendre = e == 'prendre' && !muet && !!v.mairie.jeton
+  let mot = e == 'acheter' || e == 'cher' || e == 'verrou' ? prix : e == 'prendre' ? muet ? 'À prendre' : 'Prendre' : e == 'fait' ? 'Acquis' : e == 'poser' ? 'À poser' : 'En attente'
   let sous = e == 'verrou' ? 'Après ' + n.avant.join(', ') : e == 'cher' ? 'Manque ' + avNombre(n.prix - v.mairie.solde) + ' pts' : e == 'prendre' ? 'Déjà à vous' : MA_COURT[n.cle] || n.phrase
   let b = Math.min(w * .43, p.largeur(1, 9, mot) + 10), bx = x + w - b - 5
   let vise = a.zone('ma_' + n.cle, x, y, prendre ? w - b - 6 : w, h, () => { maChoix = n.cle })
@@ -46,8 +49,8 @@ function maLigne(a, p, v, n, x, y, w, h) {
   if (prendre) {
     let sur = a.zone('ma_part_' + n.cle, bx, cy - 9, b, 18, () => { maChoix = n.cle; maEnvoyer(v, n) })
     p.contour(bx, cy - 9, b, 18, 3, 1, sur ? A.CRAIE : A.LAITON)
-  } else if (e == 'acheter') p.pave(bx, cy - 11, b, 12, 2, A.LAITON)
-  p.centrer(1, 9, p.court(1, 9, mot, b - 3), bx + b / 2, cy - (prendre ? 0 : 5), e == 'acheter' ? A.ENCRE : prendre ? A.OR : A.DOUX)
+  } else if (e == 'acheter' && !muet) p.pave(bx, cy - 11, b, 12, 2, A.LAITON)
+  p.centrer(1, 9, p.court(1, 9, mot, b - 3), bx + b / 2, cy - (prendre ? 0 : 5), e == 'acheter' && !muet ? A.ENCRE : prendre ? A.OR : A.DOUX)
 }
 function maPage(a, p, v) {
   avActualiser()
@@ -74,6 +77,10 @@ function maPage(a, p, v) {
   p.objet(A.objet(q.icone), x + 9, Y + 9, 22)
   p.ecrire(3, 11, p.court(3, 11, n.nom, a.l - 340), x + 38, Y + 16, A.ENCRE)
   p.ecrire(0, 9.7, p.court(0, 9.7, n.phrase, a.l - 340), x + 38, Y + 29, A.ENCRE_DOUCE)
+  if (maLectureSeule(m)) {
+    p.droite(1, 9.7, 'En survie seulement', r - 9, Y + 23, A.ENCRE_DOUCE)
+    return
+  }
   let acheter = e == 'acheter', part = e == 'prendre', pose = e == 'poser' || e == 'pose en attente' || q.pose
   let texte = acheter ? 'Acheter · ' + avNombre(n.prix) : part ? 'Prendre' : pose ? q.pose ? 'Déplacer' : 'Poser' : ''
   let agir = pose ? () => { if (Date.now() >= maGel) avAgir('poser ' + n.cle) } : () => maEnvoyer(v, n)
@@ -83,5 +90,5 @@ function maPage(a, p, v) {
   if (detail) p.droite(1, 9.7, p.court(1, 9.7, detail, texte ? 118 : 210), r - (texte ? 177 : 80), Y + 23, A.ENCRE_DOUCE)
   if (texte) a.bouton('ma_action_' + n.cle + e, r - 99, Y + 9, 92, 22, texte, A.STYLE_LAITON, null, true, agir)
   if (q.pose) a.bouton('ma_ranger', r - 171, Y + 9, 67, 22, 'Ranger', A.STYLE_PAPIER, null, true, () => avAgir('ranger ' + n.cle))
-  else a.bouton('ma_suivre', r - (texte ? 171 : 74), Y + 9, 67, 22, v.suivi == n.cle ? 'Masquer' : 'Suivre', A.STYLE_PAPIER, null, true, () => avSuivre(v, n))
+  else if (!(e == 'fait' && (q.lot || q.objet))) a.bouton('ma_suivre', r - (texte ? 171 : 74), Y + 9, 67, 22, v.suivi == n.cle ? 'Masquer' : 'Suivre', A.STYLE_PAPIER, null, true, () => avSuivre(v, n))
 }

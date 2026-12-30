@@ -1,6 +1,35 @@
 [
   {
     "date": "2026-12-31",
+    "titre": "La mairie ouvre",
+    "points": [
+      "Mairie : vos récoltes rapportent des points à la ville. Une bûche ou un minerai en vaut un, comme vingt blocs de terrain ou dix cultures mûres.",
+      "Grands travaux : ils se choisissent dans Port-Sec, volet « La mairie », et se paient avec ces points. Ceux que vous aviez déjà sont conservés.",
+      "Empreintes : de nouvelles vous attendent dans les Triomphes. Certaines sont peut-être déjà à vous."
+    ],
+    "numero": 38,
+    "accroche": "Chaque bûche compte. La mairie aussi.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Mairie : vos récoltes rapportent des points à la ville. Une bûche ou un minerai en vaut un, comme vingt blocs de terrain ou dix cultures mûres.",
+          "Grands travaux : ils se choisissent dans Port-Sec, volet « La mairie », et se paient avec ces points. Ceux que vous aviez déjà sont conservés.",
+          "Empreintes : de nouvelles vous attendent dans les Triomphes. Certaines sont peut-être déjà à vous."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir.",
+          "Les objets donnés à un chantier et jamais utilisés vous sont rendus : gardez de la place dans votre sac."
+        ]
+      }
+    ],
+    "fin": "Le guichet est ouvert. La queue aussi."
+  },
+  {
+    "date": "2026-12-31",
     "titre": "Le grand tour",
     "points": [
       "Classes : les passifs des trois classes sont bien plus forts, et leurs textes sont réécrits. Ceux du guerrier sont de retour.",

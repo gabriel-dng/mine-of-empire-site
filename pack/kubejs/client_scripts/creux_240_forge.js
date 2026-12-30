@@ -240,7 +240,8 @@ function forgeDessiner(p, d, pile) {
     let ex = x + (forgeEmpreinte ? FORGE_L - 102 : 12), ey = y + (forgeEmpreinte ? 8 : forgeHaut() - 23)
     let vise = forgeVise(forgeBoutons[forgeEmpreinte ? 2 : forgeBoutons.length - 1], p, ex, ey, 68, 16)
     p.pave(ex, ey, 68, 16, 4, vise ? FA.CLAIR : FA.CASE)
-    p.centrer(1, 9.7, forgeEmpreinte ? 'Retour' : 'Empreinte', ex + 34, ey + 8, FA.ENCRE)
+    let acquises = (d.empreintes || []).filter(e => e.forme > 0).length
+    p.centrer(1, 9.7, forgeEmpreinte ? 'Retour' : 'Empreinte' + (acquises ? ' · ' + acquises : ''), ex + 34, ey + 8, FA.ENCRE)
   }
   if (forgeEmpreinte) {
     let e = d.braise, active = !e.refus && !change && !forgeAttente && !arret && !!d.jeton
@@ -254,7 +255,8 @@ function forgeDessiner(p, d, pile) {
     p.ecrire(3, 14, e.nom || 'Braise', x + 12, y + 35, FA.ENCRE)
     if (e.forme) p.ecrire(1, 10, 'Forme ' + e.forme + ' / ' + e.formes, x + 66, y + 67, FA.ENCRE_DOUCE)
     p.objet(pile, x + 12, y + 48, 36)
-    p.ecrire(1, 10.5, e.prix ? e.prix + ' méreaux · Solde ' + d.solde : 'Gratuit', x + 66, y + 49, FA.ENCRE)
+    p.ecrire(1, 10.5, e.prix ? e.prix + ' méreaux · Solde ' + d.solde : e.objet && !e.forme ? 'À prendre dans Triomphes' : 'Gratuit', x + 66, y + 49, FA.ENCRE)
+    if (e.objet) p.ecrire(1, 10, e.objet, x + 66, y + 84, FA.ENCRE_DOUCE)
     if (e.matieres.length) p.ecrire(1, 10, e.matieres[0][1] + ' charbons · ' + e.matieres[1][1] + ' fers', x + 66, y + 67, FA.ENCRE_DOUCE)
     p.pave(x + 12, y + 100, FORGE_L - 24, 22, 4, active ? (forgeSur ? FORGE_MANQUE : FA.LAITON) : FA.CASE)
     p.centrer(1, 10, forgeAttente ? 'Un instant…' : refus || (forgeSur ? 'Confirmer · ' + e.action : e.action), x + FORGE_L / 2, y + 111, forgeSur ? FA.PAPIER : FA.ENCRE)
@@ -338,7 +340,7 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   if (d.jeton && collection) {
     d.empreintes = JSON.parse(collection)
     d.directe = String(n.getString('empreinte_directe') || '')
-    d.braise = d.empreintes.find(e => e.id == (ouvrir && d.directe || forgeChoisie)) || d.empreintes[0]
+    d.braise = d.empreintes.find(e => e.id == (ouvrir ? String(n.getString('empreinte_defaut') || d.directe) : forgeChoisie)) || d.empreintes[0]
     forgeChoisie = d.braise.id
   }
   let actionBraise = i => i && i.braise ? i.braise.action : ''

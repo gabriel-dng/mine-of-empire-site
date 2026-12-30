@@ -10,12 +10,13 @@ function trRecompenses(n) { return trNombre(n) + (n == 1 ? ' récompense à pren
 function trPaliers(ligne, compteur, total, pris, lots, noms, verse) {
   let prochain = null, anciens = 0
   let lignes = ligne[compteur].map(q => {
-    let seuil = q[0], cle = compteur + '/' + ligne.id + '/' + seuil, gain = lots[cle] || q[1]
-    let atteint = total >= seuil, recu = pris.indexOf(seuil) >= 0
+    let seuil = q[0], cle = compteur + '/' + ligne.id + '/' + seuil + (q[2] ? '/empreinte' : ''), gain = lots[cle] || q[1]
+    let atteint = total >= seuil, recu = pris.indexOf(q[2] ? cle : seuil) >= 0
     if (!atteint && !prochain) prochain = seuil
     let texte = ''
     if (gain == 'empreinte') texte = 'Empreinte fermée'
-    else if (gain.empreinte) texte = gain.empreinte + (gain.formes > 1 ? ' · ' + gain.forme + '/' + gain.formes : '')
+    else if (gain.empreinte) texte = 'Empreinte · ' + gain.empreinte + (gain.formes > 1 ? ' ' + gain.forme + '/' + gain.formes : '') +
+      (gain.objet ? '\nForge · ' + gain.objet.replace(' ou ', ', ') : '')
     else if (verse) {
       if (gain == 'titre') texte = 'Titre « ' + ligne.titre + ' »'
       else if (!Array.isArray(gain)) throw new Error('Lot illisible')
@@ -23,7 +24,7 @@ function trPaliers(ligne, compteur, total, pris, lots, noms, verse) {
       else texte = gain.map(r => trNombre(r[1]) + ' ' + (noms[r[0]] || [r[0], r[0]])[r[1] > 1 ? 1 : 0]).join(', ')
     }
     if (recu) anciens++
-    return { cle: cle, seuil: trNombre(seuil), texte: texte, recu: recu, atteint: atteint,
+    return { cle: cle, seuil: trNombre(seuil), texte: texte, empreinte: !!gain.empreinte, ajout: !!q[2], recu: recu, atteint: atteint,
       prendre: verse && atteint && !recu && gain != 'empreinte' }
   })
   let aCacher = Math.max(0, anciens - 1), reste = aCacher
@@ -37,7 +38,7 @@ function trPaliers(ligne, compteur, total, pris, lots, noms, verse) {
 
 function trConstruire(bareme, etat) {
   if (!Array.isArray(bareme.lignes) || !etat.l || typeof etat.l != 'object' || Array.isArray(etat.l)) throw new Error('Vue illisible')
-  let pages = {}, lignes = {}, droits = {}, nombre = 0
+  let pages = {}, lignes = {}, droits = {}, nombre = 0, formes = 0
   bareme.lignes.forEach(q => {
     if (!trVolets.some(v => v.id == q.page)) return
     let v = etat.l[q.id]
@@ -45,19 +46,19 @@ function trConstruire(bareme, etat) {
     let total = v.parts.reduce((n, r) => n + r[1], 0), lots = v.lots || {}
     let moi = trPaliers(q, 'moi', v.n, v.pm, lots, bareme.noms, true)
     let trois = trPaliers(q, 'trois', total, v.pt, lots, bareme.noms, bareme.partsATrois !== false)
-    let attend = false
+    let attend = false, empreinte = false
     moi.lignes.concat(trois.lignes).forEach(p => {
-      if (p.prendre) { droits[p.cle] = true; nombre++; attend = true }
+      if (p.prendre) { droits[p.cle] = true; nombre++; if (p.empreinte) { formes++; empreinte = true }; attend = true }
     })
     let compteur = q.partage ? trois : moi, n = q.partage ? total : v.n
-    let l = { partage: !!q.partage, compteur: compteur, id: q.id, nom: q.nom, objet: trAppli.objet(q.objet), metier: q.metier, moi: moi, trois: trois, attend: attend,
+    let l = { partage: !!q.partage, compteur: compteur, id: q.id, nom: q.nom, objet: trAppli.objet(q.objet), metier: q.metier, moi: moi, trois: trois, attend: attend, empreinte: empreinte,
       prochain: compteur.prochain ? 'prochain : ' + trNombre(compteur.prochain) : 'Tous les paliers atteints',
       part: compteur.prochain ? n / compteur.prochain : 1 }
     lignes[q.id] = l
     if (!pages[q.page]) pages[q.page] = []
     pages[q.page].push(l)
   })
-  return { pages: pages, lignes: lignes, droits: droits, nombre: nombre, gel: bareme.gel === true, dette: etat.dette === true,
+  return { pages: pages, lignes: lignes, droits: droits, nombre: nombre, formes: formes, gel: bareme.gel === true, dette: etat.dette === true,
     volets: trVolets.filter(v => pages[v.id]) }
 }
 
@@ -67,7 +68,7 @@ function trSignaler() {
   // Les anciens JAR ignorent Appli.page et Appli.montrer pour un onglet inconnu.
   let n = ouvert && trAppli.visible('triomphes') ? trVue.nombre : 0
   trAppli.alerter('triomphes', n > 0)
-  trAppli.attente('triomphes', 'triomphes', n ? trAppli.objet('minecraft:chest') : null, n ? trRecompenses(n) : '', 'Triomphes', null)
+  trAppli.attente('triomphes', 'triomphes', n ? trAppli.objet('minecraft:chest') : null, n ? trRecompenses(n) + (trVue.formes ? ' · ' + trVue.formes + ' Empreinte' + (trVue.formes > 1 ? 's' : '') : '') : '', 'Triomphes', null)
 }
 
 function trFermer() {
@@ -133,7 +134,8 @@ function trAnnoncer(d) {
   if (!ligne || (c != 'moi' && c != 'trois')) return
   let palier = ligne[c].find(q => q[0] == seuil)
   if (!palier) return
-  let sous = palier[1] == 'empreinte' ? 'Empreinte · ouvrez Triomphes'
+  let empreinte = d.contains('empreinte') ? d.getBoolean('empreinte') : palier[1] == 'empreinte'
+  let sous = empreinte ? 'Empreinte · ouvrez Triomphes'
     : c == 'trois' && trBareme.partsATrois === false ? 'Palier atteint' : 'Récompense à prendre'
   CREUX_UI.annoncer(ligne.nom + (c == 'trois' ? ' à trois' : '') + ' · ' + trNombre(seuil), sous, 'fete', 2800, ligne.objet)
 }
@@ -178,7 +180,8 @@ function trCarte(a, p, q, x, y, l, h) {
   }
   if (q.attend) {
     let point = Math.min(6, Math.max(4, h * .05))
-    p.pave(x + marge, y + h * (grande ? .12 : .73), point, point, point / 2, A.ALERTE)
+    p.pave(x + marge, y + h * (grande ? .12 : .73), point, point, q.empreinte ? 1 : point / 2,
+      q.empreinte ? A.LAITON : A.ALERTE)
   }
   p.jauge(debut, y + h * (grande ? .75 : .53), place, Math.min(9, h * (grande ? .05 : .085)), q.part, A.CREUX, A.LAITON)
   if (deuxLignes) {
@@ -217,6 +220,15 @@ function trDetail(a, p, q, x, y, l, h) {
     trListe(a, p, b, X, y + 36, L, Math.max(0, h - 58))
     return
   }
+  if (!q.trois.lignes.length) {
+    let b = blocs[0]
+    b.cle = 'tr_detail_' + q.id + '_moi'
+    b.lignes = trDeplies[b.cle] ? b.liste.lignes : b.liste.courts
+    b.total = b.lignes.length * 22
+    trListe(a, p, b, X, y + 36, L, Math.max(0, h - 58))
+    p.droite(1, 9.7, 'À trois · ' + q.trois.total, X + L, y + 65 + Math.max(0, h - 76), A.BRUN_FONCE)
+    return
+  }
   let place = h - 82, hauteurs = blocs.map(b => {
     b.cle = 'tr_detail_' + q.id + '_' + b.id
     b.lignes = trDeplies[b.cle] ? b.liste.lignes : b.liste.courts
@@ -248,7 +260,7 @@ function trListe(a, p, b, x, y, l, h) {
 }
 
 function trPalier(a, p, q, id, x, y, l) {
-  let A = trAppli, v = q.prendre && !trAttend() && a.zone(id + '_' + q.seuil, x, y, l, 22, () => trPrendre(q.cle))
+  let A = trAppli, v = q.prendre && !trAttend() && a.zone(id + '_' + q.seuil + (q.ajout ? '_empreinte' : ''), x, y, l, 22, () => trPrendre(q.cle))
   p.aplat(x, y, l, .5, A.FILET)
   if (q.prendre) p.pave(x - 3, y + 1, l + 6, 20, 3, v ? A.LAITON : 0xffe6c992 | 0)
   if (q.recu || q.atteint && !q.prendre) p.pave(x, y + 7, 8, 8, 4, A.BRUN)
@@ -256,8 +268,8 @@ function trPalier(a, p, q, id, x, y, l) {
   p.ecrire(1, 10, q.seuil, x + 13, y + 14, A.ENCRE)
   let X = x + 53, largeur = l - 53 - (q.prendre ? 39 : 0)
   if (q.texte) {
-    let lignes = p.lignes(0, 9.7, q.texte, largeur, 2)
-    lignes.forEach((s, i) => p.ecrire(0, 9.7, p.court(0, 9.7, s, largeur), X, y + (lignes.length > 1 ? 9 + i * 10 : 14), A.ENCRE))
+    let lignes = q.empreinte ? q.texte.split('\n') : p.lignes(0, 9.7, q.texte, largeur, 2)
+    lignes.forEach((s, i) => p.ecrire(0, q.empreinte && i ? 9 : 9.7, p.court(0, q.empreinte && i ? 9 : 9.7, s, largeur), X, y + (lignes.length > 1 ? 9 + i * 10 : 14), A.ENCRE))
   }
   if (q.prendre) p.droite(1, 9.7, 'Prendre', x + l, y + 14, A.BRUN_FONCE)
 }

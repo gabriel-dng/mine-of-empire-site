@@ -256,8 +256,8 @@ hash = "3952997b1056ad5ef3da9a5341d98b80c3b651263f400ab9bde9d00f40142536"
 metafile = true
 
 [[files]]
-file = "mods/creux-pratiques-1-6-5.pw.toml"
-hash = "012ec376b7382462f2fccca8741514b6beb0d9127114c9d9f13c5b89242da75c"
+file = "mods/creux-pratiques-1-6-6.pw.toml"
+hash = "bee5495412ef9f6acf08fc7383e391d724f66b2ecec41dab3eced933b03790b5"
 metafile = true
 
 [[files]]
@@ -1413,15 +1413,15 @@ hash = "cd5ba7bea99416dadeca1abc17ce09036fb39a857c3469cb7e697281a6203ad0"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/baton_brume.json"
-hash = "188466311a3f99cd400e77d20f9de9b18d2ddd28bf5312e99e5117a84aa1fda8"
+hash = "f64ef295bf1e5691ccd9791d387f17297ca66ab0a6402686e0181692d7cefa2a"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/baton_chene.json"
-hash = "abf56ed90bfde3bc252da45c83561267dd2375fe7a5af7c0ca29120d8d1b1c62"
+hash = "3cd1d7bc4c602a1768bf18c07c11d4b0628f226be697f1f23ed6ccb476f79aac"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/baton_lumiere.json"
-hash = "d9d0c399472d0f33c25809d7c192234221099f74f235e502099e02fcf7fbcd8f"
+hash = "2545404da7cd62fbb041d7832fec3129a3d09ce40d36012d28e0c1bb166d3f5b"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/braise_diamond.json"
@@ -1484,6 +1484,326 @@ file = "kubejs/assets/creux/models/item/brise_roche_netherite_4.json"
 hash = "7094d2b94de0469962be9eb9581da4df00c45699104eede86fb197e67c8096c3"
 
 [[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_brume_1.json"
+hash = "64cd520d4254c0afeec832155a510f225d436da7c375444274f9cf0feab36b39"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_brume_2.json"
+hash = "0f8261a11f7a6af736f0dc4cbcc56c9708fc20fc03e6cda4d1614a0665294ff9"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_brume_3.json"
+hash = "2e059e8995789c7a5505edc585cc6dc63a925f527b6d3edcd15decf62a2a1a93"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_brume_4.json"
+hash = "c72b56c298357e5e58a9dba54d73bd1d9f6a7e00ba45b1df7f5a2ea8ccaafcab"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_chene_1.json"
+hash = "bce6d99a40cde7de38c8d63cf4a080abd53f97f22fb055430f9b8555f2178cc5"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_chene_2.json"
+hash = "0f3910eccc88bbe5bafc4ffecca984e35aa1ebd6e0d252d968a16679ede042ee"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_chene_3.json"
+hash = "538dc1f56aab2645fd26189fe102d2d820edc4325ae3eca2efe84108fc414736"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_chene_4.json"
+hash = "a13c9870ff2a9c5ac7ac5f111f85993abde4bc7721b3be9c8697db5f5e868055"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_lumiere_1.json"
+hash = "be068c7bc2d4839738c1b61b49de3c605d434a70c7a318ff25788a0d95561142"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_lumiere_2.json"
+hash = "8237dcbf123e958a8b694863f0e046529bdecb6043db781f0dbf6625ef23ecb7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_lumiere_3.json"
+hash = "4dafcb358cbf71b46036794041134c663f90baea6fb6c06022f13330c4117629"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_baton_lumiere_4.json"
+hash = "092884f36d1dd74255a9e2d244164281d8d6ecfb46aeacd5ee9f604e990dcd00"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_1.json"
+hash = "33c07885153528e58069ec74191e0e948039a48aba99a0f5936610d78b61ef68"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_1_pull_0.json"
+hash = "4d1b31e04032328f761a8661bc609b13e5e592f1743e346f2f7a74ea0dec0438"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_1_pull_1.json"
+hash = "7b431b4d55055a93e634e5c02072c296ddc6786e9cd9047a1f637a617661fedf"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_1_pull_2.json"
+hash = "a07bb2433cad70b1190d693ab5a6270262b662b272075c17fa717f7bc0142fc1"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_2.json"
+hash = "8fc544cc08c3987dc328708f95b7f9f188e85cb5b37ea9db7423dae216e8dc7e"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_2_pull_0.json"
+hash = "c537917faeddfdfd29150e058ff7aed7aefb3ddf3821d30851f9aa9a36c87f40"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_2_pull_1.json"
+hash = "542363e489226c528b4ddd482231dad7f685abf35a4a793f2309511d98a7046f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_2_pull_2.json"
+hash = "2d2fdade5da0965ddf3213ab4b442193fcf3fd155a0e2093eb13119421e01ae1"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_3.json"
+hash = "d5d943143fa43b12a6dd27c10aa3717673efc3a39638f7f17820e4461bdbf9b7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_3_pull_0.json"
+hash = "f2c8a7bbbce68c3c0852653abca6da9702904f7540a3231f9ac7a06fc40e1c63"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_3_pull_1.json"
+hash = "070eb361f2a260f24d637880f2c206e34a68b230cdba52a35d7a3c06ce2144c8"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_3_pull_2.json"
+hash = "8a9cbb432fb6bf1d518aba1007e636343634e891549ca7c0af825e93c3a6c6ca"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_4.json"
+hash = "b6f672c4edfd07103aa1cf77314a833d22ef8b4d1a986c7552d7dbb313a81443"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_4_pull_0.json"
+hash = "7c5da6e8af013af78b5d3871dd84cd2cddcaa06bd96f1f1818d43d6b99347f31"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_4_pull_1.json"
+hash = "6731bb5cb6978e744b3ef7d77081b41d018402500bfd73b533c538d652bae481"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_bow_4_pull_2.json"
+hash = "684ec71084ee28bf93bbc4c01164cd836c3cbcd8ad1b1e1a6955d8c99538fd5b"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_diamond_sword_1.json"
+hash = "260833c34e96d064b4e6a8e4ca26c90bd432e30d351538ef4df7ab2b852686f2"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_diamond_sword_2.json"
+hash = "7fba34ce56e86b2699aa0a972def3f6bdcaf81a26c557243c2aeaef2bf607a77"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_diamond_sword_3.json"
+hash = "450a5e7ac9c6c6f50b2aaac066d5228b2fa0e945144a73f7e837096c98b6af7a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_diamond_sword_4.json"
+hash = "06dbc1d723dccca310035aacd72ac6e1f3ee2785169e23502f9da912290f25f0"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_iron_sword_1.json"
+hash = "38f43beaecb63e017f6bc549b52db08a8d0ee035078be962ea583326850e0a69"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_iron_sword_2.json"
+hash = "e053e677efd048192e8e05b227e0be8363f03c83bde5c7f04e59f260e58cd774"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_iron_sword_3.json"
+hash = "8cd5597a5fd3a01cc85d9d08f8daf3c0fa9b1159fb164a526ba03595599572c8"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_iron_sword_4.json"
+hash = "1b9597f573b8ce5fd352c3bae51c3e9cd20839f92c97641c874611dacf421c51"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_netherite_sword_1.json"
+hash = "f2bc362c01194a8bb7c34b11ebfa5e466fc048d51967bc9dcd7114bcd6837deb"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_netherite_sword_2.json"
+hash = "082b7f6d66deffb7119a8b7c0bca9507027bd808412fe9fe30fd1b253f1357ce"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_netherite_sword_3.json"
+hash = "bbfcf0e2e370c8accebd1b65c5eea4597d2c2cedd9fc0e65f20cc43e467f6cc5"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/bucher_netherite_sword_4.json"
+hash = "1ae36ab80c1c1fedbc6b317361c45c8d2b73dd2c528bb3c6e2c9655bb9d3cf66"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_brume_1.json"
+hash = "51d4d253d899c5e1538d709ee5b593baad908e722a9d0a89f2f3c3a1f1da60f7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_brume_2.json"
+hash = "028aab29d54e79973ca128f49967e431f7c1e312f798cd5a376f7091ced0f378"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_brume_3.json"
+hash = "1f5d851d00f957e0a505afb2b796d5283f24da1210df44b67b398fb016b8d11f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_brume_4.json"
+hash = "0ed85d1321cb8ff2ecfec1262229c47ac86a034df4fda05a5f6853353b8b437e"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_chene_1.json"
+hash = "75d4d6b940e628a348cec148f8cc165f02161a870a2e6f430a52a6102381583a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_chene_2.json"
+hash = "e36247cf15f766e26d816e8ec25041d8ff28b4b36b96ceb5e87505ff58fa201f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_chene_3.json"
+hash = "474b6102ae00aae340f315e9eb34ae0548d4a74b829bd1532587ec90888947ac"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_chene_4.json"
+hash = "1cf7968a74ffb55e90d654045c1797859f53a302e5d1171763d7181647818937"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_lumiere_1.json"
+hash = "0463880e80be995784db95a1a986b997eedde0c503f9669753d31510cc2884d6"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_lumiere_2.json"
+hash = "2892434e85c2de9840a800773766f2d2460fcc8509b884400c6b3293ba5e50fa"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_lumiere_3.json"
+hash = "2c20e4e7d21f2add00318a650934216f314367668dd231e6d1ef71e929a044c0"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_baton_lumiere_4.json"
+hash = "6cd50cd5f17c72f30814e2cee814c96ba81be1eadc52b5c872d6fc3e050a177e"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_1.json"
+hash = "453a599eed535c9d11911a2e1024d385e51bf5222506ceabbd14d8e4c87cd98e"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_1_pull_0.json"
+hash = "1423ac6973352827b4c8682e078d77e8e26162fb1f4472613915d7aea664ea66"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_1_pull_1.json"
+hash = "b7ce87445fb74d037cbd8d65a57682a581b0fc03b1c9aed8c96c991f4999c0c9"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_1_pull_2.json"
+hash = "bd2d6d68acf4e7d2c7a09e37a364f2d22889d5d78c0f0cb49fa740bd522834b9"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_2.json"
+hash = "a295b9368c4a0816652fc3aabe30a799d9560bdddd926a738878409d41e78cb9"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_2_pull_0.json"
+hash = "8a3fa0b9d323d30b0808d58e210eb088ced24445e067cc66a3c75e3127b24f20"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_2_pull_1.json"
+hash = "b05a29228346368caa1056e8c6cc60749d1cbaa5face6612d80e7835e566e2f8"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_2_pull_2.json"
+hash = "8572bc04358f235fa9fbebbdee3fae638b9f62038df9f1b3ad18f4af3a73226c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_3.json"
+hash = "381044b1f10ff5aa5623d7a6d65a36b09bce9b75340e19fb8b9a3d5d3fb4acb7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_3_pull_0.json"
+hash = "98f80a6da814dde9810db7100cbd41a98c39c834d0341b62e2ac7a1a17fb2020"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_3_pull_1.json"
+hash = "6d2dedaa7b3333de4cbe67b57dcbe50d2871ece08efb66eeefae0d7b49bf22c4"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_3_pull_2.json"
+hash = "ea1ba86f983edef85ccbb1cad9213757ef275ec20fd8a9e63acdcff4b2b1c4f2"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_4.json"
+hash = "16d32c76404ceb7d47b212b48da09887ce0bd2bea13f43f01415fcbd54eadbe7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_4_pull_0.json"
+hash = "71bf535367abe84fd2c457bc5cfa6fd61d31643955b966d82b699eeaf4d56a78"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_4_pull_1.json"
+hash = "3f3d4cb18b29a90a940d60399847f135d1fec7070e4336b54bc114dbd6c83710"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_bow_4_pull_2.json"
+hash = "145dfeaa8f107bdc53f81e4f79f31f586b799b3adebc34f16748f0d761390291"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_diamond_sword_1.json"
+hash = "bcf1d57531c6b871a06dd65ac26b79e1ce494d680c19858d8fe383213f8cd11d"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_diamond_sword_2.json"
+hash = "757e48d360a0e2588074565df00352ead19830fa9221233534b758afb83ef16a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_diamond_sword_3.json"
+hash = "d5f77b8a06841d3fbcf67c6d2bc5ae0a35e8ac7ab78bd7f28cc1108c079d83da"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_diamond_sword_4.json"
+hash = "99f2423246655ec9f113311ea6ad6a64adf33a214259dd072eb47145b4854318"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_iron_sword_1.json"
+hash = "907c57be79573d50d2126002413f36df255e070f611577e138e96d29a939ac85"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_iron_sword_2.json"
+hash = "fd0d81ec32cfd9f16a2f18b5b58f7280926e55a140b91843982162c30693ba31"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_iron_sword_3.json"
+hash = "d715e3a8ecb31c69fdcec1562cac74d63070d69d730740b8fdfb74a9f90dc6bf"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_iron_sword_4.json"
+hash = "0694d8cdc59ff0adc7c96085d404ddee78523ad7fd5d47e2bede6cbe43ea0a6c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_netherite_sword_1.json"
+hash = "95d4cb29b5c45d77bc75df283adc5bec335e2bb596931d9c402f8b409ecd8352"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_netherite_sword_2.json"
+hash = "9ef983f047933cd4306209f509f18a9d1e401f036fd863577e37a5ffa0cf79aa"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_netherite_sword_3.json"
+hash = "120121283c380e12d9eb5c74bc4c5c9eac8cd454b1f3bdf8c65c1a30027800ec"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/contrecoup_netherite_sword_4.json"
+hash = "3ea747d4f9d2da54f5eff48d565ecfc7241b400a7dc4120e05dba5cc146ce1d8"
+
+[[files]]
 file = "kubejs/assets/creux/models/item/diamond_sword_ordinaire.json"
 hash = "a0aae8c641269dd0c777a922e6387e5628b1cda35cf75c040439316f850bb2d4"
 
@@ -1516,8 +1836,216 @@ file = "kubejs/assets/creux/models/item/iron_sword_ordinaire.json"
 hash = "0041b8a54ba5884abb5542d20e7a52498816c20a21c51094685ecce86b88180e"
 
 [[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_1.json"
+hash = "1f884e276819199e154a41dc1853e9cb59b385d623a564fddfc2cdc89af86976"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_1_cast.json"
+hash = "a6fc00c2bfe55c4a73289b3144d1addc270b6e49f2889594e4a7720222e0737b"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_2.json"
+hash = "0fa19da1ffa1262754691def2756e4e782b6e41da73ed0bf485c4d90633a2fb0"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_2_cast.json"
+hash = "6da3bf5ee38a26b3e18d9f3724a51cfa2022838cd9dc7d0e59eabf480fb1355c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_3.json"
+hash = "47c4838f40b294d6eca00ab7e11642e34860d8eea6e26350d1754cf1b4fc0c4a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_3_cast.json"
+hash = "7e5188768fb91f8aae67511d1e2bc1e50632ac649a315906a0e54b2b9644ab73"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_4.json"
+hash = "ab53296727b38b598b9c2fbe889fa22a011ab9fdd9df0a00a9d4c70cf8e6eeb9"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ligne_orage_fishing_rod_4_cast.json"
+hash = "02f9afb7682eb52688640ee7f21e64d3ccc5cbf61f20e6e9f00fa01f4e1c8496"
+
+[[files]]
 file = "kubejs/assets/creux/models/item/netherite_sword_ordinaire.json"
 hash = "b9fe64debbb36ac493cb89824f95112a6589d535fa825bb4c524b0b2ca50f906"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_brume_1.json"
+hash = "6a3d02ef7bedd1d7d568f013265fe21e403db243a3d9bdf1ca253384df420a66"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_brume_2.json"
+hash = "0ae42fa6a0a92d65b2c35a584a444ae8954a18d72c9b5ec97a63e906f8767550"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_brume_3.json"
+hash = "9e0faea96e7d7046116189415c885952c39926666b9908964d362fd1d5654afe"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_brume_4.json"
+hash = "d8b02a731380324e800914244f5d99dfa6ca37cd316397551f4183f4dd500623"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_chene_1.json"
+hash = "8d6f7a9061e67f3b32af15e72e09d23c05c28cc5b1d5acf43dc1660db29c0d1c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_chene_2.json"
+hash = "05df3528687ad682dea3302328b6e18dddfdaa8b81e1c0c27407ef16706b21fd"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_chene_3.json"
+hash = "74c678140e73db2a062984bb03f141ec4a39b5aa37c92d16aa96bfbbf7db6e01"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_chene_4.json"
+hash = "5bd09ec0e5c9a572f0e8dbc567d916c1beda0c643f84a558b9e28b3cdfc3af3f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_lumiere_1.json"
+hash = "000a682bb57d5c16e8f1f1fb3adb1515bc029a93d082a0b1f26814f56702a9a4"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_lumiere_2.json"
+hash = "01b059b2d542b4e8f988e53c31204dbe9ecb4f1eca55ecf35c71c7a0d66f733b"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_lumiere_3.json"
+hash = "d90d272f3000186768de212de6dad8eb6017ac8b9708bda3f5c211ebe7cc9388"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_baton_lumiere_4.json"
+hash = "e8e4f2324103fbfef84b5247cc088528c32cd39f17f790a1f62a148ca955fabc"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_1.json"
+hash = "6541ee21009e353c6e5694a0c6ff58b5337ca68b277c9c4d54d01eb4d0ce433f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_1_pull_0.json"
+hash = "cfb4df40922f8201f41aadf8f739e16b230d4ace3fe1c5432f5c54a7987ce2fa"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_1_pull_1.json"
+hash = "27af998d6ddb854b3088964262e00c8346e9218ee9fd753ab77c087cd7b05d5c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_1_pull_2.json"
+hash = "b07e874d69c70471b5a12439e8458c267b623814870b4640c234ff235ed652f6"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_2.json"
+hash = "921876212e11928492c48d8adb3a6962c5825e576137d0531151573e391b5b29"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_2_pull_0.json"
+hash = "81130a0ae960c25366a244480dbcc57a4bad24c1b85a67629de7e9821689a502"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_2_pull_1.json"
+hash = "b889f605e3fb3fe5e7c309a151275343086021cabbe3be90db813446458eaaa3"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_2_pull_2.json"
+hash = "b3209f85c50a8181aa0efa27b64dc7e1637f01e78e46c60a4839ee1403204cf7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_3.json"
+hash = "aa1e155ce900004530d5f095ce9e5ea385aa8cf828e0f0fccd21e3e94bf4bdb6"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_3_pull_0.json"
+hash = "096df8ff90fd3e836dbf401c13fd11fd7d6be4b29c4d60e589b3ff0bf6bb3d97"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_3_pull_1.json"
+hash = "3e287c9b2b2426380c6f03fd7dfc580bd860f8574190af6d5a56a4d50c9759d7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_3_pull_2.json"
+hash = "46ce9bb0b171cb1c4ee5cdf9867a88a43034f4bf0c66819945adb20e77b1989a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_4.json"
+hash = "b8a62a88b2c3abefb331555223d0532c13b618cc5d633862fa30a31755cc8e9f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_4_pull_0.json"
+hash = "c1b88208a0190de25b81712f65f00b848f9d6ea3a9a581e928da7e627a4903e5"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_4_pull_1.json"
+hash = "6becefc87860e81f2dd998c4499e96defb2f0b8a63867879239cc50aebf21dd7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_bow_4_pull_2.json"
+hash = "a2e07aa8db2433265bc62a17e68a8ac1f5917499bf541c8ea60cd352d5b217aa"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_diamond_sword_1.json"
+hash = "e71ac4f643ef3aeea0085521f9056d0737b6609c7a3d087249285db585baa0cc"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_diamond_sword_2.json"
+hash = "bdd64928fec8925a109c833f6d8ce550c7ab5793086c4add14cc12a02c941e74"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_diamond_sword_3.json"
+hash = "48f9065511272a7e3006538d7c674ac93d44881132a9bd33f3e4b4ea5a5c3322"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_diamond_sword_4.json"
+hash = "3a1d7c376310c594a4b0738c5b266f0d264a4d3f9fd139659f8abae5d97d9de6"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_iron_sword_1.json"
+hash = "01a2df81618cc2cb70670a201d727b2add5c1356cd2276c4b44ba9f379a754f5"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_iron_sword_2.json"
+hash = "29f70503058a86ca41f1aa9100388d20ba0323aafcda5e9cf201601202385708"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_iron_sword_3.json"
+hash = "edd1ae81a6d5ea6ee777a0a983583dee2635ccf51e50cee2d06414a584970f13"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_iron_sword_4.json"
+hash = "29499c05de176884fa2f020fe2cbcbde61e92bfefb678da13640e676ccc31edc"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_netherite_sword_1.json"
+hash = "c8102f44f4164faa07290be6b8d9780a78c592442332a828db5a03cf425bd4f6"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_netherite_sword_2.json"
+hash = "804874d2186044f91777e1e6fbff737813ea76d52384e645596e22e5b7df35a6"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_netherite_sword_3.json"
+hash = "43587e9734474f5f442b4aa93d42a2e73030dc056804e76fac39a3a8289dce8e"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/ossuaire_netherite_sword_4.json"
+hash = "3d3169b2c36f3be302f03ee3834b359a382579778c6de05a9d9cc31ec4c3f610"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/sabots_feu_saddle_1.json"
+hash = "075f19c2d7c2b9a7557c64365552a49e53e7f81f77e7732dc88ad8f9faf69738"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/sabots_feu_saddle_2.json"
+hash = "61353750dfe2192e25b62c7ca80f8fc0c5e8a4f3a773777532b605b5b27802e2"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/sabots_feu_saddle_3.json"
+hash = "17b910419f14d94519afc9ab30da44da0adb2182208233d95f314fa13a1379d3"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/sabots_feu_saddle_4.json"
+hash = "0fc21b2d76ffce7546e046250d9bd10ad39acd767599a4f277169588ae11fc5e"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/sceptre_orage.json"
@@ -1558,6 +2086,214 @@ hash = "91a1267d6d1a972ce45be3ed6a2244bc68011e9b36d18b40dfaa501af2653cef"
 [[files]]
 file = "kubejs/assets/creux/models/item/tableau/uni.json"
 hash = "7f90c0af89b99c236355650460bc5dbea2a5a75323f453085d4b577091dea389"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_diamond_pickaxe_1.json"
+hash = "db7e7e3178912c41f945363cbaf02cf154e4037cb514eec49496c3fc63850fcf"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_diamond_pickaxe_2.json"
+hash = "af62898abb518d96172da4f506627b800dbdb0d948007d4518559f4d3541d86d"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_diamond_pickaxe_3.json"
+hash = "7c686d5ecf4d0bf383faf701babb3b09b7453c9525782dfd67c28f331ebc2e3d"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_diamond_pickaxe_4.json"
+hash = "785038b81c75a0a221616774ba3aa531fd50e2984136d304a6e0a185946967ba"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_iron_pickaxe_1.json"
+hash = "f742f91006ce54fea807690f83f23dccbf98902e5e2c9cbde97ae7b761c8c0a7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_iron_pickaxe_2.json"
+hash = "a61f9a43e84c0290830118d00fbb55aadadbdb719cf661551d919bf3941ce47c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_iron_pickaxe_3.json"
+hash = "305c105221ca1bcd406b28c53ae3f9a6a880914b37ddc09c2d7d10e1f335777d"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_iron_pickaxe_4.json"
+hash = "2a5f51d653f41e17c91eb6d6cee8e9af894dbe6cac92d5204c08479f7a66fa00"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_netherite_pickaxe_1.json"
+hash = "37f589f1e6dc4dc6aaf0776d48be2e18e964754fd2343a60592f215324a0b227"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_netherite_pickaxe_2.json"
+hash = "aa52a08232a042f6a6516329f207168ed593fc66523b5aff8d10b7cdbf00b629"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_netherite_pickaxe_3.json"
+hash = "755151f709dca91d51ff4b5b1e3b8b7d9602bb7578692f4c0db96c0cb1e7fd23"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/tison_netherite_pickaxe_4.json"
+hash = "e02596378cef8da46dce6458e8ce51d37cf0d5be144c3c21fd532e2c4edce398"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_brume_1.json"
+hash = "9e0e6150d2839a59c86d37e33737ce42dd93fb6fbfc44fed6240158c059d3c45"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_brume_2.json"
+hash = "14e7555175aa07199d1ca5bf3d89b23f3d377533776d1aadce53a50de658d1a2"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_brume_3.json"
+hash = "4b8e4be65762d740bdbeea694cddd1bdeb2fc1ac3798cd25c69e571f1455ff41"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_brume_4.json"
+hash = "44d6e7af1b107038a2259832ba7680d64f11e95d4a9fa4eafa5ddd7aa45f55c6"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_chene_1.json"
+hash = "daabf201f6e14c6dda12fb866913a06edebf1d265ed1209ad564f17722dbfd69"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_chene_2.json"
+hash = "87876ab3190e9c00cdccefa989ecfe613da560d09c0650552a9f36a91a836e8f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_chene_3.json"
+hash = "33e2d62018aba40e089fb9981cc6e4f606d9aea8b5bea8c31a50be794343d673"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_chene_4.json"
+hash = "1df78149bf82cf42ffd783c6917d940cbefc88cc18598d669128392704f48bf8"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_lumiere_1.json"
+hash = "436b803867b1d04bb7ddd36d414d29eac05ce6e5c48db61c781327abeaefaecd"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_lumiere_2.json"
+hash = "154f6a8f7649f13acfc6cd291bd8d66c143b1e03295102385c019044c134ff45"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_lumiere_3.json"
+hash = "e32c5226c299490a03afb25c80c7efd6814c1ac191f854a2b438ed58fc6f8e2c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_baton_lumiere_4.json"
+hash = "effb562fa9dd0bd698f645a64c142cb62beb407c73f8ce85afd84e4b1e256005"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_1.json"
+hash = "f8ca53431ce1444eb2cef09355371f704ce51d4521a49d191838272ea35a80fa"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_1_pull_0.json"
+hash = "9a181cded399dced864d5bc8e425db53b0c2aad63cc42458e91cbe1b4721bb43"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_1_pull_1.json"
+hash = "068285f4102c883c2f7f77a2da5ce7d4e4d6898e316e4dc978f65da1a5e5a66a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_1_pull_2.json"
+hash = "861dec1877a9841fb1cbd29a3e7a70c900ef7a2a82c23d5d93038aed40a4fc24"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_2.json"
+hash = "4d4912876e25f184fad3f61a8ed30ababdb0b26b6f31a7d70acc3d963b3e50a0"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_2_pull_0.json"
+hash = "b9c7d310456a5f0796daf2e588feaf9c7255f1e4b48756f5e76709141d036954"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_2_pull_1.json"
+hash = "cf646e3310a08b0fb16592cbb91f943eaeb338deadf68f95c4ba1dc65ce3ad96"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_2_pull_2.json"
+hash = "fb42e32a1d9fcfba3c76cd542087ae7a385fd7c11b84180d1ef53ffabaa1580a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_3.json"
+hash = "af853b5a1f158731ac5416f705fc881dc7fad430f9d15e29380477fdc6925cf5"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_3_pull_0.json"
+hash = "2849d657cf353efd5e9a99d9cd54908daf48d0d60c92701ebf5bcda746075e64"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_3_pull_1.json"
+hash = "9a0dac5dc63b5b65563aa4cefd32718e63b9718390e8ffcd266905127d24caaa"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_3_pull_2.json"
+hash = "fdcae9df464aee84173387663b2fe14af4035ae880d8159f4b149dda7a0927a4"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_4.json"
+hash = "43a79a2a19814be49b806dd84ec4a9c78b54e90fc6aab3c5e83dec1db25c2f57"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_4_pull_0.json"
+hash = "9bbf928d800638c6897362b2b360998503f1815afb2de203bdcf9edc35bba128"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_4_pull_1.json"
+hash = "dfd6fb7d9ae0a253fa8e34bdc28122276374dfc9e8e2b54c91b3d1ff1b022141"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_bow_4_pull_2.json"
+hash = "f0e5fdcb3051276fa457c8223b7302882b894701a0cc20d1a3ae9ae49b611118"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_diamond_sword_1.json"
+hash = "930976c20b8cd223ecc2195a0ff0d954dd78504fb76e1890f39cbe63214f2b35"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_diamond_sword_2.json"
+hash = "3c54f46f0d82533fb72f524f54e3a04027b2cffe75f875170b1b9d45e854df05"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_diamond_sword_3.json"
+hash = "7681632abbbbc1479bf0a5771d4a08be441a2f8a8477271bb206202d7bdb2112"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_diamond_sword_4.json"
+hash = "4c96f9d3dec5598602dca4b6d2617a884afb61bc494cbbcfed39cafb34980296"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_iron_sword_1.json"
+hash = "c87e1a1fbd015530281fde54116f3b729a57582f3ba1b48fe8763e3e6db32856"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_iron_sword_2.json"
+hash = "63c7d31673f15758bd2de6a9559c393f848764acc5edfc62c81a29d59a109b46"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_iron_sword_3.json"
+hash = "2b393405be961b2b95d569e4e80f0dcc14f0eb945b048a58cf47345827c08277"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_iron_sword_4.json"
+hash = "dbd71fda449f20e2dffc8fa893457c051280c46cbf53e007db98084ff80f7b7d"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_netherite_sword_1.json"
+hash = "c359512dd072ae8872633c035aabbb804e567b6ffac4fb418d02a9a7be09cf5f"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_netherite_sword_2.json"
+hash = "2886e2bbf7d61335f389909460abbae7617d7e6839224ddaa12118696fb437e9"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_netherite_sword_3.json"
+hash = "f38f0de5ce946979df9fe276eb65fffabd7c8b1a9b2e1a0b596bf9f7e5049024"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/veuve_netherite_sword_4.json"
+hash = "e8cf27c8a3a6a73401b7871c7b4d48bb7795cea9559b1d562f10e6ec5979682b"
 
 [[files]]
 file = "kubejs/assets/creux/sounds/disques/arche.ogg"
@@ -2512,6 +3248,226 @@ file = "kubejs/assets/creux/textures/item/brise_roche_netherite_4_veine.png.mcme
 hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_1_veine.png"
+hash = "91608965e95e2c950322c6427132926ef4b058459a9cf11213ba0a1c9649aa24"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_2_veine.png"
+hash = "3cc4d9a0ef4d061d345ec795f0ba4140b20d8f5792ab089a0567088d64c1c0a8"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_3_veine.png"
+hash = "bc11ebcb56f5897f514e4e5882696dcfd08ca1fa22d11c2ff845fc19fc7f665d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_4_veine.png"
+hash = "eb3f9f9b6081abe02abe251c1633ef3f338efc62b81d43d8eef97f1c75f9b62b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_baton_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow.png"
+hash = "7cd94887a78ce0b7e10ac609f6bdff3e9ea1898b26357f6dbfefdc4ebb03dd92"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_pull_0_veine.png"
+hash = "bd54b3756d3c5c6f90f0995e978623f04e30307f9b6ddb66a21fb54bf05318f7"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_pull_1_veine.png"
+hash = "88e5500a95ea4b06201b9bda176667a9c70e66541eee058724e615ca93337892"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_pull_2_veine.png"
+hash = "9ffe5d3c189d515fb98fb8e66e99e8eb44ec2976082d8166a8dbb15578db32d1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_veine.png"
+hash = "4203840cca527de9bb27387a533e9b2379c8031f0c5d21b514e3822910960f2d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_pull_0_veine.png"
+hash = "90a2b8a86a28ab3bffaaaa252cf87c03a1c1083625104e4e97a979451ce94a0b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_pull_1_veine.png"
+hash = "bf3f1e99ed175d47f608b1a12a1b5bbf0e1cd4eae733a4cf0ff078c4fedd974d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_pull_2_veine.png"
+hash = "2cffba4baaf9cb97d16fb236cebb6d949bb058a62119cdeebde241f59cd146a4"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_veine.png"
+hash = "4971800436b987c6a8160a2c4aa0091aa094200882bd27fe3894a4e6d8151163"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_pull_0_veine.png"
+hash = "efed389abfb7b04c22b41b389f3703fa9fcbb71ea802c16158ea9e189c68ab04"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_pull_1_veine.png"
+hash = "d79a06e1f7d6c3ead29f3a85036cbbf12cee9b4a12ab3b07c7b4b3c7f22f0b2d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_pull_2_veine.png"
+hash = "82bb94b4dafb6ac40ded526bcf7b5347f01dfe0817ac589fe11e7aa4dd4d9eb4"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_veine.png"
+hash = "52476a0a4746137d14ca8fd0a730b533fbd94dc315e6014922de45c17c97560e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_pull_0_veine.png"
+hash = "8bd23a5b3667f3e132f971b4aa106a2288591d08ad3168f73c8c5d3140ba05f3"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_pull_1_veine.png"
+hash = "56baa41017ffe56c9aaf3de21a9081f2d0ac0a2e9d96d31457ffb0657daac184"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_pull_2_veine.png"
+hash = "46a3d47d0356a9b66782de6066f398ca07f8b709e1facbb0308761f4c1fbc953"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_veine.png"
+hash = "5366ee6ce8581cfb6e7e5da76f883a4aed2af211a4f609523a759845c097e9d9"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_pull_0.png"
+hash = "ddae04855552d15c7c684e68f58c55b96df06cc41f60d73b6791dc7e3e6375fc"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_pull_1.png"
+hash = "8f16902ac315de4c487a5e6a168c1bb488cf636f7592689f1ba85560d18e62b3"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_bow_pull_2.png"
+hash = "24aa55d03765d6051958df21556f56a70c501bbaceb9bf2b2781a1035bf6780e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_diamond_sword.png"
+hash = "1f3ac385b80cfbf5a673a3fd85252ce79a0f505cbbc006907bae427234959a5c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_iron_sword.png"
+hash = "5a66e65dd660825dfc9ba08c47584f0333686262fcf3ff68d5d39db85d82e254"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_netherite_sword.png"
+hash = "40d8816d0dd90ef13f51ede64d79dcc9382d563fb91a6f64c900feed4e9239a9"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_1_veine.png"
+hash = "189e876cfdedf917ba505795001de7e2b0c845aed269e63c87eba296282d2842"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_2_veine.png"
+hash = "12a176d03d8ede4310bfec124b8e901bcbf7d8522da5f716a05c01d497ca910a"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_3_veine.png"
+hash = "720ef88960b70acf9a6d152b9ed8232f4843f76811dd661df2cfef425ef5a129"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_4_veine.png"
+hash = "e471dbb91a2891703ea085b03233077d3b4f6982d021f63a8c8cb4c95ac2457b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/bucher_sword_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/caparacon_senechal.png"
 hash = "bb85c2e1a072ee75cabbbffb6306c0a9fefa362aa635ccc456ecaf42012e1271"
 
@@ -2522,6 +3478,238 @@ hash = "d5a8e2aba46671d91360261d989588b49be63eff64970ae94fcc2e35bc1bf90a"
 [[files]]
 file = "kubejs/assets/creux/textures/item/coeur_de_chene.png"
 hash = "30c48e1296d04d1667a746fa2d5be013b39db6fbd1986a9001f2a51850b2b73e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_1_veine.png"
+hash = "72f80d3e12fe126217b65cec98728623fa9be4cec6aeaffbf3d27cac887469f4"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_2_veine.png"
+hash = "1ff86966131f226762e4c3c87ee4e629503c6f24e4c36925d5d448e9c1546a26"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_3_veine.png"
+hash = "39211038c9d2cab1a002e88c5f804b34b2065eabbcd3df4e0d7e8a02cf3976a5"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_4_veine.png"
+hash = "8e91100262726aec45236a080484fd27d97b4dc304be51ff55e993f72e389f73"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_baton_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow.png"
+hash = "068814356026d471abc7e19ff9534c5532b55b62a682c82d38ed2f16e66dbb06"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_pull_0_veine.png"
+hash = "b38a7ea773fb4ae293b7e88aaa841dd4ccab9537b9861b5d4ed515a88796fdae"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_pull_1_veine.png"
+hash = "affa78ce8468c5eb4b3a30775ff9fb66057a7fc180594ac397ce9dfbeef52947"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_pull_2_veine.png"
+hash = "0ecea0a3f7e2b8f7abd5ecdf0d10451262b90b1bca443849ce1e98e2ca233164"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_veine.png"
+hash = "bd44da2bf1b9cd25ff788e8157f7a253fe9f5e6cef20f3e2182f12c654fc7289"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_pull_0_veine.png"
+hash = "b370211b521763c756e2a157f74498aaf48d715fd1bd326f3f90f722633cddda"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_pull_1_veine.png"
+hash = "979a744f5c7dc1e97cd03589a70a7f9c70585ce9edefb0b25141e6ab60a5aa71"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_pull_2_veine.png"
+hash = "54e9046ad448d8b4fbcd233e79fb0a5489071d21c95ebd0908821ac6af59913c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_veine.png"
+hash = "87cd4bf3ebedb9b27847d8f91b420e63e45c565507531f1c5eec651df230307d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_pull_0_veine.png"
+hash = "8690549941ab7405fc7eae7626d23b4171275be3410b9f33d743d608695d323b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_pull_1_veine.png"
+hash = "31b2143d7b680ed4590bfd8ae7bac690ebf8cfbb72575e5ffd2c7d36e41bc5dd"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_pull_2_veine.png"
+hash = "bfb818a8017b7e795f484c5d8e445ab46d24f309c306caf65eee189454cec712"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_veine.png"
+hash = "2ec2ae3a8e7d450ff9ff412e82247a623793d2220d850064bf7363b6e78f559d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_pull_0_veine.png"
+hash = "e2aac8f2d6100d9e253cf4eab2ac05e95302f30ac8fa17efbf1d5b22f1d87c4b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_pull_1_veine.png"
+hash = "70da3e8601701596f78639ac902b211e3e3816f0cfec632c86557d77bfe7688c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_pull_2_veine.png"
+hash = "3501d4ad91b4d41c4915d96afb47b6d38c5626623eb00a79a46a48c7560eed3c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_veine.png"
+hash = "46853f3c17aa8017cbcef28fefcdf12cc8483e8797e0bd080153a16766188c5d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_pull_0.png"
+hash = "b12337f5aa66da800a0079fbcbceedb51e1f6e1dd935a520293a6a8b2c9e8e37"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_pull_1.png"
+hash = "83146e2a0c38dc2fb730d42d40ab68b1bc9e0401dff39235202ce4c46b58dcd4"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_bow_pull_2.png"
+hash = "1884d7aac6f5ac12de24c1a0abfb12391596f17013dfa4da4281d30c5ea1fb5f"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_diamond_sword.png"
+hash = "9e51314541804b3a5d306b6db68cc1c63796c3a681bf376cd06239d4a1aeaf54"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_iron_sword.png"
+hash = "d28068d91d2c10a8154a9442e2bfe024a84948dfb455390cfa825329be02d4ea"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_netherite_sword.png"
+hash = "57227b39f12e53a66ab5f6fd4c897da6f015d6e12f17b97d575fac02439ef72b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_1_veine.png"
+hash = "095b0252e5abbc26faa2d90024432b0303e3c924d18277339898413ed14ead42"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_2_veine.png"
+hash = "9e5e35becf2b9742a0b367275db35fc396383201c55ddff7f9a5ba7fb8b0adc1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_3_veine.png"
+hash = "1f2e157c0f1f24e5cf4eb4e4bccf040f9170a6afef655ee6fc8035f6ef1b3e33"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_4_veine.png"
+hash = "7bf847b95240926bcf07a32cadd7df19007857908864751c599fb569181d6f6c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/contrecoup_sword_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/empreinte_baton_brume.png"
+hash = "d18902e552ae057ed90da07dac3a70b3dd8211af10ede342b6aadc4177022050"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/empreinte_baton_chene.png"
+hash = "c82738c76801dc830fa84e3590ac5b9f86e9f34a9d24cf4284e38e5b0ed42e2a"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/empreinte_baton_lumiere.png"
+hash = "22e2f7066cfb6448996c0005d4a2e2047922e89a66b23e9a2d1b6bc5a465ee75"
 
 [[files]]
 file = "kubejs/assets/creux/textures/item/faux_or_diamond.png"
@@ -2600,6 +3788,78 @@ file = "kubejs/assets/creux/textures/item/lanterne_lavoirs.png"
 hash = "39738dd3f11e5467c6354ec0672582d463dc429d64beddaa47cd0f16d2befc28"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod.png"
+hash = "a94a1bb45941f4ef9c2ea93523c80339354f8c5c45df897ca0b27c5c42c0eff7"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_1_cast_veine.png"
+hash = "400420a4fd3c02ee6f3a678827c37ec24b60201062d4ef8ca4a1b5be7451366e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_1_cast_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_1_veine.png"
+hash = "cfb239932bfd9f146eb30192c56d290ef366737a6763606982f945fc0602b4c3"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_2_cast_veine.png"
+hash = "cd6734512b02a1ea3b5b9f0fa599c48f5814cfe166a93d07e4fe0e282b2a57f2"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_2_cast_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_2_veine.png"
+hash = "00bb48032592e89ae081b4edd1cf827cfd4bb7265084914c74b39d93e1b8347c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_3_cast_veine.png"
+hash = "31a12ea6de4f7640adbba9b36d3b42772e92ba6d3b9e57f2593e578d72a732e4"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_3_cast_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_3_veine.png"
+hash = "90cfe3c9952eb926c15128b1adab5b985a8e72754cb8db3932aed2dcab395b4f"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_4_cast_veine.png"
+hash = "93664469b8e6428ea5b7948e2b06fd42fdea1c85423a6a6c8ea7374443b2047b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_4_cast_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_4_veine.png"
+hash = "a6288f57c7bab9588016685df882e9799e67869fe6b6d9590815a06f78e8ee39"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ligne_orage_fishing_rod_cast.png"
+hash = "8aae289f21a478e968374ab6f37982a1f5b59ae7456aca0743a4bc30e42aab73"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/mereau.png"
 hash = "3d838d3893da8267bbcd6641b9b0588b4e3e33fd534591b1a35a67d4155f46a2"
 
@@ -2608,12 +3868,268 @@ file = "kubejs/assets/creux/textures/item/mue.png"
 hash = "2a666820d89704e9e42e0ff799fffa805ca603d9f0e01bce924657ba50e83df3"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_1_veine.png"
+hash = "0b0b3ebf443917f7bf5239e4175e159337dcb60282f9826e199e8333d2f57cd2"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_2_veine.png"
+hash = "933fdfb3d64abe3e200c544cec2fc7eb11bd6ec506d4d7409d9b2c37bd691626"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_3_veine.png"
+hash = "e3127ab58ec7a5f5b78d9c1bb9f51685c3c17a5e7be39d7d58e4278f16ee0a77"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_4_veine.png"
+hash = "af715547a0813bd6dc44cfdc3d43facd724ea4af4d758cb7796342c91414992e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_baton_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow.png"
+hash = "03118e7e7cbcb81f4bc2a0ef61b9fa5db9395e91a5c85cdf0fca9fa9c66506f1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_pull_0_veine.png"
+hash = "6dc32902a6540077ce329ae4ddf0ba75ce80104b7815cadd91d21ea71fed80df"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_pull_1_veine.png"
+hash = "b8d5c30a625bae8840230f5b6cbec53228d1d35aa74131e01b56ca25a9c331c2"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_pull_2_veine.png"
+hash = "0419da43f8a931f3cb85a49d89c26639b10b51f71bee0d94eec93cfdc2676bd4"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_veine.png"
+hash = "d095d10a3c800ca1df963d0a7b040cb837f0937d25901a31dd16daee7b67d7d2"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_pull_0_veine.png"
+hash = "f866056ec9f11959f6a0c2772c474937360a023a75f0aaa41c7b0ef26179da2c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_pull_1_veine.png"
+hash = "a68dc146ebf8c8b5e276cb7314b7a07851cf8c026ed255d8c4efa7d4293474ad"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_pull_2_veine.png"
+hash = "2c1f5cc27683824c2deefcabc65c01c798f28c98c734964d727beea22cc29182"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_veine.png"
+hash = "12bcb334a42bf6e7b8f62c94eb1389b27a692db385ca139c65e1d00aaa104424"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_pull_0_veine.png"
+hash = "f7a13279b838e4c6fe99fbf4a8b9b2386208a31742756633ce7af201360b1972"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_pull_1_veine.png"
+hash = "4bf890065f451c3ee7137380788cb08cf21140a4ba56d79af510e7e963cabead"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_pull_2_veine.png"
+hash = "dffceb458663164c2dd63d242026e39f3e26ffe02d6a0fadc9439f14bbe578c1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_veine.png"
+hash = "e9bd23f17cc44e2a70ba680cd112612dddd4aadebf90911bdc63b66f289ef8bf"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_pull_0_veine.png"
+hash = "d123cbec32c76693d988c10957c03ee5de5d17ea359e886db8204e275581699b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_pull_1_veine.png"
+hash = "01ed6bb168513e5bbe36fd2750da92b31b117789b5a61f2b4901597a66c071f9"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_pull_2_veine.png"
+hash = "46cdacf886489140b464946bac3a16e51e2f87725a9530120cf9823839205ebe"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_veine.png"
+hash = "6afc6632fb60c9b888e229ad6abb522bac018c58882921d8e6ff0dda33328a59"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_pull_0.png"
+hash = "c744703e9546dc6b915022a65bc43b6658703399e8747ebbdfa20defa885cff9"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_pull_1.png"
+hash = "8af381801b145850a00037bcd6009b124227a2888c489173f9f489ad8c82b22d"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_bow_pull_2.png"
+hash = "c6845946a4b31d0b81e67e7f8f61c3b584253f776777787192c9b77e12aa9c87"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_diamond_sword.png"
+hash = "94fa0d5d9a8bf8e788ecac4ffc157f447970d38e56875f9ce08292cc5c54a9ca"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_iron_sword.png"
+hash = "b285c7e560fd880a9c4670364112e63db18b7de3ec6eb194b3defdbff17ab72b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_netherite_sword.png"
+hash = "9d5071b696a88d9b28cba5935f6978fb3390ec02e36d623c784fb4880e208130"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_1_veine.png"
+hash = "8b8b8396d0027f558688dac268f59d6a44da946f3b9e49cbd828f0c99986efbc"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_2_veine.png"
+hash = "2405ad0421b5ffad1166d95a3ddbec8a53096ddb92e33091c8b0b4b74b0260c1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_3_veine.png"
+hash = "7b17538b8d0e4062fb50793c32e4091e4e7a0267a72c1967311187f37fe0f403"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_4_veine.png"
+hash = "f7e2d938b51a1acb1c6a336bd32552bc47a0c15a00568f42ae6260b3220aab05"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/ossuaire_sword_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/pioche_ferrailleur.png"
 hash = "0bb013a4e2366c2004fc6f5cca0fb63c17492496c7f2897522906345696b9767"
 
 [[files]]
 file = "kubejs/assets/creux/textures/item/provision.png"
 hash = "24cdafb88a0e858b2a2a8d59f559dd1360601e30932a98f7b99b5fd7033542df"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle.png"
+hash = "a795138442d0959639a7b77177ecd354ceb27e89e0ab540f831d37a339920c81"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_1_veine.png"
+hash = "b2e0782a31e46e1c278a8a2b406bd7428e584c149deb834c4fda78d168f48a23"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_2_veine.png"
+hash = "fe1ef5e6804d4ca474027fbfc0c41004211346b3d92fb541e8e88c759586654c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_3_veine.png"
+hash = "54e8d8ed89555197f413eac397a1077f8d39040a8db4c6f06f5897b607408a33"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_4_veine.png"
+hash = "bec49662d89ec81ae3dee5ceff8d6f4f9509a35d36a9cc4679921c46a79973b0"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/sabots_feu_saddle_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
 
 [[files]]
 file = "kubejs/assets/creux/textures/item/sceptre_orage.png"
@@ -2650,6 +4166,278 @@ hash = "75b2d33ad4e8a392ce5afab9e13d44a5d27ea40ea609aa7607b88938f934c1c1"
 [[files]]
 file = "kubejs/assets/creux/textures/item/tableau/uni.png"
 hash = "5bc40b6c0cc1b553e8ad9bdb477505db0532e626b3acbe1a845877045600bfdf"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_diamond_pickaxe.png"
+hash = "575a5764112172819c1a9e73b32d138cce4edc0bfb9c3d35629872656392752e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_iron_pickaxe.png"
+hash = "c221548e96c43a3512ea7df9bd7170ccaa3a5f93625c4664a5aebd4bdab4c2e0"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_netherite_pickaxe.png"
+hash = "8ce5ee0417a8701dd7a8e5fe2379466bb23072093f7157d38de3e2af11fd220a"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_1_veine.png"
+hash = "0498cfdc5af46be3d6f10813bdbaeda1bf3037a2f7e78f796d29b801060b59a6"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_2_veine.png"
+hash = "9eded009252b623751e14b83a3da234cd0451460ce2a76878e1c17c66893bbfe"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_3_veine.png"
+hash = "f9520835ba6722cfe3022027fda6469e919915df67bff22373629ccf0df1544a"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_4_veine.png"
+hash = "4c1a750d55dc52b0f88b6a2a01e3ede26755abd51717d173c8a8c23b3976bac6"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/tison_pickaxe_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_1_veine.png"
+hash = "bad3140dc6b9aab9f3f329ea426e3ccb6a4ff4da6f2e73260c422311c3de4e46"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_2_veine.png"
+hash = "d53c473112f24921c7464807eaa24e001185f41f856f7c9b897adf38c6e9cf68"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_3_veine.png"
+hash = "7d0364eb99fc0886766dc6257fd4cf4e65aecfd42ce341eba582c7473e05f0ce"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_4_veine.png"
+hash = "494bf58fef2cd124ddae945340f2ae81a5b53fda36e97e8dcb1fb8a2fa840217"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_baton_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow.png"
+hash = "8509cac047c45f283db14fd9476f8fbfbb4c4a2dea7f30766279263e2ec75ff1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_pull_0_veine.png"
+hash = "4f750a1038d27102590f6ba88d10289cddbd571e1acd278462f8736aa19f463f"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_pull_1_veine.png"
+hash = "ff28e513dd81361e92566fb42bc59aac95927e952b321626174cca07506c73aa"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_pull_2_veine.png"
+hash = "6ed34e37b746dd2a865e459b5772d0a03455bd775894d8d3e04a499d17fe93d9"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_veine.png"
+hash = "bfee7a113ac54447b6ef6204ebeaec47d51e32a35a80009eb51eefdd1711e881"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_pull_0_veine.png"
+hash = "2c0b887905afcdee14fc5f3d482cefa9cefffbe85c6022053505cf23c4a7bb6c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_pull_1_veine.png"
+hash = "b50750c176fa1b6618dd9f50bbd627ff1f5975811e7e44ff7a2d3cb6a9856094"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_pull_2_veine.png"
+hash = "3c37b6ff2b4594584f49656d2eeb07c314421131cd2a6369cfa65b1ca6b84e1b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_veine.png"
+hash = "fe05f03e045daff02193251ae90099fc6d67d848a69de40bd953360dc49e28d0"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_pull_0_veine.png"
+hash = "05f8a109c0b6a4f63589104700512cd36084a403b9bcde102c847617fb963da5"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_pull_1_veine.png"
+hash = "924106080afda13dd59d3294965c6aaa3adf12a1f0714c744fc059962f09f4f4"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_pull_2_veine.png"
+hash = "e7fa11240bc9b6544ab69a5bf0efbcc6c428e17a79d27da191806844f18d169c"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_veine.png"
+hash = "42f3bcdcc0bd1a686dcc49a244dcddf90c1a724c81991f08eccb9a55bdba86e8"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_pull_0_veine.png"
+hash = "d13d8363fe7723e97d5fb11a37121bbab44f4361b5a5c4ab2c4e4104c949f0aa"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_pull_0_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_pull_1_veine.png"
+hash = "41820719dcda226e8cc989ef39994737951f51b56ce27e606925569e6ca35a92"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_pull_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_pull_2_veine.png"
+hash = "28f9f9a5763d26f02bb4adeeacb446d2e40468d5a01a0042e23e539b6c32f766"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_pull_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_veine.png"
+hash = "c787645f630d7e03e09fb64e7c7cfd2b4742029355b4b1ff92ec4ba31d1c9265"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_pull_0.png"
+hash = "50bac88b2c51e232c93a6d0974f179e59e12206f87ceb9cad62de8a2973dfb51"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_pull_1.png"
+hash = "a19cb80a0e2f0ee60914c77cb0b2847e1c1a7daaeed8f7563a05881114321916"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_bow_pull_2.png"
+hash = "c54048420e00ce8ff2efeed3b5a83bee1535ad13c29ae559c41340ed6e2965c0"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_diamond_sword.png"
+hash = "a86a59155ad1b89ca55f6fd32dabfc3c5ecc85a152f1adfff34a060800d58c3b"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_iron_sword.png"
+hash = "d3c3a6b487510af90b4a3603ab6970b2fb029266de762e085292a400a5d836f6"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_netherite_sword.png"
+hash = "4bac0d1e9973ab12d8202727551f8aad57f119796f5413aee471e5f748cd939f"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_1_veine.png"
+hash = "ef95b72158bf1c1176ab39b2cb5701cfbf9aad9812bbe1f3aa9d11e662beb920"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_2_veine.png"
+hash = "275940e88961f54d25e452a434542df9d681be79388e843c53ae655d4a2238f7"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_3_veine.png"
+hash = "54a1e754517f776b125dc3efb5e50f5c8a9f8ce86e7a437029f4e6e301f07160"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_4_veine.png"
+hash = "08fcb5cbd3a94e137df0cf8c8081871b3f1697beedcb0435c9a13650142f4aa0"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/veuve_sword_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux_ecrans/lang/en_us.json"
+hash = "e53413b16cd88d82183a75ff52f9f1deb15a1b8ba22330355f89e8d8bba6ab69"
+
+[[files]]
+file = "kubejs/assets/creux_ecrans/lang/fr_fr.json"
+hash = "07cf400fcea1cee8e1017128611c218757c32d7036634e919a652033844e571f"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/ressources.json"
@@ -3760,6 +5548,10 @@ file = "kubejs/assets/minecraft/lang/fr_fr.json"
 hash = "aac0c56d7cc0d2b020bfede67b1467ae7d9f8851d0eddaf14f1d5f34d2eacf82"
 
 [[files]]
+file = "kubejs/assets/minecraft/models/item/bow.json"
+hash = "870376e67a52f5ee962058cad85631bd479fbbd2cdf82bbd4dadc74a14c561b8"
+
+[[files]]
 file = "kubejs/assets/minecraft/models/item/diamond_axe.json"
 hash = "d73b069784987e72ce90913fa1b3cb4384ccbe4c865467f67276a8ea4d6781ef"
 
@@ -3769,11 +5561,15 @@ hash = "93cbba17cf647b589e2fc83b3ce2f77e03e5cfdd8e6a1aaff7b804430510b878"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/diamond_pickaxe.json"
-hash = "4e051e4ae5af2e22a5222f71bac1bed39dda62eaf75749e9ec408e0dad585ad3"
+hash = "15b51c896f6abc3e666b1fd7469dba2a32dd1a82faca1c026e63789339b22b8d"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/diamond_sword.json"
-hash = "18dff4e0d3df5285729847a529783e5d6f6d6188f4e184f9de5f7fd15c22b79b"
+hash = "7e64d19dd169715e1d5d9105a4ac7d2570779c841f22ccbfac3fc12a07a8677f"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/fishing_rod.json"
+hash = "8a6b87c6eb9d6010d5da064be3c214613fc87ae50549fcd0bb8119629c3199b2"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/iron_axe.json"
@@ -3785,11 +5581,11 @@ hash = "05d6688020f0aba650691f8b888deb66e05a77e178f293d512a8a6451813a50d"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/iron_pickaxe.json"
-hash = "b7942ba38dbb7ddb7f7712eda2bb686483aa97373cd42ebbdf4fb2933a573300"
+hash = "3bab5f828b9690e4b2e635643ef46c8c64dddfa62e030636579351e56cb8e002"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/iron_sword.json"
-hash = "cebd7160d964a2d4087d83a025c84d4988888b353e41cb81bce9dbb8d0b2d52f"
+hash = "ddebf9f4c6285e3d2f7780fae8ca6db0596da49209931dfcb1a16add0c051a0e"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/knowledge_book.json"
@@ -3805,11 +5601,15 @@ hash = "b93e915640722d543f7686384a52c4729d34e12e02f55348705bc066eea4696f"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/netherite_pickaxe.json"
-hash = "2a074e50a847d7260220b7a5296168738a9180ad7c797d990502006361a48fe6"
+hash = "69a3cc6b7c3e9fad50c941c22d2572e3a398f6ff293af135190f66ff4fd8df18"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/netherite_sword.json"
-hash = "124b3b94f82466bb6dffe2229126f9809da75f8aa6881c318768a4855ce0f818"
+hash = "93aca28091e556bd99580049b7613631aa7b3ebf7dfee9e6f287c3a2e9615e2a"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/saddle.json"
+hash = "bc9ddfba64c0c004ea740ed33f00a13819bed98c451884df036ef3b35bb8b0f8"
 
 [[files]]
 file = "kubejs/assets/minecraft/optifine/random/entity/illager/illusioner.properties"
@@ -5081,7 +6881,7 @@ hash = "604af5d9c59e16836f001fab87d3f80261393263714e4f224d896acab9615c64"
 
 [[files]]
 file = "kubejs/client_scripts/creux_197_projets.js"
-hash = "a4f2b7b16e753d7e2d5987ab9ef3ad710d0338421e7cf37be65041172e1904ae"
+hash = "294b244f1e3a382a302371c50b63f130ecfd310972efce4be83a798e49665d1a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_210_confort.js"
@@ -5169,11 +6969,11 @@ hash = "1a717110b21a63c06fd9456fae61bfb665c2018bb4b3737b13f37a43264126b8"
 
 [[files]]
 file = "kubejs/client_scripts/creux_236_quetes.js"
-hash = "837faab3b8c1c1ef00463c0312592844cb3cac7dc5ba3b82049d57f5874c0ae3"
+hash = "fee9b4c3e503720d8c4ef345cf2702e376cb1dcce58366a53e1bab7597138bcf"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_arbre.js"
-hash = "3d8f167a39e0a51fd5cf91d2d799b5293377ebd202e9e7dd4aa5401d605206c0"
+hash = "d8e84e1aef91715806f8ee0dd1bde51d32c1e2138c62adf1c831c1a968194db1"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_camps.js"
@@ -5205,7 +7005,7 @@ hash = "d1a9e99bbcc0a8cbb8195bd9aabfdf9f7fa28b73c897f9a32ee87d2b1efd6a4a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_240_forge.js"
-hash = "124ec871d4f93e9f8621a653183d77450fc1448b7187ccbc76315d969f8cc857"
+hash = "d491b07b2e9d100301ecb775c3dcab6e085c6e7ac61801eff67b50e14505b775"
 
 [[files]]
 file = "kubejs/client_scripts/creux_241_etal.js"
@@ -5257,15 +7057,15 @@ hash = "5e7e7be2d957b65667db05b47ecc9c56abda1aaa444dc87f7f41d92864c5ce31"
 
 [[files]]
 file = "kubejs/client_scripts/creux_252_accueil.js"
-hash = "b50a945430800a80f1de563ded20dedcd9aae56402db8857350be958ce7277a8"
+hash = "ae22832dcc1ecb4d8dde3159299f4cbcdd58d06f3be2243ffd0c80acbc6bad64"
 
 [[files]]
 file = "kubejs/client_scripts/creux_252_mairie.js"
-hash = "79d4187c8e75093a6857eb24238cb14671aa194778e66604175b4f7be09a9eaa"
+hash = "678b2bc65a1dc4779d61de3f656086c6e1151c3d4fc9717c843581691d85355c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_253_mairie_quetes.js"
-hash = "7ab3cdd6d1c6266baf52217c47c907d3c40b30bdcfef9cc909c65f59bcebc687"
+hash = "07dbf10fa1f18cf3ac7679e52bc2025e48f2cb1cb83f4150c2a230c28d4307bc"
 
 [[files]]
 file = "kubejs/client_scripts/creux_260_classes.js"
@@ -5317,7 +7117,7 @@ hash = "ed517f121ed058d90e2687064bc931e0327e069970d6bb24d6419354c61d8107"
 
 [[files]]
 file = "kubejs/client_scripts/creux_274_empreintes.js"
-hash = "596b4070aeff8a46e2425e5b8bab777123b3f1cee8cb0fd57934e8b742d31ce1"
+hash = "7a2d3a3887276421f329fda8345b13e088e57b63c5f795995c642472b538848e"
 
 [[files]]
 file = "kubejs/client_scripts/creux_276_conseil_equipement.js"
@@ -5421,11 +7221,11 @@ hash = "b32e7576dc5f56629e1b86ddae9ba8e170fca15dedd25e6e76d15555dda335f3"
 
 [[files]]
 file = "kubejs/client_scripts/creux_quetes_soir.js"
-hash = "b213ca4bf44303bc14fec22fc4016c4cb5062574d5c27d5ccc769680388edcd7"
+hash = "281ff26616b1a2a9c9cce76bcab5dc61ca90bd94f59c386a4f4b079be9c342d3"
 
 [[files]]
 file = "kubejs/client_scripts/creux_triomphes.js"
-hash = "8b89f8e2c155168f143158dfc4c20a7dee93c5b0dd6908e01e0c35f686ffbccf"
+hash = "4702042cd79f48c9944332c3843298098fc3d0f8bf7771908738c5cdf1830375"
 
 [[files]]
 file = "kubejs/client_scripts/hauteurs.js"
@@ -5461,7 +7261,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "92d1ff3364b77d23db5d6b13b8624ce681a2c3d98bf29be652a0d2ba5a22a2b8"
+hash = "cea62fed98de4dd406bbc0e934ce57d88b56807c034006b4e83a6aed58c23757"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -5786,8 +7586,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "9d29d531f7d6a7ffcd57d64d60917a4d3f172f18fb9a78986b6e895792fa757e"
+hash = "b750d32f7398892b770cf30f24acd3e39695cf91ba533d9a4c0fb8a16807a916"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "4de8e8f6b9c8a31ba722f829981c1db646deb5c4a084dcb46f3b3bca50f7b6f0"
+hash = "3bd140e85c6ebdead4f33347477edc465815a72211b1b32fa15bc2a6702f7293"

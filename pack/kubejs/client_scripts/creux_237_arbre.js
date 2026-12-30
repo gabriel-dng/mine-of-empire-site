@@ -23,11 +23,12 @@ function avRecevoir(json, ouvrir) {
   if (!v.noeuds.length) return
   if (!!v.mairie != !!(avVue && avVue.mairie)) maVolets(!!v.mairie)
   avVue = v; avVueA = Date.now()
-  // Chantier ouvert (D-351) : un volet de moins, et la page du chantier (creux_237_chantier.js) à la place des Objectifs
-  $AvAppli.volet('ville', 'ville', v.chantier ? 'Chantier' : 'Objectifs')
-  let cache = !!v.chantier && $AvAppli.montre('travaux')
-  $AvAppli.montrer('travaux', !v.chantier)
-  if (cache) $AvAppli.ouvrir('ville') // on regardait la page qui disparaît
+  // La page principale porte la mairie. La touche de l’ancien volet y est redirigée par l’application.
+  $AvAppli.volet('ville', 'ville', v.mairie ? 'La mairie' : v.chantier ? 'Chantier' : 'Objectifs')
+  let cache = (v.chantier || v.mairie) && $AvAppli.montre('travaux') || v.mairie && $AvAppli.montre('arbre_ville')
+  $AvAppli.montrer('travaux', !v.chantier && !v.mairie)
+  $AvAppli.montrer('arbre_ville', !v.mairie)
+  if (cache) $AvAppli.ouvrir('ville')
   if (v.info) { avMot = String(v.info); avMotA = avVueA }
   // Sur l'accueil et en point rouge : seulement ce qui se règle d'un geste, tout de suite
   let b = (v.buts || [])[0], attend = !!b && !!b.geste && b.geste.indexOf('repere') != 0
@@ -35,7 +36,8 @@ function avRecevoir(json, ouvrir) {
   $AvAppli.alerter('ville', attend)
   // La réponse à notre propre demande ne ramène personne de force sur l'onglet.
   if (!ouvrir || Date.now() - avDemandeA <= 4000 && !(v.mairie && v.page == 'travaux')) return
-  if (v.page == 'travaux' && v.chantier) { chDemande = 'fete'; $AvAppli.ouvrir('ville') }
+  if (v.mairie) $AvAppli.ouvrir('ville')
+  else if (v.page == 'travaux' && v.chantier) { chDemande = 'fete'; $AvAppli.ouvrir('ville') }
   else if (v.page == 'travaux') { avTravail = 'million'; $AvAppli.ouvrir('travaux') } else $AvAppli.ouvrir('ville')
 }
 function avEnvoyer(commande) { if (Client.player && Client.player.connection) Client.player.connection.sendCommand('projets' + (commande ? ' ' + commande : '')) }
@@ -129,8 +131,7 @@ function avDebut(a, p, ici) {
   return v
 }
 function avAller(a, v, b) {
-  if (v.mairie && b.vue == 'arbre' && maProjet(v.mairie, b.cle)) { maChoix = b.cle; a.aller('travaux'); return }
-  if (v.mairie && (b.vue == 'travaux' || b.vue == 'arbre')) { avTravail = b.cle; a.aller('arbre_ville'); return }
+  if (v.mairie && b.vue == 'mairie') { maChoix = b.cle; a.aller('ville'); return }
   if (b.vue == 'travaux') { avTravail = b.cle; a.aller('travaux') }
   else if (b.vue == 'arbre') { if (avArbre) avArbre.choisir(b.cle); else avChoixArbre = b.cle; a.aller('arbre_ville') }
   else if (b.vue == 'ville') a.aller('gestion_ville')
@@ -634,8 +635,8 @@ if ($AvAppli) {
   $AvAppli.volet('ville', 'ville', 'Objectifs')
   $AvAppli.volet('ville', 'arbre_ville', 'Arbre')
   $AvAppli.volet('ville', 'gestion_ville', 'La ville')
-  $AvAppli.page('ville', avPageObjectifs)
-  $AvAppli.page('travaux', (a, p) => avVue && avVue.mairie ? maPage(a, p, avVue) : avPageTravaux(a, p))
-  $AvAppli.page('arbre_ville', (a, p) => avVue && avVue.mairie ? avPageTravaux(a, p) : avPageArbre(a, p))
+  $AvAppli.page('ville', (a, p) => avVue && avVue.mairie ? maPage(a, p, avVue) : avPageObjectifs(a, p))
+  $AvAppli.page('travaux', avPageTravaux)
+  $AvAppli.page('arbre_ville', avPageArbre)
   $AvAppli.page('gestion_ville', avPageVille)
 }

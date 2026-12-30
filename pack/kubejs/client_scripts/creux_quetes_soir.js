@@ -57,9 +57,10 @@ const QS_CHANTIER = {
     'Au tableau du chantier, faites bâtir un ouvrage en ville.']
 }
 function qsConsigneMairie(k, court, fini) {
-  if (k != 'E70008' || fini || typeof mqActive != 'function' || !mqActive()) return ''
+  if (k != 'E70008' || typeof mqActive != 'function' || !mqActive()) return ''
+  if (fini) return mqFermee() ? '' : 'Un ouvrage de la ville est en service.'
   if (mqFermee()) return MQ_FERMEE + (court ? '' : ' À son retour, achetez-y un ouvrage à poser.')
-  return (court ? 'Achetez à la mairie un ouvrage pour la ville.' : 'À la mairie, achetez un ouvrage à poser, pas un lot d’équipement. Il s’installe en ville.')
+  return (court ? 'Achetez à la mairie un ouvrage pour la ville.' : 'À la mairie, achetez un ouvrage à poser, pas un lot d’équipement. Posez-le si la mairie vous le demande.')
 }
 function qsConsigne(k, court, fini) {
   let mairie = qsConsigneMairie(k, court, fini)
@@ -437,9 +438,13 @@ function qsNouveauxContrats(a, p, lignes, x, y, l, h, espace) {
 function qsTrois(a, p, lignes, x, y, l, h, paysSeul) {
   let v = qsDonnees, etroit = l < 491, X = x, cartes = [], dessin = etroit ? 0 : h - 71
   cartes.push((X, Y, w, h) => {
-    qsCadre(a, p, 'qs_chantier', X, Y, w, h, () => { if (typeof chDemande != 'undefined') chDemande = 'chantier'; a.detour('ville') })
-    if (dessin) qsDessinVille(p, v.chantier, X, Y, w, dessin)
-    qsCarte(p, v.chantier, X, Y, w, h, dessin)
+    let carte = v.carteMairie || v.chantier
+    qsCadre(a, p, v.carteMairie ? 'qs_mairie' : 'qs_chantier', X, Y, w, h, () => {
+      if (!v.carteMairie && typeof chDemande != 'undefined') chDemande = 'chantier'
+      a.detour('ville')
+    })
+    if (dessin) qsDessinVille(p, carte, X, Y, w, dessin)
+    qsCarte(p, carte, X, Y, w, h, dessin)
   })
   if (!paysSeul && (lignes.length || qsContratsOnglets())) cartes.push((X, Y, w, h) => qsListe(a, p, lignes, X, Y, w, h))
   if (v.conquete) cartes.push((X, Y, w, h) => {
@@ -468,7 +473,7 @@ function qsPage(a, p) {
   if (afficher) lignes = cdjSoir()
   else if (typeof cdjDisponible == 'function' && cdjDisponible()) cdjDonnees.lignes.forEach((r, i) => { if (i < 3) lignes.push(r) })
   afficher = afficher || lignes.length > 0
-  if (qsDonnees.chantier) {
+  if (qsDonnees.chantier || qsDonnees.carteMairie) {
     let etroit = a.l < 491, dessous = etroit ? 66 + 8 + (afficher ? 125 : 0) + (qsDonnees.conquete ? 74 : 0) : Math.max(123, Math.min(160, (a.h - 8) / 2)), bande = etroit ? 151 : Math.max(122, a.h - 8 - dessous)
     let total = bande + 8 + dessous, y = a.y - a.defiler('qs_', a.x, a.y, a.l, a.h, total)
     qsVedette(a, p, r, a.x, y, a.l, bande)

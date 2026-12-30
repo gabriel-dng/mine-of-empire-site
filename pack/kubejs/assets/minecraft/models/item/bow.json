@@ -1,0 +1,562 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/bow"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        -80,
+        260,
+        -40
+      ],
+      "translation": [
+        -1,
+        -2,
+        2.5
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -80,
+        -280,
+        40
+      ],
+      "translation": [
+        -1,
+        -2,
+        2.5
+      ],
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        25
+      ],
+      "translation": [
+        1.13,
+        3.2,
+        1.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -25
+      ],
+      "translation": [
+        1.13,
+        3.2,
+        1.13
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "pulling": 1
+      },
+      "model": "minecraft:item/bow_pulling_0"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "minecraft:item/bow_pulling_1"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "minecraft:item/bow_pulling_2"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 1
+      },
+      "model": "creux:item/bucher_bow_1"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 1,
+        "pulling": 1
+      },
+      "model": "creux:item/bucher_bow_1_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 1,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/bucher_bow_1_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 1,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/bucher_bow_1_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 2
+      },
+      "model": "creux:item/bucher_bow_2"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 2,
+        "pulling": 1
+      },
+      "model": "creux:item/bucher_bow_2_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 2,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/bucher_bow_2_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 2,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/bucher_bow_2_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 3
+      },
+      "model": "creux:item/bucher_bow_3"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 3,
+        "pulling": 1
+      },
+      "model": "creux:item/bucher_bow_3_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 3,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/bucher_bow_3_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 3,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/bucher_bow_3_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 4
+      },
+      "model": "creux:item/bucher_bow_4"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 4,
+        "pulling": 1
+      },
+      "model": "creux:item/bucher_bow_4_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 4,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/bucher_bow_4_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 4,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/bucher_bow_4_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 1
+      },
+      "model": "creux:item/ossuaire_bow_1"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 1,
+        "pulling": 1
+      },
+      "model": "creux:item/ossuaire_bow_1_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 1,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/ossuaire_bow_1_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 1,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/ossuaire_bow_1_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 2
+      },
+      "model": "creux:item/ossuaire_bow_2"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 2,
+        "pulling": 1
+      },
+      "model": "creux:item/ossuaire_bow_2_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 2,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/ossuaire_bow_2_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 2,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/ossuaire_bow_2_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 3
+      },
+      "model": "creux:item/ossuaire_bow_3"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 3,
+        "pulling": 1
+      },
+      "model": "creux:item/ossuaire_bow_3_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 3,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/ossuaire_bow_3_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 3,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/ossuaire_bow_3_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 4
+      },
+      "model": "creux:item/ossuaire_bow_4"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 4,
+        "pulling": 1
+      },
+      "model": "creux:item/ossuaire_bow_4_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 4,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/ossuaire_bow_4_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 4,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/ossuaire_bow_4_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 1
+      },
+      "model": "creux:item/veuve_bow_1"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 1,
+        "pulling": 1
+      },
+      "model": "creux:item/veuve_bow_1_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 1,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/veuve_bow_1_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 1,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/veuve_bow_1_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 2
+      },
+      "model": "creux:item/veuve_bow_2"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 2,
+        "pulling": 1
+      },
+      "model": "creux:item/veuve_bow_2_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 2,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/veuve_bow_2_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 2,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/veuve_bow_2_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 3
+      },
+      "model": "creux:item/veuve_bow_3"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 3,
+        "pulling": 1
+      },
+      "model": "creux:item/veuve_bow_3_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 3,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/veuve_bow_3_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 3,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/veuve_bow_3_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 4
+      },
+      "model": "creux:item/veuve_bow_4"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 4,
+        "pulling": 1
+      },
+      "model": "creux:item/veuve_bow_4_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 4,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/veuve_bow_4_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 4,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/veuve_bow_4_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 1
+      },
+      "model": "creux:item/contrecoup_bow_1"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 1,
+        "pulling": 1
+      },
+      "model": "creux:item/contrecoup_bow_1_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 1,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/contrecoup_bow_1_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 1,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/contrecoup_bow_1_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 2
+      },
+      "model": "creux:item/contrecoup_bow_2"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 2,
+        "pulling": 1
+      },
+      "model": "creux:item/contrecoup_bow_2_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 2,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/contrecoup_bow_2_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 2,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/contrecoup_bow_2_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 3
+      },
+      "model": "creux:item/contrecoup_bow_3"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 3,
+        "pulling": 1
+      },
+      "model": "creux:item/contrecoup_bow_3_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 3,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/contrecoup_bow_3_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 3,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/contrecoup_bow_3_pull_2"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 4
+      },
+      "model": "creux:item/contrecoup_bow_4"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 4,
+        "pulling": 1
+      },
+      "model": "creux:item/contrecoup_bow_4_pull_0"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 4,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "creux:item/contrecoup_bow_4_pull_1"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 4,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "creux:item/contrecoup_bow_4_pull_2"
+    }
+  ]
+}

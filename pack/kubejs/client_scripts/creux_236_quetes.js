@@ -179,7 +179,8 @@ function qtDetailler(v, c, d, moi) {
     let mairie = qsConsigneMairie(qtCode(q).slice(-6).toUpperCase(), false, v.fini)
     if (mairie) {
       v.textes = [{ t: mairie, agir: true }]
-      v.mairieLien = true
+      v.mairieLien = !v.fini
+      if (v.fini) { v.taches = []; v.livre = false }
     }
   }
   if (typeof qsFiche == 'function') qsFiche(v, tu)

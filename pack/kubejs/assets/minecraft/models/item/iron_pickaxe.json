@@ -27,6 +27,30 @@
         "creux:brise_roche": 4
       },
       "model": "creux:item/brise_roche_iron_4"
+    },
+    {
+      "predicate": {
+        "creux:tison": 1
+      },
+      "model": "creux:item/tison_iron_pickaxe_1"
+    },
+    {
+      "predicate": {
+        "creux:tison": 2
+      },
+      "model": "creux:item/tison_iron_pickaxe_2"
+    },
+    {
+      "predicate": {
+        "creux:tison": 3
+      },
+      "model": "creux:item/tison_iron_pickaxe_3"
+    },
+    {
+      "predicate": {
+        "creux:tison": 4
+      },
+      "model": "creux:item/tison_iron_pickaxe_4"
     }
   ]
 }

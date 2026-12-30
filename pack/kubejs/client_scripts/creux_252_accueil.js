@@ -53,7 +53,8 @@ ClientEvents.tick(() => {
 function qmAccueil(a, p) {
   let A = QT.A, x = a.x, y = a.y, l = a.l, h = a.h, lot = qsDonnees.registre[0]
   let e = A.GOUTTIERE, i = A.INTERVALLE
-  if (qmPays && qsDonnees.chantier) {
+  let carteVille = qsDonnees.carteMairie || qsDonnees.chantier
+  if (qmPays && carteVille) {
     a.retourInterne('Accueil', () => { qmPays = false })
     a.bouton('qm_revenir', x, y, 95, 20, 'Retour', A.STYLE_SOMBRE, null, true, () => { qmPays = false })
     // Ici, les contrats ont déjà leurs cartes sur l’accueil.
@@ -67,7 +68,7 @@ function qmAccueil(a, p) {
     else cdjDonnees.lignes.forEach((b, i) => { if (i < 3) lignes.push(b) })
   }
   p.ecrire(3, 14, 'Maintenant', x, y + 15, A.CRAIE)
-  if (qsDonnees.chantier) a.bouton('qm_pays', x + l - 96 - e - 102, y, 102, 20, 'Ville et pays', A.STYLE_SOMBRE, null, true, () => { qmPays = true })
+  if (carteVille) a.bouton('qm_pays', x + l - 96 - e - 102, y, 102, 20, 'Ville et pays', A.STYLE_SOMBRE, null, true, () => { qmPays = true })
   let q = r && r.fiche, actions = []
   if (lot) actions.push((X, Y, w) => a.bouton('qs_part', X, Y, w, 23, 'Votre part vous attend · ' + qmParts(),
     A.STYLE_SOMBRE, A.objet('minecraft:chest'), true, () => { qmCle = lot.cle; qmRegistre = true; a.detour('contrats') }))

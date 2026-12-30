@@ -10,10 +10,12 @@ function projetAnalyser(ligne) {
   if (!brut) { projetPropre = ''; projetCourt = ''; projetPart = -1; projetPret = false; return }
   // Retire tout rappel de commande (« · /projets ») sans toucher au compte « 24/64 ».
   let propre = brut.replace(/(\s*·)?(^|\s+)\/[a-z_]+/gi, '').trim()
-  let m = propre.match(/(\d+)\s*\/\s*(\d+)/)
+  // Un nombre groupé garde tous ses chiffres, y compris avec une espace insécable.
+  let ratio = /(\d+(?:[ \u00a0\u202f]\d{3})*)\s*\/\s*(\d+(?:[ \u00a0\u202f]\d{3})*)/
+  let m = propre.match(ratio)
   let part = -1, court = propre, pret = false
   if (m) {
-    let a = Number(m[1]), b = Math.max(1, Number(m[2]))
+    let a = Number(m[1].replace(/\s/g, '')), b = Math.max(1, Number(m[2].replace(/\s/g, '')))
     part = Math.max(0, Math.min(1, a / b))
     court = !pret && a < b && /il manque/.test(propre) ? 'Manque ' + (b - a) : a + '/' + b
     pret = a >= b
@@ -26,7 +28,9 @@ function projetAnalyser(ligne) {
   }
   if (propre != projetPropre) projetChangeA = Date.now()
   projetPropre = propre
-  projetLong = /il manque/.test(propre) ? propre.replace(/ · \d+\/\d+$/, '') : propre // la barre montre déjà le compte
+  // La barre montre déjà le compte final.
+  let suffixe = m ? ' · ' + m[0] : ''
+  projetLong = suffixe && /il manque/.test(propre) && propre.endsWith(suffixe) ? propre.slice(0, -suffixe.length) : propre
   projetCourt = court
   projetPart = part
   projetPret = pret
@@ -98,7 +102,9 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
 NetworkEvents.dataReceived('creux_arbre', event => {
   let d = event.data
   if (Platform.isLoaded('creux_ecrans')) avRecevoir(String(d.getString('json')), d.getBoolean('ouvrir')) // creux_237_arbre.js
-  else if (Platform.isLoaded('creux_arbre')) {
+  else if (JSON.parse(String(d.getString('json'))).mairie) {
+    if (d.getBoolean('ouvrir')) Client.player.tell(Text.of('Le menu Mairie requiert le client à jour.').yellow())
+  } else if (Platform.isLoaded('creux_arbre')) {
     Java.loadClass('creux.arbre.Arbre').afficher(String(d.getString('json')), d.getBoolean('ouvrir'))
   } else if (d.getBoolean('ouvrir')) {
     Client.player.tell(Text.of('Arbre absent du pack. Ouvrez le livre de quêtes ou le menu Port-Sec.').yellow())

@@ -1,0 +1,66 @@
+{
+  "parent": "minecraft:item/handheld_rod",
+  "textures": {
+    "layer0": "minecraft:item/fishing_rod"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "cast": 1
+      },
+      "model": "minecraft:item/fishing_rod_cast"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 1
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_1"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 1,
+        "cast": 1
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_1_cast"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 2
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_2"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 2,
+        "cast": 1
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_2_cast"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 3
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_3"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 3,
+        "cast": 1
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_3_cast"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 4
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_4"
+    },
+    {
+      "predicate": {
+        "creux:ligne_orage": 4,
+        "cast": 1
+      },
+      "model": "creux:item/ligne_orage_fishing_rod_4_cast"
+    }
+  ]
+}

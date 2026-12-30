@@ -18,10 +18,15 @@ function mqTache(nom, fini) {
   return { nom: nom, fini: fini, estObjet: false, remettre: false, compte: '', part: fini ? 1 : 0, lieux: [] }
 }
 function mqFiche(v, tu) {
-  if (v.fini || !mqProjet(v.o)) return
+  if (!mqProjet(v.o) || v.fini && mqFermee()) return
+  if (v.fini) {
+    v.textes = []; v.taches = []; v.projets = false; v.livre = false
+    return
+  }
   let code = mqCode(v.o), a = mqCatalogue[code]
   v.mairieProjet = true
   v.projets = true
+  v.livre = false
   v.textes = []; v.taches = []
   if (tu) return
   if (!a) return

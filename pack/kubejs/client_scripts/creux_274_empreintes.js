@@ -1,5 +1,6 @@
 const $EmpTypes = Java.loadClass('net.minecraft.core.component.DataComponents')
-const EMP_NOMS = { brise_roche: 'Brise-Roche', grande_cognee: 'Grande Cognée', faux_or: 'Faux d’or' }
+const EMP_NOMS = { bucher: 'Bûcher', ossuaire: 'Ossuaire', veuve: 'Veuve', contrecoup: 'Contrecoup',
+  tison: 'Tison', ligne_orage: 'Ligne d’orage', sabots_feu: 'Sabots de feu', brise_roche: 'Brise-Roche', grande_cognee: 'Grande Cognée', faux_or: 'Faux d’or' }
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemTooltipEvent'), event => {
   let d = event.getItemStack().get($EmpTypes.CUSTOM_DATA)
   if (!d || !d.contains('creux_empreinte')) return

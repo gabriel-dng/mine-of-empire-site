@@ -16,6 +16,102 @@
         "custom_model_data": 27201
       },
       "model": "creux:item/iron_sword_ordinaire"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 1
+      },
+      "model": "creux:item/bucher_iron_sword_1"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 2
+      },
+      "model": "creux:item/bucher_iron_sword_2"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 3
+      },
+      "model": "creux:item/bucher_iron_sword_3"
+    },
+    {
+      "predicate": {
+        "creux:bucher": 4
+      },
+      "model": "creux:item/bucher_iron_sword_4"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 1
+      },
+      "model": "creux:item/ossuaire_iron_sword_1"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 2
+      },
+      "model": "creux:item/ossuaire_iron_sword_2"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 3
+      },
+      "model": "creux:item/ossuaire_iron_sword_3"
+    },
+    {
+      "predicate": {
+        "creux:ossuaire": 4
+      },
+      "model": "creux:item/ossuaire_iron_sword_4"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 1
+      },
+      "model": "creux:item/veuve_iron_sword_1"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 2
+      },
+      "model": "creux:item/veuve_iron_sword_2"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 3
+      },
+      "model": "creux:item/veuve_iron_sword_3"
+    },
+    {
+      "predicate": {
+        "creux:veuve": 4
+      },
+      "model": "creux:item/veuve_iron_sword_4"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 1
+      },
+      "model": "creux:item/contrecoup_iron_sword_1"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 2
+      },
+      "model": "creux:item/contrecoup_iron_sword_2"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 3
+      },
+      "model": "creux:item/contrecoup_iron_sword_3"
+    },
+    {
+      "predicate": {
+        "creux:contrecoup": 4
+      },
+      "model": "creux:item/contrecoup_iron_sword_4"
     }
   ]
 }
