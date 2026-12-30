@@ -84,6 +84,7 @@ function klTroisPassifs(p, A, F, q, x, l, y, note) {
 function klStylesMage(p, A, F, q, x, y, l, mien) {
   let s = q.sceptre, tenu = mien && Client.player ? String(Client.player.mainHandItem.id) : ''
   y = klDeuxStyles(p,A,q.styles,x,y,l,(style,i) => i ? tenu == style.image : s.batons.indexOf(tenu) >= 0)
+  if (s.recette) y = klTexte(p,0,9,s.recette,x,y+9,l,A.ENCRE)
   let soin = klMajuscule(klTouches(s.soinAccroupi ? '{key.use} pour soigner si la seconde main est libre.' : '{key.use} pour soigner.')) + ' Changement en ' + s.attente + '.'
   y = klTexte(p,0,9,soin,x,y+9,l,A.ENCRE)
   y = klTroisPassifs(p,A,F,q,x,l,y,i => i == 2 ? ' · les deux' : ' · bâton')

@@ -35,7 +35,17 @@ function gcGarde(nom, f) {
 }
 
 // ---- Données ----
+function gcPortSec() { return typeof cqPays != 'undefined' && cqPays ? cqPays.portSec || [] : [] }
+function gcDansPortSec(x,z) {
+  return gcPortSec().some(b=>x>=b[0] && z>=b[1] && x<b[2] && z<b[3])
+}
+function gcContourPortSec() {
+  let a=gcPortSec()[0], b=gcPortSec()[1]
+  return a && b ? [[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[b[2],b[1]],[b[2],a[1]],
+    [a[2],a[1]],[a[2],a[3]],[a[0],a[3]]] : []
+}
 function gcTerritoire(x, z) {
+  if (gcDansPortSec(x,z)) return -1
   let c = CARTE_PAYS, i = Math.floor((x - c.gx) / c.pas), j = Math.floor((z - c.gz) / c.pas)
   if (i < 0 || j < 0 || i >= c.nx || j >= c.nz) return -1
   let l = c.lignes[j], n = 0
@@ -414,6 +424,12 @@ function gcDessinerCarte(g, c, m) {
   if (survol && gcZoneDessus < 0 && !(gcPrise && gcPrise.bouge)) gcZoneDessus = gcZoneEn(gcVue.x + (m[0] - c.cx) / e, gcVue.z + (m[1] - c.cz) / e)
   let dessus = survol && gcZoneDessus < 0 ? gcTerritoire(gcVue.x + (m[0] - c.cx) / e, gcVue.z + (m[1] - c.cz) / e) : -1
   gcDessinerZones(g, c, e)
+  if (gcVue.zoom >= 2 && gcPortSec().length == 2) {
+    let a=gcPortSec()[0], b=gcPortSec()[1], fond=0x66433429 | 0
+    gcRemp(g,gcX(c,e,a[0]),gcZ(c,e,a[1]),gcX(c,e,a[2]),gcZ(c,e,a[3]),fond)
+    gcRemp(g,gcX(c,e,b[0]),gcZ(c,e,b[1]),gcX(c,e,b[2]),gcZ(c,e,a[1]),fond)
+    gcTour(g,c,e,gcContourPortSec(),c.k,0xff433429 | 0)
+  }
   if (dessus >= 0 && dessus != gcChoix) gcTour(g, c, e, CARTE_PAYS.terres[dessus].t, c.k + 1, 0xb0fff6dc | 0)
   if (gcChoix >= 0) { gcTour(g, c, e, CARTE_PAYS.terres[gcChoix].t, c.k + 4, GC.encre); gcTour(g, c, e, CARTE_PAYS.terres[gcChoix].t, c.k + 2, 0xffffeba8 | 0) }
 
@@ -495,7 +511,8 @@ const gcPage = (a, p) => {
     }
     ajouter(0, t.p || 'Personne n’en est revenu pour le raconter.', A.ENCRE, 5)
     ajouter(0, GC.dits[t.d], A.ENCRE_DOUCE, 5)
-  } else { titre = 'Hors du pays'; ajouter(0, 'Votre position n’est pas sur cette carte.', A.ENCRE_DOUCE, 0) }
+  } else if (j && gcDansPortSec(Number(j.x), Number(j.z))) { titre = 'Port-Sec' }
+  else { titre = 'Hors du pays'; ajouter(0, 'Votre position n’est pas sur cette carte.', A.ENCRE_DOUCE, 0) }
   let titres = []
   p.lignes(3, 15, titre, l, 2).forEach(s => { titres.push(s) })
   let pastille = dit >= 0 || etat >= 0, h = 21 + titres.length * 17 + (pastille ? 21 : 0)
@@ -654,10 +671,16 @@ function gcCalques() {
     let Texte = Java.loadClass(D + 'model.TextProperties'), Ou = Java.loadClass(D + 'display.Context$UI'), Pos = Java.loadClass('net.minecraft.core.BlockPos'), Liste = Java.loadClass('java.util.ArrayList')
     let monde = Java.loadClass('net.minecraft.world.level.Level').OVERWORLD, Dedans = Java.loadClass(D + 'model.ShapeProperties$StrokePosition').INSIDE
     let trait = Math.max(2, Math.round(CREUX_UI.pointsEcran(Number(Client.window.getScreenHeight())) * 1.5))
-    let poser = (contour, coul, fond, epais, ou, nom, rang) => {
+    let poly = contour => {
       let points = new Liste()
       contour.forEach(v => points.add(new Pos(v[0], 80, v[1])))
-      let o = new Calque('kubejs', monde, new Forme().setFillColor(coul).setFillOpacity(fond).setStrokeColor(coul).setStrokeOpacity(0.9).setStrokeWidth(epais).setStrokePosition(Dedans), new Polygone['(java.util.List)'](points))
+      return new Polygone['(java.util.List)'](points)
+    }
+    let trous = new Liste(), port = gcContourPortSec()
+    if (port.length) trous.add(poly(port))
+    let poser = (contour, coul, fond, epais, ou, nom, rang, trou) => {
+      let o = new Calque('kubejs', monde, new Forme().setFillColor(coul).setFillOpacity(fond).setStrokeColor(coul).setStrokeOpacity(0.9).setStrokeWidth(epais).setStrokePosition(Dedans), poly(contour))
+      if (trou && !trous.isEmpty()) o['setHoles(java.util.List)'](trous)
       o.setActiveUIs(ou)
       o.setDisplayOrder(rang)
       if (nom) o.setLabel(nom).setTextProperties(new Texte().setColor(coul).setBackgroundColor(0x1e130e).setBackgroundOpacity(0.75).setOpacity(1).setScale(1).setFontShadow(true))
@@ -666,8 +689,8 @@ function gcCalques() {
     api['removeAll(java.lang.String)']('kubejs')
     CARTE_PAYS.terres.forEach((t, k) => {
       let coul = GC.couleurs[t.d] & 0xffffff
-      poser(t.t, coul, 0.07, 2, Ou.Fullscreen, gcNom(k) + ' ' + t.d + '/3', 1)
-      poser(t.t, coul, 0.10, trait, Ou.Minimap, '', 1)
+      poser(t.t, coul, 0.07, 2, Ou.Fullscreen, gcNom(k) + ' ' + t.d + '/3', 1, k == 0)
+      poser(t.t, coul, 0.10, trait, Ou.Minimap, '', 1, k == 0)
     })
     zones.forEach((c, i) => {
       if (!c.length) return

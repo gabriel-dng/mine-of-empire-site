@@ -1,5 +1,48 @@
 [
   {
+    "date": "2026-12-31",
+    "titre": "Le grand tour",
+    "points": [
+      "Classes : les passifs des trois classes sont bien plus forts, et leurs textes sont réécrits. Ceux du guerrier sont de retour.",
+      "Remparts : ils font maintenant le tour de tout le territoire de Port-Sec, à commander tronçon par tronçon.",
+      "Régions : des ennemis y patrouillent, et les animaux sont de retour autour de la ville.",
+      "Contrats : un contrat terminé est aussitôt remplacé, sans limite. Le coffre reste à trois par jour.",
+      "Chien : au niveau maximal, il peut enfin tout apprendre.",
+      "Magicien : « Ma classe » montre comment fabriquer le sceptre.",
+      "Route du sud : elle reste dans une seule région.",
+      "L'avant-poste posé sur le village est parti."
+    ],
+    "numero": 37,
+    "accroche": "Des classes plus fortes, un rempart plus long, et du monde sur les routes.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Classes : les passifs des trois classes sont bien plus forts, et leurs textes sont réécrits. Ceux du guerrier sont de retour.",
+          "Remparts : ils font maintenant le tour de tout le territoire de Port-Sec, à commander tronçon par tronçon.",
+          "Régions : des ennemis y patrouillent, et les animaux sont de retour autour de la ville.",
+          "Contrats : un contrat terminé est aussitôt remplacé, sans limite. Le coffre reste à trois par jour."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Chien : au niveau maximal, il peut enfin tout apprendre.",
+          "Magicien : « Ma classe » montre comment fabriquer le sceptre.",
+          "Route du sud : elle reste dans une seule région.",
+          "L'avant-poste posé sur le village est parti."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Prévoyez du bois. Beaucoup de bois."
+  },
+  {
     "date": "2026-12-30",
     "titre": "Triomphes et tempêtes",
     "points": [

@@ -81,8 +81,8 @@ function cdjContenu(a, p) {
   p.ecrire(1, 10, prix ? '+' + prix + (prix == 1 ? ' méreau' : ' méreaux') + ' pour la ville' : fini ? 'Terminé sans méreaux' : 'Plafond du jour atteint', X, y + 146, A.BRUN_FONCE)
   p.aplat(X, y + 157, 174, 0.6, A.FILET)
   // Seulement ce qui vaut pour ce contrat : la chasse, puis ce qui le remplace et quand.
-  let notes = [cdjChoix == 8 ? 'Change chaque semaine.' : cdjDans(v, cdjChoix == 9 ? 'Repart à zéro' : 'Nouveaux contrats')]
-  if (cdjChoix < 7) notes.unshift('Fini, un autre le remplace aussitôt.')
+  let notes = [cdjChoix == 8 ? 'Change chaque semaine.' : cdjDans(v, 'Nouveaux contrats')]
+  if (cdjChoix != 8) notes.unshift('Fini, un autre le remplace aussitôt.')
   if (r.chasse) notes.unshift('2 prises par jour et par coin de 48 pas.')
   notes.filter(t => t).forEach((t, i) =>
     p.ecrire(0, 9.4, t, X, y + 174 + i * 13, A.ENCRE_DOUCE))
@@ -122,6 +122,8 @@ function cdjLire(texte, A) {
   if (!Array.isArray(v.onglets) || !Array.isArray(v.soir)) return null
   v.lignes = []
   v.index = {}
+  v.annonces = Array.isArray(v.annonces) ? v.annonces.filter(r => cdjValide(r) && r.fini &&
+    typeof r.id == 'string' && typeof r.verse == 'number' && typeof r.xp == 'number' && Array.isArray(r.lot)) : []
   for (let o of v.onglets) {
     if (!o || !o.id || typeof o.nom != 'string' || !Array.isArray(o.lignes)) return null
     if (o.id == 'mois' && v.mois && v.mois.attente > 0) o.lignes = []
@@ -145,15 +147,20 @@ function cdjLire(texte, A) {
 }
 function cdjActualiser(v, avant) {
   if (!v.onglets.some(o => o.id == cdjSection)) cdjSection = v.onglets.length ? v.onglets[0].id : ''
-  v.lignes.forEach(r => {
+  let suivis = v.lignes.concat(v.annonces)
+  Object.keys(cdjAnnonces).forEach(cle => { if (!suivis.some(r => '@' + r.id == cle)) delete cdjAnnonces[cle] })
+  suivis.forEach(r => {
     let cle = '@' + r.id, ancien = avant && avant.index[cle]
     if (!r.fini || cdjAnnonces[cle]) return
     cdjAnnonces[cle] = true
     if (!ancien || ancien.fini) return
-    if (r.avec && (avant.soir.indexOf(r.id) >= 0 || v.soir.indexOf(r.id) >= 0))
+    if (r.avec && (avant.soir.indexOf(r.id) >= 0 || v.soir.indexOf(r.id) >= 0)) {
+      r.icone = ancien.icone
+      r.section = ancien.section
       cdjRemplis[cle] = { recu: Date.now(), ligne: r }
+    }
     if (typeof CREUX_UI != 'undefined' && CREUX_UI.annoncer)
-      CREUX_UI.annoncer(r.titre, r.verse ? '+' + cdjMonnaie(r.verse) + ' pour la ville' : 'Contrat rempli', 'palier', 4200, r.objet)
+      CREUX_UI.annoncer(r.titre, r.verse ? '+' + cdjMonnaie(r.verse) + ' pour la ville' : '+' + r.xp + ' XP et votre lot', 'palier', 4200, r.objet)
   })
 }
 function cdjSoir() {
@@ -164,7 +171,7 @@ function cdjSoir() {
   Object.keys(cdjRemplis).forEach(cle => {
     if (lignes.length >= 3) return
     let coche = cdjRempli(cle)
-    if (coche && v.index[cle]) ajouter(coche.ligne)
+    if (coche) ajouter(coche.ligne)
   })
   v.soir.forEach(id => ajouter(v.index['@' + id]))
   return lignes

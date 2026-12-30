@@ -61,7 +61,7 @@ function cdjLigne(a, p, r, x, y, l, h, cle) {
   else {
     let prix = cdjPrix(r)
     if (prix) p.objet(A.objet('creux:mereau'), gain, bas - 10, 12)
-    let texte = prix ? cdjMonnaie(prix) : r.fini ? 'Sans méreau' : 'Plafond atteint'
+    let texte = prix ? cdjMonnaie(prix) : r.fini ? 'Sans méreau' : 'XP et objets'
     if (r.coffre) texte += ' · Coffre'
     cdjTexte(p, 1, 9.5, texte, gain + (prix ? 16 : 0), bas, place - (prix ? 16 : 0), or)
   }
@@ -143,7 +143,7 @@ function cdjFiche(a, p, v, r, x, y, l, h) {
   if (mois) cdjGrandCoffre(p, r, x, y, w, compact)
   else {
     let prix = cdjPrix(r)
-    let ville = prix ? '+' + cdjMonnaie(prix) + (r.verse ? (prix == 1 ? ' versé' : ' versés') : ' pour la ville') : r.fini ? 'Terminé sans méreaux' : 'Plafond atteint'
+    let ville = prix ? '+' + cdjMonnaie(prix) + (r.verse ? (prix == 1 ? ' versé' : ' versés') : ' pour la ville') : r.fini ? 'Terminé sans méreaux' : 'Plafond atteint · XP et objets'
     cdjTexte(p, 1, 10, ville, x, y + 10, r.coffre ? w - 56 : w, A.BRUN_FONCE)
     p.aplat(x, y + 16, w, .6, A.FILET)
     let qui = trio ? 'Par jauge pleine' : r.taille == 'perso' ? r.duree : 'Par participant'
@@ -180,7 +180,7 @@ function cdjTableauOnglets(a, p, v) {
   p.ecrire(1, 10, 'Presque finis', x + 16, y + 13, vise ? A.OR : A.CRAIE)
   let registre = menu && !etroit && qsDonnees.registre.length
   if (!cdjFiltre && o.coffre) {
-    let texte = o.coffre.recu ? 'Coffre reçu' : 'Coffre · ' + cdjCompte(o.coffre) + ' contrats'
+    let texte = o.coffre.recu ? 'Coffre reçu' : o.coffre.ferme ? '3 coffres reçus' : 'Coffre · ' + cdjCompte(o.coffre) + ' contrats'
     let fin = registre ? (a.l - 165) / 2 - e : l
     p.droite(1, 10, p.court(1, 10, texte, Math.max(0, fin - 105)), x + fin, y + 13, A.OR)
   }

@@ -354,11 +354,20 @@ function klStyles25(p, A, F, g, x, y, l, style) {
     const ligne = (texte,f) => { yy = klTexte(P,f,9,texte,b+6,yy,w-12,f ? A.BRUN_FONCE : A.ENCRE) }
     ligne(q.resume,1)
     ligne(q.geste.nom + (q.etat ? ' · ' + klTouches('{key.kubejs.etat}') + ' ' + q.etat.nom : ''),0)
-    q.passifs.forEach((v,j) => ligne(F.niveaux[j] + '   ' + v[0],0))
     if (q.sang) ligne('Soin · ' + q.sang,1)
     return yy - y - 5
   }
   let mesure = klMesure(p), h = Math.max(carte(mesure,g,0,0),carte(mesure,g.protection,1,0))
   carte(p,g,0,h); carte(p,g.protection,1,h)
-  return F.soin ? klTexte(p,0,9,F.soin,x,y+h+16,l,A.ENCRE) - 9 : y+h+7
+  y += h + 7
+  if (F.soin) y = klTexte(p,0,9,F.soin,x,y+9,l,A.ENCRE) - 2
+  ;[g, g.protection].forEach((q, i) => {
+    y = klTexte(p,3,10.8,i ? 'Passifs de protection' : 'Passifs d’attaque',x,y+12,l,A.ENCRE) - 4
+    q.passifs.forEach((v, j) => {
+      let acquis = klEtat.niveau >= F.niveaux[j]
+      y = klBande(p,A,v[0],'Niveau ' + F.niveaux[j],v[1],x,y,l,
+        acquis ? A.ENCRE : A.ENCRE_DOUCE,v[2],acquis)
+    })
+  })
+  return y
 }
