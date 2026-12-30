@@ -34,26 +34,35 @@ function rgLecture(t, v) {
 NetworkEvents.dataReceived('creux_controle', event => {
   let t = String(event.data.getString('vue')), v = null, a = rgVue, ms = Date.now()
   try { v = t ? JSON.parse(t) : null } catch (err) { console.error('[Régions] panneau : ' + err); return }
-  if (v && $RgPanneau && !$RgPanneau.lire(rgLecture(t, v))) v = null
+  try {
+    if (v && $RgPanneau && !$RgPanneau.lire(rgLecture(t, v))) v = null
+    if (!v && $RgPanneau && typeof $RgPanneau.vider == 'function') $RgPanneau.vider()
+  } catch (err) {
+    console.error('[Régions] lecture : ' + err)
+    v = null
+  }
   let n = v && a && a.region == v.region ? Math.floor(v.pct) - Math.floor(a.pct) : 0
   if (!v || v.genre || !a || a.region != v.region) rgGain = ''
   else if (n > 0) { rgGain = '+' + n + ' %'; rgGainA = ms }
+  if (!v || !a || a.region != v.region) rgVis = 0
+  rgPanne = false
   rgVue = v
 })
 if ($RgPanneau) NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderGuiEvent$Post'), event => {
-  if (rgPanne || typeof CREUX_UI == 'undefined' || !Client.player) return
+  if (typeof CREUX_UI == 'undefined') return
   try {
     let ui = CREUX_UI, ms = Date.now(), v = rgVue
     let cede = typeof attaque != 'undefined' && !!attaque || typeof attaqueVis != 'undefined' && attaqueVis > 0.02 || typeof exVue != 'undefined' && !!exVue
+    let combat = v && (v.vif || v.combat)
+    if (!combat && v && v.etape && (ui.hud.banniereActive || typeof annonce != 'undefined' && !!annonce)) cede = true
     if (typeof arMasquePanneau == 'function' && arMasquePanneau()) cede = true
     let p = Client.player
-    if (!v || cede || Client.screen || Client.options.hideGui || !p.isAlive()) {
+    if (rgPanne || !v || !p || cede || Client.screen || Client.options.hideGui || !p.isAlive() || p.isSpectator() || String(p.level.dimension) != 'minecraft:overworld') {
       rgVis = 0
       ui.hud.region = 0
       return
     }
     ui.hud.region = Number($RgPanneau.hauteur())
-    let combat = v.vif || v.combat
     if (combat) ui.hud.signalerCombat(true, ui.hud.region)
     // En temps calme, laisser à la ligne de projet le temps de s’effacer.
     if (combat || typeof projetVis == 'undefined' || projetVis < 0.03 || typeof projetErreur != 'undefined' && projetErreur)
@@ -63,4 +72,4 @@ if ($RgPanneau) NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.clie
     $RgPanneau.dessiner(event.getGuiGraphics(), ms - rgGainA < RG_GAIN_MS ? rgGain : '', angle, ui.easeOutCubic(rgVis))
   } catch (err) { rgPanne = true; CREUX_UI.hud.region = 0; console.error('[Régions] ' + err) }
 })
-ClientEvents.loggedOut(() => { rgVue = null; rgVis = 0; rgGain = ''; if (typeof CREUX_UI != 'undefined') CREUX_UI.hud.region = 0 })
+ClientEvents.loggedOut(() => { rgVue = null; rgVis = 0; rgGain = ''; rgPanne = false; if (typeof CREUX_UI != 'undefined') CREUX_UI.hud.region = 0 })

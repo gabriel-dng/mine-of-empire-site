@@ -1,6 +1,41 @@
 [
   {
     "date": "2026-12-30",
+    "titre": "Triomphes et tempêtes",
+    "points": [
+      "Triomphes : 52 défis à remplir, sur cinq pages. Ce que vous aviez déjà fait compte.",
+      "Empreintes : quatre pouvoirs à poser sur vos outils et vos armes, à la forge.",
+      "Classes : les sorts et les gestes ont de nouvelles animations.",
+      "Désert : l'orage y lève une tempête de sable.",
+      "Hôtel de ville : une vue de dessus pour choisir où déplacer un bâtiment, et le plan des remparts.",
+      "Lune rouge : elle vous réserve une surprise."
+    ],
+    "numero": 36,
+    "accroche": "Des défis pour tout ce que vous faites déjà, et du vent dans le désert.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Triomphes : 52 défis à remplir, sur cinq pages. Ce que vous aviez déjà fait compte.",
+          "Empreintes : quatre pouvoirs à poser sur vos outils et vos armes, à la forge.",
+          "Classes : les sorts et les gestes ont de nouvelles animations.",
+          "Désert : l'orage y lève une tempête de sable.",
+          "Hôtel de ville : une vue de dessus pour choisir où déplacer un bâtiment, et le plan des remparts.",
+          "Lune rouge : elle vous réserve une surprise."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir.",
+          "Pour déménager un bâtiment, videz d'abord ses coffres."
+        ]
+      }
+    ],
+    "fin": "Et surveillez la lune."
+  },
+  {
+    "date": "2026-12-30",
     "titre": "Le désert se réveille",
     "points": [
       "Désert : vous pouvez croiser des gerboises, des géocoucous et des serpents à sonnette.",

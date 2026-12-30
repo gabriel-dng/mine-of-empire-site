@@ -1,0 +1,8 @@
+name = "creux_pratiques-1.6.5.jar"
+filename = "creux_pratiques-1.6.5.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_pratiques-1.6.5/creux_pratiques-1.6.5.jar"
+hash-format = "sha512"
+hash = "1195087d291a2fc904f4d4d343d350af455143307a45b1964a43e826ffcbb1967e56295d54f39ab35952ddcd455646777d740bd65631ca714596e79e96bc7ade"

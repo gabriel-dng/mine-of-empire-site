@@ -10,7 +10,7 @@ function arOccupe() {
 }
 function arPanneauLocal(v) {
   return v.genre == 'entree_bastion' && typeof rgVue != 'undefined' && rgVue &&
-    rgVue.genre == 'bastion' && rgVue.nom == v.nom && $RgPanneau && !rgPanne
+    rgVue.genre == 'bastion' && (rgVue.poste || rgVue.nom) == v.nom && $RgPanneau && !rgPanne
 }
 function arMasquePanneau() {
   // Le panneau est dessiné avant nous. Réserver la place dès la réception du paquet.

@@ -1,7 +1,8 @@
 // Triomphes : le serveur tient les comptes et confirme les prises (docs/technical/triomphes.md).
 let trAppli = null, trBareme = null, trVue = null, trVolet = '', trLigne = '', trDeplies = {}
 let trEnvoi = null, trPause = 0, trNote = '', trNoteFin = 0, trAvisLu = false, trPasseDit = false
-let trVolets = [{ id: 'mine', nom: 'Mine' }, { id: 'nature', nom: 'Nature' }, { id: 'combat', nom: 'Combat' }]
+let trVolets = [{ id: 'mine', nom: 'Mine' }, { id: 'nature', nom: 'Nature' }, { id: 'combat', nom: 'Combat' },
+  { id: 'aventure', nom: 'Aventure' }, { id: 'ville', nom: 'Ville' }]
 
 function trNombre(n) { return String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') }
 function trRecompenses(n) { return trNombre(n) + (n == 1 ? ' récompense à prendre' : ' récompenses à prendre') }
@@ -13,7 +14,8 @@ function trPaliers(ligne, compteur, total, pris, lots, noms, verse) {
     let atteint = total >= seuil, recu = pris.indexOf(seuil) >= 0
     if (!atteint && !prochain) prochain = seuil
     let texte = ''
-    if (gain == 'empreinte') texte = 'Une Empreinte, bientôt'
+    if (gain == 'empreinte') texte = 'Empreinte fermée'
+    else if (gain.empreinte) texte = gain.empreinte + (gain.formes > 1 ? ' · ' + gain.forme + '/' + gain.formes : '')
     else if (verse) {
       if (gain == 'titre') texte = 'Titre « ' + ligne.titre + ' »'
       else if (!Array.isArray(gain)) throw new Error('Lot illisible')
@@ -47,9 +49,10 @@ function trConstruire(bareme, etat) {
     moi.lignes.concat(trois.lignes).forEach(p => {
       if (p.prendre) { droits[p.cle] = true; nombre++; attend = true }
     })
-    let l = { id: q.id, nom: q.nom, objet: trAppli.objet(q.objet), metier: q.metier, moi: moi, trois: trois, attend: attend,
-      prochain: moi.prochain ? 'prochain : ' + trNombre(moi.prochain) : 'Tous les paliers atteints',
-      part: moi.prochain ? v.n / moi.prochain : 1 }
+    let compteur = q.partage ? trois : moi, n = q.partage ? total : v.n
+    let l = { partage: !!q.partage, compteur: compteur, id: q.id, nom: q.nom, objet: trAppli.objet(q.objet), metier: q.metier, moi: moi, trois: trois, attend: attend,
+      prochain: compteur.prochain ? 'prochain : ' + trNombre(compteur.prochain) : 'Tous les paliers atteints',
+      part: compteur.prochain ? n / compteur.prochain : 1 }
     lignes[q.id] = l
     if (!pages[q.page]) pages[q.page] = []
     pages[q.page].push(l)
@@ -130,7 +133,7 @@ function trAnnoncer(d) {
   if (!ligne || (c != 'moi' && c != 'trois')) return
   let palier = ligne[c].find(q => q[0] == seuil)
   if (!palier) return
-  let sous = palier[1] == 'empreinte' ? 'Une Empreinte, bientôt'
+  let sous = palier[1] == 'empreinte' ? 'Empreinte · ouvrez Triomphes'
     : c == 'trois' && trBareme.partsATrois === false ? 'Palier atteint' : 'Récompense à prendre'
   CREUX_UI.annoncer(ligne.nom + (c == 'trois' ? ' à trois' : '') + ' · ' + trNombre(seuil), sous, 'fete', 2800, ligne.objet)
 }
@@ -146,12 +149,12 @@ function trCarte(a, p, q, x, y, l, h) {
   a.bois(x, y, l, h, vise)
   if (ici) p.contour(x, y, l, h, 5, 1, A.LAITON)
   let grande = h >= 130, marge = Math.min(22, 8 + (h - 51) * .14)
-  let droite = x + l - marge, trois = 'à trois : ' + q.trois.total
+  let droite = x + l - marge, trois = q.partage ? 'Commun' : 'à trois : ' + q.trois.total
   let cote = grande ? Math.min(l * .40, h * .34) : Math.min(l * .23, h * .40)
   let debut = grande ? x + marge : x + marge + cote + 7, place = droite - debut
   let maxTitre = grande ? Math.min(25, h * .128) : 25
   let nom = trCorpsCarte(p, 3, Math.min(maxTitre, 11.6 + (h - 51) * .14), q.nom, place)
-  let total = trCorpsCarte(p, 1, Math.min(maxTitre, 10.7 + (h - 51) * .15), q.moi.total, place)
+  let total = trCorpsCarte(p, 1, Math.min(maxTitre, 10.7 + (h - 51) * .15), q.compteur.total, place)
   let sous = Math.min(14, grande ? h * .088 : 14, 9.4 + (h - 51) * .06)
   // Même corps et même disposition sur toutes les cartes du volet.
   let long = 0, large = 0
@@ -160,18 +163,18 @@ function trCarte(a, p, q, x, y, l, h) {
     long = Math.max(long, m + n)
     large = Math.max(large, m, n)
   })
-  let uneLigne = 10 * (place - 11) / long, deuxLignes = uneLigne < 9.4
+  let uneLigne = 10 * (place - 11) / long, deuxLignes = h >= 59 && uneLigne < 9.4
   let corps = Math.min(sous, deuxLignes ? 10 * (place - 1) / large : uneLigne)
   if (grande) {
     let cx = x + l / 2
     p.objet(q.objet, cx - cote / 2, y + h * .075, cote)
     p.centrer(3, nom, q.nom, cx, y + h * .515, A.CRAIE)
-    p.centrer(1, total, q.moi.total, cx, y + h * .64, A.LAITON)
+    p.centrer(1, total, q.compteur.total, cx, y + h * .64, A.LAITON)
   } else {
     p.objet(q.objet, x + marge, y + h * .12, cote)
-    let separes = p.largeur(3, nom, q.nom) + p.largeur(1, total, q.moi.total) + 8 > place
+    let separes = p.largeur(3, nom, q.nom) + p.largeur(1, total, q.compteur.total) + 8 > place
     p.ecrire(3, nom, q.nom, debut, y + h * (separes ? .24 : .34), A.CRAIE)
-    p.droite(1, total, q.moi.total, droite, y + h * (separes ? .45 : .34), A.LAITON)
+    p.droite(1, total, q.compteur.total, droite, y + h * (separes ? .45 : .34), A.LAITON)
   }
   if (q.attend) {
     let point = Math.min(6, Math.max(4, h * .05))
@@ -206,6 +209,14 @@ function trDetail(a, p, q, x, y, l, h) {
   p.objet(q.objet, X, y + 10, 21)
   p.ecrire(3, 17, p.court(3, 17, q.nom, L - 29), X + 29, y + 26, A.ENCRE)
   let blocs = [{ nom: 'Moi', id: 'moi', liste: q.moi }, { nom: 'À trois', id: 'trois', liste: q.trois }]
+  if (q.partage) {
+    let b = blocs[1]
+    b.cle = 'tr_detail_' + q.id + '_trois'
+    b.lignes = trDeplies[b.cle] ? b.liste.lignes : b.liste.courts
+    b.total = b.lignes.length * 22
+    trListe(a, p, b, X, y + 36, L, Math.max(0, h - 58))
+    return
+  }
   let place = h - 82, hauteurs = blocs.map(b => {
     b.cle = 'tr_detail_' + q.id + '_' + b.id
     b.lignes = trDeplies[b.cle] ? b.liste.lignes : b.liste.courts
@@ -254,18 +265,20 @@ function trPalier(a, p, q, id, x, y, l) {
 function trDessiner(a, p) {
   if (!trVue || !trVolet) return
   let A = trAppli, x = a.x, y = a.y, ouvert = trVue.volets
-  let X = p.ecrire(3, 18, 'Triomphes', x, y + 19, A.CRAIE) + 13
+  let titreFin = p.ecrire(3, 18, 'Triomphes', x, y + 19, A.CRAIE)
+  let texteTout = trVue.nombre ? 'Tout prendre (' + trNombre(trVue.nombre) + ')' : ''
+  let wTout = texteTout ? p.largeur(1, 9.7, texteTout) + 20 : 0
+  let wVolets = ouvert.reduce((n, v) => n + p.largeur(1, 10.7, v.nom) + 22, 0)
+  let deuxRangs = titreFin + 13 + wVolets > x + a.l - wTout
+  let X = deuxRangs ? x : titreFin + 13, Y = y + (deuxRangs ? 29 : 3)
   ouvert.forEach(v => {
     let ici = v.id == trVolet, w = p.largeur(1, 10.7, v.nom) + 18
-    let vise = a.zone('tr_volet_' + v.id, X, y + 3, w, 22, () => { trVolet = v.id; trLigne = trVue.pages[v.id][0].id })
-    if (ici || vise) p.pave(X, y + 3, w, 22, 4, ici ? A.LAITON : A.BOIS_VISE)
-    p.centrer(1, 10.7, v.nom, X + w / 2, y + 14, ici ? A.ENCRE : A.DOUX)
+    let vise = a.zone('tr_volet_' + v.id, X, Y, w, 22, () => { trVolet = v.id; trLigne = trVue.pages[v.id][0].id })
+    if (ici || vise) p.pave(X, Y, w, 22, 4, ici ? A.LAITON : A.BOIS_VISE)
+    p.centrer(1, 10.7, v.nom, X + w / 2, Y + 11, ici ? A.ENCRE : A.DOUX)
     X += w + 4
   })
-  if (trVue.nombre) {
-    let texte = 'Tout prendre (' + trNombre(trVue.nombre) + ')', w = p.largeur(1, 9.7, texte) + 20
-    a.bouton('tr_tout', x + a.l - w, y + 3, w, 22, texte, A.STYLE_LAITON, null, !trAttend(), () => trPrendre(null))
-  }
+  if (texteTout) a.bouton('tr_tout', x + a.l - wTout, y + 3, wTout, 22, texteTout, A.STYLE_LAITON, null, !trAttend(), () => trPrendre(null))
   let note = trNote && Date.now() < trNoteFin ? trNote : ''
   let avis = !trAvisLu && (typeof CREUX_UI == 'undefined' || !CREUX_UI.reglage || CREUX_UI.reglage('triomphes_recoltes_lu', 'non') != 'oui')
   let avisH = avis ? (trVue.gel ? 32 : 20) : 0, pied = avisH + (trVue.dette ? 16 : 0)
@@ -281,7 +294,8 @@ function trDessiner(a, p) {
   }
   let lignes = trVue.pages[trVolet], niveau = trNiveaux(lignes)
   let grille = Math.round(a.l * .644), fiche = x + grille + 12, fl = a.l - grille - 12
-  let haut = y + 34, h = a.h - 34 - pied - (pied ? 6 : 0)
+  let margeHaut = deuxRangs ? 60 : 34
+  let haut = y + margeHaut, h = a.h - margeHaut - pied - (pied ? 6 : 0)
   if (niveau) p.ecrire(0, 9.7, p.court(0, 9.7, niveau, grille), x, haut + 10, A.DOUX)
   let gy = haut + (niveau ? 16 : 0), gh = h - (gy - haut), w = (grille - 7) / 2
   let rangees = Math.ceil(lignes.length / 2), ecart = 7

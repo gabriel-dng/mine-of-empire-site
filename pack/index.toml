@@ -241,13 +241,13 @@ hash = "97856c52978b65cfbad78bcf31a62aaf4cad9a4ddd51e437fb2b3fdd1db4bccf"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-8-4.pw.toml"
-hash = "4b60b105d929256bf5e96a453d16158b2b3e78f1bbaae0993e54d4ac5e1b03a0"
+file = "mods/creux-colonie-0-8-5.pw.toml"
+hash = "025737900b4c2d8285a534bb6192f865b392c8e6cf7ffe62fd79a1b973a4df92"
 metafile = true
 
 [[files]]
-file = "mods/creux-effets-0-2-6.pw.toml"
-hash = "be870d894033390087d2cf43a849b310bd1d02371a8cc6550b9bd1f2e9f08ff3"
+file = "mods/creux-effets-0-2-9.pw.toml"
+hash = "75df849b137f651b9a26a1a128bcb1dbc47cbffdc0a5ba22bba5558b80171c15"
 metafile = true
 
 [[files]]
@@ -256,8 +256,8 @@ hash = "3952997b1056ad5ef3da9a5341d98b80c3b651263f400ab9bde9d00f40142536"
 metafile = true
 
 [[files]]
-file = "mods/creux-pratiques-1-6-4.pw.toml"
-hash = "dc9a32478b381050f3c519cbfde62a8cac76741d1c0ac206224a0a62e9cdadf8"
+file = "mods/creux-pratiques-1-6-5.pw.toml"
+hash = "012ec376b7382462f2fccca8741514b6beb0d9127114c9d9f13c5b89242da75c"
 metafile = true
 
 [[files]]
@@ -706,13 +706,13 @@ hash = "03d462ead6524c689ad1a3eab70ba516437a8c90705c9a372a47a1020ce952b1"
 metafile = true
 
 [[files]]
-file = "mods/creux-ecrans-0-23-2.pw.toml"
-hash = "ea88f9e755555bfa01885c210341c94d653e609d1a21652c6f208256acd0b14c"
+file = "mods/creux-ecrans-0-23-8.pw.toml"
+hash = "f6a6f56c1934114c5e1d186a4c6b22e86b0612e6e1f424d63b84227ae9e19577"
 metafile = true
 
 [[files]]
-file = "mods/creux-hud-0-9-0.pw.toml"
-hash = "8fff0fee62db1a06180ce5dcf7f935e5779787546c8f8573e9de2858736d3e57"
+file = "mods/creux-hud-0-9-2.pw.toml"
+hash = "0f0b4f0eb712cc8a14ee4a0c0609eac9fba62365d73447c7a311c72622b33aa0"
 metafile = true
 
 [[files]]
@@ -1436,8 +1436,80 @@ file = "kubejs/assets/creux/models/item/braise_netherite.json"
 hash = "2b21c3add672bcd96fe5638b610cdc515d2cccecccfc0bdee6bf4c33901d3153"
 
 [[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_diamond_1.json"
+hash = "c7a824076b43d721074ea8bb0964f6ef3e51438784712da55b53c125758e3ab7"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_diamond_2.json"
+hash = "6f869f8f61adb7944f410e98c5989b8e41c8a5fa370c566e0b0b09f5107f86fb"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_diamond_3.json"
+hash = "92763f1a2f3063d65ba5a88729f7bb8f372a11b6ca6cc3736b1563fa192a008c"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_diamond_4.json"
+hash = "8f35dbab883836524736a6be83598cbb16342d40c8e767264ddd85e8a9950ec4"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_iron_1.json"
+hash = "9633cb7df28513f3e9b1275ed427ed0e7e2f632a25fa663b63a9a09fcff64c0e"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_iron_2.json"
+hash = "bb7aafeda7d41fed31f2ff779e4ec0cc176e9aed54dca11dcb238faaea0544ec"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_iron_3.json"
+hash = "06dbcade544b84b0f17c3221351838529a9ea10967d9a406de4aa380adf8548a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_iron_4.json"
+hash = "ef5ff633b5afd676e02e5235eefd4b0d910f0ae35ef2bdb54c6462b8b23efea9"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_netherite_1.json"
+hash = "cc7c71f1cc1c091d06b80c26eb03be3b0638d2033f266d17a4810beb995b5c0a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_netherite_2.json"
+hash = "635d9b22d8b843bb540de06eb9bb3b8ffae6920ddc471c662da72a9535f5834a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_netherite_3.json"
+hash = "af17f0bb5ce95a904647b1f098a8b5e176a282c246a4dde475a277c504b099a8"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/brise_roche_netherite_4.json"
+hash = "7094d2b94de0469962be9eb9581da4df00c45699104eede86fb197e67c8096c3"
+
+[[files]]
 file = "kubejs/assets/creux/models/item/diamond_sword_ordinaire.json"
 hash = "a0aae8c641269dd0c777a922e6387e5628b1cda35cf75c040439316f850bb2d4"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/faux_or_diamond_1.json"
+hash = "ad8d24b6f01fe5978f13b48a17ffba004defdc9895c30193dada066f2793d101"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/faux_or_iron_1.json"
+hash = "d6ad635b4efd56031c69ab5b3c8f9f6af6a75d82e3353bfbf9bd11ebec459de1"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/faux_or_netherite_1.json"
+hash = "260dc0ba617db451c42fd579891f81c0759272a3be7c018d83d6b1b19a4fbd1a"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/grande_cognee_diamond_1.json"
+hash = "d1930f43a9ddcd4ad0222c8293da517d98812f29a744afd4765581f403c7979e"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/grande_cognee_iron_1.json"
+hash = "a730d801e3d3ef98692a52122811f2e4cb4eda4dd0fc2ec813255a950837cc42"
+
+[[files]]
+file = "kubejs/assets/creux/models/item/grande_cognee_netherite_1.json"
+hash = "833b9e637425449b17ac87dd60ef71e31df7dd39742f7a6cbf9a52b7714f0946"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/iron_sword_ordinaire.json"
@@ -2332,6 +2404,114 @@ file = "kubejs/assets/creux/textures/item/braise_netherite_veine.png.mcmeta"
 hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
 
 [[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond.png"
+hash = "7e832c7872c65a1444ee66820c9bccdc38e6ee053610f82fd3d2cf44151ba6a1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_1_veine.png"
+hash = "fc36deac4b88f27cf09fd6bbbc102004d419d592ecb70730c5d482d70d2f61cd"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_2_veine.png"
+hash = "0e3f26b4387a51b2d71661df43e897c36e3260628ce7a625b2baa9210ec179a3"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_3_veine.png"
+hash = "c0c0f409a1fa4248a9f21f97938d866cdaa7558eb1f52bebd47ce0367a6c4749"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_4_veine.png"
+hash = "9addcf27f4b1cc88fb1e704b3b4686b58191739a2ef0e6c88d48312c0d2a6271"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_diamond_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron.png"
+hash = "962583ca1a7fe48e6f0ea522b8fe03bdfa0a084151dd28c40737f593eb1283a0"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_1_veine.png"
+hash = "fc36deac4b88f27cf09fd6bbbc102004d419d592ecb70730c5d482d70d2f61cd"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_2_veine.png"
+hash = "0e3f26b4387a51b2d71661df43e897c36e3260628ce7a625b2baa9210ec179a3"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_3_veine.png"
+hash = "c0c0f409a1fa4248a9f21f97938d866cdaa7558eb1f52bebd47ce0367a6c4749"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_4_veine.png"
+hash = "9addcf27f4b1cc88fb1e704b3b4686b58191739a2ef0e6c88d48312c0d2a6271"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_iron_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite.png"
+hash = "e8c6bf2fe3a5ed53aef8ab6789dd28c2d736bade446c750899cfd1db0f755ddd"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_1_veine.png"
+hash = "fc36deac4b88f27cf09fd6bbbc102004d419d592ecb70730c5d482d70d2f61cd"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_2_veine.png"
+hash = "0e3f26b4387a51b2d71661df43e897c36e3260628ce7a625b2baa9210ec179a3"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_2_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_3_veine.png"
+hash = "c0c0f409a1fa4248a9f21f97938d866cdaa7558eb1f52bebd47ce0367a6c4749"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_3_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_4_veine.png"
+hash = "9addcf27f4b1cc88fb1e704b3b4686b58191739a2ef0e6c88d48312c0d2a6271"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/brise_roche_netherite_4_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
 file = "kubejs/assets/creux/textures/item/caparacon_senechal.png"
 hash = "bb85c2e1a072ee75cabbbffb6306c0a9fefa362aa635ccc456ecaf42012e1271"
 
@@ -2342,6 +2522,78 @@ hash = "d5a8e2aba46671d91360261d989588b49be63eff64970ae94fcc2e35bc1bf90a"
 [[files]]
 file = "kubejs/assets/creux/textures/item/coeur_de_chene.png"
 hash = "30c48e1296d04d1667a746fa2d5be013b39db6fbd1986a9001f2a51850b2b73e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_diamond.png"
+hash = "fbd0a75f19a44d23bf650c939bfa012616fec8d4942b080e625ed5d1b9919652"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_diamond_1_veine.png"
+hash = "1a3354f7fa4627bd183c16093d9d75c143426941eefb3186bb65b591f07c4e26"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_diamond_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_iron.png"
+hash = "e0b5c39c3813932cc7d58bb5a9d2b051bd13c1e2074158f9b5c499f24c5d97d1"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_iron_1_veine.png"
+hash = "1a3354f7fa4627bd183c16093d9d75c143426941eefb3186bb65b591f07c4e26"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_iron_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_netherite.png"
+hash = "5d51fa9e10212711a5fd46b12325e94893c2a80301bb9f5badcfd3d85c9d030e"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_netherite_1_veine.png"
+hash = "1a3354f7fa4627bd183c16093d9d75c143426941eefb3186bb65b591f07c4e26"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/faux_or_netherite_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_diamond.png"
+hash = "7b5ce04d5c1d340f79ce4dad6a07687288123ccfbec168874ff1c32949a09b05"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_diamond_1_veine.png"
+hash = "0f6aae8b75d7f21ece3cca4a8da94b710aacb1eabead89e31d2b3c3257d4bb71"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_diamond_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_iron.png"
+hash = "021c3394da8971d2638da8671543d7531cf16447c5586fceaa223214f9e0c218"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_iron_1_veine.png"
+hash = "0f6aae8b75d7f21ece3cca4a8da94b710aacb1eabead89e31d2b3c3257d4bb71"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_iron_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_netherite.png"
+hash = "2aa225e9d16da781a9462ad7f495762392ba95c072c5e5b98d48d1eba77268e0"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_netherite_1_veine.png"
+hash = "0f6aae8b75d7f21ece3cca4a8da94b710aacb1eabead89e31d2b3c3257d4bb71"
+
+[[files]]
+file = "kubejs/assets/creux/textures/item/grande_cognee_netherite_1_veine.png.mcmeta"
+hash = "1c0fe86d2f7c7067480db8b4af20f00d95821240d63c24f2fb75fe86b2aca765"
 
 [[files]]
 file = "kubejs/assets/creux/textures/item/lanterne_lavoirs.png"
@@ -3508,8 +3760,32 @@ file = "kubejs/assets/minecraft/lang/fr_fr.json"
 hash = "aac0c56d7cc0d2b020bfede67b1467ae7d9f8851d0eddaf14f1d5f34d2eacf82"
 
 [[files]]
+file = "kubejs/assets/minecraft/models/item/diamond_axe.json"
+hash = "d73b069784987e72ce90913fa1b3cb4384ccbe4c865467f67276a8ea4d6781ef"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/diamond_hoe.json"
+hash = "93cbba17cf647b589e2fc83b3ce2f77e03e5cfdd8e6a1aaff7b804430510b878"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/diamond_pickaxe.json"
+hash = "4e051e4ae5af2e22a5222f71bac1bed39dda62eaf75749e9ec408e0dad585ad3"
+
+[[files]]
 file = "kubejs/assets/minecraft/models/item/diamond_sword.json"
 hash = "18dff4e0d3df5285729847a529783e5d6f6d6188f4e184f9de5f7fd15c22b79b"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/iron_axe.json"
+hash = "847e767043c1cf9c6d534481de40bc03a02763b78b13b0db0992c2cc51bc1064"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/iron_hoe.json"
+hash = "05d6688020f0aba650691f8b888deb66e05a77e178f293d512a8a6451813a50d"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/iron_pickaxe.json"
+hash = "b7942ba38dbb7ddb7f7712eda2bb686483aa97373cd42ebbdf4fb2933a573300"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/iron_sword.json"
@@ -3518,6 +3794,18 @@ hash = "cebd7160d964a2d4087d83a025c84d4988888b353e41cb81bce9dbb8d0b2d52f"
 [[files]]
 file = "kubejs/assets/minecraft/models/item/knowledge_book.json"
 hash = "6c592c77c89d60c5925aa437c357d9b9286459ad6875bb614696438ba7e33b51"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/netherite_axe.json"
+hash = "6bd146dee12a7a69d885c91af758f3e86b6cbbd8a8a734debdb4f8dbf066ce95"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/netherite_hoe.json"
+hash = "b93e915640722d543f7686384a52c4729d34e12e02f55348705bc066eea4696f"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/netherite_pickaxe.json"
+hash = "2a074e50a847d7260220b7a5296168738a9180ad7c797d990502006361a48fe6"
 
 [[files]]
 file = "kubejs/assets/minecraft/models/item/netherite_sword.json"
@@ -4228,6 +4516,10 @@ file = "kubejs/assets/particlerain/lang/fr_fr.json"
 hash = "8da15375a4db5cc32415edd99895f1fd2531aab6c7211960e14c352c9ae95b99"
 
 [[files]]
+file = "kubejs/assets/particlerain/particles.json"
+hash = "1864ae6b7e1e6ffbb9e6bb33dba67ac8660f10dfed7298c0ca83db76c9aa7d5d"
+
+[[files]]
 file = "kubejs/assets/pingwheel/lang/fr_fr.json"
 hash = "42d97624904a5cd1c4d89a58c60e5647055e9d321808f6182483e6b885fd20cd"
 
@@ -4785,7 +5077,7 @@ hash = "954d134b51b1ef1f177275730a89e8a8df461dcd0d0a04a3178f2094931faf3d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_197_conquete.js"
-hash = "b678fc01d32c35dd21a15961fad4797a858caeccd688ff12dc2539381b3fe9e0"
+hash = "604af5d9c59e16836f001fab87d3f80261393263714e4f224d896acab9615c64"
 
 [[files]]
 file = "kubejs/client_scripts/creux_197_projets.js"
@@ -4913,7 +5205,7 @@ hash = "d1a9e99bbcc0a8cbb8195bd9aabfdf9f7fa28b73c897f9a32ee87d2b1efd6a4a"
 
 [[files]]
 file = "kubejs/client_scripts/creux_240_forge.js"
-hash = "3c3a2b4a48bebee6647c12906f651da8a958bd94ef0c667ab24cdf191cf8b5b6"
+hash = "124ec871d4f93e9f8621a653183d77450fc1448b7187ccbc76315d969f8cc857"
 
 [[files]]
 file = "kubejs/client_scripts/creux_241_etal.js"
@@ -4953,7 +5245,7 @@ hash = "0d7da09028f33b993b17a9460fcc2d6240b11da7b3eb64e50272fa34d85523b6"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_conquete_page.js"
-hash = "bd17568c1c7fbd175210cc706f6de8b512759f10439de941c985df2a52039060"
+hash = "b431b82c80011de43e4aa11e69c4e4092acc03c59781322e37c2e7ae260a275f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_248_fetes.js"
@@ -5001,7 +5293,7 @@ hash = "2db1be60f5386364bcacf782ec0c2e682b0495b7c45e1a75219d8d0cc1aabe3d"
 
 [[files]]
 file = "kubejs/client_scripts/creux_271_controle.js"
-hash = "67aacf0cccf2aab6d8c41d717087b14f20811a97cd8695d74d48e5813b171ba1"
+hash = "f856b1fe7d62b2142ba68d65ca980eabe16f7db654af04810e74b9bfd044676b"
 
 [[files]]
 file = "kubejs/client_scripts/creux_271_etats.js"
@@ -5009,7 +5301,7 @@ hash = "d4daecdac087647adf1c37379307ffebc07754a94146c3deaae19e2ab8722d78"
 
 [[files]]
 file = "kubejs/client_scripts/creux_272_annonces_regions.js"
-hash = "8915875215fcef3d6ebb8991ea4fc4c5114bdb4d681d4a75a53a8a3bf624ac5d"
+hash = "597a33032b68f8514658a4ef5a4aaa92e182acdb63556ec671b59b801bbc10b1"
 
 [[files]]
 file = "kubejs/client_scripts/creux_272_effets_objets.js"
@@ -5024,12 +5316,16 @@ file = "kubejs/client_scripts/creux_273_butin_regions.js"
 hash = "ed517f121ed058d90e2687064bc931e0327e069970d6bb24d6419354c61d8107"
 
 [[files]]
+file = "kubejs/client_scripts/creux_274_empreintes.js"
+hash = "596b4070aeff8a46e2425e5b8bab777123b3f1cee8cb0fd57934e8b742d31ce1"
+
+[[files]]
 file = "kubejs/client_scripts/creux_276_conseil_equipement.js"
 hash = "d05db233f6968aced79ff2e22de4bdb0193d8719594ca8ba6df84d4bd6c35d6f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_277_faucon.js"
-hash = "67fbd86ded2c9313fad241df6f0a529b4247d9483cdaa803b7bb78c7b2faa270"
+hash = "7c99472afb7c3c617914c977d3887dc7ccd84350aa045699ac00c0e8f23ce854"
 
 [[files]]
 file = "kubejs/client_scripts/creux_280_chasse_lune.js"
@@ -5129,7 +5425,7 @@ hash = "b213ca4bf44303bc14fec22fc4016c4cb5062574d5c27d5ccc769680388edcd7"
 
 [[files]]
 file = "kubejs/client_scripts/creux_triomphes.js"
-hash = "09f9781ab6e3db25cb1f915cf324bb09626a3b1199005e5dfd46f36635a89f36"
+hash = "8b89f8e2c155168f143158dfc4c20a7dee93c5b0dd6908e01e0c35f686ffbccf"
 
 [[files]]
 file = "kubejs/client_scripts/hauteurs.js"
@@ -5165,7 +5461,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "aa61c7a5932369d888c57d77bed72487e1c39efaedd58f2a729b168f450644de"
+hash = "98d64757106848064f2dd278457e5cd5161eb6f51e27ebfad72a8e42d2178e1a"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -5490,8 +5786,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "7277db0808ac8acc2ed739812aaa8c7f65190bcbb2e557ee974c5e59ce3389ba"
+hash = "5ed4b9cb549ac0b344f13726cdb093873f00f9cb36f7f71d753bca99100fdafb"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "f57510fcee0f37b9fd113b2e4f7a50037f68454df2d354ba962ce5170fe26363"
+hash = "7fa0e0b8dad177a863c3d7eb55e215b0977bc8f6427acab077f3dacc39e4c66a"

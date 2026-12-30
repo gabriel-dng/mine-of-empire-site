@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": {
+    "id": "creux_effets:empreinte_animee",
+    "optional": true
+  },
+  "textures": {
+    "layer0": "creux:item/faux_or_diamond",
+    "layer1": "creux:item/faux_or_diamond_1_veine"
+  },
+  "neoforge_data": {
+    "layers": {
+      "1": {
+        "block_light": 15,
+        "sky_light": 15,
+        "ambient_occlusion": false
+      }
+    }
+  }
+}

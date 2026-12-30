@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/iron_pickaxe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "creux:brise_roche": 1
+      },
+      "model": "creux:item/brise_roche_iron_1"
+    },
+    {
+      "predicate": {
+        "creux:brise_roche": 2
+      },
+      "model": "creux:item/brise_roche_iron_2"
+    },
+    {
+      "predicate": {
+        "creux:brise_roche": 3
+      },
+      "model": "creux:item/brise_roche_iron_3"
+    },
+    {
+      "predicate": {
+        "creux:brise_roche": 4
+      },
+      "model": "creux:item/brise_roche_iron_4"
+    }
+  ]
+}

@@ -314,7 +314,11 @@ function cqDessinerContenu(g, x0, y0, sx, sy, ui, a) {
     if (ui) ui.bouton(g, b.id, b.x, b.y, b.l, b.h, vue.bas.bouton, { actif: b.ok, survol: dans(b.x, b.y, b.l, b.h), alpha: aZone, style: styleBas })
     else cqBoutonSecours(g, b.x, b.y, b.l, b.h, vue.bas.bouton, b.ok, dans(b.x, b.y, b.l, b.h))
     cqBoutons.push(b)
-    if (!note) cqEcrire(g, vue.bas.sous, x + (l - cqLarge(vue.bas.sous)) / 2, y0 + 154, ui ? ui.alpha(ui.C.ENCRE_DOUCE, aZone) : CQ.gris)
+    if(!note){
+      let sous=vue.bas.sous
+      while(sous.length>4 && cqLarge(sous)>l-4)sous=sous.slice(0,-2)+'…'
+      cqEcrire(g,sous,x+(l-cqLarge(sous))/2,y0+154,ui?ui.alpha(ui.C.ENCRE_DOUCE,aZone):CQ.gris)
+    }
   }
   if (note) cqEcrire(g, note, x + (l - cqLarge(note)) / 2, y0 + 154, CQ.encres[1])
 

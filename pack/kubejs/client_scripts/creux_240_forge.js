@@ -19,6 +19,7 @@ const FORGE_ARRETS = {
   loin: 'Trop loin. Rouvrez la forge.', vite: 'Un peu trop vite. Réessayez.', indispo: 'Impossible pour le moment.'
 }
 const FORGE_PASSAGERS = { vite: true, indispo: true, reserve_fermee: true, creatif: true }, FORGE_LIRE = 2500
+let forgeChoisie = ''
 let forgeVue = null, forgeInfos = null, forgeAttente = 0, forgeBoutons = [], forgePinceau = null, forgeEclat = 0, forgeErreur = false
 // Un double clic ou une touche tenue ne compte qu'une fois ; détruire une pièce demande un second geste, comme les gros achats du comptoir.
 const FORGE_REPOS = 600, FORGE_VALIDE = { 32: true, 257: true, 335: true } // espace, Entrée, Entrée du pavé
@@ -35,7 +36,7 @@ function forgeSon(nom) { if (typeof CREUX_UI != 'undefined') CREUX_UI.son(nom) }
 function forgeOuvrir() {
   if (!forgePinceau) forgePinceau = new $ForgePeintre()
   forgePinceau.placer('ouvert', 0)
-  forgeEclat = 0; forgeGeste = 0; forgeTenue = false; forgeSur = false; forgeEmpreinte = false
+  forgeEclat = 0; forgeGeste = 0; forgeTenue = false; forgeSur = false; forgeEmpreinte = !!forgeInfos.directe
   forgeSon('ouvrir')
   forgeVue = new $ForgeEcran(() => Client.setScreen(null), Text.of(''), Text.of(''), Text.of(''), true)
   Client.setScreen(forgeVue)
@@ -71,7 +72,9 @@ function forgeEnvoi() {
     if ((d.action == 'Retirer' || d.action != 'Apprendre' && d.prix > 0) && !forgeSur) { forgeSur = true; forgeSon('alerte'); return }
     forgeSur = false
     forgeAttente = 60
-    Client.player.sendData('creux_forge_braise', { jeton: forgeInfos.jeton })
+    let demande = { jeton: forgeInfos.jeton }
+    if (d.id) demande.empreinte = d.id
+    Client.player.sendData('creux_forge_braise', demande)
     return
   }
   if (forgeInfos.refus) return
@@ -94,10 +97,19 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
   if (!forgeEmpreinte && forgeInfos.ville) forgeInfos.ville.choix.forEach(a => {
     forgeBoutons.push(bouton(40, 24, 'Prendre · région ' + a.couleur, () => forgeRetirer(a.couleur)))
   })
-  if (forgeInfos.braise) forgeBoutons.push(bouton(68, 16, forgeEmpreinte ? 'Retour' : 'Empreinte', () => {
+  if (forgeInfos.braise && !forgeInfos.directe) forgeBoutons.push(bouton(68, 16, forgeEmpreinte ? 'Retour' : 'Empreinte', () => {
     forgeEmpreinte = !forgeEmpreinte; forgeSur = false
     forgeVue.resize(Client, forgeVue.width, forgeVue.height)
   }))
+  if (forgeEmpreinte && forgeInfos.empreintes && forgeInfos.empreintes.length > 1) {
+    forgeBoutons.push(bouton(84, 16, 'Empreinte suivante', () => {
+      let liste = forgeInfos.empreintes, i = liste.indexOf(forgeInfos.braise)
+      forgeInfos.braise = liste[(i + 1) % liste.length]
+      forgeChoisie = forgeInfos.braise.id
+      forgeSur = false
+      forgeVue.resize(Client, forgeVue.width, forgeVue.height)
+    }))
+  }
   forgePlacer()
 })
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyPressed$Pre'), event => {
@@ -111,13 +123,14 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ScreenE
 function forgePlacer() {
   let c = forgeCadre(), places = [[12, (forgeEmpreinte ? 134 : forgeCorps()) - 34], [FORGE_L - 24, 8]]
   if (!forgeEmpreinte && forgeInfos.ville) forgeInfos.ville.choix.forEach((a, i) => places.push([forgeChoixX(i), forgeCorps() + 5]))
-  if (forgeInfos.braise) places.push([forgeEmpreinte ? FORGE_L - 102 : 12, forgeEmpreinte ? 8 : forgeHaut() - 23])
+  if (forgeInfos.braise && !forgeInfos.directe) places.push([forgeEmpreinte ? FORGE_L - 102 : 12, forgeEmpreinte ? 8 : forgeHaut() - 23])
+  if (forgeEmpreinte && forgeInfos.empreintes && forgeInfos.empreintes.length > 1) places.push([12, 8])
   places.forEach((q, i) => {
     let b = forgeBoutons[i]
     if (!b) return
     b.setX(Math.floor((c.x + q[0]) * c.k))
     b.setY(Math.floor((c.y + q[1]) * c.k))
-    if (i >= 2) b.active = forgeInfos.braise && i == places.length - 1 || !!(forgeInfos.ville && forgeInfos.ville.n)
+    if (i >= 2) b.active = forgeEmpreinte || forgeInfos.braise && i == places.length - 1 || !!(forgeInfos.ville && forgeInfos.ville.n)
   })
 }
 function forgeGain(d) {
@@ -223,17 +236,24 @@ function forgeDessiner(p, d, pile) {
   let v = forgeVise(forgeBoutons[1], p, x + FORGE_L - 24, y + 8, 16, 16)
   p.pave(x + FORGE_L - 24, y + 8, 16, 16, 4, v ? FA.CLAIR : FA.CASE)
   p.centrer(1, 11, '×', x + FORGE_L - 16, y + 16, FA.ENCRE_DOUCE)
-  if (d.braise) {
+  if (d.braise && !d.directe) {
     let ex = x + (forgeEmpreinte ? FORGE_L - 102 : 12), ey = y + (forgeEmpreinte ? 8 : forgeHaut() - 23)
-    let vise = forgeVise(forgeBoutons[forgeBoutons.length - 1], p, ex, ey, 68, 16)
+    let vise = forgeVise(forgeBoutons[forgeEmpreinte ? 2 : forgeBoutons.length - 1], p, ex, ey, 68, 16)
     p.pave(ex, ey, 68, 16, 4, vise ? FA.CLAIR : FA.CASE)
     p.centrer(1, 9.7, forgeEmpreinte ? 'Retour' : 'Empreinte', ex + 34, ey + 8, FA.ENCRE)
   }
   if (forgeEmpreinte) {
     let e = d.braise, active = !e.refus && !change && !forgeAttente && !arret && !!d.jeton
     let refus = arret || (change ? FORGE_MOTIFS.change : d.reponse == 'braise_erreur' ? 'Échange annulé' : e.refus)
-    p.ecrire(3, 14, 'Braise', x + 12, y + 23, FA.ENCRE)
-    p.objet(pile, x + 12, y + 35, 44)
+    if (d.empreintes && d.empreintes.length > 1) {
+      let indice = d.empreintes.indexOf(e) + 1, cx = x + 12, cy = y + 8
+      let vise = forgeVise(forgeBoutons[d.directe ? 2 : 3], p, cx, cy, 84, 16)
+      p.pave(cx, cy, 84, 16, 4, vise ? FA.CLAIR : FA.CASE)
+      p.centrer(1, 9.7, indice + ' / ' + d.empreintes.length + '  ›', cx + 42, cy + 8, FA.ENCRE)
+    }
+    p.ecrire(3, 14, e.nom || 'Braise', x + 12, y + 35, FA.ENCRE)
+    if (e.forme) p.ecrire(1, 10, 'Forme ' + e.forme + ' / ' + e.formes, x + 66, y + 67, FA.ENCRE_DOUCE)
+    p.objet(pile, x + 12, y + 48, 36)
     p.ecrire(1, 10.5, e.prix ? e.prix + ' méreaux · Solde ' + d.solde : 'Gratuit', x + 66, y + 49, FA.ENCRE)
     if (e.matieres.length) p.ecrire(1, 10, e.matieres[0][1] + ' charbons · ' + e.matieres[1][1] + ' fers', x + 66, y + 67, FA.ENCRE_DOUCE)
     p.pave(x + 12, y + 100, FORGE_L - 24, 22, 4, active ? (forgeSur ? FORGE_MANQUE : FA.LAITON) : FA.CASE)
@@ -314,8 +334,17 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   let couleurs = i => i && i.ville ? i.ville.choix.map(a => a.couleur + a.id).join() : ''
   let empreinte = String(n.getString('braise') || '')
   if (d.jeton && empreinte) d.braise = JSON.parse(empreinte)
+  let collection = String(n.getString('empreintes') || '')
+  if (d.jeton && collection) {
+    d.empreintes = JSON.parse(collection)
+    d.directe = String(n.getString('empreinte_directe') || '')
+    d.braise = d.empreintes.find(e => e.id == (ouvrir && d.directe || forgeChoisie)) || d.empreintes[0]
+    forgeChoisie = d.braise.id
+  }
   let actionBraise = i => i && i.braise ? i.braise.action : ''
+  let nombreEmpreintes = i => i && i.empreintes ? i.empreintes.length : 0
   let refaire = couleurs(forgeInfos) != couleurs(d) ||
+    nombreEmpreintes(forgeInfos) != nombreEmpreintes(d) ||
     !!actionBraise(forgeInfos) != !!actionBraise(d) || (forgeEmpreinte && actionBraise(forgeInfos) != actionBraise(d))
   if (!d.braise) forgeEmpreinte = false
   forgeInfos = d; forgeAttente = 0; forgeSur = false
@@ -337,7 +366,7 @@ const $ForgeClic = Java.loadClass('net.neoforged.neoforge.event.entity.player.Pl
 const $ForgeHabitant = Platform.isLoaded('minecolonies') ? Java.loadClass('com.minecolonies.api.entity.citizen.AbstractEntityCitizen') : null
 NetworkEvents.dataReceived('creux_forge_ouverte', event => {
   let n = event.data
-  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), chene: n.getBoolean('chene'), brume: n.getBoolean('brume'), boucliers: n.getBoolean('boucliers'), metier: String(n.getString('metier')), baton: n.getInt('baton') } : null
+  forgeOuverte = n.getBoolean('actif') ? { batons: n.getBoolean('batons'), chene: n.getBoolean('chene'), brume: n.getBoolean('brume'), boucliers: n.getBoolean('boucliers'), outils: String(n.getString('outils') || '').split(','), metier: String(n.getString('metier')), baton: n.getInt('baton') } : null
 })
 // Un autre monde n'hérite ni du palier du bâton, ni de la forge ouverte.
 ClientEvents.loggedOut(() => { forgeOuverte = null; forgeVue = null; forgeInfos = null; forgeAttente = 0; forgeSur = false })
@@ -352,6 +381,7 @@ function forgePalierVu(pile) {
 }
 function forgeForgeable(q) {
   if (q.isEmpty() || q.getCount() != 1) return false
+  if (forgeOuverte.outils.includes(String(q.id))) return true
   if (q.hasTag('creux:forge/boucliers')) return forgeOuverte.boucliers
   if (['head_armor', 'chest_armor', 'leg_armor', 'foot_armor'].some(k => q.hasTag('minecraft:' + k))) return true
   return q.hasTag('creux:forge/batons') ? forgeBatonOuvert(q) : q.hasTag('creux:forge/armes')

@@ -1,0 +1,47 @@
+{
+  "heavy_snow": {
+    "density": 0.22,
+    "needsSkyAccess": true,
+    "gravity": 0.025,
+    "stormWindStrength": 2.4
+  },
+  "creux_orage_sable": {
+    "density": 0.035,
+    "weather": "ONLY_DURING_STORMY_WEATHER",
+    "precipitation": ["NONE", "RAIN"],
+    "biomeList": {"entries": ["#creux:tempete_sable_surface"], "isWhitelist": true},
+    "needsSkyAccess": true,
+    "spawnPos": "WORLD_SURFACE",
+    "gravity": 0.015,
+    "stormWindStrength": 2.7,
+    "lifetime": 48,
+    "bounciness": 0.15,
+    "opacity": 0.48,
+    "fadeType": "IN_AND_OUT",
+    "size": 1.35,
+    "distanceScaling": 0.25,
+    "renderType": "BLENDED",
+    "spriteLocations": ["particlerain:fog_dithered"],
+    "tintType": "MAP",
+    "rotationType": "COPY_CAMERA"
+  },
+  "creux_orage_neige": {
+    "density": 0.028,
+    "weather": "ONLY_DURING_STORMY_WEATHER",
+    "precipitation": ["SNOW"],
+    "needsSkyAccess": true,
+    "spawnPos": "WORLD_SURFACE",
+    "gravity": 0.012,
+    "stormWindStrength": 2.4,
+    "lifetime": 48,
+    "bounciness": 0.15,
+    "opacity": 0.36,
+    "fadeType": "IN_AND_OUT",
+    "size": 1.6,
+    "distanceScaling": 0.23,
+    "renderType": "BLENDED",
+    "spriteLocations": ["particlerain:fog_dithered"],
+    "tintType": "NONE",
+    "rotationType": "COPY_CAMERA"
+  }
+}

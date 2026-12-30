@@ -524,7 +524,8 @@ function cnListe(a, p, A, v, x, y, l, h, note) {
     p.droite(1, 9.7, p.court(1, 9.7, r.conseil || 'Vous êtes assez équipé', l - 60), x + l, y + 48, r.conseil ? CN.alerte : CN.vert)
   }
   p.ecrire(2, 11, n < (r.etapes ? r.etapes[1].total : r.pas.length) ? 'Avant-postes repérés' : 'Avant-postes', x, y + 64, A.ENCRE)
-  p.droite(1, 9.7, n ? pris + ' sur ' + n : 'À découvrir', x + l, y + 64, A.BRUN_FONCE)
+  let total=r.etapes?r.etapes[1].total:n
+  p.droite(1,9.7,total?pris+'/'+total:'À découvrir',x+l,y+64,A.BRUN_FONCE)
   // La molette et le clavier font défiler les bastions seuls. Le chef et les gains restent lisibles.
   let place = h - 130 - 21 - 18 - Math.ceil(r.gains.length / 2) * 15
   let Y = y + 69 - a.defiler('cn_ligne_', x, y + 69, l, place, 27 * n)
@@ -543,11 +544,13 @@ function cnListe(a, p, A, v, x, y, l, h, note) {
   } finally { a.finDefiler() }
   Y = y + 69 + Math.min(27 * n, place)
   let chef = r.chef, verrou = chef.etat == 'verrou', couleur = verrou ? A.ENCRE_DOUCE : A.ENCRE
+  let chasse=r.etapes && r.etapes[0], acces=r.chasseAcces
+  let suite=chasse && chasse.faits<chasse.total?'Chasse '+chasse.faits+'/'+chasse.total+(chasse.faits<acces?' · accès à '+acces:''):chef.dit
   if (verrou) cnCadenas(p, x + 13, Y + 9, couleur)
   else if (chef.etat == 'vaincu') cnCoche(p, x + 9, Y + 9, CN.vert)
   else p.centrer(1, 12, '!', x + 13, Y + 9, A.BRUN_FONCE)
   let fin = p.ecrire(2, 11, p.court(2, 11, chef.nom, l * .46), x + 28, Y + 13, couleur)
-  p.droite(0, 9.7, p.court(0, 9.7, chef.etat == 'pret' ? 'Le chef vous attend' : chef.dit, x + l - fin - 15), x + l - 8, Y + 13, couleur)
+  p.droite(0, 9.7, p.court(0, 9.7, chef.etat == 'pret' ? 'Le chef vous attend' : suite, x + l - fin - 15), x + l - 8, Y + 13, couleur)
   cnLots(p, A, r.gains, x, Y + 21, l, false, a, r)
 }
 function cnLots(p, A, gains, x, y, l, compact, a, r) {
