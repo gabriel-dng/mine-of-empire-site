@@ -241,13 +241,13 @@ hash = "a4ac7517d950590c31bb77ff145e8277414232dfe91932b7a299e6e9c3e4235f"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-9-2.pw.toml"
-hash = "f4d20b1eb20dc581fc8149cb2effde975245bbc73f2cfeaeeca0f7af74a79f97"
+file = "mods/creux-colonie-0-9-4.pw.toml"
+hash = "e2106c743676bce15e3c0786d49bf410020cb209d7446b4b5b95dad61a6469ba"
 metafile = true
 
 [[files]]
-file = "mods/creux-effets-0-2-11.pw.toml"
-hash = "7ec93c2d93b86ec95563a295010e91a3876241a21e2d3fe3dab81c77e2464491"
+file = "mods/creux-effets-0-2-13.pw.toml"
+hash = "ebffb1cfdf5bf5117bcb6c44cbb52b2eab7e5dd0222e126ca573d03697cb6489"
 metafile = true
 
 [[files]]
@@ -7261,7 +7261,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "cea62fed98de4dd406bbc0e934ce57d88b56807c034006b4e83a6aed58c23757"
+hash = "755d2684f30f037d54cc7c67ec92af698b4ae0865ebdbf8f09a907e995f66030"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -7586,8 +7586,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "b750d32f7398892b770cf30f24acd3e39695cf91ba533d9a4c0fb8a16807a916"
+hash = "69f15826134743071820ca52ed0d1445ecff03a99f712a97c1a78f2e13c313b8"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "3bd140e85c6ebdead4f33347477edc465815a72211b1b32fa15bc2a6702f7293"
+hash = "5b8454ea90d8df01e9c2ec52edda25054314301b42d27c6b0c6d36e3e9ae010f"
