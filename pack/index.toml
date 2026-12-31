@@ -701,8 +701,8 @@ hash = "9508d6a8b3538b267e0697a55afef1ed45fa41e7319cdc56973d0bf672f7e5e5"
 metafile = true
 
 [[files]]
-file = "mods/creux-arbre-1-3-0.pw.toml"
-hash = "03d462ead6524c689ad1a3eab70ba516437a8c90705c9a372a47a1020ce952b1"
+file = "mods/creux-arbre-1-3-1.pw.toml"
+hash = "0ad1859797d75fa0085b992c4007ac73fef6e0bc21ea4dc926d2f76e3d2ac997"
 metafile = true
 
 [[files]]
@@ -2850,6 +2850,10 @@ hash = "f324830fdf9e9a5ce6d12ad175be863e38f79bcf0c4f2beae6c96aa0518cac93"
 [[files]]
 file = "kubejs/assets/creux/textures/gui/competences/tyrolienne.png"
 hash = "8b42d005d49fccd8d03619e4db60452e46d16c5ba37aba4b75b9e9718f4dbc45"
+
+[[files]]
+file = "kubejs/assets/creux/textures/gui/mairie43.png"
+hash = "3720db586f6baeffae99afb502bc9bd70c63e4041de8d823b2161d5dfd4e2597"
 
 [[files]]
 file = "kubejs/assets/creux/textures/gui/marches.png"
@@ -6973,7 +6977,7 @@ hash = "fee9b4c3e503720d8c4ef345cf2702e376cb1dcce58366a53e1bab7597138bcf"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_arbre.js"
-hash = "d8e84e1aef91715806f8ee0dd1bde51d32c1e2138c62adf1c831c1a968194db1"
+hash = "f6551d597a1bbfe1abaadd988579dba8a08a6bf526630bc85e9257f91cd748e5"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_camps.js"
@@ -6981,7 +6985,7 @@ hash = "4f0d2daee51b883938ea2c68f6f3759e69c4cf3051640b82705e40452339e9a2"
 
 [[files]]
 file = "kubejs/client_scripts/creux_237_chantier.js"
-hash = "1b8571c5adc09f8cc91bc48e912ae9b9f2344fe6775ddf201211c0019ba4e059"
+hash = "d29b3078bea3e871914e10a24c646475dfb92386c74cb3f3a1629ad381a92d14"
 
 [[files]]
 file = "kubejs/client_scripts/creux_238_niveaux.js"
@@ -7061,7 +7065,7 @@ hash = "ae22832dcc1ecb4d8dde3159299f4cbcdd58d06f3be2243ffd0c80acbc6bad64"
 
 [[files]]
 file = "kubejs/client_scripts/creux_252_mairie.js"
-hash = "678b2bc65a1dc4779d61de3f656086c6e1151c3d4fc9717c843581691d85355c"
+hash = "a25f5d4c081ec0dc00d9fece9052d5e6213488094ca8af455936be415cc1d14f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_253_mairie_quetes.js"
@@ -7265,7 +7269,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "ff1faa07a4135c146e8ae30467ae8158933232c91b1c07e3d71b0e7af130535a"
+hash = "3c2d1e6108c4bfa20481f988c03f43ce2b2ba3f1b5e0d8bad9f8117a274b172e"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -7590,8 +7594,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "4e859e557230e7ebe85834281f8a15cd8d466969f99fad11b77cf7371cdb371c"
+hash = "8dd96499ed4b8f2601880f419069fe70a059c9197fae559a536bcabe7a4a8371"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "8db1e62107e45f44442cd7f14fafc2e47f2f838c6b81627b1bb343d4e4801b7a"
+hash = "3bb6412d4c3370e692d486f88abd2efde91d0648be1fe6dcec0ab420b5f4d6c1"

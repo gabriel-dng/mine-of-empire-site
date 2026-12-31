@@ -89,7 +89,7 @@ function avGeste(v, n) {
     if (n.pose) return ['Ranger', 'ranger ' + n.cle]
     return [n.actif && n.cle == 'relais' ? 'Placer le relais' : 'Poser en ville', 'poser ' + n.cle]
   }
-  if (v.donsFermes) return ['La mairie remplace les dons.', '']
+  if (v.donsFermes) return ['Les récoltes financent la mairie.', '']
   if (n.lot > 0 || !avLivre(n)) return !v.depot ? ['Me guider au tableau', v.tableau ? 'repere tableau' : ''] : avPorte(n) ? ['Déposer ce que j’ai', 'livrer ' + n.cle] : ['Rien à déposer sur vous', '']
   if (v.solde < n.prix) return ['Il manque ' + avNombre(n.prix - v.solde) + ' points', '']
   return ['Acheter · ' + avNombre(n.prix) + ' points', 'acheter ' + n.cle]
@@ -145,7 +145,7 @@ function avBoutons(a, id, x, y, l, h, un, deux) {
 }
 function avGens(a, p, gens, x, y, l, mot) {
   let A = $AvAppli
-  p.ecrire(0, 9.3, gens.length ? mot : 'Personne n’a encore donné', x, y, A.ENCRE_DOUCE)
+  p.ecrire(0, 9.3, gens.length ? mot : 'Aucun apport', x, y, A.ENCRE_DOUCE)
   if (gens.length) p.droite(1, 9.3, p.court(1, 9.3, gens.map(g => g.n + ' ' + avNombre(g.q)).join(' · '), l - 72), x + l, y, A.ENCRE)
 }
 /** Les objets d'un lot, réunis par sorte. */
@@ -164,7 +164,7 @@ function avPhrase(p, texte, x, y, l, n) {
   return y
 }
 /** D'où viennent les points et à quoi ils servent : dit là où l'on en voit un nombre, jamais en paragraphe. */
-const AV_DONNER = 'Chaque don au tableau rapporte des points.', AV_ACHETER = 'Les points achètent les améliorations de la ville.'
+const AV_DONNER = 'Chaque apport au tableau rapporte des points.', AV_ACHETER = 'Les points achètent les améliorations de la ville.'
 function avGain(t) { return (t[2] ? t[2] + ' fers' : '') + (t[3] ? ', ' + t[3] + (t[3] > 1 ? ' diamants' : ' diamant') : '') + ', ' + t[1] + ' méreaux' }
 function avPaliers(a, p, v, x, y, l, combien) {
   let t = v.travaux
@@ -375,14 +375,14 @@ function avOuvrage(a, p, o, X, y, w) {
   if (o.fini) return y
   $AvT.apport(a, p, 'av_o', X, y, w, A.objet(o.icone), o.matiere, o.total, o.seuils[o.etape], o.sac, 0, o.source, null)
   y += $AvT.APPORT_H
-  return o.attente ? avPhrase(p, o.attente + ' Vos dons restent comptés.', X, y + 6, w, 2) : y
+  return o.attente ? avPhrase(p, o.attente + ' Vos apports restent comptés.', X, y + 6, w, 2) : y
 }
 function avTravailOuvrage(a, p, v, o, x, l, h) {
   h = h || a.h
   let A = $AvAppli, X = x + 14, w = l - 28, y = $AvT.detail(a, p, x, a.y, l, h, A.objet(o.icone), o.nom, o.gain) + 4
   y = avOuvrage(a, p, o, X, y, w) + 8
   avGens(a, p, o.gens, X, y, w, 'Objets donnés')
-  let un = v.donsFermes || o.fini || !o.donner && o.total >= o.seuils[o.etape] ? null : !v.depot ? ['Me guider au tableau', v.tableau ? () => avAgir('repere tableau') : null] : o.donner ? ['Donner ' + avNombre(o.donner[1]) + ' · ' + avNom(o.donner[0]), () => avAgir('donner ' + o.donner[0])] : ['Rien à donner sur vous', null]
+  let un = v.donsFermes || o.fini || !o.donner && o.total >= o.seuils[o.etape] ? null : !v.depot ? ['Me guider au tableau', v.tableau ? () => avAgir('repere tableau') : null] : o.donner ? ['Déposer ' + avNombre(o.donner[1]) + ' · ' + avNom(o.donner[0]), () => avAgir('donner ' + o.donner[0])] : ['Rien à déposer sur vous', null]
   avBoutons(a, 'av_ouv', x, a.y, l, h, un, o.ou ? [v.chantier ? 'Voir sa place' : 'Voir le chantier', () => avAgir('repere ' + o.cle)] : null)
 }
 function avTravailMillion(a, p, v, x, l) {
@@ -392,7 +392,7 @@ function avTravailMillion(a, p, v, x, l) {
   avGens(a, p, t.gens, X, y, w, 'Points donnés')
   y += 7
   if (v.mairie && v.tableau) avBoutons(a, 'av_guide', x, a.y, l, a.h, ['Me guider au tableau', () => avAgir('repere tableau')], null)
-  if (v.donsFermes) { p.ecrire(0, 9.7, 'La mairie remplace les dons.', X, y + 14, A.ENCRE_DOUCE); return }
+  if (v.donsFermes) { p.ecrire(0, 9.7, 'Les récoltes financent la mairie.', X, y + 14, A.ENCRE_DOUCE); return }
   // Ce qu'on donne : un objet choisi parmi ceux qu'on porte et que le tableau accepte
   let d = t.sac.filter(q => q.id == avDon)[0] || t.sac[0]
   t.sac.slice(0, 12).forEach((q, i) => {
@@ -400,8 +400,8 @@ function avTravailMillion(a, p, v, x, l) {
     T.vignette(a, p, 'av_v' + i, gx, y, 24, A.objet(q.id), q.n, () => { avDon = q.id })
     if (q == d) p.contour(gx - 1.5, y - 1.5, 27, 27, 5, 1.4, A.BRUN_FONCE)
   })
-  if (!d) p.ecrire(0, 9.7, 'Rien à donner sur vous : bois, pierre, récoltes, minerais et terre comptent.', X, y + 14, A.ENCRE_DOUCE)
-  let un = !v.depot ? ['Me guider au tableau', v.tableau ? () => avAgir('repere tableau') : null] : d ? ['Donner ' + avNombre(d.n) + ' · ' + avNom(d.id), () => avAgir('donner ' + d.id)] : null
+  if (!d) p.ecrire(0, 9.7, 'Rien à déposer sur vous : bois, pierre, récoltes, minerais et terre comptent.', X, y + 14, A.ENCRE_DOUCE)
+  let un = !v.depot ? ['Me guider au tableau', v.tableau ? () => avAgir('repere tableau') : null] : d ? ['Déposer ' + avNombre(d.n) + ' · ' + avNom(d.id), () => avAgir('donner ' + d.id)] : null
   avBoutons(a, 'av_mil', x, a.y, l, a.h, un, v.tonneau ? ['Valider le tonneau', () => avAgir('tonneau')] : null)
 }
 
@@ -451,7 +451,7 @@ function avFiche(a, p, v, n, x, l) {
     y += 9
     p.ecrire(0, 9.7, n.lot > 0 ? 'Lot complet' : n.cout.length ? 'Puis acheter' : 'Prix', X, y, A.ENCRE_DOUCE)
     p.droite(1, 9.7, (n.lot > 0 ? '+' + avNombre(n.lot) : avNombre(n.prix)) + ' points', X + w, y, n.lot > 0 || v.solde >= n.prix ? A.ENCRE : A.BRUN_FONCE)
-    p.lignes(0, 9, n.lot > 0 ? AV_ACHETER : 'Chaque don en rapporte. La ville en a ' + avNombre(v.solde) + '.', w, 2).forEach(s => { y += 11.5; p.ecrire(0, 9, s, X, y, A.ENCRE_DOUCE) })
+    p.lignes(0, 9, n.lot > 0 ? AV_ACHETER : 'Chaque apport en rapporte. La ville en a ' + avNombre(v.solde) + '.', w, 2).forEach(s => { y += 11.5; p.ecrire(0, 9, s, X, y, A.ENCRE_DOUCE) })
     y += 8
   } else p.ecrire(1, 9.7, e == $AvT.FAIT ? (n.objet || n.lot > 0 ? 'Reçu' : n.pose ? 'En ville' : 'Acquis, objet rangé') : 'À vous de jouer', X, y + 8, AV_VERT)
   if (n.obtenu) y += 18

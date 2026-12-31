@@ -1,6 +1,47 @@
 [
   {
     "date": "2026-12-31",
+    "titre": "L'arbre de la mairie",
+    "points": [
+      "Mairie : les grands travaux deviennent un arbre, avec 18 projets sur quatre branches.",
+      "Niveaux : six ouvrages s'améliorent jusqu'au niveau III.",
+      "Bannière : posez-la sur un ouvrage pour le renforcer. La ville n'en a qu'une.",
+      "Exploits : le dernier palier de certains projets se mérite en jouant.",
+      "Triomphes : chaque nouveau palier de Triomphe commun rapporte 25 points à la mairie.",
+      "Les prix montent : de quoi tenir plusieurs mois à trois.",
+      "Vos points et vos projets déjà acquis sont gardés."
+    ],
+    "numero": 44,
+    "accroche": "La mairie a planté un arbre. Il pousse au budget.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Mairie : les grands travaux deviennent un arbre, avec 18 projets sur quatre branches.",
+          "Niveaux : six ouvrages s'améliorent jusqu'au niveau III.",
+          "Bannière : posez-la sur un ouvrage pour le renforcer. La ville n'en a qu'une.",
+          "Exploits : le dernier palier de certains projets se mérite en jouant.",
+          "Triomphes : chaque nouveau palier de Triomphe commun rapporte 25 points à la mairie."
+        ]
+      },
+      {
+        "titre": "Changements",
+        "points": [
+          "Les prix montent : de quoi tenir plusieurs mois à trois.",
+          "Vos points et vos projets déjà acquis sont gardés."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Le trésorier a demandé une chaise."
+  },
+  {
+    "date": "2026-12-31",
     "titre": "Votre personnage",
     "points": [
       "Personnage : Force, Dextérité, Mana, Résistance et Endurance montent toutes seules avec votre niveau. Votre classe décide lesquelles montent le plus vite. Tout se lit dans Compétences, volet Métiers.",

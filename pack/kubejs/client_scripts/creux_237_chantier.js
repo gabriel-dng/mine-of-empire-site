@@ -51,8 +51,8 @@ function chCompte(n, c) { return avNombre(n) + ' ' + c.mots[n > 1 ? 1 : 0] }
 /** Ce qu'il faut encore apporter. */
 function chReste(c) { return Math.max(0, c.but - c.n) }
 /** Assez à l'entrepôt : dire quoi en faire. Sinon, où trouver la matière. */
-function chOu(c) { let r = chReste(c), sac = Math.max(0, c.sac || 0); return r > sac && c.stock > 0 && sac + c.stock >= r ? 'À prendre là-bas, puis à donner au tableau' : c.source || null }
-function chDonneurs(gens) { return gens.length ? (gens.length == 1 ? 'Dons : ' : '') + gens.map(g => g.n + ' ' + avNombre(g.q)).join(' · ') : 'Personne n’a encore donné' }
+function chOu(c) { let r = chReste(c), sac = Math.max(0, c.sac || 0); return r > sac && c.stock > 0 && sac + c.stock >= r ? 'À prendre là-bas, puis à déposer au tableau' : c.source || null }
+function chDonneurs(gens) { return gens.length ? (gens.length == 1 ? 'Apports : ' : '') + gens.map(g => g.n + ' ' + avNombre(g.q)).join(' · ') : 'Aucun apport' }
 /** Déposer, ou se faire guider : [mots, commande]. */
 function chDeposer(v, n) {
   if (!v.depot) return ['Me guider au tableau', v.tableau ? 'repere tableau' : '']
@@ -106,7 +106,7 @@ function chFeteGain(q) { return q[2] ? q[2] + ' lingots de fer' + (q[3] ? ' et '
 function chLigneFete(a, p, v) {
   let A = $AvAppli, t = v.travaux, q = t.paliers[t.fait], y = a.y + a.h - 18, b = y + 12.5
   let vise = a.zone('ch_fete', a.x, y, a.l, 18, chSi(() => chMontrer(a, 'fete'))), k = vise ? A.CRAIE : A.OR
-  let nom = q ? CH_FETE + ' : ' + chFeteGain(q) : CH_FETE, g = p.largeur(1, A.CORPS, nom) + 14, mot = q ? 'Chaque don compte : ' + avNombre(t.total) + ' sur ' + avNombre(q[0]) + ' ›' : 'Toutes les fêtes ont eu lieu ›'
+  let nom = q ? CH_FETE + ' : ' + chFeteGain(q) : CH_FETE, g = p.largeur(1, A.CORPS, nom) + 14, mot = q ? 'Chaque apport compte : ' + avNombre(t.total) + ' sur ' + avNombre(q[0]) + ' ›' : 'Toutes les fêtes ont eu lieu ›'
   p.ecrire(1, A.CORPS, nom, a.x, b, vise ? A.CRAIE : A.DOUX)
   p.droite(1, A.CORPS, mot, a.x + a.l, b, k)
   if (q) p.jauge(a.x + g, y + 7.5, a.l - g - p.largeur(1, A.CORPS, mot) - 14, 4, t.total / q[0], A.LIGNE, A.LAITON)
@@ -225,16 +225,16 @@ function chPoints(a, p, v, retour) {
   else p.centrer(1, 11, c.choisi ? 'Rien à échanger pour l’instant.' : 'Choisissez un chantier : ces points le feront avancer.', a.x + a.l / 2, a.y + a.h / 2, A.CRAIE)
   chBas(a, p, retour)
 }
-/** Chaque don compte, au chantier ou ici. Ce qui ne sert pas au chantier se donne d'ici. */
+/** Chaque apport compte, au chantier ou ici. Ce qui ne sert pas au chantier se donne d'ici. */
 function chFete(a, p, v, retour) {
   let A = $AvAppli, t = v.travaux, m = A.MARGE, X = a.x + m, w = a.l - 2 * m, y = a.y, reste = t.paliers.length - t.fait
   a.papier(a.x, y, a.l, a.h - A.PRINCIPAL - A.GOUTTIERE)
   p.ecrire(3, 15, reste ? CH_FETE : 'Toutes les fêtes ont eu lieu', X, y + 21, A.ENCRE)
   let attaque = chAttaque(v), attend = retour.length ? [] : chLiens(a, v, false).map(b => [b[0], b[1], A.STYLE_SOMBRE, b[2]])
   if (attaque) p.ecrire(1, A.CORPS, attaque + '.', X, y + 36, A.ALERTE)
-  else p.ecrire(0, A.CORPS, p.court(0, A.CORPS, 'Chaque don compte, ceux du chantier aussi.' + (t.denree && t.prime > 0 ? ' Compte triple aujourd’hui : ' + t.denree.toLowerCase() + ', encore ' + avNombre(t.prime) + '.' : ''), w), X, y + 36, A.ENCRE_DOUCE)
+  else p.ecrire(0, A.CORPS, p.court(0, A.CORPS, 'Chaque apport compte, ceux du chantier aussi.' + (t.denree && t.prime > 0 ? ' Compte triple aujourd’hui : ' + t.denree.toLowerCase() + ', encore ' + avNombre(t.prime) + '.' : ''), w), X, y + 36, A.ENCRE_DOUCE)
   y = avPaliers(a, p, v, X, y + 41, w, 3) + 11
-  avGens(a, p, t.gens, X, y, w, 'Déjà donné')
+  avGens(a, p, t.gens, X, y, w, 'Déjà déposé')
   p.aplat(X, y + 7, w, 0.7, A.FILET)
   y += 15
   let d = t.sac.filter(q => q.id == avDon)[0] || t.sac[0]
@@ -242,9 +242,9 @@ function chFete(a, p, v, retour) {
     $AvT.vignette(a, p, 'ch_v' + i, X + 2 + 30 * i, y, 24, A.objet(q.id), q.n, () => { avDon = q.id })
     if (q == d) p.contour(X + 0.5 + 30 * i, y - 1.5, 27, 27, 5, 1.4, A.BRUN_FONCE)
   })
-  if (!d) p.ecrire(0, A.CORPS, 'Rien à donner sur vous : bois, pierre, récoltes, minerais et terre comptent.', X, y + 14, A.ENCRE_DOUCE)
-  let un = !v.depot ? ['donner', 'Me guider au tableau', A.STYLE_LAITON, v.tableau ? () => avAgir('repere tableau') : null] : d ? ['donner', 'Donner ' + avNombre(d.n) + ' · ' + avNom(d.id), A.STYLE_LAITON, () => avAgir('donner ' + d.id)] : ['donner', 'Rien à donner sur vous', A.STYLE_LAITON, null]
-  chBas(a, p, retour.concat(attend, v.tonneau ? [['tonneau', 'Donner le tonneau', A.STYLE_SOMBRE, () => avAgir('tonneau')]] : [], [un]))
+  if (!d) p.ecrire(0, A.CORPS, 'Rien à déposer sur vous : bois, pierre, récoltes, minerais et terre comptent.', X, y + 14, A.ENCRE_DOUCE)
+  let un = !v.depot ? ['donner', 'Me guider au tableau', A.STYLE_LAITON, v.tableau ? () => avAgir('repere tableau') : null] : d ? ['donner', 'Déposer ' + avNombre(d.n) + ' · ' + avNom(d.id), A.STYLE_LAITON, () => avAgir('donner ' + d.id)] : ['donner', 'Rien à déposer sur vous', A.STYLE_LAITON, null]
+  chBas(a, p, retour.concat(attend, v.tonneau ? [['tonneau', 'Vider le tonneau', A.STYLE_SOMBRE, () => avAgir('tonneau')]] : [], [un]))
 }
 function chOuvrage(a, p, v, retour) {
   let o = v.ouvrages.filter(q => q.cle == avTravail)[0] || v.ouvrages[0]
