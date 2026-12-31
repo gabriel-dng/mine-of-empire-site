@@ -1,6 +1,47 @@
 [
   {
     "date": "2026-12-31",
+    "titre": "La ville se dessine",
+    "points": [
+      "La mairie change de dessin : quatre sections, Récolte, Défense, Habitants et Beauté, sous un ciel de nuit. Un clic agrandit une section.",
+      "26 projets au lieu de 18.",
+      "Halte du voyageur : près du tableau de la mairie, elle soigne vos montures apprivoisées.",
+      "Table commune : elle nourrit ceux qui se tiennent près du tableau.",
+      "Relais des Écuries : en selle près du tableau, votre monture accélère pendant deux minutes.",
+      "Beffroi d'alarme : une cloche à l'alerte, et quatre cœurs en plus à la première vague.",
+      "Vos points et vos projets déjà acquis sont gardés."
+    ],
+    "numero": 45,
+    "accroche": "La mairie a refait son plan. Cette fois, on trouve la porte.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "La mairie change de dessin : quatre sections, Récolte, Défense, Habitants et Beauté, sous un ciel de nuit. Un clic agrandit une section.",
+          "26 projets au lieu de 18.",
+          "Halte du voyageur : près du tableau de la mairie, elle soigne vos montures apprivoisées.",
+          "Table commune : elle nourrit ceux qui se tiennent près du tableau.",
+          "Relais des Écuries : en selle près du tableau, votre monture accélère pendant deux minutes.",
+          "Beffroi d'alarme : une cloche à l'alerte, et quatre cœurs en plus à la première vague."
+        ]
+      },
+      {
+        "titre": "Changements",
+        "points": [
+          "Vos points et vos projets déjà acquis sont gardés."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Les vaches demandent une cinquième section."
+  },
+  {
+    "date": "2026-12-31",
     "titre": "L'arbre de la mairie",
     "points": [
       "Mairie : les grands travaux deviennent un arbre, avec 18 projets sur quatre branches.",
@@ -48,7 +89,6 @@
       "Armes rares : trident, masse et sceptre d'orage augmentent une caractéristique. Le trident devient une vraie arme d'archer.",
       "Sceptre d'orage : il part même sans ennemi et s'enchaîne tant qu'il reste du mana. Gros éclairs, vrai tonnerre. Accroupissez-vous et cliquez.",
       "Archer : Œil de faucon reste visible du début à la fin, et les flèches laissent de nouvelles traces.",
-      "Empreintes : posez-les sur une enclume. Tenez l'arme, l'armure ou l'outil, puis faites un clic droit.",
       "Magicien : seul le bâton de lumière soigne.",
       "Remparts : les murs se construisent sans attendre les herses, qui se commandent à part."
     ],
@@ -61,8 +101,7 @@
           "Personnage : Force, Dextérité, Mana, Résistance et Endurance montent toutes seules avec votre niveau. Votre classe décide lesquelles montent le plus vite. Tout se lit dans Compétences, volet Métiers.",
           "Armes rares : trident, masse et sceptre d'orage augmentent une caractéristique. Le trident devient une vraie arme d'archer.",
           "Sceptre d'orage : il part même sans ennemi et s'enchaîne tant qu'il reste du mana. Gros éclairs, vrai tonnerre. Accroupissez-vous et cliquez.",
-          "Archer : Œil de faucon reste visible du début à la fin, et les flèches laissent de nouvelles traces.",
-          "Empreintes : posez-les sur une enclume. Tenez l'arme, l'armure ou l'outil, puis faites un clic droit."
+          "Archer : Œil de faucon reste visible du début à la fin, et les flèches laissent de nouvelles traces."
         ]
       },
       {
@@ -138,8 +177,7 @@
     "titre": "La mairie ouvre",
     "points": [
       "Mairie : vos récoltes rapportent des points à la ville. Une bûche ou un minerai en vaut un, comme vingt blocs de terrain ou dix cultures mûres.",
-      "Grands travaux : ils se choisissent dans Port-Sec, volet « La mairie », et se paient avec ces points. Ceux que vous aviez déjà sont conservés.",
-      "Empreintes : de nouvelles vous attendent dans les Triomphes. Certaines sont peut-être déjà à vous."
+      "Grands travaux : ils se choisissent dans Port-Sec, volet « La mairie », et se paient avec ces points. Ceux que vous aviez déjà sont conservés."
     ],
     "numero": 38,
     "accroche": "Chaque bûche compte. La mairie aussi.",
@@ -148,8 +186,7 @@
         "titre": "Nouveautés",
         "points": [
           "Mairie : vos récoltes rapportent des points à la ville. Une bûche ou un minerai en vaut un, comme vingt blocs de terrain ou dix cultures mûres.",
-          "Grands travaux : ils se choisissent dans Port-Sec, volet « La mairie », et se paient avec ces points. Ceux que vous aviez déjà sont conservés.",
-          "Empreintes : de nouvelles vous attendent dans les Triomphes. Certaines sont peut-être déjà à vous."
+          "Grands travaux : ils se choisissent dans Port-Sec, volet « La mairie », et se paient avec ces points. Ceux que vous aviez déjà sont conservés."
         ]
       },
       {
@@ -168,11 +205,9 @@
     "points": [
       "Classes : les passifs des trois classes sont bien plus forts, et leurs textes sont réécrits. Ceux du guerrier sont de retour.",
       "Remparts : ils font maintenant le tour de tout le territoire de Port-Sec, à commander tronçon par tronçon.",
-      "Régions : des ennemis y patrouillent, et les animaux sont de retour autour de la ville.",
       "Contrats : un contrat terminé est aussitôt remplacé, sans limite. Le coffre reste à trois par jour.",
       "Chien : au niveau maximal, il peut enfin tout apprendre.",
       "Magicien : « Ma classe » montre comment fabriquer le sceptre.",
-      "Route du sud : elle reste dans une seule région.",
       "L'avant-poste posé sur le village est parti."
     ],
     "numero": 37,
@@ -183,7 +218,6 @@
         "points": [
           "Classes : les passifs des trois classes sont bien plus forts, et leurs textes sont réécrits. Ceux du guerrier sont de retour.",
           "Remparts : ils font maintenant le tour de tout le territoire de Port-Sec, à commander tronçon par tronçon.",
-          "Régions : des ennemis y patrouillent, et les animaux sont de retour autour de la ville.",
           "Contrats : un contrat terminé est aussitôt remplacé, sans limite. Le coffre reste à trois par jour."
         ]
       },
@@ -192,7 +226,6 @@
         "points": [
           "Chien : au niveau maximal, il peut enfin tout apprendre.",
           "Magicien : « Ma classe » montre comment fabriquer le sceptre.",
-          "Route du sud : elle reste dans une seule région.",
           "L'avant-poste posé sur le village est parti."
         ]
       },
@@ -210,11 +243,9 @@
     "titre": "Triomphes et tempêtes",
     "points": [
       "Triomphes : 52 défis à remplir, sur cinq pages. Ce que vous aviez déjà fait compte.",
-      "Empreintes : quatre pouvoirs à poser sur vos outils et vos armes, à la forge.",
       "Classes : les sorts et les gestes ont de nouvelles animations.",
       "Désert : l'orage y lève une tempête de sable.",
-      "Hôtel de ville : une vue de dessus pour choisir où déplacer un bâtiment, et le plan des remparts.",
-      "Lune rouge : elle vous réserve une surprise."
+      "Hôtel de ville : une vue de dessus pour choisir où déplacer un bâtiment, et le plan des remparts."
     ],
     "numero": 36,
     "accroche": "Des défis pour tout ce que vous faites déjà, et du vent dans le désert.",
@@ -223,11 +254,9 @@
         "titre": "Nouveautés",
         "points": [
           "Triomphes : 52 défis à remplir, sur cinq pages. Ce que vous aviez déjà fait compte.",
-          "Empreintes : quatre pouvoirs à poser sur vos outils et vos armes, à la forge.",
           "Classes : les sorts et les gestes ont de nouvelles animations.",
           "Désert : l'orage y lève une tempête de sable.",
-          "Hôtel de ville : une vue de dessus pour choisir où déplacer un bâtiment, et le plan des remparts.",
-          "Lune rouge : elle vous réserve une surprise."
+          "Hôtel de ville : une vue de dessus pour choisir où déplacer un bâtiment, et le plan des remparts."
         ]
       },
       {

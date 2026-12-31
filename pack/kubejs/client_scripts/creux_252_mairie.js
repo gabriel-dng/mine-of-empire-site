@@ -2,7 +2,7 @@
 let maChoix = '', maGel = 0, maVisible = false
 const MA_IMAGES = { recolte: 'wheat', defense: 'iron_sword', habitants: 'bricks', decor: 'lantern' }
 function maVolets(ouvert) {
-  maVisible = ouvert; maChoix = ''; maGel = 0; maConfirmation = ''
+  maSection = ''; maVisible = ouvert; maChoix = ''; maGel = 0; maConfirmation = ''
   if (!ouvert) $AvAppli.montrer('arbre_ville', true)
 }
 if ($AvAppli) ClientEvents.loggedOut(() => { if (maVisible) maVolets(false) })
@@ -94,111 +94,228 @@ function maPage(a, p, v) {
   else if (!(e == 'fait' && (q.lot || q.objet))) a.bouton('ma_suivre', r - (texte ? 171 : 74), Y + 9, 67, 22, v.suivi == n.cle ? 'Masquer' : 'Suivre', A.STYLE_PAPIER, null, true, () => avSuivre(v, n))
 }
 
-// D-409. Positions dans le ciel, en centièmes. Le dernier nombre indexe la planche.
+// D-434. Repère de 440 × 220. Les quatre cartouches recadrent une branche entière.
+// false : seuls les acquis, achats possibles, sélection et survol portent un nom.
+let maTousLesNoms = true
+let maPlanche = null
 const MA_CIEL = {
-  epouvantail: [10, 40, 0], billot: [22, 68, 1], pic: [27, 45, 2], lavage: [23, 22, 3],
-  carrier: [8, 12, 4], guet: [46, 68, 5], gardes: [39, 43, 6], lame: [36, 15, 7],
-  arc: [51, 42, 8], ratelier: [50, 11, 9], lanterne: [62, 22, 10], grenier: [74, 43, 11],
-  vivres: [74, 12, 12], atelier: [86, 18, 13], trouvailles: [72, 68, 14],
-  carillon: [87, 77, 15], fontaine: [92, 56, 16], illuminations: [94, 35, 17], relais: [10, 80, -1]
+  billot:[177,77,'oak_log'], pic:[162,34,'iron_pickaxe'], epouvantail:[125,67,'carved_pumpkin'],
+  lavage:[121,29,'cauldron'], sillons:[72,67,'golden_hoe'], carrier:[36,47,'diamond_pickaxe'],
+  guet:[272,85,'campfire'], gardes:[272,52,'shield'], arc:[245,27,'bow'], lame:[303,27,'iron_sword'],
+  ratelier:[326,83,'fletching_table'], lanterne:[343,56,'lantern'], pavois:[373,75,'goat_horn'], beffroi:[404,48,'bell'],
+  vivres:[174,128,'cooked_beef'], trouvailles:[194,171,'bundle'], grenier:[135,143,'hay_block'],
+  atelier:[148,181,'crafting_table'], halte_voyageur:[92,131,'soul_campfire'], table:[102,177,'rabbit_stew'],
+  artisans:[61,145,'emerald'], ecuries:[35,171,'saddle'], etendards:[274,145,'white_banner'],
+  fontaine:[337,136,'water_bucket'], illuminations:[338,169,'glow_berries'], carillon:[398,161,'music_disc_cat'],
+  relais:[202,32,'lectern']
 }
+const MA_TEINTES = [0xffabe18a|0,0xffffa281|0,0xffffcc78|0,0xff98d9fc|0]
 const MA_ROMAIN = ['', 'I', 'II', 'III']
-let maPlanche = null, maConfirmation = '', maJusque = 0
-function maFragment(p, x, y, w, h, u, v, l, t) {
-  if (!maPlanche) maPlanche = Java.loadClass('net.minecraft.resources.ResourceLocation').parse('creux:textures/gui/mairie43.png')
-  p.image(maPlanche, x, y, w, h, 0, u / 1200, v / 900, (u + l) / 1200, (v + t) / 900, 0)
+let maConfirmation = '', maJusque = 0, maSection = ''
+let maSurvol = '', maDepart = null
+function maCadrer(cle) {
+  maSection = cle
+  maConfirmation = ''
+  if (!cle) return
+  let famille = avVue.mairie.familles.find(f => f.cle == cle)
+  if (!famille.noeuds.some(q => q.cle == maChoix)) maChoix = famille.noeuds[0].cle
 }
-function maIcone(p, n, x, y, d) {
-  let i = MA_CIEL[n.cle][2]
-  if (i < 0) p.objet($AvAppli.objet('minecraft:lectern'), x - d / 2, y - d / 2, d)
-  else maFragment(p, x - d / 2, y - d / 2, d, d, i * 60, 660, 50, 50)
+// Fond nul pour conserver la barre et les sous-onglets de l'application.
+function maGeste(quoi, x, y) {
+  if (quoi == 'ouvrir') { maDepart = null; maSurvol = ''; maSection = '' }
+  if (!avVue || !avVue.mairie || !avVue.mairie.arbre) return false
+  if (quoi == 'molette' && maSurvol) {
+    maCadrer(x > 0 ? maSection || maSurvol : '')
+    return true
+  }
+  if (quoi == 'appui') maDepart = maSurvol && maSection ? [x,y] : null
+  if (quoi == 'relache' && maDepart && maSection) {
+    let dx = x-maDepart[0], dy = y-maDepart[1]
+    maDepart = null
+    let i = avVue.mairie.familles.findIndex(f => f.cle == maSection)
+    if (Math.abs(dx)>30) i = (i>=2 ? 2 : 0)+(dx<0 ? 1 : 0)
+    if (Math.abs(dy)>30) i = (dy<0 ? 2 : 0)+i%2
+    maCadrer(avVue.mairie.familles[i].cle)
+  }
+  return false
+}
+if ($AvAppli && typeof $AvAppli.fond == 'function') $AvAppli.fond('ville',null,maGeste)
+function maIcone(p, cle, x, y, d) {
+  p.objet($AvAppli.objet('minecraft:' + (cle ? MA_CIEL[cle][2] : 'bell')), x - d/2, y - d/2, d)
 }
 function maTrait(p, a, b, r, couleur) {
   let dx = b[0] - a[0], dy = b[1] - a[1], k = r / Math.max(1, Math.hypot(dx, dy))
   let x = dy * k, y = -dx * k
   p.quadrilatere(a[0]+x, a[1]+y, b[0]+x, b[1]+y, b[0]-x, b[1]-y, a[0]-x, a[1]-y, couleur)
 }
+function maLien(p, u, b, q) {
+  let dx = b[0]-u[0], dy = b[1]-u[1]
+  if (q.rang) {
+    maTrait(p,u,b,2.1,0x68ffbb47)
+    maTrait(p,u,b,.88,0xffffda82|0)
+  } else if (q.etat == 'acheter') {
+    let count = Math.ceil(Math.hypot(dx,dy)/5)
+    let point = t => [u[0]+dx*t/count,u[1]+dy*t/count]
+    for (let i=0; i<count; i++) maTrait(p,point(i),point(i+.64),.8,0xffedac40|0)
+  } else maTrait(p,u,b,.48,0xb997a4ae|0)
+}
 function maArbrePage(a, p, v) {
   avActualiser()
-  let A = $AvAppli, m = v.mairie, x = a.x, y = a.y, w = Math.max(152, a.l * .251)
-  let l = a.l - w - 5, h = a.h - 37, haut = y + 21, cx = x + l / 2
+  let A = $AvAppli, m = v.mairie, x = a.x, y = a.y, w = Math.max(165, a.l * .277)
+  let l = a.l-w-5, h = a.h-34, haut = y+19, cx = x+l/2, cy = haut+h/2
   let n = maProjet(m, maChoix) || maProjet(m, v.suivi) || maProjet(m, 'epouvantail')
+  let famille = m.familles.find(f => f.noeuds.includes(n))
+  if (maSection && famille.cle != maSection) maSection = ''
   maChoix = n.cle
-  let liste = [], pos = {}, compte = 0, drapeau = maProjet(m, m.banniere)
-  m.familles.forEach(f => f.noeuds.forEach(q => {
-    let point = MA_CIEL[q.cle]
-    pos[q.cle] = [x + point[0] * l / 100, haut + point[1] * h / 100]
-    liste.push(q)
-    if (q.rang) compte++
-  }))
-  p.ecrire(3, 14, 'Les grands travaux', x + 3, y + 14, A.CRAIE)
-  p.ecrire(1, 9.5, compte + ' / ' + liste.length + ' projets', x + 150, y + 13, A.DOUX)
-  p.droite(1, 9.5, drapeau ? 'Bannière · ' + drapeau.nom + (drapeau.pose ? '' : ' (en réserve)') : 'Port-Sec', x + l, y + 13, A.CRAIE)
-  p.droite(3, 14, avNombre(m.solde) + ' pts', x + a.l - 3, y + 14, A.OR)
-  maFragment(p, x, haut, l, h, 0, 0, 1200, 650)
-  let racine = [cx, haut + h - 24], noir = 0xff0a161c | 0, or = 0xffffc054 | 0
-  let couleur = q => q.rang ? 0xff83e4af | 0 : q.etat == 'verrou' ? 0xff83949c | 0 : or
-  liste.forEach(q => {
-    let u = pos[q.apres[0]] || racine, b = pos[q.cle], milieu = [u[0] * .38 + b[0] * .62, (u[1] + b[1]) / 2]
-    ;[2.6, 1.15].forEach(r => {
-      let c = r > 2 ? noir : couleur(q)
-      maTrait(p, u, milieu, r, c); maTrait(p, milieu, b, r, c)
+  let pos = {}, liste = [], compte = 0, total = 0, drapeau = maProjet(m, m.banniere)
+  let noir = 0xff0d1b28|0, or = 0xffffbf54|0, clair = 0xffffe7ad|0
+  if (!maPlanche) maPlanche = Java.loadClass('net.minecraft.resources.ResourceLocation').parse('creux:textures/gui/mairie43.png')
+  p.image(maPlanche,x,haut,l,h,0,0,0,1,650/900,0)
+  p.aplat(x,haut,l,h,0x36040e1a)
+  p.contour(x,haut,l,h,4,1,0xff796448|0)
+  maSurvol = p.sx>=x && p.sx<x+l && p.sy>=haut && p.sy<haut+h ?
+    m.familles[(p.sy<cy ? 0 : 2)+(p.sx<cx ? 0 : 1)].cle : ''
+  let droite = famille.cle == 'defense' || famille.cle == 'decor'
+  let bas = famille.cle == 'habitants' || famille.cle == 'decor'
+  let racine = maSection ? [x+l*(droite ? .065 : .935),haut+h*(bas ? .32 : .68)] : [cx,cy-2]
+  let point = (u,t) => maSection ?
+    [x+l*(.5+(u-(droite ? 321 : 117))/252),haut+h*(.46+(t-(bas ? 154 : 51))/128)] :
+    [x+l*u/440,haut+h*t/220]
+  m.familles.forEach((f,i) => {
+    let nb = f.noeuds.filter(q => q.rang).length
+    compte += nb; total += f.noeuds.length
+    let titre = f.nom.toUpperCase()+'   '+nb+'/'+f.noeuds.length
+    let X = x+(i%2 ? l-90 : 5), Y = haut+(i<2 ? 4 : h-18), teinte = MA_TEINTES[i]
+    let sur = a.zone('ma_section_'+f.cle,X,Y,85,14,() => {
+      maCadrer(maSection == f.cle ? '' : f.cle)
+    })
+    p.pave(X,Y,85,14,3,maSection == f.cle || sur ? 0xff553820|0 : noir)
+    p.contour(X,Y,85,14,3,.6,teinte)
+    p.objet(A.objet('minecraft:'+MA_IMAGES[f.cle]),X+3,Y+2,10)
+    p.centrer(1,9,titre,X+48,Y+7,teinte)
+    if (maSection && maSection != f.cle) return
+    f.noeuds.forEach(q => {
+      let pt = MA_CIEL[q.cle]
+      pos[q.cle] = q.cle == 'relais' && maSection ? point(209,36) : point(pt[0],pt[1])
+      liste.push(q)
     })
   })
-  maFragment(p, cx - 13, racine[1] - 14, 26, 30, 1080, 660, 88, 109)
+  p.ecrire(3,14,'La mairie de Port-Sec',x+2,y+13,A.CRAIE)
+  p.ecrire(1,10,compte+' / '+total+' acquis',x+145,y+12,A.OR)
+  if (drapeau) p.droite(1,9.5,'Bannière · '+drapeau.nom+(drapeau.pose?'':' en réserve'),x+l,y+12,A.CRAIE)
+  p.droite(3,14,avNombre(m.solde)+' points',x+a.l-3,y+13,A.OR)
+  // Un segment par filiation. La sélection révèle les autres chemins possibles.
   liste.forEach(q => {
-    let X = pos[q.cle][0], Y = pos[q.cle][1], c = couleur(q), choisi = q == n
-    let vise = a.zone('ma_' + q.cle, X - 16, Y - 14, 32, 38, () => { maChoix = q.cle; maConfirmation = '' })
-    if (choisi || vise) p.contour(X - 16, Y - 16, 32, 32, 5, 1.5, choisi ? or : A.CRAIE)
-    p.pave(X - 13, Y - 13, 26, 26, 4, noir)
-    p.contour(X - 12, Y - 12, 24, 24, 3, 1.3, c)
-    p.pave(X - 10, Y - 10, 20, 20, 2, q.rang ? 0xff20463e | 0 : q.etat == 'verrou' ? 0xff23313a | 0 : 0xff503222 | 0)
-    maIcone(p, q, X, Y, 17)
-    if (q.etat == 'verrou' && !q.rang) p.pave(X - 10, Y - 10, 20, 20, 2, 0x77314350)
-    if (q.cle == m.banniere) {
-      p.aplat(X - 14, Y - 18, 1.5, 14, A.CRAIE)
-      p.aplat(X - 13, Y - 18, 9, 6, q.pose ? 0xffed673a | 0 : A.DOUX)
+    if (!q.apres.length) {
+      let b = pos[q.cle], dx = b[0]-racine[0], dy = b[1]-racine[1]
+      let k = 18/Math.max(Math.abs(dx),Math.abs(dy))
+      maLien(p,[racine[0]+k*dx,racine[1]+k*dy],b,q)
     }
-    if (q.rang && q.etat == 'acheter') {
-      p.pave(X + 7, Y + 3, 10, 10, 4, or)
-      p.centrer(1, 9, '+', X + 12, Y + 8, noir)
-    }
-    let signe = q.etat == 'prendre' ? '!' : q.rang ? MA_ROMAIN[q.rang] : q.etat == 'verrou' ? '×' : q.etat == 'cher' ? '−' : '+'
-    p.pave(X + 6, Y - 16, 12, 11, 4, c)
-    p.centrer(1, 8, signe, X + 12, Y - 10.5, noir)
-    let titre = p.court(1, 9, q.nom, 67), t = p.largeur(1, 9, titre)
-    let centre = Math.max(x + t / 2 + 2, Math.min(X, x + l - t / 2 - 2))
-    p.pave(centre - t / 2 - 2, Y + 13, t + 4, 11, 2, noir)
-    p.centrer(1, 9, titre, centre, Y + 18.5, choisi ? or : A.CRAIE)
+    q.apres.forEach((k,i) => {
+      if (!i || maSection || q == n) maLien(p,pos[k],pos[q.cle],q)
+    })
   })
-  let info = avMot && Date.now() - avMotA < 5000 ? avMot : 'I  Acquis       +  À acheter       −  Économiser       ×  Verrouillé       !  Part à prendre'
-  p.centrer(1, 9, p.court(1, 9, info, l - 5), cx, haut + h + 8, A.CRAIE)
-  maParchemin(a, p, v, n, x + l + 5, haut, w, h + 15)
+  let rx = racine[0], ry = racine[1]
+  p.lueur(rx,ry,35,35,0x65ffb13e)
+  p.pave(rx-18,ry-17,36,34,6,clair)
+  p.contour(rx-19,ry-18,38,36,6,1.4,or)
+  maIcone(p,'',rx,ry-5,19)
+  p.centrer(3,8.5,'Port-Sec',rx,ry+9,noir)
+  liste.forEach(q => {
+    let X = pos[q.cle][0], Y = pos[q.cle][1], choisi = q == n
+    let c = q.rang ? clair : q.etat == 'acheter' ? or : 0xffb49d86|0
+    let r = (maSection ? 12 : 7.5) + (q.sommet ? 2.5 : 0)
+    let vise = a.zone('ma_'+q.cle,X-r-3,Y-r-2,r*2+6,2*r+12,() => { maChoix = q.cle; maConfirmation = '' })
+    if (choisi || q.rang || vise) p.lueur(X,Y,r*2,r*2,choisi ? 0x78ffb331 : 0x4affd679)
+    if (choisi || vise) p.contour(X-r-2,Y-r-2,2*r+4,2*r+4,5,1.1,or)
+    p.pave(X-r,Y-r,2*r,2*r,3,q.rang ? clair : 0xff223649|0)
+    p.contour(X-r,Y-r,2*r,2*r,3,1,q.rang ? 0xffc08933|0 : c)
+    maIcone(p,q.cle,X,Y,2*r-3)
+    if (q.cle == m.banniere) {
+      p.aplat(X+r-1,Y-r-4,1,12,A.CRAIE)
+      p.aplat(X+r,Y-r-4,8,6,q.pose ? 0xffed673a|0 : A.DOUX)
+    }
+    let part = q.etat == 'prendre'
+    let signe = part ? '!' : q.max>1 && q.rang ? MA_ROMAIN[q.rang] : ''
+    if (signe) {
+      let bx = X-r-6, by = Y-r-4
+      if (['lavage','arc','lame'].includes(q.cle)) by = Y-3
+      if (q.cle == 'gardes') { bx = X+r+6; by = Y+3 }
+      if (q.cle == 'guet') by = Y-r-5
+      if (q.cle == 'ratelier') { bx = X+r+6; by = Y-r-4 }
+      if (q.cle == 'halte_voyageur') { bx = X+r+6; by = Y-5 }
+      if (q.cle == 'grenier') by = Y+5
+      if (q.cle == 'lanterne') { bx = X+r+6; by = Y-3 }
+      if (q.cle == 'table') { bx = X+r+6; by = Y-r-2 }
+      if (q.cle == 'pic') { bx = X+r+6; by = Y+1 }
+      if (q.cle == 'epouvantail') { bx = X+r+6; by = Y-r-3 }
+      if (q.cle == 'vivres') { bx = X+r+6; by = Y+7 }
+      let disponible = q.rang && q.etat == 'acheter'
+      p.pave(bx-4,by-4.5,8,9,3,part ? 0xffae4629|0 : disponible ? or : noir)
+      p.centrer(1,8,signe,bx,by,disponible ? noir : clair)
+    }
+    if (!maSection && !maTousLesNoms && !choisi && !vise && !q.rang && q.etat != 'acheter') return
+    let taille = maSection ? 11 : 8.6, t = p.largeur(1,taille,q.nom)
+    let hautNom = ['carrier','beffroi','pic','lavage','arc','lame','lanterne','relais','vivres','grenier','halte_voyageur','artisans','fontaine'].includes(q.cle)
+    let cote = q.cle == 'gardes'
+    let tx = cote ? X-r-t/2-6 : q.cle == 'guet' ? X+7 : q.cle == 'billot' ? X-9 : X
+    let ty = cote ? Y+2 : Y+(hautNom ? -1 : 1)*(r+9)
+    p.pave(tx-t/2-2,ty-(maSection ? 6.5 : 5),t+4,maSection ? 13 : 10,2,noir)
+    p.centrer(1,taille,q.nom,tx,ty,choisi ? or : A.CRAIE)
+    if (maSection) p.centrer(1,9,q.prix ? avNombre(q.prix)+' pts' : q.etat == 'prendre' ? 'À prendre' : 'Acquis',tx,ty+(hautNom ? -12 : 12),c)
+  })
+  let retour = maSection ? 'Tout voir' : 'Agrandir'
+  let vise = a.zone('ma_zoom',cx-27,haut+h-17,54,14,() => { maCadrer(maSection ? '' : famille.cle) })
+  p.pave(cx-27,haut+h-17,54,14,3,vise ? or : 0xff433023|0)
+  p.centrer(1,9,retour,cx,haut+h-10,vise ? noir : clair)
+  let info = avMot && Date.now()-avMotA<5000 ? avMot : 'Or   Acquis       · · ·   Achat possible       !   Part à prendre       Molette   Zoom'
+  let corps = 9
+  while (corps>8 && p.largeur(1,corps,info)>l) corps-=.5
+  p.centrer(1,corps,info,cx,haut+h+8,A.CRAIE)
+  maParchemin(a,p,v,n,x+l+5,haut,w,h+15)
 }
 function maParchemin(a, p, v, n, x, y, w, h) {
   let A = $AvAppli, m = v.mairie, cx = x + w / 2, bas = y + h, encre = A.ENCRE, W = w - 18
   let famille = m.familles.find(f => f.noeuds.includes(n)), e = n.etat
-  a.papier(x, y, w, h)
-  p.contour(x + 3, y + 3, w - 6, h - 6, 4, 1, 0xff895734 | 0)
-  p.centrer(1, 9, famille.nom.toUpperCase() + (n.max > 1 ? '  ·  ' + (n.rang || 0) + '/3' : ''), cx, y + 13, A.ENCRE_DOUCE)
-  p.centrer(3, 14, p.court(3, 14, n.nom, W), cx, y + 28, encre)
-  let image = Math.min(68, h - 184)
-  if (n.cle == 'epouvantail') maFragment(p, x + 9, y + 39, W, image, 0, 720, 325, 171)
-  else {
-    p.pave(x + 9, y + 39, W, image, 2, 0xffe6bc7e | 0)
-    maIcone(p, n, cx, y + 39 + image / 2, image - 6)
+  a.papier(x,y,w,h)
+  p.contour(x+3,y+3,w-6,h-6,4,1,0xff895734|0)
+  maIcone(p,n.cle,x+19,y+20,20)
+  p.ecrire(1,9,famille.nom.toUpperCase(),x+34,y+15,A.ENCRE_DOUCE)
+  p.droite(1,9,e == 'verrou' ? 'Verrouillé' : e == 'cher' ? 'À financer' : e == 'acheter' ? 'Achetable' : 'Acquis',x+w-9,y+15,encre)
+  p.ecrire(3,12,n.nom,x+34,y+29,encre)
+  let Y = y+36
+  let texte = (t,c) => p.lignes(1,9,t,W,6).forEach(l => { p.ecrire(1,9,l,x+9,Y+8,c); Y+=10 })
+  let niveaux = n.paliers || [{phrase:n.phrase,prix:0}]
+  niveaux.forEach((q,i) => {
+    let actuel = i == n.rang, prix = q.prix ? avNombre(q.prix) : '', lignes = []
+    p.lignes(1,9,q.phrase,W-47,5).forEach(t => lignes.push(t))
+    let H = 10*lignes.length+4
+    p.pave(x+9,Y,W,H,2,actuel ? 0xffe6c286|0 : 0x22866136)
+    p.pave(x+11,Y+H/2-6,12,12,2,i<n.rang ? 0xff42602f|0 : actuel ? encre : 0x33866136)
+    p.centrer(1,9,MA_ROMAIN[i+1],x+17,Y+H/2,i<=n.rang ? A.CRAIE : encre)
+    lignes.forEach(t => { p.ecrire(1,9,t,x+25,Y+10,encre); Y+=10 })
+    Y+=4
+    p.droite(1,9,prix,x+w-12,Y-H/2+3,encre)
+    Y+=2
+  })
+  Y+=4
+  let suite = famille.noeuds.filter(q => q.apres.includes(n.cle)).map(q => q.nom)
+  if (e == 'verrou') {
+    let details = n.avant.filter(t => !n.apres.some(k => t.indexOf(maProjet(m,k).nom) == 0))
+    texte('Requis · '+(n.requis ? [n.requis].concat(details) : n.avant).join(' · '),0xff8a391c|0)
   }
-  let Y = y + image + 51
-  let ligne = t => { p.ecrire(1, 9.6, p.court(1, 9.6, t, W), x + 9, Y, encre); Y += 11 }
-  if (n.rang && n.rang < n.max) p.lignes(1, 9.6, MA_ROMAIN[n.rang] + ' · ' + n.acquis, W, 2).forEach(ligne)
-  p.lignes(1, 9.6, (n.max > 1 && n.rang < n.max ? MA_ROMAIN[n.rang + 1] + ' · ' : '') + n.phrase, W, 2).forEach(ligne)
-  if (e == 'verrou') n.avant.forEach(ligne)
-  else if (e == 'cher') ligne('Manque ' + avNombre(n.prix - m.solde) + ' pts')
-  else if (e == 'acheter') ligne('Après achat · ' + avNombre(m.solde - n.prix) + ' pts')
-  else if (e == 'prendre') ligne(n.commun ? 'Lot unique pour la ville.' : 'Votre part vous attend.')
-  else ligne('Acquis')
-  if (n.ouvrage && !n.pose && !n.rang && n.bonus) ligne('Bannière · ' + n.bonus)
-  if (maLectureSeule(m)) { p.centrer(1, 10, 'En survie seulement', cx, bas - 20, encre); return }
+  else if (n.requis && !n.rang) texte('Requis · '+n.requis+' · rempli',A.ENCRE_DOUCE)
+  if (suite.length) texte('Ouvre ensuite · '+suite.join(', '),A.ENCRE_DOUCE)
+  if (e == 'acheter' && !n.rang) {
+    p.aplat(x+9,bas-46,W,.6,0x66866136)
+    p.ecrire(1,9,'Trésor après achat',x+9,bas-35,A.ENCRE_DOUCE)
+    p.droite(1,9,avNombre(m.solde-n.prix)+' pts',x+w-9,bas-35,encre)
+  }
+  if (e == 'acheter' && n.rang) texte('Trésor après achat · '+avNombre(m.solde-n.prix)+' pts',encre)
+  if (e == 'cher') texte('Manque '+avNombre(n.prix-m.solde)+' pts',encre)
+  if (e == 'prendre') texte(n.commun ? 'Lot unique pour la ville.' : 'Votre part vous attend.',encre)
+  if (n.bonus && !n.pose && !n.rang) texte('Bannière · '+n.bonus,encre)
+  if (maLectureSeule(m)) { p.centrer(1,10,'En survie seulement',cx,bas-20,encre); return }
   let envoyer = (action, confirme) => {
     if (v != avVue || Date.now() < maGel) return false
     maGel = Date.now() + 700; maConfirmation = ''

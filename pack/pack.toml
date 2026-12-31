@@ -1,12 +1,12 @@
 name = "Mine of Empire"
 author = "Mine of Empire"
-version = "2026.12.31-0458"
+version = "2026.12.31-2249"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "b5b20429050084e077766f89a91ca4dfb747d4df2e9b8b1b47af14df55b9ab6a"
+hash = "240a874b9ecf5d5834755bd87d58b66a153c7198dfba1bb007c16dccd9b5f859"
 
 [versions]
 minecraft = "1.21.1"

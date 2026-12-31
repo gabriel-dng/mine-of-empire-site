@@ -7065,7 +7065,7 @@ hash = "ae22832dcc1ecb4d8dde3159299f4cbcdd58d06f3be2243ffd0c80acbc6bad64"
 
 [[files]]
 file = "kubejs/client_scripts/creux_252_mairie.js"
-hash = "a25f5d4c081ec0dc00d9fece9052d5e6213488094ca8af455936be415cc1d14f"
+hash = "e26d17dbf4dd92fc406d2d0429c2906cdc033e8eeb7559f0047811af436ed92f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_253_mairie_quetes.js"
@@ -7269,7 +7269,7 @@ hash = "cf19b13646db6b9f6b1a342d6f10c79490ef92b1ef34547b8e4c4196c5ae0dd3"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "3c2d1e6108c4bfa20481f988c03f43ce2b2ba3f1b5e0d8bad9f8117a274b172e"
+hash = "e66f4d72dac41fee909895a2f58c05cf18a365cd49b25f92a23eb8163385baec"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -7594,8 +7594,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "8dd96499ed4b8f2601880f419069fe70a059c9197fae559a536bcabe7a4a8371"
+hash = "21ea6943e73d9e8c8e3a298af6893da92659d820f7334b7fdd8f9a60679c5103"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "3bb6412d4c3370e692d486f88abd2efde91d0648be1fe6dcec0ab420b5f4d6c1"
+hash = "9b49e979389b676f5c9bfd678e22bda76d1681588d02c78771d9e59591991a75"
