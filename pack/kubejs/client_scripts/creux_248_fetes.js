@@ -61,7 +61,7 @@ function feteTouche(nom, texte) {
 
 if (typeof CREUX_NIVEAUX != 'undefined') CREUX_NIVEAUX.montee(m => {
   let coeurs = m.vie / 2, l = []
-  if (coeurs) l.push('+' + String(coeurs).replace('.', ',') + (coeurs >= 2 ? ' cœurs' : ' cœur'))
+  if (coeurs && !/^(Force|Dextérité|Mana|Résistance|Endurance) [ +]/.test(m.details || '')) l.push('+' + String(coeurs).replace('.', ',') + (coeurs >= 2 ? ' cœurs' : ' cœur'))
   if (m.details) m.details.split('\n').forEach(s => {
     l.push(/^(Mon profil|Ma classe|Ma sous-classe) · /.test(s) ? feteTouche('key.kubejs.port_sec', s) : s)
   })

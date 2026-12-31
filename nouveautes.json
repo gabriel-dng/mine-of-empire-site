@@ -1,6 +1,47 @@
 [
   {
     "date": "2026-12-31",
+    "titre": "Votre personnage",
+    "points": [
+      "Personnage : Force, Dextérité, Mana, Résistance et Endurance montent toutes seules avec votre niveau. Votre classe décide lesquelles montent le plus vite. Tout se lit dans Compétences, volet Métiers.",
+      "Armes rares : trident, masse et sceptre d'orage augmentent une caractéristique. Le trident devient une vraie arme d'archer.",
+      "Sceptre d'orage : il part même sans ennemi et s'enchaîne tant qu'il reste du mana. Gros éclairs, vrai tonnerre. Accroupissez-vous et cliquez.",
+      "Archer : Œil de faucon reste visible du début à la fin, et les flèches laissent de nouvelles traces.",
+      "Empreintes : posez-les sur une enclume. Tenez l'arme, l'armure ou l'outil, puis faites un clic droit.",
+      "Magicien : seul le bâton de lumière soigne.",
+      "Remparts : les murs se construisent sans attendre les herses, qui se commandent à part."
+    ],
+    "numero": 43,
+    "accroche": "Cinq caractéristiques, un gros orage, et toujours aucun paratonnerre.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Personnage : Force, Dextérité, Mana, Résistance et Endurance montent toutes seules avec votre niveau. Votre classe décide lesquelles montent le plus vite. Tout se lit dans Compétences, volet Métiers.",
+          "Armes rares : trident, masse et sceptre d'orage augmentent une caractéristique. Le trident devient une vraie arme d'archer.",
+          "Sceptre d'orage : il part même sans ennemi et s'enchaîne tant qu'il reste du mana. Gros éclairs, vrai tonnerre. Accroupissez-vous et cliquez.",
+          "Archer : Œil de faucon reste visible du début à la fin, et les flèches laissent de nouvelles traces.",
+          "Empreintes : posez-les sur une enclume. Tenez l'arme, l'armure ou l'outil, puis faites un clic droit."
+        ]
+      },
+      {
+        "titre": "Changements",
+        "points": [
+          "Magicien : seul le bâton de lumière soigne.",
+          "Remparts : les murs se construisent sans attendre les herses, qui se commandent à part."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Le magicien s'excuse d'avance."
+  },
+  {
+    "date": "2026-12-31",
     "titre": "Un nouveau pays",
     "points": [
       "Autour de Port-Sec : un lac, des cerisiers, de nouveaux sommets et de nouvelles grottes. La ville n'a pas bougé.",

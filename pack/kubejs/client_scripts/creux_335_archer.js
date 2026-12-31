@@ -11,6 +11,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.Movemen
     p.sendData('creux_pas_arc', { sens: sens })
     pas335Sens = sens
   }
-  entree.leftImpulse *= a.lateral / 0.2
+  // Le Faucon rend déjà la marche sur les deux axes. Le sens du pas reste annoncé.
+  if (typeof faReste == 'undefined' || !faReste || faErreur) entree.leftImpulse *= a.lateral / 0.2
 })
 ClientEvents.loggedOut(() => { pas335Sens = 0 })

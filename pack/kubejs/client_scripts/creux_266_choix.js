@@ -273,10 +273,13 @@ ClientEvents.loggedOut(() => { klEtat = { ouvert: false }; klRegles = null; klCh
 
 // L'infobulle d'une arme que ce joueur ne maîtrise pas. Mêmes familles que creux_265_armes.js.
 const KL_FAMILLES = { masse: ['guerrier'], hache: ['guerrier'], epee: ['tank', 'guerrier'], tir: ['archer'], bouclier: ['tank'] }
+function klTrident43(o) {
+  return String(o.id)=='minecraft:trident' && typeof stats43Objets!='undefined' && !!stats43Objets['minecraft:trident']
+}
 function klHors25(o) {
   let d = klRegles && klRegles.depannage
   if (!klEtat.ouvert || !d || !o) return ''
-  let id = String(o.id), f = d.mods[id] || (d.batons.indexOf(id) >= 0 ? 'baton' : Object.keys(KL_FAMILLES).find(k => o.hasTag('creux:classes/' + k)))
+  let id = String(o.id), f = klTrident43(o)?'tir':d.mods[id] || (d.batons.indexOf(id) >= 0 ? 'baton' : Object.keys(KL_FAMILLES).find(k => o.hasTag('creux:classes/' + k)))
   if (!f) return ''
   if (f == 'bouclier' && (klEtat.unique || klRegles.unique) && klEtat.classe == 'guerrier') return ''
   let classes = f == 'baton' || f == 'relique' ? ['magicien'] : KL_FAMILLES[f]
@@ -285,6 +288,8 @@ function klHors25(o) {
 function klForce25(o, stats) {
   if (!klEtat.ouvert || !klRegles || !Client.player) return
   let f = klHors25(o), limite = f && klRegles.depannage.plafonds[f]
+  let trident=klRegles.depannage && klRegles.depannage.trident
+  if (f=='tir' && trident && klTrident43(o) && stats.degats) stats.degats=Math.min(trident.maximum,stats.degats*trident.part)
   if (limite && stats.degats) stats.degats = Math.min(stats.degats, limite)
   if (klRegles.cadence && (!klRegles.unique || klEtat.style == 'guerrier') && klEtat.classe == 'guerrier' && /^minecraft:(wooden|stone|iron|golden|diamond|netherite)_sword$/.test(String(o.id))) stats.vitesse = klRegles.cadence
 }
@@ -297,6 +302,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.
   if (klBulle || !klEtat.ouvert) return
   try {
     let o = event.getItemStack(), f = Object.keys(KL_FAMILLES).find(k => o.hasTag('creux:classes/' + k))
+    if (klTrident43(o)) f='tir'
     if (klRegles && klRegles.tension && klEtat.classe == 'archer' && String(o.id) == 'minecraft:bow') {
       event.getToolTip().add(Text.of('Tension complète ' + klRegles.tensionTexte).color(0xF6D68C))
     }
@@ -304,6 +310,11 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.
     if (d) {
       f = klHors25(o)
       if (!f) return
+      if (klTrident43(o)) {
+        let plafond=d.trident?' · '+Math.round(100*d.trident.part)+' % des dégâts, '+d.trident.maximum+' max':' · Dégâts réduits'
+        event.getToolTip().add(Text.of('Hors de votre classe 🔒'+plafond).color(0xF6D68C))
+        return
+      }
       let mod = d.mods[String(o.id)] && d.simples.indexOf(String(o.id)) < 0
       if (mod && f == 'tir') {
         event.getToolTip().add(Text.of('Hors de votre classe 🔒 · Tir spécial endormi').color(0xF6D68C))

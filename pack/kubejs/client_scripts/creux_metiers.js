@@ -22,27 +22,24 @@ const MET_LISTE = [
   ['magie','Arcaniste','geste','enchanted_book','Enchantez un objet ou ajoutez un ingrédient et suivez le brassage. Un sort efficace compte une fois, même en zone.','Lecture des runes','lecture_des_runes','Lire un effet de plus à la table.']
 ]
 // Un dessin du projet s’il existe, sinon un objet du jeu. Les clés des métiers restent stables.
-// Les points se déduisent des seuls niveaux vérifiés. Aucun compteur local à sauvegarder.
+// D-406. Le profil de combat arrive du serveur, les métiers gardent leurs propres niveaux.
+let metProfil=null
 const MET_STATS = [
-  ['Force','riposte','iron_sword',[0,1,2,7], r=>'+'+metDecimal(14.7*r)+' % de dégâts de base'],
-  ['Résistance','bonne_garde','shield',[0,6], r=>'−'+metDecimal(5*r)+' % de dégâts reçus'],
-  ['Vitesse','bon_train','leather_boots',[1,3,4], r=>'+'+metDecimal(16*r)+' % au sprint hors combat'],
-  ['Endurance','fond','bread',[2,4,9], r=>'−'+metDecimal(60*r)+' % de faim en courant'],
-  ['Abondance','double_recolte','wheat',[3,5,8], r=>metDecimal(30*r)+' % de chance d’un produit en plus'],
-  ['Vie','encore_debout','golden_apple',[5,9], r=>'+'+metDecimal(r)+' cœur en 10 s au calme'],
-  ['Adresse','main_pleine','iron_pickaxe',[6,7,10], r=>'−'+metDecimal(40*r)+' % d’usure des outils'],
-  ['Mana','lecture_des_runes','lapis_lazuli',[8,10], r=>(100+Math.round(10*r))+' de réserve']
+  ['Abondance','double_recolte','wheat',[3,5,8], r=>'+'+metDecimal(30*r)+' % de récolte'],
+  ['Satiété','fond','bread',[0,1,4,9], r=>(r?'−':'')+metDecimal(60*r)+' % de faim au sprint'],
+  ['Savoir-faire','main_pleine','iron_pickaxe',[2,6,7,10], r=>(r?'−':'')+metDecimal(40*r)+' % d’usure']
 ]
+const STATS_MET_FORTES={guerrier:[0,4],archer:[1,4],magicien:[2,1]}
+const MET_GLOBAL=['Force','Dextérité','Mana','Résistance','Endurance']
 const MET_REPOS30 = [25,15,20,30,8,15,3,6,10,4,5]
 const MET_REPOS = [20,5,90,20,5,3,3,3,20,2,10]
-let metQuarante=[], metCinquante=[], metTrente=[], metEquipes={}, metMana=false, metResistance=false, metCentrer=true, metPoints=false, metG=false, metCombat=[], metEquipe=0, metLibre='', metStat=-1, metProvenance='liste'
+let metQuarante=[], metCinquante=[], metTrente=[], metEquipes={}, metCentrer=true, metPoints=false, metG=false, metCombat=[], metEquipe=0, metLibre='', metStat=-1, metProvenance='liste'
 function metDecimal(n) { return String(Math.round(n*10)/10).replace('.',',') }
 function metSources(j) {
   let s=MET_STATS[j], total=0
   s[3].forEach(i=>{total+=metLignes[i].n-1})
   let part=total/(49*s[3].length)
-  let actif=(j!=1||metResistance) && (j!=7||metMana)
-  return {total:total, part:part, actif:actif, effet:actif?s[4](part):'Effet à venir'}
+  return {total:total, part:part, effet:s[4](part)}
 }
 function metEstEquipe(i,n) {
   let cle=MET_LISTE[i][0]
@@ -76,15 +73,9 @@ function metPersonnage(a,p,A,ancien) {
       p.ecrire(1,10.5,q[1]+' · niveau '+metLignes[i].n,x+34,Y+17,A.CRAIE)
       p.droite(1,11,'+'+points,x+w-r-20,Y+17,A.OR)
     })
-    let t=['Contre les chefs, +'+metDecimal(4.9*v.part)+' % de la base. La forge peut déjà atteindre la limite de l’arme.',
-      'Réduction contre les ennemis. Le total avec la forge et Rempart reste limité à 40 %.',
-      'Après 15 s au calme. Bon train et les points gardent le meilleur des deux gains.',
-      'Réduction sur la faim du sprint restante après Fond.',
-      'Une unité ordinaire en plus, sur une cueillette manuelle, un poisson courant ou du gibier sauvage.',
-      'Reposez-vous après un combat en gardant la barre de faim pleine. Aucun cœur permanent supplémentaire.',
-      'Au calme, une chance de préserver l’outil en main après Solidité.',
-      'Réserve hors équipement. Au calme, récupération de '+(10+Math.round(2*v.part))+' par seconde.'][j]
-    if (!v.actif) t='Vos points sont conservés. Une fois activés, ils donneront '+s[4](v.part)+'.'
+    let t=['Une chance de récolter une unité en plus à la main, à la pêche ou à la chasse.',
+      'La faim du sprint diminue après le gain de Fond.',
+      'Au calme, une chance de préserver votre outil après Solidité.'][j]
     a.papier(x+w-r,y,r,h)
     p.ecrire(3,12,'Effet des points',x+w-r+12,y+23,A.ENCRE)
     cpTexte(p,10,t,x+w-r+12,y+46,r-24,8,A.ENCRE_DOUCE)
@@ -94,16 +85,38 @@ function metPersonnage(a,p,A,ancien) {
   metRetour(a,'Retour',()=>{metMode=metProvenance})
   p.ecrire(3,17,'Mon personnage',x,y+17,A.CRAIE)
   if (ancien) a.bouton('metHistorique',x+w-158,y,158,21,'Mes autres effets',A.STYLE_SOMBRE,null,true,()=>metAnciens(metChoix))
-  let l=(w-8)/2, pas=(h-25)/4, t=Math.min(36,pas-13)
+  let q=metProfil
+  if (!q) return
+  let e=q.effets, pct=n=>metDecimal(n*100)+' %'
+  let coups=i=>'Jusqu’à +'+pct(e.troupe[i])+' · chefs +'+pct(e.chef[i])
+  let effets=[
+    ['Épée, hache et masse',coups(0)],
+    ['Tirs et trident · jusqu’à +'+pct(e.troupe[1])+' · chefs +'+pct(e.chef[1]),'Critiques jusqu’à +'+pct(e.critique)+' · esquive '+pct(e.esquive)],
+    [q.mana?'Réserve '+e.reserve+' · soins inchangés':'Sorts offensifs',coups(2)],
+    [e.resistance?'Dégâts reçus −'+pct(e.resistance)+' au mieux':'Aucune réduction supplémentaire','Forge et Rempart compris, 40 % maximum'],
+    [metDecimal(q.coeurs)+' cœurs au total','Gains du Coureur inclus']
+  ]
+  let cc={guerrier:'Guerrier',archer:'Archer',magicien:'Magicien',neutre:'Sans classe'}
+  p.ecrire(1,10,cc[q.classe]+' · niveau '+q.niveau,x+150,y+16,A.OR)
+  let pas=(h-69)/5, debut=x+Math.floor(w*.44)
+  MET_GLOBAL.forEach((nom,i)=>{
+    let Y=y+26+i*pas, cy=Y+(pas-3)/2, valeur=q.total[i], gain=valeur-q.objets[i]-10
+    let forte=!!STATS_MET_FORTES[q.classe] && STATS_MET_FORTES[q.classe].indexOf(i)>=0
+    p.pave(x,Y,w,pas-3,4,forte?A.BOIS_VISE:A.BOIS)
+    p.ecrire(3,13,nom,x+9,cy-1,forte?A.OR:A.CRAIE)
+    p.droite(3,15,String(valeur),x+111,cy,A.OR)
+    p.jauge(x+121,cy-8,debut-x-134,5,Math.min(1,valeur/110),A.CREUX,forte?A.OR:A.LAITON)
+    let origine='Niveau +'+gain+(q.objets[i]?'   Objets +'+q.objets[i]:'')
+    p.ecrire(1,9.5,origine,x+9,cy+11,A.DOUX)
+    effets[i].forEach((t,j)=>p.ecrire(j?0:1,10,p.court(j?0:1,10,t,x+w-debut-12),debut,cy-2+j*13,j?A.DOUX:A.CRAIE))
+  })
+  let l=(w-10)/3,Y=y+h-40
   MET_STATS.forEach((s,j)=>{
-    let X=x+j%2*(l+8),Y=y+25+Math.floor(j/2)*pas,v=metSources(j)
-    let vise=a.zone('metStat'+j,X,Y,l,pas-5,()=>{metStat=j})
-    p.pave(X,Y,l,pas-5,4,vise?A.PAPIER:A.BOIS)
-    metIco(p,A,s[1],'minecraft:'+s[2],X+8,Y+(pas-5-t)/2,t)
-    let dx=t+17, cy=Y+(pas-5)/2
-    p.ecrire(3,12,s[0],X+dx,cy-2,vise?A.ENCRE:A.CRAIE)
-    p.droite(3,14,String(v.total),X+l-12,cy-2,vise?A.BRUN_FONCE:A.OR)
-    p.ecrire(0,10,p.court(0,10,v.effet,l-dx-7),X+dx,cy+12,vise?A.ENCRE_DOUCE:A.DOUX)
+    let X=x+j*(l+5),v=metSources(j),vise=a.zone('metStat'+j,X,Y,l,40,()=>{metStat=j})
+    p.pave(X,Y,l,40,4,vise?A.PAPIER:A.BOIS)
+    p.ecrire(1,11,s[0],X+8,Y+15,vise?A.ENCRE:A.CRAIE)
+    p.droite(1,11,String(v.total),X+l-8,Y+15,vise?A.BRUN:A.OR)
+    p.ecrire(0,9.5,p.court(0,9.5,v.effet,l-15),X+8,Y+30,vise?A.ENCRE_DOUCE:A.DOUX)
   })
 }
 const MET_POUVOIRS = [
@@ -168,7 +181,7 @@ function metNomRecolte(id) {
   return metLignes && ({minerais:'Mineur',bois:'Bûcheron',cultures:'Fermier',pierre:'Mineur',terres:'Mineur'})[id]
 }
 function metEffacer() {
-  metPoints=false;metG=false;metCombat=[];metTrente=[];metQuarante=[];metCinquante=[];metEquipes={};metStat=-1
+  metProfil=null;metPoints=false;metG=false;metCombat=[];metTrente=[];metQuarante=[];metCinquante=[];metEquipes={};metStat=-1
   metLignes = null; metSeuils = null; metMode = 'liste'; metChoix = 2; metDernier = null; metDetail = null
   if ($CpAppli) $CpAppli.volet('competences', 'competences', 'Arbre')
 }
@@ -227,8 +240,9 @@ function metLire(d) {
   })
   let avant = metLignes
   metLignes = suite; metSeuils = seuils
+  metProfil=lignes.personnage||null
+  if (!metProfil && metMode=='personnage') metMode='liste'
   metPoints=lignes.points===true; metG=lignes.touche===true
-  metResistance=lignes.resistance===true; metMana=lignes.mana===true
   metTrente=Array.isArray(lignes.trente)?lignes.trente:[]
   metQuarante=Array.isArray(lignes.quarante)?lignes.quarante:[]
   metCinquante=Array.isArray(lignes.cinquante)?lignes.cinquante:[]

@@ -16,6 +16,7 @@ const FORGE_MOTIFS = {
 const FORGE_ARRETS = {
   parti: 'Le forgeron n’est plus là.', ferme: 'La forge est fermée.', reserve_fermee: 'La réserve est fermée.', creatif: 'En survie seulement.',
   perime: 'Écran dépassé. Rouvrez la forge.', panne: 'Un souci. Rien n’a été pris.', souci: 'Un souci. Vérifiez votre sac.', fait: 'C’est fait. Rouvrez la forge.', muet: 'Pas de réponse. Rouvrez la forge.',
+  partie_enclume: 'L’enclume a été retirée.', mains_enclume: 'La pièce a changé. Rouvrez l’enclume.', loin_enclume: 'Trop loin. Rouvrez l’enclume.',
   loin: 'Trop loin. Rouvrez la forge.', vite: 'Un peu trop vite. Réessayez.', indispo: 'Impossible pour le moment.'
 }
 const FORGE_PASSAGERS = { vite: true, indispo: true, reserve_fermee: true, creatif: true }, FORGE_LIRE = 2500
@@ -26,7 +27,13 @@ const FORGE_REPOS = 600, FORGE_VALIDE = { 32: true, 257: true, 335: true } // es
 let forgeGeste = 0, forgeTenue = false, forgeSur = false, forgeEmpreinte = false
 
 // La phrase à montrer à la place du bouton, ou rien.
-function forgeArret(d) { return d && d.arret && (!d.arretFin || Date.now() < d.arretFin) ? FORGE_ARRETS[d.arret] || FORGE_ARRETS.indispo : '' }
+function forgeArret(d) {
+  if (!d || !d.arret || d.arretFin && Date.now() >= d.arretFin) return ''
+  let texte = FORGE_ARRETS[d.arret] || FORGE_ARRETS.indispo
+  if (!d.enclume) return texte
+  if (d.arret == 'ferme') return 'Cette Empreinte est indisponible.'
+  return texte.replace('Rouvrez la forge.', 'Rouvrez l’enclume.')
+}
 function forgeArreter(raison) {
   forgeInfos.arret = raison; forgeInfos.arretFin = FORGE_PASSAGERS[raison] || !FORGE_ARRETS[raison] ? Date.now() + FORGE_LIRE : 0
   forgeAttente = 0; forgeSur = false
@@ -45,7 +52,7 @@ const FORGE_ECUS = { vert: 0xff8dd374 | 0, jaune: 0xffffdb51 | 0, orange: 0xffff
 function forgePlus(d) { return d.bilan && d.bilan.enclume ? 13 : 0 } // une ligne de plus au report
 function forgeCorps() { return forgeInfos && forgeInfos.report ? 170 + forgePlus(forgeInfos) : forgeInfos && forgeInfos.region ? 150 : 134 }
 function forgeHaut() {
-  if (forgeEmpreinte) return 134
+  if (forgeEmpreinte) return forgeInfos.enclume ? 149 : 134
   return forgeCorps() + (forgeInfos && forgeInfos.ville ? 40 : 0) + (forgeInfos && forgeInfos.braise ? 26 : 0)
 }
 function forgeChoixX(i) { return FORGE_L - 12 - (forgeInfos.ville.choix.length - i) * 44 + 4 }
@@ -77,7 +84,7 @@ function forgeEnvoi() {
     Client.player.sendData('creux_forge_braise', demande)
     return
   }
-  if (forgeInfos.refus) return
+  if (forgeInfos.enclume || forgeInfos.refus) return
   if (forgeInfos.report && !forgeSur) { forgeSur = true; forgeSon('alerte'); return }
   forgeSur = false
   forgeAttente = 60
@@ -261,6 +268,7 @@ function forgeDessiner(p, d, pile) {
     p.pave(x + 12, y + 100, FORGE_L - 24, 22, 4, active ? (forgeSur ? FORGE_MANQUE : FA.LAITON) : FA.CASE)
     p.centrer(1, 10, forgeAttente ? 'Un instant…' : refus || (forgeSur ? 'Confirmer · ' + e.action : e.action), x + FORGE_L / 2, y + 111, forgeSur ? FA.PAPIER : FA.ENCRE)
     if (forgeBoutons[0]) forgeBoutons[0].active = active
+    if (d.enclume) p.centrer(1, 9.7, 'Accroupissez-vous pour utiliser l’enclume ordinaire.', x + FORGE_L / 2, y + 134, FA.ENCRE_DOUCE)
     p.voile(0, 0, 1)
     return
   }
@@ -317,6 +325,7 @@ NetworkEvents.dataReceived('creux_forge_etat', event => {
   let n = event.data, ouvrir = n.getBoolean('ouvrir'), d = {}
   ;['seance', 'reponse', 'genre', 'matiere', 'refus'].forEach(k => { d[k] = String(n.getString(k)) })
   ;['palier', 'dernier', 'prix', 'n', 'en_sac', 'solde', 'vieux', 'enchantements'].forEach(k => { d[k] = n.getInt(k) })
+  d.enclume = n.getBoolean('enclume')
   d.gain = n.getDouble('gain'); d.report = n.getBoolean('report'); d.ornement = n.getBoolean('ornement'); d.complet = n.getBoolean('complet')
   let bilan = String(n.getString('bilan') || '')
   if (d.report && bilan) d.bilan = JSON.parse(bilan)

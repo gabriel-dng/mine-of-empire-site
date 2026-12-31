@@ -15,8 +15,9 @@ function trPaliers(ligne, compteur, total, pris, lots, noms, verse) {
     if (!atteint && !prochain) prochain = seuil
     let texte = ''
     if (gain == 'empreinte') texte = 'Empreinte fermée'
+    else if (gain.empreinte === true) texte = 'Empreinte à découvrir'
     else if (gain.empreinte) texte = 'Empreinte · ' + gain.empreinte + (gain.formes > 1 ? ' ' + gain.forme + '/' + gain.formes : '') +
-      (gain.objet ? '\nForge · ' + gain.objet.replace(' ou ', ', ') : '')
+      (gain.objet ? '\nEnclume · ' + gain.objet.replace(' ou ', ', ') : '')
     else if (verse) {
       if (gain == 'titre') texte = 'Titre « ' + ligne.titre + ' »'
       else if (!Array.isArray(gain)) throw new Error('Lot illisible')

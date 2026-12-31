@@ -26,7 +26,10 @@ NetworkEvents.dataReceived('creux_mana', event => {
   if (!$EtHud) return
   let n = -1
   try { if (event.data.contains('points', 99)) n = event.data.getInt('points') } catch (err) {}
-  try { $EtHud.mana(n) } catch (err) {}
+  try {
+    if ('manaReserve' in $EtHud) $EtHud.manaReserve(n, event.data.getInt('reserve') || 100)
+    else $EtHud.mana(n)
+  } catch (err) {}
 })
 NetworkEvents.dataReceived('creux_etat', event => {
   let avant = etClasse, dure = 0, repos = 0

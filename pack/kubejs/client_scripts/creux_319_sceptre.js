@@ -6,37 +6,85 @@ RecipeViewerEvents.removeEntries('item', event => { if (!klSceptreVisible()) eve
 RecipeViewerEvents.addEntries('item', event => { if (klSceptreVisible()) event.add([KL_SCEPTRE]) })
 function klBatonSoin(pile) {
   let s = KL.magicien && KL.magicien.sceptre
-  return klEtat.ouvert && klEtat.classe == 'magicien' && s && s.soinAccroupi && s.batons.indexOf(String(pile.id)) >= 0
+  return klEtat.ouvert && klEtat.classe == 'magicien' && s && s.soinAccroupi && String(pile.id) == 'creux:baton_lumiere'
 }
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemTooltipEvent'), event => {
   let p = Client.player
-  if (!p || !klBatonSoin(event.getItemStack()) || event.getItemStack() == p.offHandItem) return
+  let pile = event.getItemStack()
+  if (!p || pile == p.offHandItem) return
+  if (String(pile.id) == KL_SCEPTRE && klEtat.ouvert && klEtat.classe == 'magicien' && KL.magicien && KL.magicien.sceptre) {
+    event.getToolTip().add(Text.of('Orage · ' + klTouches('{key.sneak} + {key.attack} ou {key.use}')).color(0xD5A5FF))
+    return
+  }
+  if (!klBatonSoin(pile)) return
   let touches = p.offHandItem.isEmpty() ? '{key.use}' : '{key.sneak} + {key.use}'
   event.getToolTip().add(Text.of('Soigner · ' + klTouches(touches)).color(0x82D9BA))
 })
 
+const KL_ENCLUMES = ['minecraft:anvil', 'minecraft:chipped_anvil', 'minecraft:damaged_anvil']
+function klEnclumeVisee() {
+  let hit = Client.hitResult
+  return !!hit && String(hit.getType()) == 'BLOCK' && klBlocEnclume(Client.level, hit.getBlockPos())
+}
+function klBlocEnclume(level, pos) {
+  return !!level && KL_ENCLUMES.includes(String(level.getBlockState(pos).block.id))
+}
+const $KlMain = Java.loadClass('net.minecraft.world.InteractionHand')
+const $KlResultat = Java.loadClass('net.minecraft.world.InteractionResult')
+// useItemOn envoie le paquet de bloc même quand la prédiction renvoie CONSUME.
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock'), event => {
+  let p = Client.player
+  if (!p || p.isSpectator() || event.getEntity() != p || event.isCanceled() || event.getUseBlock().isFalse() ||
+      String(event.getHand()) != 'MAIN_HAND' || !p.isShiftKeyDown() || !klBlocEnclume(Client.level, event.getPos())) return
+  event.setCancellationResult($KlResultat.CONSUME)
+  event.setCanceled(true)
+})
+
 // Le jeu traite les clics avant de transmettre l'accroupissement au serveur.
 // Attendre la fin du même tour pour le geste à deux touches, même face à un bloc.
-let klSoinDemande = null
+let klSoinDemande = null, klSceptreDemande = null, klEnclumeDemande = null
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered'), event => {
-  if (!event.isUseItem() || event.isCanceled()) return
+  if (event.isCanceled()) return
   let p = Client.player
-  if (!p || !klEtat.ouvert || !KL.magicien || !KL.magicien.sceptre) return
-  let main = p.mainHandItem, autre = String(event.getHand()) == 'OFF_HAND'
-  let touche = Client.options.keyShift.isDown()
+  if (!p) return
+  let use = event.isUseItem(), touche = Client.options.keyShift.isDown(), autre = String(event.getHand()) == 'OFF_HAND'
+  if (use && klEnclumeVisee()) {
+    if (touche != p.isShiftKeyDown()) {
+      if (!autre) klEnclumeDemande = { joueur: p, hit: Client.hitResult }
+      event.setSwingHand(false)
+      event.setCanceled(true)
+    }
+    return
+  }
+  if (!klEtat.ouvert || !KL.magicien || !KL.magicien.sceptre) return
+  let main = p.mainHandItem
+  if (main.hasTag('creux:sceptres') && (klEtat.classe == 'magicien' || klRegles && klRegles.depannage) &&
+      (event.isAttack() || use && (autre || touche || p.isShiftKeyDown()))) {
+    if (!autre) klSceptreDemande = p
+    event.setSwingHand(false)
+    event.setCanceled(true)
+    return
+  }
+  if (!use) return
   // Touche à peine relâchée, le serveur nous croit encore accroupis ce tour-ci. Il soignerait
   // et refuserait le bouclier, levé à l'écran seulement. Retenir le clic jusqu'au tour suivant.
   if (klBatonSoin(main) && !p.offHandItem.isEmpty() && (touche || p.isShiftKeyDown())) {
     if (!autre && touche) klSoinDemande = { joueur: p, id: String(main.id) }
-  } else if (!autre || !main.hasTag('creux:sceptres') || !(klEtat.classe == 'magicien' || klRegles && klRegles.depannage)) return
+  } else return
   event.setSwingHand(false)
   event.setCanceled(true)
 })
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ClientTickEvent$Post'), () => {
   let demande = klSoinDemande, p = Client.player
-  klSoinDemande = null
+  let sceptre = klSceptreDemande, enclume = klEnclumeDemande
+  klEnclumeDemande = null
+  if (enclume && enclume.joueur == p && !Client.screen && Client.gameMode && p.isAlive() && !p.isSpectator())
+    Client.gameMode.useItemOn(p, $KlMain.MAIN_HAND, enclume.hit)
+  klSceptreDemande = klSoinDemande = null
+  if (sceptre && sceptre == p && !Client.screen && p.isAlive() && !p.isSpectator() && String(p.mainHandItem.id) == KL_SCEPTRE)
+    p.sendData('creux_sceptre_clic', {})
   if (!p || !klEtat.ouvert || !demande && !p.isUsingItem() || Client.screen || !Client.gameMode || !p.isShiftKeyDown() ||
-      !klBatonSoin(p.mainHandItem) || p.offHandItem.isEmpty() || !p.isAlive() || p.isSpectator()) return
+      klEnclumeVisee() || !klBatonSoin(p.mainHandItem) || p.offHandItem.isEmpty() || !p.isAlive() || p.isSpectator()) return
   if (demande && (demande.joueur != p || demande.id != String(p.mainHandItem.id))) return
   if (p.isUsingItem()) {
     // Bouclier déjà levé : Minecraft absorbe les clics. Libérer la parade avant le soin.
@@ -45,7 +93,7 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.ClientT
         String(p.getUseItem().getUseAnimation()) != 'BLOCK') return
     Client.gameMode.releaseUsingItem(p)
   } else if (!demande) return
-  Client.gameMode.useItem(p, Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND)
+  Client.gameMode.useItem(p, $KlMain.MAIN_HAND)
 })
 
 // Deux cartes de présentation. L’arme tenue indique le style.
@@ -85,7 +133,7 @@ function klStylesMage(p, A, F, q, x, y, l, mien) {
   let s = q.sceptre, tenu = mien && Client.player ? String(Client.player.mainHandItem.id) : ''
   y = klDeuxStyles(p,A,q.styles,x,y,l,(style,i) => i ? tenu == style.image : s.batons.indexOf(tenu) >= 0)
   if (s.recette) y = klTexte(p,0,9,s.recette,x,y+9,l,A.ENCRE)
-  let soin = klMajuscule(klTouches(s.soinAccroupi ? '{key.use} pour soigner si la seconde main est libre.' : '{key.use} pour soigner.')) + ' Changement en ' + s.attente + '.'
+  let soin = klMajuscule(klTouches(s.soinAccroupi ? 'Bâton de lumière : {key.use} pour soigner si la seconde main est libre.' : 'Bâton de lumière : {key.use} pour soigner.')) + ' Changement en ' + s.attente + '.'
   y = klTexte(p,0,9,soin,x,y+9,l,A.ENCRE)
   y = klTroisPassifs(p,A,F,q,x,l,y,i => i == 2 ? ' · les deux' : ' · bâton')
   return klTexte(p,0,9,(q.etat ? q.etat.nom + ' · ' + klTouches('{key.kubejs.etat}') + '. ' : '') +

@@ -4,9 +4,9 @@
 let faReste = 0, faPart = 1, faMesure = null, faErreur = false
 function faArreter() { faReste = 0; faPart = 1; faMesure = null }
 NetworkEvents.dataReceived('creux_faucon', event => {
-  let n = 0
-  try { n = Math.max(0, Math.min(20, event.data.getInt('reste'))) } catch (err) {}
-  if (n && !faReste && typeof $EfxMod != 'undefined' && $EfxMod && efxPossede($EfxMod, 'faucon')) {
+  let n = 0, continu = false
+  try { n = Math.max(0, Math.min(20, event.data.getInt('reste'))); continu = event.data.getBoolean('continu') } catch (err) {}
+  if (n && !faReste && !continu && typeof $EfxMod != 'undefined' && $EfxMod && efxPossede($EfxMod, 'faucon')) {
     try { $EfxMod.faucon() } catch (err) { console.warn('[creux] geste du faucon : ' + err) }
   }
   if (n) faReste = n; else faArreter()
