@@ -1,6 +1,32 @@
 [
   {
     "date": "2026-12-31",
+    "titre": "Un nouveau pays",
+    "points": [
+      "Autour de Port-Sec : un lac, des cerisiers, de nouveaux sommets et de nouvelles grottes. La ville n'a pas bougé.",
+      "Les anciennes mines de l'est ont disparu avec l'ancien terrain."
+    ],
+    "numero": 40,
+    "accroche": "Sortez de la ville. Tout a changé.",
+    "rubriques": [
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Autour de Port-Sec : un lac, des cerisiers, de nouveaux sommets et de nouvelles grottes. La ville n'a pas bougé.",
+          "Les anciennes mines de l'est ont disparu avec l'ancien terrain."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Au loin, l'ancien paysage peut rester affiché jusqu'à votre passage sur place."
+        ]
+      }
+    ],
+    "fin": "Les cartes sont à refaire. Les bottes aussi."
+  },
+  {
+    "date": "2026-12-31",
     "titre": "Des pouvoirs qui se voient",
     "points": [
       "Classes : Voix forte, Élan, Parade, Défi, Repli, Ralliement et Grand coup se voient mieux et restent plus longtemps à l'écran.",
