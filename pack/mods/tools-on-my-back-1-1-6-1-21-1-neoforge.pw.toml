@@ -1,0 +1,8 @@
+name = "tools-on-my-back-1.1.6+1.21.1+neoforge.jar"
+filename = "tools-on-my-back-1.1.6+1.21.1+neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rQou28Z1/versions/y5YTmggL/tools-on-my-back-1.1.6%2B1.21.1%2Bneoforge.jar"
+hash-format = "sha512"
+hash = "7a9b916336e1712cfe47f3bd89705d494e45868eb21a04f6ad41bca603234791255c913ef9d9b175da951ecbb63a2358d18a038db2ef7c86ee7fdf2ea101bacf"

@@ -1,0 +1,8 @@
+name = "frames_map_3d-1.21.1-neoforge-21.1.259-1.0.17.jar"
+filename = "frames_map_3d-1.21.1-neoforge-21.1.259-1.0.17.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/10084/423/frames_map_3d-1.21.1-neoforge-21.1.259-1.0.17.jar"
+hash-format = "sha512"
+hash = "23151a845f5d6e3a5384bb1b72bb95786006703212a94c150afa6f540036458b1cadc34975e88768979d455f6aa76f22ff69a139ad69ea3fb6dce7d147b0364d"

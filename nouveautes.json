@@ -1,6 +1,47 @@
 [
   {
     "date": "2027-01-01",
+    "titre": "La collection",
+    "points": [
+      "Le 6 du pavé numérique : il ouvre votre livre de collection. Sans pavé numérique, choisissez une autre touche dans les options.",
+      "Collection : chaque nouvel objet ramassé s'inscrit dans le livre. À 20, 75 et 180 objets, vous recevez des méreaux. Le dernier palier ajoute un trophée à poser.",
+      "Cartes en relief : placez une carte remplie dans un cadre pour voir le terrain en 3D.",
+      "Arme dans le dos : l'arme ou l'outil que vous rangez reste visible sur vous.",
+      "Animations et skins : gestes plus naturels, skins en relief.",
+      "Herbes et feuilles : votre coup touche le monstre caché derrière l'herbe.",
+      "Établi : de nouveaux boutons répartissent, tournent ou vident la grille de fabrication."
+    ],
+    "numero": 51,
+    "accroche": "Un livre pour tous les objets trouvés, des cartes en relief et votre arme dans le dos.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Le 6 du pavé numérique : il ouvre votre livre de collection. Sans pavé numérique, choisissez une autre touche dans les options."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Collection : chaque nouvel objet ramassé s'inscrit dans le livre. À 20, 75 et 180 objets, vous recevez des méreaux. Le dernier palier ajoute un trophée à poser.",
+          "Cartes en relief : placez une carte remplie dans un cadre pour voir le terrain en 3D.",
+          "Arme dans le dos : l'arme ou l'outil que vous rangez reste visible sur vous.",
+          "Animations et skins : gestes plus naturels, skins en relief.",
+          "Herbes et feuilles : votre coup touche le monstre caché derrière l'herbe.",
+          "Établi : de nouveaux boutons répartissent, tournent ou vident la grille de fabrication."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir. Sans la mise à jour, la connexion est refusée."
+        ]
+      }
+    ],
+    "fin": "Oui, la terre compte. Non, elle ne compte pas double."
+  },
+  {
+    "date": "2027-01-01",
     "titre": "Un sac plus grand",
     "points": [
       "Appuyez sur E : votre inventaire gagne une ligne au niveau 17, une seconde au niveau 26.",

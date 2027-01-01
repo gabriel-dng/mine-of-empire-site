@@ -36,6 +36,11 @@ hash = "f47a984455c8ddf7423387d2bb2b577326ab7e0b3cf4d8b8d90f0829fe0b2779"
 metafile = true
 
 [[files]]
+file = "mods/cutthrough-v21-1-0-1-21-1-neoforge.pw.toml"
+hash = "ee0c5b90e159138c2b6860400aa5b79c7942ff6cd1c8cd0407ccb344adc4878f"
+metafile = true
+
+[[files]]
 file = "mods/enhanced-celestials-2-shaders-neoforge-1-21-1-2-0-0-4.pw.toml"
 hash = "26b69a23c62db586d72e509b9cf0d5cda9b103ac1656971669eb0ffa8dc487c6"
 metafile = true
@@ -111,11 +116,6 @@ hash = "82a03b60c21cafaa0f4f4196bbe3a2059242d7aebef02942be76e55b11ef76a7"
 metafile = true
 
 [[files]]
-file = "mods/balm-neoforge-1-21-1-21-0-64.pw.toml"
-hash = "f1cc4343d5efd04935c8134df874e55fab02ed8fd0662d18e866cf1b59c54d9d"
-metafile = true
-
-[[files]]
 file = "mods/chat-heads-0-15-7-neoforge-1-21.pw.toml"
 hash = "9508d6a8b3538b267e0697a55afef1ed45fa41e7319cdc56973d0bf672f7e5e5"
 metafile = true
@@ -126,8 +126,8 @@ hash = "0ad1859797d75fa0085b992c4007ac73fef6e0bc21ea4dc926d2f76e3d2ac997"
 metafile = true
 
 [[files]]
-file = "mods/creux-ecrans-0-23-10.pw.toml"
-hash = "f7606027cbdef14d0bea6c01d46aa7bb09436f45cce36dd6306f5dfa5f19d6cb"
+file = "mods/creux-ecrans-0-23-11.pw.toml"
+hash = "89ebd3728211c65cb58e768e6556a4eaa129042cde79d3ff6c819a34dc79c1ec"
 metafile = true
 
 [[files]]
@@ -261,6 +261,11 @@ hash = "034e0d984d1ebdaa70b2f918bbcbc3bddbdd6702f291399074da5a641c76d99c"
 metafile = true
 
 [[files]]
+file = "mods/notenoughanimations-neoforge-1-12-8-mc1-21-1.pw.toml"
+hash = "43386bb990d5227ea17c351319d64e98065cbe1de619fc0ef138d011969809f4"
+metafile = true
+
+[[files]]
 file = "mods/particlerain-4-0-5-1-21-1-neoforge.pw.toml"
 hash = "c41c5aed529e089ac72c58a6b5ae845f57685d804993c7601b219579bca13628"
 metafile = true
@@ -273,6 +278,11 @@ metafile = true
 [[files]]
 file = "mods/screenshot-viewer-1-3-4-neoforge-mc1-21-1.pw.toml"
 hash = "231bab1e63dde9c7b24be9a4a946ab1af881ec8292f2f673df3c5cd7b2e48533"
+metafile = true
+
+[[files]]
+file = "mods/skinlayers3d-neoforge-1-12-0-mc1-21-1.pw.toml"
+hash = "ed691aaa06979b57a277cd5a2da4f4b0c74d4d921eab23c9ca21a0467f05bcfe"
 metafile = true
 
 [[files]]
@@ -293,6 +303,11 @@ metafile = true
 [[files]]
 file = "mods/sodium-options-api-2-2-0-1-21-1-neoforge.pw.toml"
 hash = "fe3977dd0d5467e5b363beab0f8e04e59b5c2115a2acca78a109b07e3854a0eb"
+metafile = true
+
+[[files]]
+file = "mods/tools-on-my-back-1-1-6-1-21-1-neoforge.pw.toml"
+hash = "9f1ca64ecc3f23c2fa8d9fdb944dcaa073f21a937472a89a21ae95fed7f17e8e"
 metafile = true
 
 [[files]]
@@ -521,6 +536,11 @@ hash = "1501f580c354068d49e71e3ad25ae0a1a0f960c8db10193db5765fc335fac757"
 metafile = true
 
 [[files]]
+file = "mods/balm-neoforge-1-21-1-21-0-64.pw.toml"
+hash = "f1cc4343d5efd04935c8134df874e55fab02ed8fd0662d18e866cf1b59c54d9d"
+metafile = true
+
+[[files]]
 file = "mods/beautify-3-7-5-neoforge-1-21-1.pw.toml"
 hash = "6d865ec8c7a6d04c2dd618b6de791712227bcad82361d44396092fbfee525754"
 metafile = true
@@ -573,6 +593,11 @@ metafile = true
 [[files]]
 file = "mods/corpse-neoforge-1-21-1-1-1-22.pw.toml"
 hash = "37afe2b616a064a4d382351ae807c4137a131bfb0d6d89b3131a05816858a96b"
+metafile = true
+
+[[files]]
+file = "mods/craftingtweaks-neoforge-1-21-1-21-1-11.pw.toml"
+hash = "187a774a6e9666bde9e139f2ba641aa253607ddff4f0b0313d5fe3ef4ded9038"
 metafile = true
 
 [[files]]
@@ -661,6 +686,11 @@ hash = "e241427695078c38c13b89aa4b127c10b978daf52c336c00ae953d7ef13c1ecc"
 metafile = true
 
 [[files]]
+file = "mods/frames-map-3d-1-21-1-neoforge-21-1-259-1-0-17.pw.toml"
+hash = "e9c6da1627d41d1546026f4730a22a697f116b9d38ab702e4a40aae4f4ba48fa"
+metafile = true
+
+[[files]]
 file = "mods/ftb-library-neoforge-2101-1-41.pw.toml"
 hash = "0a1e38acfaf22f6ae6d8943757c53b59eee50e51c0845545f9bb1a607ca98c8b"
 metafile = true
@@ -713,6 +743,11 @@ metafile = true
 [[files]]
 file = "mods/immersive-paintings-neoforge-1-21-1-0-8-2.pw.toml"
 hash = "b33ceda3e251f55b888e6c8db02a1c510326304652f3c2f44b6009135e38d8a1"
+metafile = true
+
+[[files]]
+file = "mods/itemcollector-neoforge-1-21-1-2-1-0.pw.toml"
+hash = "7a30d1bda5fcf5e70799269073944cab089f17efd205ce4a84ed57f8d2bc3480"
 metafile = true
 
 [[files]]
@@ -4870,6 +4905,10 @@ file = "kubejs/assets/iris/lang/fr_fr.json"
 hash = "93a92de10202359d1dba6918ac31e8e6251295ae03a71d4251a8dbfb420293ab"
 
 [[files]]
+file = "kubejs/assets/itemcollector/lang/fr_fr.json"
+hash = "60af91e4b045c4fccc049457db78e5ae416916625758e9e194654f4ca3862435"
+
+[[files]]
 file = "kubejs/assets/jade/jade_themes/dark.json"
 hash = "e325c6bbba5e73d10249d8c56c1509e647d13e70d2382be4162e60dc21d9f726"
 
@@ -7403,7 +7442,7 @@ hash = "13cbf3cab74cff0c22a4473c39e9688bfaa03033a7c65ba97698459483fbda3a"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "8c015c0aef1b9c8c2ee7c7b70a547e14d676aa646bb3fb16519a46a9cf65f18e"
+hash = "5f0288770a455c4d3a06cbf7b3fc1cd06091a80db6047543b1615bb9afd4c1a9"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -7445,7 +7484,7 @@ preserve = true
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "cbd98bdf3a64a0677263ccc7065ae6c07b9e0a065d5e9efab75173f38b5fa3cb"
+hash = "e91290eb20f6ff932a531e4cc798ab85793b718a39f62e3287d3361f020056ff"
 
 [[files]]
 file = "config/dynamiccrosshair.json5"
@@ -7613,6 +7652,10 @@ hash = "9e2f21fc5849f3bb8acbab92bf9a6646f01a12f90831a43636281231b25d4f09"
 preserve = true
 
 [[files]]
+file = "config/itemcollector.json"
+hash = "b5e9d033a4a63429bfe4d48106c1f79dfd9998a14f6512adfa33cd1374f5ef68"
+
+[[files]]
 file = "config/jade/jade.json"
 hash = "94e6aad19a510de6d7a3089cb6b27cf8f9613e48233f415a9e7f97da629fe56b"
 preserve = true
@@ -7642,6 +7685,11 @@ file = "config/modernfix-mixins.properties"
 hash = "c81b098e3ddf444e95cc6bbebaee49c59eab9e144b75aa7383d7b38b372a540e"
 
 [[files]]
+file = "config/notenoughanimations.json"
+hash = "5fa1748a74d654fd95db9dd6b81a6fdd9ddfbd8ad7fa0878e8eea9829424bb55"
+preserve = true
+
+[[files]]
 file = "config/particlerain/config.json"
 hash = "0d7959ac9a37ecec49199ad416f0d588fadca4fb5eae73ce92c355e58b6a2d6a"
 preserve = true
@@ -7662,6 +7710,11 @@ hash = "108d8d0c4c42379dde37d75941328645d64398edd9ae59b535f0d8c2f7b09f3a"
 [[files]]
 file = "config/screenshot_viewer-client.toml"
 hash = "db3010a1283b9a07ae4b66dd2ba42f106b24c989290b5e53def0191bfe0a189f"
+preserve = true
+
+[[files]]
+file = "config/skinlayers.json"
+hash = "b8b8d69d98dcc35c89202959e94949eaecc73ab0c1bc08351832b6eff29f349a"
 preserve = true
 
 [[files]]
@@ -7690,6 +7743,11 @@ hash = "5e220651eaaf2571b6a3b8df181d9bbacf6cbea5331885b24930cf4eb5318188"
 preserve = true
 
 [[files]]
+file = "config/tools_on_my_back.json5"
+hash = "fe25fd0273aa053e5eb257e3845b4c779d7fa571f6285aee25044aa1eed58bb6"
+preserve = true
+
+[[files]]
 file = "journeymap/config/6.0/addons/addon.minecolonies.config"
 hash = "16e6b8fd4d5dce756727c9ebda468e0dda780ed6bbe27c03950f5179af502955"
 
@@ -7713,7 +7771,7 @@ hash = "62b7bc8cd21966431a0500d6277cef51aa72dab108f3e9c4a40c472e4c95823b"
 
 [[files]]
 file = "options.txt"
-hash = "176c05223bb8ab84d49a8c2c786aa11d87d74a7c39fb1dc4860e899f47b150b4"
+hash = "396c367aa68de89ed9f172ffead3300d20e3655256e79bd2f9bbd5c01f4f665a"
 preserve = true
 
 [[files]]
@@ -7728,8 +7786,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "615365df4be616ae7b3a67de29a0c25c08f979d991b0afbf4997669ed5c6254c"
+hash = "8ab3f19c3c9a9c503ca3f3a898d5f6656732a80bcf9278c9f247619d7f8ae83d"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "21294eccd241a944402ce5107c1f882f0cd3a45c105c071b13230b3960d3eae8"
+hash = "46f2a804695de526126c1d9226ac61ecb7156353fda98915c2805398812f6865"

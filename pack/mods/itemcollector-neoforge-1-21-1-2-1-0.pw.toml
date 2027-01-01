@@ -1,0 +1,8 @@
+name = "itemcollector-neoforge-1.21.1-2.1.0.jar"
+filename = "itemcollector-neoforge-1.21.1-2.1.0.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/10360/282/itemcollector-neoforge-1.21.1-2.1.0.jar"
+hash-format = "sha512"
+hash = "1ad3980e2f1fe7f69b7968fcbca617f03f0900eee53130cafd88b5391847077fd579cc84125be60e540100ed80996f578a88866c054519e68e88ac4b894774da"
