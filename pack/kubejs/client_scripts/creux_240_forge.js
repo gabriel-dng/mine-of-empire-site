@@ -143,8 +143,8 @@ function forgePlacer() {
 }
 function forgeGain(d) {
   let n = v => String(Math.round(v * 10) / 10).replace('.', ',') + ' %'
-  if (d.genre == 'arme') return 'Dégâts +' + n(d.gain * (d.palier + 1))
-  if (d.genre == 'armure') return 'Flèches et explosions −' + n(d.gain * (d.palier + 1))
+  if (d.genre == 'arme') return 'Dégâts : +' + n(d.gain * (d.palier + 1))
+  if (d.genre == 'armure') return 'Flèches et explosions : −' + n(d.gain * (d.palier + 1))
   return 'Bouclier plus solide'
 }
 function forgeVise(b, p, x, y, l, h) { return b && b.active && (b.isFocused() || p.dans(x, y, l, h)) }
@@ -296,7 +296,7 @@ function forgeDessiner(p, d, pile) {
     let vise = forgeVise(forgeBoutons[0], p, bx, by, bl, 22)
     p.pave(bx, by, bl, 22, 4, forgeSur ? FORGE_MANQUE : vise ? FA.LAITON_VISE : FA.LAITON)
     if (vise && forgeBoutons[0].isFocused()) p.contour(bx - 2, by - 2, bl + 4, 26, 6, 1.2, FA.BRUN)
-    p.centrer(1, 9.7, forgeAttente ? 'Un instant…' : forgeSur ? 'Sûr ? La vieille pièce est perdue' : d.report ? 'Détruire la vieille, garder la neuve' : 'Forger', x + FORGE_L / 2, by + 11, forgeSur ? FA.PAPIER : 0xff24170f | 0)
+    p.centrer(1, 9.7, forgeAttente ? 'Un instant…' : forgeSur ? 'Confirmer ? La vieille pièce sera détruite' : d.report ? 'Détruire la vieille, garder la neuve' : 'Forger', x + FORGE_L / 2, by + 11, forgeSur ? FA.PAPIER : 0xff24170f | 0)
   }
   if (forgeBoutons[0]) forgeBoutons[0].active = actif
   if (d.ville) forgeReserve(p, d, x, y + forgeCorps(), change)

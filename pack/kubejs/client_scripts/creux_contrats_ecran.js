@@ -7,7 +7,7 @@ function cdjTemps(v, section) {
   let periode = section == 'semaine' ? v.semaine : section == 'mois' ? v.mois : v
   if (!periode) return ''
   let j = periode.attente || periode.jours
-  return j ? 'Nouveaux contrats dans ' + j + ' j' : cdjDans(periode, 'Nouveaux contrats')
+  return j ? 'Nouveaux contrats dans ' + j + (j > 1 ? ' jours' : ' jour') : cdjDans(periode, 'Nouveaux contrats')
 }
 function cdjTexte(p, f, taille, texte, x, y, l, couleur) {
   if (l > 0 && texte) p.ecrire(f, taille, p.court(f, taille, String(texte), l), x, y, couleur)
@@ -143,7 +143,7 @@ function cdjFiche(a, p, v, r, x, y, l, h) {
   if (mois) cdjGrandCoffre(p, r, x, y, w, compact)
   else {
     let prix = cdjPrix(r)
-    let ville = prix ? '+' + cdjMonnaie(prix) + (r.verse ? (prix == 1 ? ' versé' : ' versés') : ' pour la ville') : r.fini ? 'Terminé sans méreaux' : 'Plafond atteint · XP et objets'
+    let ville = prix ? '+' + cdjMonnaie(prix) + (r.verse ? (prix == 1 ? ' versé' : ' versés') : ' pour la ville') : r.fini ? 'Terminé sans méreaux' : 'Plafond de la ville atteint : XP et objets'
     cdjTexte(p, 1, 10, ville, x, y + 10, r.coffre ? w - 56 : w, A.BRUN_FONCE)
     p.aplat(x, y + 16, w, .6, A.FILET)
     let qui = trio ? 'Par jauge pleine' : r.taille == 'perso' ? r.duree : 'Par participant'
@@ -184,7 +184,7 @@ function cdjTableauOnglets(a, p, v) {
     let fin = registre ? (a.l - 165) / 2 - e : l
     p.droite(1, 10, p.court(1, 10, texte, Math.max(0, fin - 105)), x + fin, y + 13, A.OR)
   }
-  if (!etroit) p.droite(0, 9.5, 'V / Maj + V · Onglets', x + a.l, y + 13, A.DOUX)
+  if (!etroit) p.droite(0, 9.5, 'Changez d’onglet : V / Maj + V', x + a.l, y + 13, A.DOUX)
   let lignes = cdjFiltre ? v.lignes.filter(r => !r.fini && r.n * 5 >= r.but * 3) : o.lignes
   if (!lignes.length) {
     let vide = cdjFiltre ? 'Aucun contrat presque fini' : 'Aucun contrat'

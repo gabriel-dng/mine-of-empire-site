@@ -605,8 +605,8 @@ if (QT.A) {
   ClientEvents.loggedOut(() => { qsRelu = false; qsRecevoir('') })
 }
 ItemEvents.modifyTooltips(e => {
-  e.add('creux:lanterne_lavoirs', Text.of('Main gauche · éclaire la route').gold())
-  e.add('creux:lanterne_lavoirs', Text.of('Monstres à 12 pas · 5 s par minute').gray())
-  e.add('creux:lanterne_lavoirs', Text.of('Guerrier · passe en Attaque sans bouclier').gray())
+  e.add('creux:lanterne_lavoirs', Text.of('En main gauche, éclaire la route.').gold())
+  e.add('creux:lanterne_lavoirs', Text.of('Révèle certains monstres jusqu’à 12 blocs, 5 secondes par minute au plus.').gray())
+  e.add('creux:lanterne_lavoirs', Text.of('Guerrier · Sans bouclier, vous passez en Attaque.').gray())
 })
 if (typeof FP_SOURCES != 'undefined') FP_SOURCES.coffres = 'Quête'

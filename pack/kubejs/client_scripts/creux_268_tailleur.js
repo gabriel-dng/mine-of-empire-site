@@ -141,7 +141,7 @@ function taDessiner(p, d) {
   let retrait = !d.solveig && d.choix && d.choix.cle == d.actuelle
   let effet = d.solveig && d.liste.find(f => f && f.cle == d.actuelle)
   if (effet || d.choix) p.centrer(1, 9.7, p.court(1, 9.7, effet ? 'Effet conservé · ' + effet.nom + ' · ' + effet.effet : d.choix.effet + ' · 4 pièces', zone), x + c.l / 2, y + 99, TA.BRUN_FONCE)
-  if (retrait) p.centrer(0, 9.7, 'Gratuit · aucun matériau rendu', x + c.l / 2, y + 123, TA.ENCRE_DOUCE)
+  if (retrait) p.centrer(0, 9.7, 'Le retrait est gratuit. Aucun matériau n’est rendu.', x + c.l / 2, y + 123, TA.ENCRE_DOUCE)
   else if (d.choix) d.cout.forEach((l, i) => {
     let a = x + 12 + i * (zone / 2 + 2)
     p.objet(l.objet, a, y + 114, 16)

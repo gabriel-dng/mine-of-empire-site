@@ -94,12 +94,12 @@ function metPersonnage(a,p,A,ancien) {
   let q=metProfil
   if (!q) return
   let e=q.effets, pct=n=>metDecimal(n*100)+' %'
-  let coups=i=>'Jusqu’à +'+pct(e.troupe[i])+' · chefs +'+pct(e.chef[i])
+  let coups=i=>'Jusqu’à +'+pct(e.troupe[i])+' (chefs : +'+pct(e.chef[i])+')'
   let effets=[
     ['Épée, hache et masse',coups(0)],
-    ['Tirs et trident · jusqu’à +'+pct(e.troupe[1])+' · chefs +'+pct(e.chef[1]),'Critiques jusqu’à +'+pct(e.critique)+' · esquive '+pct(e.esquive)],
-    [q.mana?'Réserve '+e.reserve+' · soins inchangés':'Sorts offensifs',coups(2)],
-    [e.resistance?'Dégâts reçus −'+pct(e.resistance)+' au mieux':'Aucune réduction supplémentaire','Rempart peut relever la limite des protections.'],
+    ['Tirs et trident : jusqu’à +'+pct(e.troupe[1])+' (chefs : +'+pct(e.chef[1])+')','Critiques jusqu’à +'+pct(e.critique)+', esquive '+pct(e.esquive)],
+    [q.mana?'Réserve de '+e.reserve+' mana (soins inchangés)':'Sorts offensifs',coups(2)],
+    [e.resistance?'Jusqu’à '+pct(e.resistance)+' de dégâts reçus en moins':'Aucune réduction supplémentaire','Rempart peut relever la limite des protections.'],
     [metDecimal(q.coeurs)+' cœurs au total','Gains du Coureur inclus']
   ]
   let cc={guerrier:'Guerrier',archer:'Archer',magicien:'Magicien',neutre:'Sans classe'}
@@ -162,29 +162,29 @@ const MET_POUVOIRS = [
   [['Glyphe lumineux','glyphe','glow_ink_sac'],['Attirer un objet','attirance','compass'],['Baliser le retour','balise_retour','soul_lantern'],['Passage collectif','passage','ender_pearl']]
 ]
 const MET_GESTE20 = [
-  'Face au tir, arme en main et bouclier baissé. Pendant 0,6 s, renvoyez une flèche pour un demi-coup.', 'Arc ou arbalète en main, visez un support à 16 blocs au plus. Une torche du sac.',
+  'Arme en main, parez une flèche de face en 0,6 seconde pour renvoyer la moitié d’un coup.', 'Arc ou arbalète en main, visez une surface jusqu’à 16 blocs pour poser une torche du sac.',
   'Pioche en main et sous terre, voyez dans le noir pendant une minute.',
   'Repérez les traces de trois bêtes sauvages visibles à 20 blocs.',
   'Au sol, face à une clôture proche, sautez par-dessus.',
-  'Graines en main, visez le dessus des sillons. Jusqu’à quatre plants.',
-  'Visez le dessus du sol, blocs en main. Jusqu’à trois poses payées du sac.',
-  'Cisailles en main, visez le feuillage naturel. Jusqu’à trois blocs.',
+  'Graines en main, visez le dessus des sillons pour planter jusqu’à quatre graines.',
+  'Blocs de construction en main, visez le dessus du sol pour en poser jusqu’à trois.',
+  'Cisailles en main, visez un feuillage naturel pour tailler jusqu’à trois blocs.',
   'Ligne en eau libre, offrez une graine de blé pour gagner deux secondes d’attente.',
   'Plat en main, visez trois cadres à plat sur une table. Une portion par cadre vide.',
   'Tracez un signe de lumière sur la surface visée à 12 blocs au plus.'
 ]
 const MET_EXPLICATIONS = [
-  ['', 'À 3 blocs, arrêtez un tir, un sort ou une charge détectable. 40 % du coup et 1 s de vertige.', 'À 3 blocs, frappez à 30 %. Pendant 3 s, arme bloquée et jusqu’à +10 % de la base pour le groupe.', 'Foncez sur 8 blocs. 60 % du coup sur 4 ennemis au plus. Arrêt avant le vide et les murs.'],
+  ['', 'Jusqu’à 3 blocs, coupe certains tirs, sorts ou charges : 40 % de l’arme, étourdit 1 seconde.', 'Jusqu’à 3 blocs : 30 % de l’arme, ne frappe plus 3 secondes, subit jusqu’à +10 % du groupe.', 'Foncez jusqu’à 8 blocs : 60 % de l’arme sur 4 ennemis au plus, arrêt avant les obstacles.'],
   ['Fixer une torche sur la paroi visée.', 'Arc ou arbalète en main, envoyez un signal orange au-dessus de vous.', 'Se hisser à un point d’ancrage visible.', 'Tendre une ligne que les autres peuvent emprunter.'],
-  ['Éclairer le front de taille.', 'Pioche en main, écoutez dans un rayon de quatre blocs. Le son indique la présence de minerai.', 'Pioche en main, visez un mur de roche profond. Marches montantes, descendantes si vous êtes accroupi. Confirmez sous 8 s. Repos de 1 min.', 'Pioche en main, visez un mur de roche profond. Galerie de 3 × 3. Confirmez sous 8 s. Le terrain peut refuser. Repos de 2 min.'],
+  ['Éclairer le front de taille.', 'Pioche en main, écoutez dans un rayon de quatre blocs. Le son indique la présence de minerai.', 'Pioche en main, visez un mur de roche profond pour creuser un escalier (descendant si accroupi). Confirmez sous 8 secondes. Repos : 1 minute.', 'Pioche en main, visez un mur de roche profond pour creuser une galerie de 3 × 3. Confirmez sous 8 secondes. Le terrain peut refuser. Repos : 2 minutes.'],
   ['Voir les empreintes du gibier.', 'Appelez jusqu’à deux bêtes sauvages visibles à douze blocs.', 'Approcher sans effrayer sa proie.', 'Suivre la piste du grand cerf pour son trophée.'],
-  ['Franchir une haie en courant.', 'Après 15 s au calme, glissez dans un passage haut d’un bloc.', 'Traverser une étendue d’eau en courant.', 'Donner le même train à ses compagnons.'],
+  ['Franchir une haie en courant.', 'Après 15 secondes au calme, glissez dans un passage haut d’un bloc.', 'Traverser une étendue d’eau en courant.', 'Donner le même train à ses compagnons.'],
   ['Semer en ligne avec ses graines.', 'Graines, carotte ou pomme de terre en main, appelez six bêtes nées chez vous à dix blocs.', 'Préparer plusieurs sillons à la houe.', 'Moissonner les plants mûrs d’un champ.'],
   ['Aligner plusieurs blocs du sac.', 'Visez un bloc simple que vous venez de poser. Pendant une minute, échangez-le contre celui en main.', 'Monter un mur avec ses matériaux.', 'Prévisualiser puis bâtir un étage avec les blocs du sac.'],
-  ['Couper les branches du tronc.', 'Cisailles en main, au bord du vide près du tronc, descendez au ralenti pendant 3 s.', 'Replanter plusieurs pousses du sac.', 'Visez la terre avec une pousse d’épicéa ou des cisailles. Confirmez sous 8 s. Quatre pousses du sac, 20 blocs de haut. Repos de 1 h. Ce bois ne fait pas progresser.'],
+  ['Couper les branches du tronc.', 'Cisailles en main, au bord du vide près du tronc, descendez au ralenti pendant 3 secondes.', 'Replanter plusieurs pousses du sac.', 'Visez la terre à ciel ouvert et confirmez sous 8 secondes. Quatre pousses d’épicéa du sac donnent un arbre de 20 blocs (repos : 1 heure). Ce bois ne fait pas progresser.'],
   ['Amorcer la zone de pêche.', 'Canne en main, lancez plus loin ou relancez votre flotteur pendant les premiers instants du vol.', 'Remonter des prises décoratives de la lave.', 'Pêcher un trophée à exposer.'],
   ['Présenter son plat sur une assiette.', 'Visez un feu de camp allumé pour y déposer jusqu’à quatre portions du même aliment cru.', 'Flamber le plat préparé.', 'Partager un repas qui retarde la faim hors combat.'],
-  ['Tracer un signe qui éclaire.', 'Visez un objet que vous avez jeté à dix blocs au plus. Il revient dans votre sac.', 'Poser un repère pour le retour.', 'Rejoindre sa balise dans le même monde. Une perle, retour sous 60 s. Repos de 20 min.']
+  ['Tracer un signe qui éclaire.', 'Visez un objet que vous avez jeté à dix blocs au plus. Il revient dans votre sac.', 'Poser un repère pour le retour.', 'Aperçu : permettra au groupe de rejoindre votre balise contre une perle, avec retour sous 60 secondes (repos : 20 minutes).']
 ]
 // Les rangs suivants renforcent le geste du niveau 15, y compris au niveau 50.
 const MET_PROGRES = [
@@ -347,7 +347,7 @@ function metJauge(p,A,i,x,y,w,papier) {
   p.ecrire(3,12,p.court(3,12,v.max?'Maîtrise atteinte':'Encore '+metUnite(i,v.reste),w),x,y,encre)
   p.jauge(x,y+8,w,5,v.part,papier?A.VIDE:A.CREUX,papier?A.BRUN:A.LAITON)
   p.ecrire(1,9.7,v.max?metUnite(i,v.total):metNombre(v.fait)+' / '+metUnite(i,v.besoin),x,y+27,doux)
-  if (!v.max) p.droite(1,9.7,'Niv. '+(v.n+1),x+w,y+27,doux)
+  if (!v.max) p.droite(1,9.7,'Niveau '+(v.n+1),x+w,y+27,doux)
 }
 function metEntete(p,A,i,x,y,w,papier) {
   let q=MET_LISTE[i], v=metLignes[i]
@@ -386,12 +386,12 @@ function metPapier(a,p,A,i,x,y,w,h) {
   if (effet) {
     let titre=effet[6]?'Progression':metDetail?'Pouvoir':'Prochain pouvoir'
     p.ecrire(3,10.5,titre,x,y+19,A.ENCRE)
-    p.droite(1,9.7,'Niv. '+effet[0],x+w,y+19,A.BRUN_FONCE)
+    p.droite(1,9.7,'Niveau '+effet[0],x+w,y+19,A.BRUN_FONCE)
     let taille=Math.min(64,Math.max(28,h-182))
     metIco(p,A,effet[2],effet[3],x+(w-taille)/2,y+27,taille)
     p.centrer(3,12,p.court(3,12,effet[1],w),x+w/2,y+40+taille,A.ENCRE)
     let geste=effet[5] && effet[7] && [20,30,40,50].indexOf(effet[0])>=0
-    let etat=effet[6]?(effet[0]<=v.n?'Atteint':'À atteindre'):effet[5]?(geste?'Débloqué':'Actif'):effet[0]>=15 && !effet[7]?'Aperçu · effet à venir':'À obtenir'
+    let etat=effet[6]?(effet[0]<=v.n?'Atteint':'À atteindre'):effet[5]?(geste?'Débloqué':'Actif'):effet[0]>=15 && !effet[7]?'Aperçu : effet à venir':'À obtenir'
     p.centrer(1,9.7,etat,x+w/2,y+55+taille,A.BRUN_FONCE)
     if (metDetail) {
       let bas=y+h-32, bouton=geste&&metG
@@ -405,7 +405,7 @@ function metPapier(a,p,A,i,x,y,w,h) {
       if (bouton) {
         let choisi=metEstEquipe(i,effet[0])
         let lettre=typeof gmLettre=='function'?gmLettre():'?'
-        a.bouton('metEquiper',x,bas-26,w,22,p.court(1,9.7,(choisi?'Équipé · ':'Équiper · ')+lettre,w-8),A.STYLE_PAPIER,null,true,()=>{
+        a.bouton('metEquiper',x,bas-26,w,22,p.court(1,9.7,(choisi?'Équipé : ':'Équiper : ')+lettre,w-8),A.STYLE_PAPIER,null,true,()=>{
           Client.player.sendData('creux_metier_utiliser',{metier:MET_LISTE[i][0],niveau:effet[0],equiper:true})
         })
       }
@@ -526,7 +526,7 @@ function metFichePoints(a,p,A) {
   }
   if(effet) {
     texte(effet[4],false)
-    if (!effet[6] && effet[0]>=15 && !effet[7]) texte('Aperçu · effet à venir',true)
+    if (!effet[6] && effet[0]>=15 && !effet[7]) texte('Aperçu : effet à venir',true)
     else if (!effet[6] && effet[0]==15 && i!=9) texte('Automatique',true)
     if ([20,30,40,50].indexOf(effet[0])>=0 && (i==0||effet[0]<=30)) texte(i==0?'Épée, hache ou masse.':[3,4,10].indexOf(i)>=0?'Geste à main vide.':'Geste avec l’outil en main.',false)
   }
@@ -555,7 +555,7 @@ function metFichePoints(a,p,A) {
     if (g) {
       let equipe=metEstEquipe(i,effet[0])
       let touche=typeof gmLettre=='function'?gmLettre():'?'
-      a.bouton('metEquiper',x,bas-26,col,22,p.court(1,9.7,(equipe?'Équipé · ':'Équiper · ')+touche,col-8),A.STYLE_PAPIER,null,true,()=>{
+      a.bouton('metEquiper',x,bas-26,col,22,p.court(1,9.7,(equipe?'Équipé : ':'Équiper : ')+touche,col-8),A.STYLE_PAPIER,null,true,()=>{
         Client.player.sendData('creux_metier_utiliser',{metier:q[0],niveau:effet[0],equiper:true})
       })
     }

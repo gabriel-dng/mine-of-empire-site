@@ -59,7 +59,7 @@ function cdjContenu(a, p) {
     if (actif || vise) p.pave(x, haut, l - 4, ligne - 1, 4, actif ? A.PAPIER : A.BOIS_VISE)
     let c = actif ? A.ENCRE : A.CRAIE
     p.objet(r.icone, x + 5, haut + 2, 16)
-    p.ecrire(0, 9.5, i == 9 ? 'Personnel' : r.duree, x + 26, haut + 13, actif ? A.BRUN_FONCE : A.OR)
+    p.ecrire(0, 8.5, i == 9 ? 'Personnel' : r.duree, x + 26, haut + 13, actif ? A.BRUN_FONCE : A.OR)
     let compteur = r.n >= r.but ? 'Fait' : r.n + ' / ' + r.but
     p.ecrire(2, 10, p.court(2, 10, r.titre, l - 98 - p.largeur(1, 10, compteur)), x + 79, haut + 13, c)
     p.droite(1, 10, compteur, x + l - 12, haut + 13, c)
@@ -86,7 +86,7 @@ function cdjContenu(a, p) {
   if (r.chasse) notes.unshift('2 prises par jour et par coin de 48 pas.')
   notes.filter(t => t).forEach((t, i) =>
     p.ecrire(0, 9.4, t, X, y + 174 + i * 13, A.ENCRE_DOUCE))
-  if (v.plafondTravail) p.ecrire(1, 9.7, 'Travail · ' + v.travail + '/' + v.plafondTravail + '   Ville · ' + v.paie + '/' + v.plafond, X, y + 219, A.BRUN_FONCE)
+  if (v.plafondTravail) p.ecrire(1, 9.7, 'Méreaux · Travail ' + v.travail + '/' + v.plafondTravail + ' · Ville ' + v.paie + '/' + v.plafond, X, y + 219, A.BRUN_FONCE)
   a.finDefiler()
 }
 // D-361. Le rang dans « Ce soir » peut changer à chaque message.

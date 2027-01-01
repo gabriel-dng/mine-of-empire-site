@@ -37,7 +37,7 @@ function maLigne(a, p, v, n, x, y, w, h) {
   let A = $AvAppli, choisi = n.cle == maChoix, e = n.etat, prix = n.prix === undefined ? '' : avNombre(n.prix)
   let muet = maLectureSeule(v.mairie), prendre = e == 'prendre' && !muet && !!v.mairie.jeton
   let mot = e == 'acheter' || e == 'cher' || e == 'verrou' ? prix : e == 'prendre' ? muet ? 'À prendre' : 'Prendre' : e == 'fait' ? 'Acquis' : e == 'poser' ? 'À poser' : 'En attente'
-  let sous = e == 'verrou' ? 'Après ' + n.avant.join(', ') : e == 'cher' ? 'Manque ' + avNombre(n.prix - v.mairie.solde) + ' pts' : e == 'prendre' ? 'Déjà à vous' : MA_COURT[n.cle] || n.phrase
+  let sous = e == 'verrou' ? 'Après ' + n.avant.join(', ') : e == 'cher' ? 'Manque ' + avNombre(n.prix - v.mairie.solde) + ' points' : e == 'prendre' ? 'Déjà à vous' : MA_COURT[n.cle] || n.phrase
   let b = Math.min(w * .43, p.largeur(1, 9, mot) + 10), bx = x + w - b - 5
   let vise = a.zone('ma_' + n.cle, x, y, prendre ? w - b - 6 : w, h, () => { maChoix = n.cle })
   if (choisi || vise) p.pave(x, y, w, h, 3, A.BOIS_VISE)
@@ -268,7 +268,7 @@ function maArbrePage(a, p, v) {
   let vise = a.zone('ma_zoom',cx-27,haut+h-17,54,14,() => { maCadrer(maSection ? '' : famille.cle) })
   p.pave(cx-27,haut+h-17,54,14,3,vise ? or : 0xff433023|0)
   p.centrer(1,9,retour,cx,haut+h-10,vise ? noir : clair)
-  let info = avMot && Date.now()-avMotA<5000 ? avMot : 'Or   Acquis       · · ·   Achat possible       !   Part à prendre       Molette   Zoom'
+  let info = avMot && Date.now()-avMotA<5000 ? avMot : 'Or : acquis   · · · : achat possible   ! : part à prendre   Molette : zoomer'
   let corps = 9
   while (corps>8 && p.largeur(1,corps,info)>l) corps-=.5
   p.centrer(1,corps,info,cx,haut+h+8,A.CRAIE)
@@ -302,19 +302,19 @@ function maParchemin(a, p, v, n, x, y, w, h) {
   let suite = famille.noeuds.filter(q => q.apres.includes(n.cle)).map(q => q.nom)
   if (e == 'verrou') {
     let details = n.avant.filter(t => !n.apres.some(k => t.indexOf(maProjet(m,k).nom) == 0))
-    texte('Requis · '+(n.requis ? [n.requis].concat(details) : n.avant).join(' · '),0xff8a391c|0)
+    texte('Prérequis : '+(n.requis ? [n.requis].concat(details) : n.avant).join(' · '),0xff8a391c|0)
   }
-  else if (n.requis && !n.rang) texte('Requis · '+n.requis+' · rempli',A.ENCRE_DOUCE)
-  if (suite.length) texte('Ouvre ensuite · '+suite.join(', '),A.ENCRE_DOUCE)
+  else if (n.requis && !n.rang) texte('Prérequis rempli : '+n.requis,A.ENCRE_DOUCE)
+  if (suite.length) texte('Débloque ensuite : '+suite.join(', '),A.ENCRE_DOUCE)
   if (e == 'acheter' && !n.rang) {
     p.aplat(x+9,bas-46,W,.6,0x66866136)
-    p.ecrire(1,9,'Trésor après achat',x+9,bas-35,A.ENCRE_DOUCE)
-    p.droite(1,9,avNombre(m.solde-n.prix)+' pts',x+w-9,bas-35,encre)
+    p.ecrire(1,9,'Points après achat',x+9,bas-35,A.ENCRE_DOUCE)
+    p.droite(1,9,avNombre(m.solde-n.prix)+' points',x+w-9,bas-35,encre)
   }
-  if (e == 'acheter' && n.rang) texte('Trésor après achat · '+avNombre(m.solde-n.prix)+' pts',encre)
-  if (e == 'cher') texte('Manque '+avNombre(n.prix-m.solde)+' pts',encre)
+  if (e == 'acheter' && n.rang) texte('Points après achat : '+avNombre(m.solde-n.prix),encre)
+  if (e == 'cher') texte('Il manque '+avNombre(n.prix-m.solde)+' points.',encre)
   if (e == 'prendre') texte(n.commun ? 'Lot unique pour la ville.' : 'Votre part vous attend.',encre)
-  if (n.bonus && !n.pose && !n.rang) texte('Bannière · '+n.bonus,encre)
+  if (n.bonus && !n.pose && !n.rang) texte('Bonus en bannière : '+n.bonus,encre)
   if (maLectureSeule(m)) { p.centrer(1,10,'En survie seulement',cx,bas-20,encre); return }
   let envoyer = (action, confirme) => {
     if (v != avVue || Date.now() < maGel) return false
@@ -327,7 +327,7 @@ function maParchemin(a, p, v, n, x, y, w, h) {
   let guide = () => avAgir('repere tableau')
   if (e == 'acheter' || e == 'prendre') {
     let cle = e + n.cle + n.rang + '/' + n.prix, pret = maConfirmation == cle && Date.now() < maJusque
-    let t = e == 'prendre' ? n.commun ? 'Prendre pour la ville' : 'Prendre ma part' : (pret ? 'Confirmer' : 'Acheter') + ' · ' + avNombre(n.prix) + ' pts'
+    let t = e == 'prendre' ? n.commun ? 'Prendre pour la ville' : 'Prendre ma part' : (pret ? 'Confirmer' : 'Acheter') + ' · ' + avNombre(n.prix) + ' points'
     bouton('action', m.jeton ? t : 'Me guider', 0, () => {
       if (!m.jeton) guide()
       else if (e == 'acheter' && !pret) { maConfirmation = cle; maJusque = Date.now() + 5000 }
@@ -335,11 +335,11 @@ function maParchemin(a, p, v, n, x, y, w, h) {
     })
   } else if (n.rang && n.cle == 'fontaine') bouton('eau', m.jeton ? 'Remplir mon seau' : 'Me guider', 0, () => m.jeton ? envoyer('remplir') : guide())
   else if (n.rang && n.cle == 'illuminations') bouton('clair', 'Éclairer le chemin', 0, () => { if (envoyer('clair')) Java.loadClass('fr.creux.ecrans.Navigation').quitter() })
-  else if (e == 'verrou' || e == 'cher') p.centrer(3, 12, avNombre(n.prix) + ' pts', cx, bas - 18, encre)
+  else if (e == 'verrou' || e == 'cher') p.centrer(3, 12, avNombre(n.prix) + ' points', cx, bas - 18, encre)
   if (n.bonus && n.pose) {
     let cle = 'hisser' + n.cle + m.banniere, pret = maConfirmation == cle && Date.now() < maJusque
-    if (m.banniere == n.cle) p.centrer(1, 9.5, 'Bannière · ' + n.bonus, cx, bas - 41, encre)
-    else bouton('hisser', !m.jeton ? 'Me guider' : pret ? 'Remplacer la bannière ?' : 'Hisser · ' + n.bonus, 1, () => {
+    if (m.banniere == n.cle) p.centrer(1, 9.5, 'Bannière active : ' + n.bonus, cx, bas - 41, encre)
+    else bouton('hisser', !m.jeton ? 'Me guider' : pret ? 'Remplacer la bannière ?' : 'Hisser la bannière (' + n.bonus + ')', 1, () => {
       if (!m.jeton) guide()
       else if (m.banniere && !pret) { maConfirmation = cle; maJusque = Date.now() + 5000 }
       else envoyer('hisser', pret)

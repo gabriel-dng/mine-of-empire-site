@@ -106,7 +106,7 @@ function cpeVentes(p, x, y, l, h, s) {
       () => cpeAction('ventes', 'surplus', { cle: o.cle, jour: d.jour }))
   })
   let b = y + 104 * s, th = 25 * s, tw = (r - Math.max(0, d.trouvailles.length - 1) * 4) / Math.max(1, d.trouvailles.length), nom = ''
-  p.ecrire(1, 8.7, 'Vos trouvailles · ' + d.reprises + ' encore', X, b, A.ENCRE)
+  p.ecrire(1, 8.7, d.reprises > 0 ? 'Vos trouvailles : encore ' + d.reprises + (d.reprises > 1 ? ' ventes' : ' vente') : 'Vos trouvailles : reprise au prochain arrivage', X, b, A.ENCRE)
   d.trouvailles.forEach((o, i) => {
     let u = X + i * (tw + 4), v = b + 4, ok = cpcPeutVendre(o), id = 'trouvaille:' + o.cle
     let sur = cpaZone(p, id, u, v, tw, th, () => { if (ok) cpeAction('ventes', 'vendre', { cle: o.cle }) })
@@ -116,7 +116,7 @@ function cpeVentes(p, x, y, l, h, s) {
     p.objet(cpcPile(o.objet), u + 2, v + 1, ic)
     p.ecrire(1, 7.5, p.court(1, 7.5, titre, tw - ic - 6), u + ic + 4, v + 8, ok ? A.ENCRE : A.ENCRE_DOUCE)
     p.centrer(1, 7.5, '+' + o.paie + ' · ' + ((o.n || 1) > 1 ? o.sac + '/' + o.n : o.sac), u + tw / 2, v + th - 5, ok ? A.ENCRE : A.ENCRE_DOUCE)
-    if (sur) nom = cpaNom(o) + ((o.n || 1) > 1 ? ' · Lot de ' + o.n : '')
+    if (sur) nom = cpaNom(o) + ((o.n || 1) > 1 ? ' (lot de ' + o.n + ')' : '')
   })
   let bas = y + h - 4
   let retour = cpeRetour && cpeRetour.section == 'ventes' && Date.now() < cpeRetour.fin
@@ -267,7 +267,7 @@ function cpePeindre(p) {
   p.ecrire(3, p.h < 285 ? 15 : 18, 'Le marchand', x, base, A.CRAIE)
   let solde = String(d.solde), sw = cpaSommeL(p, solde, 13)
   cpaSomme(p, solde, D - sw, base, 13, A.OR)
-  p.droite(0, 9.3, 'La ville garde ' + d.reserve, D - sw - 9, base - 1, A.DOUX)
+  p.droite(0, 9.3, 'Réserve minimale : ' + d.reserve + ' méreaux', D - sw - 9, base - 1, A.DOUX)
   cpeAcheter(p, x, y, gauche, h)
   cpeVentes(p, rx, y, r, vh, s)
   cpeCommandes(p, rx, y + vh + 7, r, h - vh - 7, s)
