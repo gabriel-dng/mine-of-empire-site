@@ -1,6 +1,45 @@
 [
   {
     "date": "2027-01-01",
+    "titre": "Un sac plus grand",
+    "points": [
+      "Appuyez sur E : votre inventaire gagne une ligne au niveau 17, une seconde au niveau 26.",
+      "Ville du ciel : à la mairie (Chantiers, Ville), vue du dessus pour déplacer un bâtiment (droits requis).",
+      "Ressac : nouvelle gemme (Triomphes, 250 creepers). À l'enclume, elle repousse, ralentit ou cloue selon l'arme.",
+      "Messager et sapeur : dans les bandes, arrêtez le messager qui fuit. Un coup ou une flèche désarme la charge qui siffle.",
+      "Carquois (V) et Livre des effets (H) : V change et affiche votre flèche. H liste vos effets connus (Équipement).",
+      "Cinq petits gestes : le sandwich aux œufs protège un garde. Le ragoût de bœuf soigne sous pluie ou neige. La chair putréfiée au fumoir soigne votre chien. Les bulles aux Lavoirs accélèrent la pêche. Descendre accroupi avec une laisse attache votre cheval à une barrière."
+    ],
+    "numero": 50,
+    "accroche": "Votre sac s'agrandit, et la ville se déplace vue du ciel.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur E : votre inventaire gagne une ligne au niveau 17, une seconde au niveau 26."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Ville du ciel : à la mairie (Chantiers, Ville), vue du dessus pour déplacer un bâtiment (droits requis).",
+          "Ressac : nouvelle gemme (Triomphes, 250 creepers). À l'enclume, elle repousse, ralentit ou cloue selon l'arme.",
+          "Messager et sapeur : dans les bandes, arrêtez le messager qui fuit. Un coup ou une flèche désarme la charge qui siffle.",
+          "Carquois (V) et Livre des effets (H) : V change et affiche votre flèche. H liste vos effets connus (Équipement).",
+          "Cinq petits gestes : le sandwich aux œufs protège un garde. Le ragoût de bœuf soigne sous pluie ou neige. La chair putréfiée au fumoir soigne votre chien. Les bulles aux Lavoirs accélèrent la pêche. Descendre accroupi avec une laisse attache votre cheval à une barrière."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir. Sans la mise à jour, la connexion est refusée."
+        ]
+      }
+    ],
+    "fin": "Deux lignes de plus, et votre sac sera plein en cinq minutes."
+  },
+  {
+    "date": "2027-01-01",
     "titre": "Changer de classe",
     "points": [
       "Appuyez sur K, puis ouvrez « Ma classe » : la fiche de chaque classe dit ce que vous perdez et ce que vous gardez.",

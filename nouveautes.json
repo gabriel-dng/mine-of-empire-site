@@ -1,5 +1,208 @@
 [
   {
+    "date": "2027-01-01",
+    "titre": "Un sac plus grand",
+    "points": [
+      "Appuyez sur E : votre inventaire gagne une ligne au niveau 17, une seconde au niveau 26.",
+      "Ville du ciel : à la mairie (Chantiers, Ville), vue du dessus pour déplacer un bâtiment (droits requis).",
+      "Ressac : nouvelle gemme (Triomphes, 250 creepers). À l'enclume, elle repousse, ralentit ou cloue selon l'arme.",
+      "Messager et sapeur : dans les bandes, arrêtez le messager qui fuit. Un coup ou une flèche désarme la charge qui siffle.",
+      "Carquois (V) et Livre des effets (H) : V change et affiche votre flèche. H liste vos effets connus (Équipement).",
+      "Cinq petits gestes : le sandwich aux œufs protège un garde. Le ragoût de bœuf soigne sous pluie ou neige. La chair putréfiée au fumoir soigne votre chien. Les bulles aux Lavoirs accélèrent la pêche. Descendre accroupi avec une laisse attache votre cheval à une barrière."
+    ],
+    "numero": 50,
+    "accroche": "Votre sac s'agrandit, et la ville se déplace vue du ciel.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur E : votre inventaire gagne une ligne au niveau 17, une seconde au niveau 26."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Ville du ciel : à la mairie (Chantiers, Ville), vue du dessus pour déplacer un bâtiment (droits requis).",
+          "Ressac : nouvelle gemme (Triomphes, 250 creepers). À l'enclume, elle repousse, ralentit ou cloue selon l'arme.",
+          "Messager et sapeur : dans les bandes, arrêtez le messager qui fuit. Un coup ou une flèche désarme la charge qui siffle.",
+          "Carquois (V) et Livre des effets (H) : V change et affiche votre flèche. H liste vos effets connus (Équipement).",
+          "Cinq petits gestes : le sandwich aux œufs protège un garde. Le ragoût de bœuf soigne sous pluie ou neige. La chair putréfiée au fumoir soigne votre chien. Les bulles aux Lavoirs accélèrent la pêche. Descendre accroupi avec une laisse attache votre cheval à une barrière."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir. Sans la mise à jour, la connexion est refusée."
+        ]
+      }
+    ],
+    "fin": "Deux lignes de plus, et votre sac sera plein en cinq minutes."
+  },
+  {
+    "date": "2027-01-01",
+    "titre": "Changer de classe",
+    "points": [
+      "Appuyez sur K, puis ouvrez « Ma classe » : la fiche de chaque classe dit ce que vous perdez et ce que vous gardez.",
+      "Changer de classe : au niveau 50, pour 10 méreaux de la bourse de la ville. Vous repartez du niveau 1 dans la nouvelle classe."
+    ],
+    "numero": 49,
+    "accroche": "Au niveau 50, vous pouvez repartir avec une autre classe.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur K, puis ouvrez « Ma classe » : la fiche de chaque classe dit ce que vous perdez et ce que vous gardez."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Changer de classe : au niveau 50, pour 10 méreaux de la bourse de la ville. Vous repartez du niveau 1 dans la nouvelle classe."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Vous gardez votre équipement, vos métiers, vos quêtes, vos chevaux et vos chiens.",
+          "Vous perdez l'expérience de classe, les cœurs gagnés par les niveaux et les pouvoirs des niveaux 10, 15 et 25.",
+          "Le jeu demande deux confirmations. La ville garde toujours 20 méreaux en réserve.",
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Le guerrier qui se met à l'arc a demandé où se trouvait la poignée."
+  },
+  {
+    "date": "2027-01-01",
+    "titre": "Une garde qui vous suit",
+    "points": [
+      "Chez Gaspard, à la taverne : engagez une recrue à demeure. Elle coûte 30 méreaux à la bourse de la ville.",
+      "La compagnie : une recrue à demeure garde la ville sans contrat à renouveler. Vous pouvez améliorer son équipement.",
+      "L'escorte : demandez-lui de vous suivre, à la taverne ou en cliquant sur elle. Si elle est loin, un repère sur la carte vous mène à elle.",
+      "Des menus plus clairs : la mairie, l'étal, la forge, les contrats et les enchantements parlent en phrases complètes.",
+      "Mercenaires : ils ne poursuivent plus un monstre hors de la ville."
+    ],
+    "numero": 48,
+    "accroche": "Une recrue peut rester pour de bon, et vous accompagner.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Chez Gaspard, à la taverne : engagez une recrue à demeure. Elle coûte 30 méreaux à la bourse de la ville."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "La compagnie : une recrue à demeure garde la ville sans contrat à renouveler. Vous pouvez améliorer son équipement.",
+          "L'escorte : demandez-lui de vous suivre, à la taverne ou en cliquant sur elle. Si elle est loin, un repère sur la carte vous mène à elle.",
+          "Des menus plus clairs : la mairie, l'étal, la forge, les contrats et les enchantements parlent en phrases complètes."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Mercenaires : ils ne poursuivent plus un monstre hors de la ville."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Une recrue ne quitte pas la vallée. Si elle tombe, elle se repose, puis reprend son poste.",
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Gaspard précise que les repas de la garde ne sont pas compris."
+  },
+  {
+    "date": "2027-01-01",
+    "titre": "La carte retrouve vos buts",
+    "points": [
+      "La carte : vos buts en cours y sont marqués.",
+      "Repères : les buts de vos quêtes s'affichent de nouveau sur la carte.",
+      "Pêche : Amorcer marche aussi quand le flotteur danse sur l'eau."
+    ],
+    "numero": 47,
+    "accroche": "Une petite mise à jour de corrections.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "La carte : vos buts en cours y sont marqués."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Repères : les buts de vos quêtes s'affichent de nouveau sur la carte.",
+          "Pêche : Amorcer marche aussi quand le flotteur danse sur l'eau."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "La carte s'excuse. Elle s'était perdue."
+  },
+  {
+    "date": "2027-01-01",
+    "titre": "Deux tenues, une ville gardée",
+    "points": [
+      "F12 : votre personnage et ses cinq caractéristiques.",
+      "Deux tenues par classe : Inser passe de l'une à l'autre. Accroupi, elle enregistre la tenue. Pas d'Inser sur votre clavier ? Changez-la dans les commandes.",
+      "Guerrier : deux armes à la fois, ou une masse lourde qui frappe le sol.",
+      "Magicien : le sceptre attaque, le bâton soigne et protège.",
+      "Archer : l'arbalète vise les groupes, l'arc une seule cible.",
+      "Mercenaires : ils font leur ronde en ville et défendent les habitants.",
+      "Remparts : lancez un côté ou un tronçon depuis la mairie, onglet Chantiers, puis Ville. Aucun arbre n'est coupé : s'il gêne, le tronçon attend.",
+      "Attaques de la ville : les chefs annoncent leurs coups et vous poursuivent.",
+      "Autour de Port-Sec : nouveaux animaux le jour, nouvelles rencontres la nuit.",
+      "La mairie ne donne plus de boussole à chaque visite.",
+      "Les habitants travaillent sous la pluie."
+    ],
+    "numero": 46,
+    "accroche": "Changez d'armes d'une touche. Les mercenaires, eux, se sont enfin levés.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "F12 : votre personnage et ses cinq caractéristiques."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Deux tenues par classe : Inser passe de l'une à l'autre. Accroupi, elle enregistre la tenue. Pas d'Inser sur votre clavier ? Changez-la dans les commandes.",
+          "Guerrier : deux armes à la fois, ou une masse lourde qui frappe le sol.",
+          "Magicien : le sceptre attaque, le bâton soigne et protège.",
+          "Archer : l'arbalète vise les groupes, l'arc une seule cible.",
+          "Mercenaires : ils font leur ronde en ville et défendent les habitants.",
+          "Remparts : lancez un côté ou un tronçon depuis la mairie, onglet Chantiers, puis Ville. Aucun arbre n'est coupé : s'il gêne, le tronçon attend.",
+          "Attaques de la ville : les chefs annoncent leurs coups et vous poursuivent.",
+          "Autour de Port-Sec : nouveaux animaux le jour, nouvelles rencontres la nuit."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "La mairie ne donne plus de boussole à chaque visite.",
+          "Les habitants travaillent sous la pluie."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Les habitants demandent si les parapluies sont fournis."
+  },
+  {
     "date": "2026-12-31",
     "titre": "La ville se dessine",
     "points": [
