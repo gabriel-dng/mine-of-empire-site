@@ -1,8 +1,0 @@
-name = "creux_ecrans-0.23.9.jar"
-filename = "creux_ecrans-0.23.9.jar"
-side = "both"
-
-[download]
-url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_ecrans-0.23.9/creux_ecrans-0.23.9.jar"
-hash-format = "sha512"
-hash = "6f0db78fd9fbaf00338235d7239c84531b3aa933a947077e45a6cc062b3968f47919da315466aab36409ccec0919e608ec2b61fa3954fd50bf5601fa92dfa004"

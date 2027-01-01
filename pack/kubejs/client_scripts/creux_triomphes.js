@@ -11,7 +11,9 @@ function trRecompenses(n) { return trNombre(n) + (n == 1 ? ' récompense à pren
 function trPaliers(ligne, compteur, total, pris, lots, noms, verse) {
   let prochain = null, anciens = 0
   let lignes = ligne[compteur].map(q => {
-    let seuil = q[0], cle = compteur + '/' + ligne.id + '/' + seuil + (q[2] ? '/empreinte' : ''), gain = lots[cle] || q[1]
+    let seuil = q[0], cle = typeof q[2] == 'number' ? 'moi/empreinte/' + q[2]
+      : compteur + '/' + ligne.id + '/' + seuil + (q[2] ? '/empreinte' : '')
+    let gain = lots[cle] || q[1]
     let atteint = total >= seuil, recu = pris.indexOf(q[2] ? cle : seuil) >= 0
     if (!atteint && !prochain) prochain = seuil
     let texte = ''
@@ -263,7 +265,7 @@ function trListe(a, p, b, x, y, l, h) {
 }
 
 function trPalier(a, p, q, id, x, y, l) {
-  let A = trAppli, v = q.prendre && !trAttend() && a.zone(id + '_' + q.seuil + (q.ajout ? '_empreinte' : ''), x, y, l, 22, () => trPrendre(q.cle))
+  let A = trAppli, v = q.prendre && !trAttend() && a.zone(id + '_' + q.cle, x, y, l, 22, () => trPrendre(q.cle))
   p.aplat(x, y, l, .5, A.FILET)
   if (q.prendre) p.pave(x - 3, y + 1, l + 6, 20, 3, v ? A.LAITON : 0xffe6c992 | 0)
   if (q.recu || q.atteint && !q.prendre) p.pave(x, y + 7, 8, 8, 4, A.BRUN)

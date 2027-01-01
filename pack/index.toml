@@ -126,8 +126,8 @@ hash = "0ad1859797d75fa0085b992c4007ac73fef6e0bc21ea4dc926d2f76e3d2ac997"
 metafile = true
 
 [[files]]
-file = "mods/creux-ecrans-0-23-9.pw.toml"
-hash = "42a90b2726ae467ce332420074c0dbd36593d0668b2409fe292994343603c853"
+file = "mods/creux-ecrans-0-23-10.pw.toml"
+hash = "f7606027cbdef14d0bea6c01d46aa7bb09436f45cce36dd6306f5dfa5f19d6cb"
 metafile = true
 
 [[files]]
@@ -161,8 +161,8 @@ hash = "6cb55c269ab3844f04622b77e3eceab2d894a66945755d8cc56040f5344daabd"
 metafile = true
 
 [[files]]
-file = "mods/creux-wiki-0-5-16.pw.toml"
-hash = "e89997f2e00b2f27c110d691de32432eeacf211e1ba2e7d4abc864c6b2934076"
+file = "mods/creux-wiki-0-5-17.pw.toml"
+hash = "8035ced45b1105354f0807be7b9e6f71eb6f10696aed1464b149d2c870b4fd2c"
 metafile = true
 
 [[files]]
@@ -591,8 +591,8 @@ hash = "cb43232ebc98b34986b60f9c433f78508a38af3de862844b607b077d06b9bbb4"
 metafile = true
 
 [[files]]
-file = "mods/creux-colonie-0-9-6.pw.toml"
-hash = "12d9b6220b83c2ed3b30fe4de412faa7d75d5e86a8ad5851ab4128f8733bf28a"
+file = "mods/creux-colonie-0-9-7.pw.toml"
+hash = "30c06caea17576550cf0f5af24ebeab865cf38b1c1ffb4221d637883972d6419"
 metafile = true
 
 [[files]]
@@ -603,6 +603,16 @@ metafile = true
 [[files]]
 file = "mods/creux-exploration-1-0-7.pw.toml"
 hash = "50a91c60292283c5e11ccb0736a40f46e63d2b44dcc66e2a263d1f9ef4d67843"
+metafile = true
+
+[[files]]
+file = "mods/creux-fonderie-0-1-1.pw.toml"
+hash = "bfbeccf592f17ef478aaa8d5f27fe6307e065a900e54699ac360ea86822c45f0"
+metafile = true
+
+[[files]]
+file = "mods/creux-lignes-0-1-1.pw.toml"
+hash = "bbd1d4e01f107e15d8c112f7f5f3d055b762ed8ad82f3ac0f66ff32c83e443e5"
 metafile = true
 
 [[files]]
@@ -1393,7 +1403,7 @@ hash = "5d6764c8b304ab10a7976f76e15dc7871195791186c1a8add24f940a4247e854"
 
 [[files]]
 file = "kubejs/assets/creux/lang/fr_fr.json"
-hash = "ff57881b2f172210039edfaa500307422747b4983f60bd3d040d1f814ac589cb"
+hash = "fe3e3ce93c6ea39e2d88ddd070595e46ea7e79329a84e76997f7cf47edf43b70"
 
 [[files]]
 file = "kubejs/assets/creux/models/item/arc_erable.json"
@@ -7273,7 +7283,7 @@ hash = "207974fc179959fb8aee099816ad37e5624b5062912e563123c541c024705299"
 
 [[files]]
 file = "kubejs/client_scripts/creux_439_combat.js"
-hash = "68b2ed57e53a523cfb4ceee03d6fc1d5905704dc09b46082a8a4fc5fd9b1d0f7"
+hash = "ca61cc1f7542b02148d57c533d952e087e3e0f7684ce5a2b68aee82ce9d24c39"
 
 [[files]]
 file = "kubejs/client_scripts/creux_71_reapparition.js"
@@ -7345,7 +7355,7 @@ hash = "59bfb9d980a2a9cb2679d01df668108d5c487669766277ffacfd544b29194b0c"
 
 [[files]]
 file = "kubejs/client_scripts/creux_triomphes.js"
-hash = "73df3db9a9433f0ed591ec4db3e04d97a98d1d6fe2fcecf66c871f64ea10b341"
+hash = "214f55c4502dc581994167584d4c9bd2c244f549d1fb4c844b1b85308650dc4b"
 
 [[files]]
 file = "kubejs/client_scripts/hauteurs.js"
@@ -7364,8 +7374,16 @@ file = "kubejs/startup_scripts/creux_273_butin_regions.js"
 hash = "3ce4d91b8ae03fcf4d68cb7c812d3421c73bb3c562e5a132c0046bddfb5ee3d6"
 
 [[files]]
+file = "kubejs/startup_scripts/creux_446_chair_sechee.js"
+hash = "5f7a7cfb92dc637f556e0743e0f61fade709d9490e6e6293670431549d68c683"
+
+[[files]]
 file = "kubejs/startup_scripts/creux_caparacon_senechal.js"
 hash = "e8d62ddd605c0373136ab36951065d5d7cb5832c3d831c347c439eb052d4b721"
+
+[[files]]
+file = "kubejs/startup_scripts/creux_donjon.js"
+hash = "01182c8f59c2bb15f2a104767a34638aaf06bcff61af172abfbb156420cb3cda"
 
 [[files]]
 file = "kubejs/startup_scripts/creux_gemmes.js"
@@ -7710,7 +7728,7 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "9cd922309f7896cf218bcf94ceb3a2b16aa316a5d133333c3bc3410ceaaad78e"
+hash = "14707747dfd0c738ca652feefea60ea402f6c18f82a51d2e7d25e2ad4e998155"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"

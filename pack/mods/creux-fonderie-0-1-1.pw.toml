@@ -1,0 +1,8 @@
+name = "creux_fonderie-0.1.1.jar"
+filename = "creux_fonderie-0.1.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_fonderie-0.1.1/creux_fonderie-0.1.1.jar"
+hash-format = "sha512"
+hash = "926b6304d859cab392b5c269f4565bc326abd88f9e941ae9b58be6bfd08479c81dbfe0a677bf28ad0b919b5a601f4077806f66717eb79e466a61ed76d96ad465"

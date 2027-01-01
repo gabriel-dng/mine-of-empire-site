@@ -1,0 +1,8 @@
+name = "creux_lignes-0.1.1.jar"
+filename = "creux_lignes-0.1.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_lignes-0.1.1/creux_lignes-0.1.1.jar"
+hash-format = "sha512"
+hash = "535046de11042b15a298bcbfb62eb6e4f91b982765bd4165dbc503f054403188ad39b2cef47a19f936beff59a63b1d6aadf2461ad9f934b8dd5de2c24d4e73eb"
