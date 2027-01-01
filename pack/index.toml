@@ -606,8 +606,8 @@ hash = "50a91c60292283c5e11ccb0736a40f46e63d2b44dcc66e2a263d1f9ef4d67843"
 metafile = true
 
 [[files]]
-file = "mods/creux-pratiques-1-7-1.pw.toml"
-hash = "75db654a5975a09bd869e8db50749d7434de6dd8cd94a37078be0a41ce03ee41"
+file = "mods/creux-pratiques-1-7-2.pw.toml"
+hash = "b962fd7de38273f0b496211213acd2074e869f45c14bf9a46679da0ae46fd414"
 metafile = true
 
 [[files]]
@@ -6981,7 +6981,7 @@ hash = "2bbb80c7e48f90e5fcc6241051cbcee123483d1224b79f8d6960f69b1289e22b"
 
 [[files]]
 file = "kubejs/client_scripts/creux_00_reperes.js"
-hash = "08408ddca32fa611a0947703413fcfcbf14ea6cab582b55c01982fdb1ab6821d"
+hash = "b8aa5eb1c28a1b7cf3ad20cdcca91d7a8158933af2a643fe20abfddca8f516c0"
 
 [[files]]
 file = "kubejs/client_scripts/creux_01_atelier.js"
@@ -7385,7 +7385,7 @@ hash = "13cbf3cab74cff0c22a4473c39e9688bfaa03033a7c65ba97698459483fbda3a"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "ab88a5df1e2559979daf75442f0d5f661c89661e8fdf370795b94399fd949750"
+hash = "6883d075c52ee9ce9a0671b9bbb5e8e0e2d8e7eeb9a750bf923c5a578efe3c13"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -7710,8 +7710,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "21cf28616d4ecae0bf67059722b867f141cca705fb154e8b03b196932bfdd852"
+hash = "b0bfee95a1dcde1d058638539a2a4d93a2e7b1c968b39205d7f7b50a36c4fd99"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "3af8fc209770cacb25cfd08a6503d4b9a2f60652df1c6dff30bfad193ad1f792"
+hash = "8ee442869c8a797b3f7db4208028d98f26232adc9edf5ffc0f94719a683d3931"

@@ -16,7 +16,7 @@ if (Platform.isLoaded('journeymap')) {
   ClientEvents.tick(() => {
     // JourneyMap prépare sa carte de façon asynchrone à la connexion.
     if (!Client.player) return
-    let dim = String(Client.player.level.dimension().location())
+    let dim = String(Client.player.level.dimension)
     if (repereDimension != dim) {
       // JourneyMap efface les repères non persistants lors d'un changement de dimension.
       repereDimension = dim

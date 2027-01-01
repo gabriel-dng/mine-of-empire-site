@@ -1,6 +1,39 @@
 [
   {
     "date": "2027-01-01",
+    "titre": "La carte retrouve vos buts",
+    "points": [
+      "La carte : vos buts en cours y sont marqués.",
+      "Repères : les buts de vos quêtes s'affichent de nouveau sur la carte.",
+      "Pêche : Amorcer marche aussi quand le flotteur danse sur l'eau."
+    ],
+    "numero": 47,
+    "accroche": "Une petite mise à jour de corrections.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "La carte : vos buts en cours y sont marqués."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "Repères : les buts de vos quêtes s'affichent de nouveau sur la carte.",
+          "Pêche : Amorcer marche aussi quand le flotteur danse sur l'eau."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "La carte s'excuse. Elle s'était perdue."
+  },
+  {
+    "date": "2027-01-01",
     "titre": "Deux tenues, une ville gardée",
     "points": [
       "F12 : votre personnage et ses cinq caractéristiques.",
