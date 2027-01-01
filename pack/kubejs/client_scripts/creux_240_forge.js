@@ -10,6 +10,7 @@ const FORGE_MOTIFS = {
   version: 'La forge doit être mise à jour.',
   niveau: 'Le forgeron doit d’abord agrandir son atelier.', matiere: 'Il manque la matière.', plus_tard: 'Ce palier viendra plus tard.', matiere_inconnue: 'La matière de ce palier reste à trouver.',
   reserve: 'La bourse garde sa réserve.', fini: 'Rien de mieux à en tirer.', piece: 'Gardez la pièce en main.',
+  gemme_matiere: 'Retirez la gemme avant de changer de matière.',
   nommee: 'Une pièce nommée ne se détruit pas.', particuliere: 'Cette vieille pièce ne se détruit pas.', facon: 'Cette façon ne passe pas sur la pièce neuve.', change: 'La pièce a changé.'
 }
 // Le serveur a refusé un clic, ou n'a pas répondu. Les refus passagers rendent le bouton après FORGE_LIRE ; les autres restent.

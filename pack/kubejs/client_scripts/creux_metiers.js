@@ -59,7 +59,8 @@ function metAnciens(i) {
 }
 function metPersonnage(a,p,A,ancien) {
   let x=a.x,y=a.y,w=a.l,h=a.h
-  if (metStat>=0) {
+  let sac=typeof a.depuisInventaire=='function' && a.depuisInventaire()
+  if (!sac && metStat>=0) {
     let j=metStat,s=MET_STATS[j],v=metSources(j),r=Math.floor(w*.40)
     metRetour(a,'Mon personnage',()=>{metStat=-1})
     metIco(p,A,s[1],'minecraft:'+s[2],x,y,34)
@@ -82,9 +83,14 @@ function metPersonnage(a,p,A,ancien) {
     a.bouton('metStatsRetour',x,y+h-22,w-r-12,22,'Mon personnage',A.STYLE_SOMBRE,null,true,()=>{metStat=-1})
     return
   }
-  metRetour(a,'Retour',()=>{metMode=metProvenance})
-  p.ecrire(3,17,'Mon personnage',x,y+17,A.CRAIE)
-  if (ancien) a.bouton('metHistorique',x+w-158,y,158,21,'Mes autres effets',A.STYLE_SOMBRE,null,true,()=>metAnciens(metChoix))
+  if (metProvenance=='direct') {
+    metRetour(a,a.depuisInventaire()?'Retour au sac':'Retour au jeu',()=>{
+      metMode='liste'
+      a.quitterProfil()
+    })
+  } else metRetour(a,'Retour',()=>{metMode=metProvenance})
+  p.ecrire(3,w<440?14:17,'Mon personnage',x,y+17,A.CRAIE)
+  if (!sac && ancien) a.bouton('metHistorique',x+w-158,y,158,21,'Mes autres effets',A.STYLE_SOMBRE,null,true,()=>metAnciens(metChoix))
   let q=metProfil
   if (!q) return
   let e=q.effets, pct=n=>metDecimal(n*100)+' %'
@@ -93,30 +99,53 @@ function metPersonnage(a,p,A,ancien) {
     ['Épée, hache et masse',coups(0)],
     ['Tirs et trident · jusqu’à +'+pct(e.troupe[1])+' · chefs +'+pct(e.chef[1]),'Critiques jusqu’à +'+pct(e.critique)+' · esquive '+pct(e.esquive)],
     [q.mana?'Réserve '+e.reserve+' · soins inchangés':'Sorts offensifs',coups(2)],
-    [e.resistance?'Dégâts reçus −'+pct(e.resistance)+' au mieux':'Aucune réduction supplémentaire','Forge et Rempart compris, 40 % maximum'],
+    [e.resistance?'Dégâts reçus −'+pct(e.resistance)+' au mieux':'Aucune réduction supplémentaire','Rempart peut relever la limite des protections.'],
     [metDecimal(q.coeurs)+' cœurs au total','Gains du Coureur inclus']
   ]
   let cc={guerrier:'Guerrier',archer:'Archer',magicien:'Magicien',neutre:'Sans classe'}
-  p.ecrire(1,10,cc[q.classe]+' · niveau '+q.niveau,x+150,y+16,A.OR)
-  let pas=(h-69)/5, debut=x+Math.floor(w*.44)
+  let court=h<205, fin=court?19:40, marge=court?1:3
+  let pas=(h-29-fin)/5, portrait=Math.min(128,Math.floor(w*.20)), haut=pas*5-marge
+  let cx=x+portrait/2, petit=w<520 || pas<32
+  p.pave(x,y+26,portrait-4,haut,4,A.BOIS)
+  p.centrer(3,w<360?8:petit?10:13,cc[q.classe],cx-2,y+37,A.CRAIE)
+  p.centrer(1,w<360?8:10,'Niveau '+q.niveau,cx-2,y+haut+15,A.OR)
+  if (typeof p.vivant=='function' && Client.player) {
+    p.vivant(Client.player,x+2,y+46,portrait-8,haut-40,Math.min((haut-44)/2,(portrait-10)*.65))
+  }
+  let images=['force','dexterite','mana','resistance','endurance']
+  let objets=['iron_axe','arrow','amethyst_shard','shield','golden_apple']
+  let X=x+portrait, t=Math.min(28,pas-7), gauche=X+t+10
+  let debut=gauche+(w<360?78:petit?108:135)
+  let petitCorps=court||w<360?7:petit?9:9.5
+  let ligne=court?8:11
+  function ajuster(f,taille,texte,place) {
+    if (typeof p.largeur!='function') return taille
+    while (taille>4 && p.largeur(f,taille,texte)>place) taille-=.25
+    return taille
+  }
   MET_GLOBAL.forEach((nom,i)=>{
-    let Y=y+26+i*pas, cy=Y+(pas-3)/2, valeur=q.total[i], gain=valeur-q.objets[i]-10
+    let Y=y+26+i*pas, cy=Y+(pas-marge)/2, valeur=q.total[i], gain=valeur-q.objets[i]-10
     let forte=!!STATS_MET_FORTES[q.classe] && STATS_MET_FORTES[q.classe].indexOf(i)>=0
-    p.pave(x,Y,w,pas-3,4,forte?A.BOIS_VISE:A.BOIS)
-    p.ecrire(3,13,nom,x+9,cy-1,forte?A.OR:A.CRAIE)
-    p.droite(3,15,String(valeur),x+111,cy,A.OR)
-    p.jauge(x+121,cy-8,debut-x-134,5,Math.min(1,valeur/110),A.CREUX,forte?A.OR:A.LAITON)
+    p.pave(X,Y,x+w-X,pas-marge,4,forte?A.BOIS_VISE:A.BOIS)
+    metIco(p,A,'stat_'+images[i],'minecraft:'+objets[i],X+5,cy-t/2,t)
+    p.ecrire(3,court?7:petit?10:12,nom,gauche,cy-1,forte?A.OR:A.CRAIE)
+    p.droite(3,court?7:petit?11:13,String(valeur),debut-12,cy-1,A.OR)
+    p.jauge(gauche,cy+1,debut-gauche-12,court?0.5:1.5,Math.min(1,valeur/110),A.CREUX,forte?A.OR:A.LAITON)
     let origine='Niveau +'+gain+(q.objets[i]?'   Objets +'+q.objets[i]:'')
-    p.ecrire(1,9.5,origine,x+9,cy+11,A.DOUX)
-    effets[i].forEach((t,j)=>p.ecrire(j?0:1,10,p.court(j?0:1,10,t,x+w-debut-12),debut,cy-2+j*13,j?A.DOUX:A.CRAIE))
+    p.ecrire(1,ajuster(1,petitCorps,origine,debut-gauche-6),origine,gauche,cy+ligne,A.DOUX)
+    effets[i].forEach((texte,j)=>{
+      let f=j?0:1, taille=ajuster(f,court?7:petit?9:10,texte,x+w-debut-5)
+      p.ecrire(f,taille,texte,debut,cy-1+j*ligne,j?A.DOUX:A.CRAIE)
+    })
   })
-  let l=(w-10)/3,Y=y+h-40
+  let l=(w-10)/3,Y=y+h-fin
   MET_STATS.forEach((s,j)=>{
-    let X=x+j*(l+5),v=metSources(j),vise=a.zone('metStat'+j,X,Y,l,40,()=>{metStat=j})
-    p.pave(X,Y,l,40,4,vise?A.PAPIER:A.BOIS)
-    p.ecrire(1,11,s[0],X+8,Y+15,vise?A.ENCRE:A.CRAIE)
-    p.droite(1,11,String(v.total),X+l-8,Y+15,vise?A.BRUN:A.OR)
-    p.ecrire(0,9.5,p.court(0,9.5,v.effet,l-15),X+8,Y+30,vise?A.ENCRE_DOUCE:A.DOUX)
+    let X=x+j*(l+5),v=metSources(j),vise=!sac && a.zone('metStat'+j,X,Y,l,fin,()=>{metStat=j})
+    p.pave(X,Y,l,fin,4,vise?A.PAPIER:A.BOIS)
+    let titre=s[0]+'   '+v.total, taille=ajuster(1,court?8:11,titre,l-12)
+    p.ecrire(1,taille,s[0],X+6,Y+(court?8:15),vise?A.ENCRE:A.CRAIE)
+    p.droite(1,taille,String(v.total),X+l-6,Y+(court?8:15),vise?A.BRUN:A.OR)
+    p.ecrire(0,ajuster(0,court?7:9.5,v.effet,l-12),v.effet,X+6,Y+(court?16:30),vise?A.ENCRE_DOUCE:A.DOUX)
   })
 }
 const MET_POUVOIRS = [
@@ -180,7 +209,11 @@ function metVueActive() { return !!metLignes }
 function metNomRecolte(id) {
   return metLignes && ({minerais:'Mineur',bois:'Bûcheron',cultures:'Fermier',pierre:'Mineur',terres:'Mineur'})[id]
 }
+function metAccesProfil(actif) {
+  if ($CpAppli && typeof $CpAppli.profilDisponible=='function') $CpAppli.profilDisponible(actif)
+}
 function metEffacer() {
+  metAccesProfil(false)
   metProfil=null;metPoints=false;metG=false;metCombat=[];metTrente=[];metQuarante=[];metCinquante=[];metEquipes={};metStat=-1
   metLignes = null; metSeuils = null; metMode = 'liste'; metChoix = 2; metDernier = null; metDetail = null
   if ($CpAppli) $CpAppli.volet('competences', 'competences', 'Arbre')
@@ -243,6 +276,7 @@ function metLire(d) {
   metProfil=lignes.personnage||null
   if (!metProfil && metMode=='personnage') metMode='liste'
   metPoints=lignes.points===true; metG=lignes.touche===true
+  metAccesProfil(metPoints && !!metProfil)
   metTrente=Array.isArray(lignes.trente)?lignes.trente:[]
   metQuarante=Array.isArray(lignes.quarante)?lignes.quarante:[]
   metCinquante=Array.isArray(lignes.cinquante)?lignes.cinquante:[]
@@ -580,7 +614,18 @@ function metFiche(a,p,A) {
 // Le volet historique reste accessible aux effets déjà actifs, au Bâton et aux sections d’autres chantiers.
 function metVuePage(a,p) {
   if (!metLignes) return false
+  if (typeof a.demandeProfil=='function' && a.demandeProfil() && metPoints && metProfil) {
+    metPersonnageOuvrir()
+    metProvenance='direct'
+    a.sortieProfil(()=>{
+      if (metProvenance=='direct') { metMode='liste'; metStat=-1; metProvenance='liste' }
+    })
+  }
   let A=$CpAppli, ancien=cpEtats.length || cpOuvertes().length
+  if (typeof a.depuisInventaire=='function' && a.depuisInventaire()) {
+    if (metPoints && metProfil) metPersonnage(a,p,A,false)
+    return true
+  }
   if (metMode=='classique' && ancien) {
     metRetour(a,'Retour aux métiers',()=>{metMode='liste';cpSection=''})
     return false

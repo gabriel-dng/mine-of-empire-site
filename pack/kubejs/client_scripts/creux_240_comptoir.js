@@ -4,9 +4,10 @@ const CPC_L = 340, CPC_H = 200, CPC_ONGLETS = ['Acheter', 'Gagner', 'Comptoir']
 const CPC_MOTS = {
   livre: 'C\'est à vous.', vendu: 'Vendu.', paye: 'Commande payée.', livraison: 'Déposé.', agrandi: 'Le comptoir est agrandi.',
   epuise: 'Épuisé.', reserve: 'La réserve de la ville est intouchable.', plein: 'Inventaire plein.', nouveau: 'Les offres ont changé.', quota: 'Plus de reprise avant le prochain arrivage.', absent: 'Rien à donner.', erreur: 'Achat annulé.',
+  refuse: 'La commande est retirée.', commencee: 'La livraison a déjà commencé.',
   suspendu: 'Transaction à vérifier. Prévenez l’opérateur.'
 }
-const CPC_BONS = ['livre', 'vendu', 'paye', 'livraison', 'agrandi']
+const CPC_BONS = ['livre', 'vendu', 'paye', 'livraison', 'agrandi', 'refuse']
 const CPC_PILES = {}, CPC_BARRE = 26, CPC_RETOUR = 24
 const CPC_A = { BARRE: 0xff17100c | 0, LIGNE: 0xff6b4826 | 0, FOND: 0xf21d1410 | 0, TOUCHE: 0xff8a6a43 | 0 }
 const $CpcTouche = Java.loadClass('net.neoforged.neoforge.client.event.ScreenEvent$KeyPressed$Pre')
@@ -37,6 +38,17 @@ function cpcPayer(cle, prix, nom, plus) {
   if (gros && cpcSur != cle) { cpcSur = cle; CREUX_UI.son('clic'); return }
   cpcSur = ''; plus.confirme = gros; cpcEnvoyer(nom, plus)
 }
+function cpcCommandeChamps(o) { return { place: o.place, objet: o.objet, ordre: o.ordre || 0 } }
+function cpcPeutVendre(o) { return o.sac >= (o.n || 1) && cpcD.reprises > 0 }
+function cpcRefuser(o) {
+  if (!o.objet || o.livre || cpcTropTot()) return
+  let cle = cpeRefus(o)
+  if (cpcSur != cle) { cpcSur = cle; CREUX_UI.son('clic'); return }
+  cpcSur = ''
+  let d = cpcCommandeChamps(o)
+  d.confirme = true
+  cpcEnvoyer('refuser', d)
+}
 // Les zones cliquables de l'onglet : x, y, largeur, hauteur, nom, action.
 function cpcOffresRepli() { return cpcD.rarete ? [cpcD.rarete].concat(cpcD.offres) : cpcD.offres }
 function cpcFaireZones(x, y) {
@@ -54,8 +66,14 @@ function cpcFaireZones(x, y) {
     }))
   }
   if (cpcOnglet == 1) {
-    cpcD.commandes.forEach((o, i) => z.push({ x: x + 10, y: y + 50 + i * 38, w: 156, h: 34, nom: o.objet ? String(cpcPile(o.objet).getHoverName().getString()) : 'Commande à venir', sorte: 'commande', o: o, f: () => { if (cpcD.commandes[i] && cpcD.commandes[i].objet && !cpcTropTot()) cpcEnvoyer('livrer', { place: i }) } }))
-    cpcD.trouvailles.forEach((o, i) => z.push({ x: x + 174, y: y + 62 + i * 20, w: 156, h: 18, nom: o.nom, sorte: 'trouvaille', o: o, f: () => { if (cpcD.trouvailles[i].sac && cpcD.reprises > 0 && !cpcTropTot()) cpcEnvoyer('vendre', { cle: o.cle }) } }))
+    cpcD.commandes.forEach((o, i) => {
+      let Y = y + 50 + i * 41
+      z.push({ x: x + 10, y: Y, w: 156, h: 27, nom: o.objet ? String(cpcPile(o.objet).getHoverName().getString()) : 'Commande à venir',
+        sorte: 'commande', o: o, f: () => { if (o.objet && !cpcTropTot()) cpcEnvoyer('livrer', cpcCommandeChamps(o)) } })
+      if (o.objet && !o.livre) z.push({ x: x + 103, y: Y + 27, w: 63, h: 13, nom: 'Refuser', sorte: 'refuser', o: o, f: () => cpcRefuser(o) })
+    })
+    cpcD.trouvailles.forEach((o, i) => z.push({ x: x + 174, y: y + 62 + i * 20, w: 156, h: 18, nom: o.nom, sorte: 'trouvaille', o: o,
+      f: () => { let t = cpcD.trouvailles[i]; if (cpcPeutVendre(t) && !cpcTropTot()) cpcEnvoyer('vendre', { cle: t.cle }) } }))
   }
   if (cpcOnglet == 2 && !cpcD.niveau) z.push({ x: x + 90, y: y + 140, w: 160, h: 24, nom: 'Agrandir', sorte: 'agrandir', f: () => { if (cpcD.solde - cpcD.agrandir >= cpcD.reserve) cpcPayer('agrandir', cpcD.agrandir, 'agrandir', {}) } })
   return z
@@ -117,18 +135,21 @@ function cpcRendre(g, x, y, mx, my) {
     } else if (z.sorte == 'commande') {
       o = d.commandes[z.o.place]; cpcCase(g, z, vif && !!o.objet, !!o.objet, false)
       if (!o.objet) { ui.ecrire(g, 'Dans ' + (o.attente >= 90 ? Math.round(o.attente / 60) + ' h' : o.attente + ' min') + ' de jeu', z.x + 8, z.y + 13, C.ETEINT_TEXTE, false); return }
-      cpcObjet(g, cpcPile(o.objet), z.x + 6, z.y + 9)
+      cpcObjet(g, cpcPile(o.objet), z.x + 6, z.y + 6)
       ui.ecrire(g, ui.tronquer(z.nom, 92), z.x + 27, z.y + 7, C.ENCRE, false)
-      ui.barre(g, 'comptoir_cmd' + o.place, z.x + 27, z.y + 21, 70, 5, o.livre / o.n, {})
-      ui.ecrire(g, o.livre + '/' + o.n, z.x + 101, z.y + 19, C.ENCRE_DOUCE, false)
+      ui.barre(g, 'comptoir_cmd' + o.place, z.x + 27, z.y + 19, 70, 5, o.livre / o.n, {})
+      ui.ecrire(g, o.livre + '/' + o.n, z.x + 101, z.y + 17, C.ENCRE_DOUCE, false)
       ui.ecrire(g, '+' + o.paie, z.x + z.w - 7 - ui.largeurTexte('+' + o.paie), z.y + 7, C.VERT, false)
       if (vif) pied = 'Livrer ce que vous portez'
+    } else if (z.sorte == 'refuser') {
+      o = d.commandes[z.o.place]
+      if (o.objet && !o.livre) ui.ecrire(g, cpcSur == cpeRefus(o) ? 'Confirmer' : 'Refuser', z.x + 3, z.y + 2, vif ? C.ROUGE : C.ENCRE_DOUCE, false)
     } else if (z.sorte == 'trouvaille') {
-      o = d.trouvailles.filter(q => q.cle == z.o.cle)[0]; let ok = o.sac > 0 && d.reprises > 0
+      o = d.trouvailles.filter(q => q.cle == z.o.cle)[0]; let ok = cpcPeutVendre(o)
       cpcCase(g, z, vif && ok, ok, false); cpcObjet(g, cpcPile(o.objet), z.x + 3, z.y + 1)
       ui.ecrire(g, ui.tronquer(o.nom, 100) , z.x + 23, z.y + 5, ok ? C.ENCRE : C.ETEINT_TEXTE, false)
       ui.ecrire(g, '+' + o.paie, z.x + z.w - 7 - ui.largeurTexte('+' + o.paie), z.y + 5, ok ? C.VERT : C.ETEINT_TEXTE, false)
-      if (vif) { pied = ok ? 'En vendre un (' + o.sac + ' dans votre sac)' : d.reprises > 0 ? 'Vous n\'en portez pas' : 'Plus de reprise avant le prochain arrivage'; if (ok) apres = d.solde + o.paie }
+      if (vif) { pied = d.reprises > 0 ? 'Lot de ' + (o.n || 1) + '. Vous en portez ' + o.sac + '.' : 'Le quota de reprises est atteint.'; if (ok) apres = d.solde + o.paie }
     } else if (z.sorte == 'agrandir') {
       let ok = d.solde - d.agrandir >= d.reserve
       ui.bouton(g, 'comptoir_agrandir', z.x, z.y, z.w, z.h, cpcSur == 'agrandir' ? 'Payer ' + d.agrandir + ' méreaux' : 'Agrandir · ' + d.agrandir + ' méreaux', { actif: ok, survol: vif, style: 'vert' })
@@ -177,6 +198,7 @@ NetworkEvents.dataReceived('creux_comptoir_etat', event => {
   }
   if (avant && avant.rotation != d.rotation) cpcSur = '' // un arrivage annule le gros achat en cours
   cpcD = d
+  if (cpcSur.indexOf('refus:') == 0 && !d.commandes.some(o => o.objet && !o.livre && cpcSur == cpeRefus(o))) cpcSur = ''
   if (reponse) {
     cpcAttente = 0; cpcMot = CPC_MOTS[reponse] || ''; cpcMotFin = Date.now() + 2500; cpcBon = CPC_BONS.indexOf(reponse) >= 0
     if (cpcMot) CREUX_UI.son(reponse == 'agrandi' ? 'victoire' : cpcBon ? 'valider' : 'refus')
@@ -186,7 +208,7 @@ NetworkEvents.dataReceived('creux_comptoir_etat', event => {
     cpeReinitialiser()
   } else if (d.etal) cpeActualiser(reponse, avant)
   if (ouvrir) { cpcOnglet = 0; cpcSur = ''; cpcAttente = 0; cpcMot = ''; CREUX_UI.panneauOuvrir('comptoir'); CREUX_UI.son('ouvrir'); cpcMontrer() }
-  else if (avant.rotation != d.rotation || avant.offres.length != d.offres.length || !!avant.rarete != !!d.rarete || avant.niveau != d.niveau || avant.commandes.some((c, i) => c.objet != d.commandes[i].objet)) cpcMontrer()
+  else if (avant.rotation != d.rotation || avant.offres.length != d.offres.length || !!avant.rarete != !!d.rarete || avant.niveau != d.niveau || avant.commandes.some((c, i) => c.objet != d.commandes[i].objet || !!c.livre != !!d.commandes[i].livre || c.ordre != d.commandes[i].ordre)) cpcMontrer()
 })
 NetworkEvents.dataReceived('creux_comptoir_fermer', event => { if (cpcD && cpcD.jeton == String(event.data.getString('jeton'))) cpcFermer() })
 ClientEvents.tick(() => {
@@ -248,11 +270,11 @@ function cpaFiche() {
   if (cpcOnglet == 1) {
     let c = d.commandes.filter(q => 'c' + q.place == cle && q.objet)[0], t = d.trouvailles.filter(q => 't' + q.cle == cle)[0]
     if (!c && !t) { c = d.commandes.filter(q => q.objet)[0]; if (!c) t = d.trouvailles.filter(q => q.sac > 0)[0] || d.trouvailles[0] }
-    if (c) return { cle: 'c' + c.place, objet: c.objet, nom: cpaNom(c), sous: 'Commande de la ville', livre: c.livre, n: c.n, gain: c.paie, quand: 'une fois complète', pret: true, bouton: 'Livrer ce que je porte', note: '', agir: () => { if (!cpcTropTot()) cpcEnvoyer('livrer', { place: c.place }) } }
+    if (c) return { commande: c, cle: 'c' + c.place, objet: c.objet, nom: cpaNom(c), sous: 'Commande de la ville', livre: c.livre, n: c.n, gain: c.paie, quand: 'une fois complète', pret: true, bouton: 'Livrer ce que je porte', note: '', agir: () => { if (!cpcTropTot()) cpcEnvoyer('livrer', cpcCommandeChamps(c)) } }
     if (!t) return null
-    let ok = t.sac > 0 && d.reprises > 0
-    return { cle: 't' + t.cle, objet: t.objet, nom: cpaNom(t), sous: t.sac ? t.sac + ' dans votre sac' : 'Aucun dans votre sac', gain: t.paie, quand: 'par pièce', pret: ok, bouton: 'En vendre un',
-      note: d.reprises <= 0 ? 'Plus de reprise avant le prochain arrivage.' : t.sac ? '' : 'Vous n’en portez pas.', agir: () => { if (!cpcTropTot()) cpcEnvoyer('vendre', { cle: t.cle }) } }
+    let ok = cpcPeutVendre(t)
+    return { cle: 't' + t.cle, objet: t.objet, nom: cpaNom(t), sous: t.sac ? t.sac + ' dans votre sac' : 'Aucun dans votre sac', gain: t.paie, quand: (t.n || 1) > 1 ? 'par lot' : 'par pièce', pret: ok, bouton: (t.n || 1) > 1 ? 'Vendre ' + t.n : 'En vendre un',
+      note: d.reprises <= 0 ? 'Plus de reprise avant le prochain arrivage.' : ok ? '' : 'Il en faut ' + (t.n || 1) + ' pour vendre.', agir: () => { if (!cpcTropTot()) cpcEnvoyer('vendre', { cle: t.cle }) } }
   }
   let court = d.agrandir + d.reserve - d.solde
   if (d.niveau) return null
@@ -368,7 +390,7 @@ function cpaGagner(p, x, y, l, h, f) {
   })
   ch = (h - 4 * 5) / 5
   d.trouvailles.forEach((o, i) => {
-    let Y = y + i * (ch + 5), id = 't' + o.cle, ok = o.sac > 0 && d.reprises > 0, gain = '+' + o.paie, g = cpaSommeL(p, gain, 10.5), m = Y + ch / 2
+    let Y = y + i * (ch + 5), id = 't' + o.cle, ok = cpcPeutVendre(o), gain = '+' + o.paie, g = cpaSommeL(p, gain, 10.5), m = Y + ch / 2
     cpaCarte(p, id, X, Y, w, ch, f && f.cle == id, !ok)
     p.objet(cpcPile(o.objet), X + 8, m - 14, 28)
     p.ecrire(1, 9.7, p.court(1, 9.7, cpaNom(o), w - 58 - g), X + 43, m - 1.5, ok ? A.ENCRE : A.ENCRE_DOUCE)
@@ -412,6 +434,11 @@ function cpaDessinerFiche(p, x, y, l, h, f) {
   let dit = cpcMot && Date.now() < cpcMotFin, note = dit ? cpaMot(cpcMot) : f.note, by = y + h - 42
   let q = note ? cpaLignes(p, dit ? 1 : 0, 9.3, note, l - 24, 2) : []
   q.forEach((s, j) => p.centrer(dit ? 1 : 0, 9.3, s, cx, by - 10 - (q.length - 1 - j) * 11, dit ? (cpcBon ? CPA.vert : CPA.rouge) : A.ENCRE_DOUCE))
+  if (f.commande && !f.commande.livre) {
+    let t = cpcSur == cpeRefus(f.commande) ? 'Confirmer le refus' : 'Refuser la commande'
+    cpaZone(p, 'refuser', x + 12, by + 30, l - 24, 12, () => cpcRefuser(f.commande))
+    p.centrer(0, 8, t, cx, by + 37, CPA.rouge)
+  }
   let pret = f.pret && !cpcAttente, v = cpaZone(p, 'agir', x + 12, by, l - 24, 30, () => { if (!f.pret) CREUX_UI.son('refus'); else if (!cpcAttente) f.agir() }) && pret
   p.pave(x + 12, by, l - 24, 30, 4, f.pret ? P.meler(A.LAITON, A.LAITON_VISE, p.suivre('agir', v ? 1 : 0, 0.1)) : A.CASE)
   if (f.pret && cpcSur) p.contour(x + 12, by, l - 24, 30, 4, 1.6, A.BRUN_FONCE)

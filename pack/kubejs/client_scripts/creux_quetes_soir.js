@@ -109,7 +109,10 @@ function qsFiche(v, tu) {
   } else v.taches.forEach(a => { if (!a.compte && a.estObjet && a.but == 1 && !a.o.hideProgressNumbers()) a.compte = (a.fini ? '1' : '0') + ' / 1' })
   if (v.fini || !v.ouvert) return
   let point = QS_POINTS[k]
-  if (point && !t.lieux.length) t.lieux.push({ x: point[0], z: point[1], mot: 'Lieu' })
+  if (point && !t.lieux.length) {
+    let publicId = /^C1000[1256]$/.test(k) ? k : ''
+    t.lieux.push({ x: point[0], z: point[1], mot: 'Lieu', publicId: publicId })
+  }
   if (s.mairie && (/^E7000[123456789A]$/.test(k) || /^(C3|E[2356])/.test(k))) t.lieux.unshift({ x: s.mairie[0], z: s.mairie[1], mot: 'Mairie' })
   if (k == 'E70004') t.nom = 'Mairie, bassin et scierie à 32 pas au plus. Les trois feux du chemin à 40 pas au moins des autres.'
 }

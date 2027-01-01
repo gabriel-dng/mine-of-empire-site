@@ -195,7 +195,9 @@ function tavCompagnie(p, x, y, l, h, d) {
   } else {
     let vie = a.permanent ? r[a.rang].vie + cfg.bonusVie[j] : 0, n = o ? r[o.rang] : r[a.rang], apres = n.vie + (a.reste ? 0 : cfg.bonusVie[j])
     tavValeur(p, q, y + 89, 'Vie', vie && o ? vie + ' → ' + apres : apres)
-    tavValeur(p, q, y + 105, 'Dégâts', vie && o ? r[a.rang].coup + ' → ' + n.coup : n.coup)
+    let avant = r[a.rang]
+    let degats = mercDegatsVille(n) + ' / ' + n.coup
+    tavValeur(p, q, y + 105, 'Dégâts ville / assaut', vie && o ? mercDegatsVille(avant) + ' / ' + avant.coup + ' → ' + degats : degats)
     let note = o && o.insignes ? 'Il faut aussi ' + o.insignes + (o.insignes > 1 ? ' insignes de bande.' : ' insigne de bande.') : ''
     if (empeche || a.repos) note = (note ? 'Équiper : ' + o.insignes + (o.insignes > 1 ? ' insignes' : ' insigne') + ' · ' : '') + (empeche || 'De retour dans ' + a.repos + ' min')
     if (note) p.ecrire(0, 9.7, note, q.x, y + 122, TAV.sable)
@@ -225,7 +227,7 @@ function tavEscorte(p, x, y, l, h, d) {
   let q = tavGrand(p, x, y, l, h, image, r.nom + ' · Niveau ' + a.niveau, a.nom, s ? !s.mien ? 'En expédition' : s.ordre == 'attendre' ? 'Vous attend' : 'Vous suit' : a.repos ? 'Au repos, encore ' + a.repos + ' min' : 'En ville')
   tavValeur(p, q, y + 89, 'Vie', s ? s.vie + ' / ' + s.max : a.vie)
   if (s && s.distance >= 0) tavValeur(p, q, y + 105, 'Distance', s.distance + (s.distance > 1 ? ' blocs' : ' bloc'))
-  else tavValeur(p, q, y + 105, 'Dégâts', r.coup)
+  else tavValeur(p, q, y + 105, 'Dégâts en escorte', r.coup)
   let n = d.postes.filter(v => v.sortie).length
   p.ecrire(0, 9.7, 'Groupe : ' + n + ' sur ' + d.places + (s ? '. En tombant, le garde rentre.' : ''), q.x, y + 122, TAV.sable)
   if (Date.now() - tavMotA < 4000) tavNote(p, q, tavMot)

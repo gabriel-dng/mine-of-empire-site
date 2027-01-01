@@ -1,0 +1,8 @@
+name = "creux_exploration-1.0.7.jar"
+filename = "creux_exploration-1.0.7.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_exploration-1.0.7/creux_exploration-1.0.7.jar"
+hash-format = "sha512"
+hash = "9afbec4105675901a3df35c290957bab8846d2033a59ec1a0c57337c3d4942d597fc7ae50dafb1de885877c726f4600491c02de68c025df8bd5d25df1a1b6ba5"

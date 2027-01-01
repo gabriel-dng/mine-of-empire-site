@@ -15,7 +15,7 @@ NetworkEvents.dataReceived('creux_assaut', event => {
   let nouvelle = {
     groupe: d.getInt('groupe'), phase: d.getInt('phase'),
     vague: d.getInt('vague'), vagues: d.getInt('vagues'),
-    attente: d.getInt('attente'), preavis: d.getInt('preavis'),
+    attente: d.getInt('attente'), attenteSuivante: d.getInt('attenteSuivante'), preavis: d.getInt('preavis'),
     reste: d.getInt('reste'), taille: Math.max(1, d.getInt('taille')),
     x: d.getDouble('x'), z: d.getDouble('z'),
     chef: chef,
@@ -32,7 +32,7 @@ function dessinerAttaqueSecours(g, a) {
   let x = 8, y = 36, l = 172 + (a.groupe ? 20 : 0), h = a.chef ? 60 : 40
   g.fill(x, y, x + l, y + h, 0xD81A130E | 0)
   g.renderOutline(x, y, l, h, 0xFF8F602E | 0)
-  let titre = a.phase == 1 ? 'Ils arrivent' : 'Vague ' + a.vague + ' sur ' + a.vagues
+  let titre = a.phase == 1 ? 'Ils arrivent' : a.attenteSuivante ? 'Renforts dans ' + a.attenteSuivante + ' s' : 'Vague ' + a.vague + ' sur ' + a.vagues
   g['drawString(net.minecraft.client.gui.Font,java.lang.String,int,int,int)'](Client.font, titre, x + 8, y + 8, 0xFFF6D68C | 0)
 }
 
@@ -43,10 +43,10 @@ function attaqueAtelier(p, k, A, zx, zy, l0, h0, a, vis, ui, chef) {
   p.pave(x, y, l, h, 4 * k, 0xc017100c | 0)
   p.pave(x, y + 5 * k, 2 * k, h - 10 * k, k, arrive ? A.LAITON : A.ALERTE)
   p.objet(A.objet(arrive ? 'minecraft:bell' : 'minecraft:iron_sword'), x + 8 * k, y + 6 * k, 14 * k)
-  let titre = arrive ? 'Ils arrivent' : 'Vague ' + a.vague + ' sur ' + a.vagues, n = arrive ? a.attente : a.reste
+  let titre = arrive ? 'Ils arrivent' : a.attenteSuivante ? 'Renforts' : 'Vague ' + a.vague + ' sur ' + a.vagues, n = arrive ? a.attente : a.attenteSuivante || a.reste
   let fin = p.ecrire(1, c, titre, x + 26 * k, y + 16.4 * k, A.OR)
   if (a.groupe && !arrive) for (let i = 0; i < 2; i++) p.pave(fin + (5 + i * 7) * k, y + 10.5 * k, 5 * k, 5 * k, 2.5 * k, i < a.groupe ? A.OR : A.BORD)
-  let droite = arrive ? n + ' s' : n + (n > 1 ? ' ennemis' : ' ennemi'), libre = x + l - 25 * k - fin - (a.groupe && !arrive ? 20 : 6) * k
+  let droite = arrive || a.attenteSuivante ? n + ' s' : n + (n > 1 ? ' ennemis' : ' ennemi'), libre = x + l - 25 * k - fin - (a.groupe && !arrive ? 20 : 6) * k
   if (p.largeur(1, c, droite) > libre) droite = '' + n // panneau étroit : le nombre seul
   p.droite(1, c, droite, x + l - 23 * k, y + 16.4 * k, A.CRAIE)
   let part = arrive ? a.attente / Math.max(1, a.preavis) : a.reste / Math.max(a.taille, a.reste)
@@ -132,7 +132,7 @@ function dessinerAttaque(g) {
 
   // Icône + titre de la vague (groupe montré par deux pastilles discrètes, sans abréviation obscure)
   ui.icone(g, arrive ? 'bouclier' : 'epee', x + 8, y + 8, ui.alpha(accent, vis))
-  let titre = arrive ? 'Ils arrivent' : ('Vague ' + a.vague + '/' + a.vagues)
+  let titre = arrive ? 'Ils arrivent' : a.attenteSuivante ? 'Renforts' : ('Vague ' + a.vague + '/' + a.vagues)
   ui.ecrire(g, titre, x + 19, y + 8, ui.alpha(ui.C.LAITON_CLAIR, vis), true)
   if (a.groupe && !arrive) {
     let gx = x + 22 + ui.largeurTexte(titre)
@@ -145,8 +145,8 @@ function dessinerAttaque(g) {
   }
 
   // Compteur défilant + flèche vectorielle nette vers les assaillants
-  let nAnim = ui.nombre('assaut_nb', arrive ? a.attente : a.reste, 180)
-  let droite = arrive ? (nAnim.valeur + ' s') : (nAnim.valeur + (nAnim.valeur > 1 ? ' ennemis' : ' ennemi'))
+  let nAnim = ui.nombre('assaut_nb', arrive ? a.attente : a.attenteSuivante || a.reste, 180)
+  let droite = arrive || a.attenteSuivante ? (nAnim.valeur + ' s') : (nAnim.valeur + (nAnim.valeur > 1 ? ' ennemis' : ' ennemi'))
   // Panneau étroit : le nombre seul plutôt qu'un texte collé au titre.
   let finTitre = 19 + ui.largeurTexte(titre) + (a.groupe && !arrive ? 15 : 0)
   if (!arrive && finTitre + 6 > l - 24 - ui.largeurTexte(droite)) droite = '' + nAnim.valeur

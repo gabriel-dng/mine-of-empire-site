@@ -25,3 +25,32 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.RenderG
   try { clDessiner(event.getGuiGraphics()) } catch (err) { clErreur = true; console.error('[creux] lueurs : ' + err) }
 })
 ClientEvents.loggedOut(() => { clReserve = { max: 0 } })
+
+// D-440. Laisser la priorité aux raccourcis installés, y compris ceux propres au joueur.
+let clTenue = null
+ClientEvents.tick(() => {
+  if (!Client.player) return
+  if (!clTenue) {
+    Client.options.keyMappings.forEach(k => { if (String(k.getName()) == 'key.kubejs.tenue') clTenue = k })
+    if (!clTenue) return
+    if (clTenue.isDefault()) Client.options.keyMappings.forEach(k => {
+      if (k != clTenue && !clTenue.isUnbound() && k.getKey().equals(clTenue.getKey())) {
+        clTenue.setKey(Java.loadClass('com.mojang.blaze3d.platform.InputConstants').UNKNOWN)
+        Java.loadClass('net.minecraft.client.KeyMapping').resetMapping()
+        Client.options.save()
+        Client.player.tell('Inser est déjà utilisée. Choisissez une touche de tenue dans les contrôles.')
+      }
+    })
+  }
+  let appui = false
+  while (clTenue.consumeClick()) appui = true
+  if (appui && !clTenue.isUnbound() && !Client.screen) Client.player.sendData('creux_tenue', {})
+})
+
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered'), e => {
+  if (Client.player && e.isUseItem() && String(e.getHand()) == 'OFF_HAND' &&
+      String(Client.player.mainHandItem.id) == 'minecraft:mace') {
+    e.setSwingHand(false)
+    e.setCanceled(true)
+  }
+})

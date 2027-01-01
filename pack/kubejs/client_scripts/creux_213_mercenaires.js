@@ -17,6 +17,11 @@ function mercQuitter() {
   if (typeof tavOublier == 'function') tavOublier()
 }
 function mercFermer() { mercQuitter(); Client.setScreen(null) }
+NetworkEvents.dataReceived('creux_recrues_etat', e => {
+  if (!mercVueClient || mercVueClient.jeton != String(e.data.getString('jeton'))) return
+  let activites = JSON.parse(String(e.data.getString('activites')))
+  mercVueClient.postes.forEach((poste, i) => { if (activites[i]) poste.activite = activites[i] })
+})
 NetworkEvents.dataReceived('creux_recrues', e => {
   if (!Client.player) return
   // Une réponse tardive ne remplace ni l'écran de mort, ni le menu, ni un écran fermé. L'achat, lui, s'annonce dans le chat.
@@ -95,6 +100,16 @@ NativeEvents.onEvent($MarcheRendu, e => {
       st => mercDessiner(e, g, x, y, d, CREUX_UI, st.alpha))
   } else mercDessiner(e, g, x, y, d, null, 1)
 })
+function mercDegatsVille(r) { return r.frappe || r.coup }
+function mercDegats(r) { return mercDegatsVille(r) + ' en ville · ' + r.coup + ' en assaut' }
+function mercStatutCourt(a) {
+  let courts = { 'En ronde': 'Ronde', 'Au combat': 'Combat', 'Au repos': 'Repos', 'En escorte': 'Escorte', 'En retour': 'Retour' }
+  let t = a.tombe ? 'À terre' : a.reste || a.permanent ? courts[a.activite] || 'Repos' : 'Libre'
+  let largeur = mot => Client.font['width(java.lang.String)'](mot)
+  if (largeur(t) <= 38) return t
+  while (t.length && largeur(t + '…') > 38) t = t.slice(0, -1)
+  return t + '…'
+}
 function mercDessiner(e, g, x, y, d, ui, alpha) {
   let sur = i => marcheSurvoleClient(mercBoutons[i], e.getMouseX(), e.getMouseY())
   let texte = (t,u,v,c) => marcheTraceClient(g,t,x+u,y+v,c | 0)
@@ -116,7 +131,7 @@ function mercDessiner(e, g, x, y, d, ui, alpha) {
     if (ui && a.reste) ui.barre(g,'merc_reste_'+i,x+u+23,y+60,39,4,a.reste/d.duree,{alpha:alpha})
     if (!mraPortrait(peintre, a, x + u + 3, y + 32, 19, 28, 0)) mercEffigie(g,x+u+3,y+32,a,i)
     texte(a.nom,u+25,36,0xffffedc5)
-    texte(a.tombe ? 'À terre' : a.permanent ? 'Niv. ' + a.niveau : a.reste ? ['I','II','III'][a.rang] + ' · ' + a.reste + '/' + d.duree : 'Libre',u+25,50,0xffedc272)
+    texte(mercStatutCourt(a),u+24,50,0xffedc272)
   })
   texte(d.accueil || 'Contrat de ' + d.duree + ' attaques',12,71,MERC_ENCRE)
   texte(MERC_CHUTE[0],12,83,MERC_ENCRE)
@@ -144,7 +159,8 @@ function mercDessiner(e, g, x, y, d, ui, alpha) {
   })
   let r = d.rangs[mercChoix], b = mercBoutons[3]
   b.active = !!r && !d.refus && !mercEnvoi && r.prix <= mercDisponible(d)
-  texte(d.message || d.refus || (!r ? 'Choisir un équipement' : !b.active && !mercEnvoi ? 'Réserve de ' + d.reserve : r.vie + ' PV · ' + r.coup + ' dégâts'),12,184,MERC_ENCRE)
+  texte(d.message || d.refus || (!r ? 'Choisir un équipement' : !b.active && !mercEnvoi ? 'Réserve de ' + d.reserve : r.vie + ' PV'),12,180,MERC_ENCRE)
+  if (r && b.active && !d.message && !d.refus) texte(mercDegats(r),12,192,MERC_ENCRE)
   let libelle = mercEnvoi ? 'En cours…' : r ? 'Engager · ' + r.prix : 'Engager'
   if (ui) ui.bouton(g,'merc_signer',x+165,y+177,109,21,libelle,{alpha:alpha,actif:b.active,survol:sur(3),style:'laiton'})
   else {
@@ -237,7 +253,7 @@ function mraPostes(p, x, y, l, h) {
     let u = X + texte, b = y + h / 2
     p.ecrire(1, 9.7, p.court(1, 9.7, cpaMot(a.nom), disponible), u, b - 9, A.OR)
     if (!a.reste && !a.permanent) { p.ecrire(0, 9, 'Libre', u, b + 5, A.DOUX); return }
-    p.ecrire(0, 9, p.court(0, 9, a.tombe ? 'À terre' : d.rangs[a.rang].nom, disponible), u, b + 4, a.tombe ? 0xffffa090 | 0 : A.CRAIE)
+    p.ecrire(0, 9, p.court(0, 9, a.tombe ? 'À terre' : a.activite || 'Au repos', disponible), u, b + 4, a.tombe ? 0xffffa090 | 0 : A.CRAIE)
     if (a.permanent) { p.ecrire(1, 9, 'Niv. ' + a.niveau, u, b + 17, A.OR); return }
     let pas = Math.min(13, (disponible + 2) / d.duree)
     for (let k = 0; k < d.duree; k++) p.pave(u + k * pas, b + 11, pas - 3, 4, 2, k < a.reste ? A.LAITON : A.VIDE) // une pastille par attaque encore due
@@ -248,10 +264,11 @@ function mraRangs(p, x, y, l, h) {
   d.rangs.forEach((r, i) => {
     let X = x + i * (w + 8), cx = X + w / 2, cher = r.prix > mercDisponible(d)
     cpaCarte(p, 'r' + i, X, y, w, h, mercChoix == i, false, () => mraChoisir(i))
-    let icone = Math.min(52, h - 72)
+    let icone = Math.max(12, Math.min(47, h - 81))
     p.objet($MraAppli.objet('minecraft:' + r.arme), cx - icone / 2, y + 15, icone)
     p.centrer(1, 11, MRA_RANGS[i] + ' · ' + cpaMot(r.nom), cx, y + icone + 32, A.ENCRE)
-    p.centrer(0, 9, r.vie + ' PV · ' + r.coup + ' dégâts', cx, y + icone + 47, A.ENCRE_DOUCE)
+    p.centrer(0, 9, r.vie + ' PV', cx, y + icone + 44, A.ENCRE_DOUCE)
+    p.centrer(0, 9, p.court(0, 9, mercDegats(r), w - 8), cx, y + icone + 55, A.ENCRE_DOUCE)
     let bas = y + h - 10
     cpaSomme(p, r.prix, X + 8, bas, 11.5, cher ? CPA.rouge : A.ENCRE)
     if (r.insignes) p.droite(0, 9, '+ ' + r.insignes + (r.insignes > 1 ? ' insignes' : ' insigne'), X + w - 9, bas - 0.4, A.BRUN_FONCE)
@@ -270,7 +287,7 @@ function mraFiche(p, x, y, l, h) {
   let pas = Math.min(16, (h - 188 - decal) / 5)
   let ligne = (nom, t, couleur, somme) => { b += pas; p.ecrire(0, 9.7, nom, x + 14, b, A.ENCRE_DOUCE); if (somme) cpaSomme(p, t, x + l - 14 - cpaSommeL(p, t, 10.5), b, 10.5, couleur); else p.droite(1, 10.5, String(t), x + l - 14, b, couleur) }
   ligne('Vie', r.vie + ' PV', A.ENCRE, false)
-  ligne('Dégâts', r.coup, A.ENCRE, false)
+  ligne('Dégâts ville / assaut', mercDegatsVille(r) + ' / ' + r.coup, A.ENCRE, false)
   if (r.insignes) ligne(r.insignes > 1 ? 'Insignes de bande' : 'Insigne de bande', r.insignes, A.ENCRE, false)
   ligne('Prix', r.prix, A.ENCRE, true)
   ligne('Bourse', ok ? d.solde + ' → ' + (d.solde - r.prix) : d.solde, ok ? A.BRUN_FONCE : A.ENCRE, true)

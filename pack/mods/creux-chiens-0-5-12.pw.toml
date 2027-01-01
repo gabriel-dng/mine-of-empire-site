@@ -1,0 +1,8 @@
+name = "creux_chiens-0.5.12.jar"
+filename = "creux_chiens-0.5.12.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_chiens-0.5.12/creux_chiens-0.5.12.jar"
+hash-format = "sha512"
+hash = "36859e040c0948f531ee49502501eb9b584dbb92b8bfad397f88fccf335f243fb398c356b7e2025ba810c709427d1ecb86cb8721930baa3a3a95ec16a866a680"

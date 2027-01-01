@@ -1,5 +1,59 @@
 [
   {
+    "date": "2027-01-01",
+    "titre": "Deux tenues, une ville gardée",
+    "points": [
+      "F12 : votre personnage et ses cinq caractéristiques.",
+      "Deux tenues par classe : Inser passe de l'une à l'autre. Accroupi, elle enregistre la tenue. Pas d'Inser sur votre clavier ? Changez-la dans les commandes.",
+      "Guerrier : deux armes à la fois, ou une masse lourde qui frappe le sol.",
+      "Magicien : le sceptre attaque, le bâton soigne et protège.",
+      "Archer : l'arbalète vise les groupes, l'arc une seule cible.",
+      "Mercenaires : ils font leur ronde en ville et défendent les habitants.",
+      "Remparts : lancez un côté ou un tronçon depuis la mairie, onglet Chantiers, puis Ville. Aucun arbre n'est coupé : s'il gêne, le tronçon attend.",
+      "Attaques de la ville : les chefs annoncent leurs coups et vous poursuivent.",
+      "Autour de Port-Sec : nouveaux animaux le jour, nouvelles rencontres la nuit.",
+      "La mairie ne donne plus de boussole à chaque visite.",
+      "Les habitants travaillent sous la pluie."
+    ],
+    "numero": 46,
+    "accroche": "Changez d'armes d'une touche. Les mercenaires, eux, se sont enfin levés.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "F12 : votre personnage et ses cinq caractéristiques."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Deux tenues par classe : Inser passe de l'une à l'autre. Accroupi, elle enregistre la tenue. Pas d'Inser sur votre clavier ? Changez-la dans les commandes.",
+          "Guerrier : deux armes à la fois, ou une masse lourde qui frappe le sol.",
+          "Magicien : le sceptre attaque, le bâton soigne et protège.",
+          "Archer : l'arbalète vise les groupes, l'arc une seule cible.",
+          "Mercenaires : ils font leur ronde en ville et défendent les habitants.",
+          "Remparts : lancez un côté ou un tronçon depuis la mairie, onglet Chantiers, puis Ville. Aucun arbre n'est coupé : s'il gêne, le tronçon attend.",
+          "Attaques de la ville : les chefs annoncent leurs coups et vous poursuivent.",
+          "Autour de Port-Sec : nouveaux animaux le jour, nouvelles rencontres la nuit."
+        ]
+      },
+      {
+        "titre": "Corrections",
+        "points": [
+          "La mairie ne donne plus de boussole à chaque visite.",
+          "Les habitants travaillent sous la pluie."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Les habitants demandent si les parapluies sont fournis."
+  },
+  {
     "date": "2026-12-31",
     "titre": "La ville se dessine",
     "points": [

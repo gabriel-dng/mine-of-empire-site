@@ -1,4 +1,5 @@
 // Triomphes : le serveur tient les comptes et confirme les prises (docs/technical/triomphes.md).
+let trGemmes = false
 let trAppli = null, trBareme = null, trVue = null, trVolet = '', trLigne = '', trDeplies = {}
 let trEnvoi = null, trPause = 0, trNote = '', trNoteFin = 0, trAvisLu = false, trPasseDit = false
 let trVolets = [{ id: 'mine', nom: 'Mine' }, { id: 'nature', nom: 'Nature' }, { id: 'combat', nom: 'Combat' },
@@ -60,6 +61,7 @@ function trConstruire(bareme, etat) {
     pages[q.page].push(l)
   })
   return { pages: pages, lignes: lignes, droits: droits, nombre: nombre, formes: formes, gel: bareme.gel === true, dette: etat.dette === true,
+    gemmes: etat.gemmes || [],
     volets: trVolets.filter(v => pages[v.id]) }
 }
 
@@ -304,6 +306,26 @@ function trDessiner(a, p) {
       trAvisLu = true
       if (typeof CREUX_UI != 'undefined' && CREUX_UI.definirReglage) CREUX_UI.definirReglage('triomphes_recoltes_lu', 'oui')
     })
+  }
+  if (trVue.gemmes.length) {
+    let bas = y + a.h - pied - 19
+    a.bouton('tr_gemmes', x, bas, 103, 18, 'Mes gemmes (' + trVue.gemmes.length + ')',
+      A.STYLE_SOMBRE, null, true, () => { trGemmes = !trGemmes })
+    pied += 21
+    if (trGemmes) {
+      let haut = Y + 29
+      let de = a.defiler('tr_liste_gemmes', x, haut, a.l, bas - haut - 4, trVue.gemmes.length * 19 + 40)
+      trVue.gemmes.forEach((g, i) => {
+        let yy = haut + 13 + i * 19 - de
+        p.ecrire(1, 11, g.nom + ' · ' + g.forme, x + 5, yy, A.OR)
+        p.ecrire(0, 11, p.court(0, 11, g.lieu, a.l - 154), x + 148, yy, A.CRAIE)
+      })
+      let fin = haut + 14 + trVue.gemmes.length * 19 - de
+      p.ecrire(0, 10, 'Enclume : outil en main, gemme en seconde main. Videz cette main pour la retirer.', x + 5, fin, A.DOUX)
+      p.ecrire(0, 10, 'Pour rappeler les absentes, gardez seulement un silex en seconde main.', x + 5, fin + 14, A.DOUX)
+      a.finDefiler()
+      return
+    }
   }
   let lignes = trVue.pages[trVolet], niveau = trNiveaux(lignes)
   let grille = Math.round(a.l * .644), fiche = x + grille + 12, fl = a.l - grille - 12

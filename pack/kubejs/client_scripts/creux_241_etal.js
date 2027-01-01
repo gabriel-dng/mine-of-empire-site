@@ -12,7 +12,7 @@ function cpeReinitialiser() {
 }
 
 function cpeCommande(d, demande) {
-  return d.commandes.some(o => o.place == demande.place && o.objet == demande.objet && !o.livre)
+  return d.commandes.some(o => o.place == demande.place && o.objet == demande.objet && (o.ordre || 0) == demande.ordre && !o.livre)
 }
 
 function cpeActualiser(reponse, avant) {
@@ -26,7 +26,7 @@ function cpeActualiser(reponse, avant) {
   let demande = cpeEnCours
   cpeEnCours = null
   if (reponse == 'confirmer' && demande.nom == 'refuser' && cpeCommande(cpcD, demande.plus))
-    cpcSur = 'refus:' + demande.plus.place + ':' + demande.plus.objet
+    cpcSur = cpeRefus(demande.plus)
   if (reponse == 'confirmer' && demande.nom == 'acheter' && avant.rotation == cpcD.rotation) cpcSur = demande.plus.cle
   let mot = reponse == 'jour' ? (cpcD.surplusReste <= 0 ? 'Revenez demain.' : 'Un nouveau jour commence.') : CPE_MOTS[reponse]
   if (mot) {
@@ -35,7 +35,7 @@ function cpeActualiser(reponse, avant) {
   }
 }
 
-function cpeRefus(o) { return 'refus:' + o.place + ':' + o.objet }
+function cpeRefus(o) { return 'refus:' + o.place + ':' + o.objet + ':' + (o.ordre || 0) }
 
 function cpeAction(section, nom, plus, confirmation) {
   if (cpcAttente || cpcTropTot()) return
@@ -105,16 +105,18 @@ function cpeVentes(p, x, y, l, h, s) {
     cpeBouton(p, 'surplus:' + o.cle, D - bouton, Y + 1, bouton, rh - 2, 'Vendre', ok,
       () => cpeAction('ventes', 'surplus', { cle: o.cle, jour: d.jour }))
   })
-  let b = y + 104 * s, th = 25 * s, tw = (r - 16) / 5, nom = ''
+  let b = y + 104 * s, th = 25 * s, tw = (r - Math.max(0, d.trouvailles.length - 1) * 4) / Math.max(1, d.trouvailles.length), nom = ''
   p.ecrire(1, 8.7, 'Vos trouvailles · ' + d.reprises + ' encore', X, b, A.ENCRE)
   d.trouvailles.forEach((o, i) => {
-    let u = X + i * (tw + 4), v = b + 4, ok = o.sac > 0 && d.reprises > 0, id = 'trouvaille:' + o.cle
+    let u = X + i * (tw + 4), v = b + 4, ok = cpcPeutVendre(o), id = 'trouvaille:' + o.cle
     let sur = cpaZone(p, id, u, v, tw, th, () => { if (ok) cpeAction('ventes', 'vendre', { cle: o.cle }) })
     p.pave(u, v, tw, th, 3, ok ? sur ? A.LAITON_VISE : A.CLAIR : A.CASE)
     let ic = Math.min(15, tw - 4, th - 9)
-    p.objet(cpcPile(o.objet), u + (tw - ic) / 2, v + 1, ic)
-    p.centrer(1, 7.5, '+' + o.paie + ' · ' + o.sac, u + tw / 2, v + th - 5, ok ? A.ENCRE : A.ENCRE_DOUCE)
-    if (sur) nom = cpaNom(o)
+    let titre = (o.n || 1) > 1 ? o.nom + ' × ' + o.n : o.nom
+    p.objet(cpcPile(o.objet), u + 2, v + 1, ic)
+    p.ecrire(1, 7.5, p.court(1, 7.5, titre, tw - ic - 6), u + ic + 4, v + 8, ok ? A.ENCRE : A.ENCRE_DOUCE)
+    p.centrer(1, 7.5, '+' + o.paie + ' · ' + ((o.n || 1) > 1 ? o.sac + '/' + o.n : o.sac), u + tw / 2, v + th - 5, ok ? A.ENCRE : A.ENCRE_DOUCE)
+    if (sur) nom = cpaNom(o) + ((o.n || 1) > 1 ? ' · Lot de ' + o.n : '')
   })
   let bas = y + h - 4
   let retour = cpeRetour && cpeRetour.section == 'ventes' && Date.now() < cpeRetour.fin
@@ -153,12 +155,12 @@ function cpeCommandes(p, x, y, l, h, s) {
       let t = confirme ? 'Vraiment ?' : 'Refuser'
       let u = compact ? nx : nx + p.largeur(0, 8, progression) + 5, w = p.largeur(1, 7.8, t)
       let v = cpaZone(p, refus, u - 1, tb - 7.5, w + 2, 9, () =>
-        cpeAction('commandes', 'refuser', { place: place, objet: objet, confirme: cpcSur == refus }))
+        cpeAction('commandes', 'refuser', { place: place, objet: objet, ordre: o.ordre || 0, confirme: cpcSur == refus }))
       p.ecrire(1, 7.8, t, u, tb, v || confirme ? CPA.rouge : A.ENCRE_DOUCE)
       p.aplat(u, tb + 1, w, 0.6, v || confirme ? CPA.rouge : A.ENCRE_DOUCE)
     }
     cpeBouton(p, 'livrer:' + place, D - al, milieu - bh / 2, al, bh, 'Livrer', true,
-      () => cpeAction('commandes', 'livrer', { place: place, objet: objet }))
+      () => cpeAction('commandes', 'livrer', cpcCommandeChamps(o)))
     if (!compact) p.jauge(X, Y + rh - 7, r, 3, o.n ? o.livre / o.n : 0, A.VIDE, A.BRUN)
   })
   cpeEtat(p, 'commandes', X, y + h - 4, r, true, 8)

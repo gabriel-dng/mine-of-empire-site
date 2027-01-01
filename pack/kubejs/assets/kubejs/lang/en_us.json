@@ -1,6 +1,8 @@
 {
   "key.kubejs.geste_metier": "Geste de métier",
+  "key.kubejs.choix_fleche": "Select the next arrow",
   "key.kubejs.etat": "État de la classe",
+  "key.kubejs.tenue": "Changer de tenue (accroupi pour enregistrer)",
   "key.kubejs.marches": "Les zones à prendre",
   "key.kubejs.carte_pays": "Carte du pays",
   "key.kubejs.port_sec": "Accueil de Port-Sec",

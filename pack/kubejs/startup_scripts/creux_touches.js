@@ -7,6 +7,8 @@ if (Platform.isClientEnvironment()) KeyBindEvents.registry(event => {
   event.register('relique').inGame().category('key.categories.creux') // secours des objets Uniques : aucune touche au départ, un geste suffit
   event.register('geste_metier').defaultKey('KEY_G').modifier('CONTROL').inGame().category('key.categories.creux')
   event.register('etat').defaultKey('KEY_C').inGame().category('key.categories.creux') // l'état de sa classe (D-293), sans effet tant qu'il est fermé
+  event.register('choix_fleche').defaultKey('KEY_V').inGame().category('key.categories.creux')
   event.register('carte_pays').defaultKey('KEY_N').inGame().category('key.categories.creux')
+  event.register('tenue').defaultKey('KEY_INSERT').inGame().category('key.categories.creux')
   event.register('port_sec').defaultKey('KEY_P').inGame().category('key.categories.creux')
 })

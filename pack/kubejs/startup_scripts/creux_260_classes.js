@@ -5,7 +5,7 @@ StartupEvents.registry('item', event => {
   event.create('creux:baton_chene').displayName('Bâton de chêne').maxStackSize(1).parentModel('minecraft:item/handheld').texture('creux:item/baton_chene')
   event.create('creux:baton_brume').displayName('Bâton de Brume').maxStackSize(1).rarity('rare').parentModel('minecraft:item/handheld').texture('creux:item/baton_brume')
   // D-319. La recette et les sorts exigent armes315.orage.ouvert et le mana.
-  event.create('creux:sceptre_orage').displayName('Sceptre d’orage').maxStackSize(1).parentModel('minecraft:item/handheld').texture('creux:item/sceptre_orage')
+  event.create('creux:sceptre_orage').displayName('Sceptre de feu').maxStackSize(1).parentModel('minecraft:item/handheld').texture('creux:item/sceptre_orage')
 })
 StartupEvents.modifyCreativeTab('kubejs:tab', event => event.remove('creux:baton_brume'))
 StartupEvents.modifyCreativeTab('kubejs:tab', event => event.remove('creux:sceptre_orage'))

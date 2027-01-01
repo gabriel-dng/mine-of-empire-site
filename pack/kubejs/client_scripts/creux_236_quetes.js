@@ -242,6 +242,7 @@ function qtRecette(t) {
 }
 /** La carte du pays, ouverte sur ce point (creux_234_carte.js). Échap revient à la quête. */
 function qtSurLaCarte(a, l) {
+  if (l.publicId && Client.player) Client.player.sendData('creux_repere_public', { id: l.publicId })
   a.detour('carte')
   qtGarde('carte', () => { gcMontrer(l.x, l.z) })
 }

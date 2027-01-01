@@ -4,5 +4,5 @@ NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.
   let d = event.getItemStack().get($BraiseTypeClient.CUSTOM_DATA)
   if (!d || !d.contains('creux_braise')) return
   let m = d.copyTag().getCompound('creux_braise')
-  if (m.getString('id') == 'braise' && m.getString('pose')) event.getToolTip().add(Math.min(1, event.getToolTip().size()), Text.of('Braise').gray())
+  if (m.getString('id') == 'braise' && m.getString('pose')) event.getToolTip().add(Math.min(1, event.getToolTip().size()), Text.of(typeof gemLibelle == 'function' ? gemLibelle(m, false) : 'Braise').gray())
 })

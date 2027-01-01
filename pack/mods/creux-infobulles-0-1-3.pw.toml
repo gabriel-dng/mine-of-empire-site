@@ -1,8 +1,0 @@
-name = "creux_infobulles-0.1.3.jar"
-filename = "creux_infobulles-0.1.3.jar"
-side = "both"
-
-[download]
-url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_infobulles-0.1.3/creux_infobulles-0.1.3.jar"
-hash-format = "sha512"
-hash = "e41a9da32dd90593209b285206a346b32c777b2543a493eda5ad65943c8fd8fc050c44b3dabf90ad3390c136d752aa2fb2c12317892ffc9b5d7dc35645b33631"
