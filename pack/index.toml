@@ -7189,7 +7189,7 @@ hash = "7bb0ec8987b23e575d764181dbd39894350a21d1a186c3aa93544dd7177a472f"
 
 [[files]]
 file = "kubejs/client_scripts/creux_266_choix.js"
-hash = "b33099e415c9596c440128faf94f397764fee100499f8812819261fdec2a2e68"
+hash = "7b4e2e57ddfba88f7fecf72e97e1ea749e8e2e13b361c7128daaa577e133ee33"
 
 [[files]]
 file = "kubejs/client_scripts/creux_268_baton.js"
@@ -7385,7 +7385,7 @@ hash = "13cbf3cab74cff0c22a4473c39e9688bfaa03033a7c65ba97698459483fbda3a"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "1b6e8389b413e5b3f9491e8d929b099f60883316886d6b64943243a393b31be5"
+hash = "bfb13b5ac1cdc1d2f1a6abf4cfcc50300ffef2e2fdf587b0e63c1f1f0a7833bf"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -7710,8 +7710,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "0ba4b181e844585a87492c3f741111946ca58058d51d58a5203f731cc0343f93"
+hash = "9cd922309f7896cf218bcf94ceb3a2b16aa316a5d133333c3bc3410ceaaad78e"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "a430485528fe47be0947f4d09cb0945a34389421d7f7e767d2211ee577587822"
+hash = "2a6ef1fa845635de9933e0a16719ac2f0cb2dd287ec6cf8e54518a2a3de52565"

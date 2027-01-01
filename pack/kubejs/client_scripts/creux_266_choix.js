@@ -13,21 +13,31 @@ function klProfilInventaire() {
 const KL_ROUGE = 0xffa8321f | 0
 let KL = {}, klRegles = null
 const KL_CLES = ['tank', 'guerrier', 'archer', 'magicien']
-let klEtat = { ouvert: false }, klChoix = { classe: '', sous: '' }, klPayer = '', klPayerDepuis = 0, klImages = {}, klErreur = false
+let klEtat = { ouvert: false }, klChoix = { classe: '', sous: '' }, klPayer = '', klPayerDepuis = 0, klEcranRetour = null, klImages = {}, klErreur = false
 function klArticle(cle) { return cle == 'archer' ? 'l’archer' : 'le ' + cle }
 function klPermise(a, b) { return a != b && !(a == 'tank' && b == 'magicien' || a == 'magicien' && b == 'tank') }
 /** Pourquoi cette carte est grise dans la sous-classe ; rien si elle peut être prise. */
 function klNon(cle) { return cle == klEtat.classe ? 'Votre classe' : klPermise(klEtat.classe, cle) ? '' : 'Pas avec un ' + klEtat.classe }
+function klAnnulerRetour() {
+  if (klPayer && klEtat.changement_ouvert && klEtat.classe && Client.player)
+    Client.player.sendData('creux_classe_choisir', { annule: true })
+  klPayer = ''; klEcranRetour = null
+}
 function klDemander(cle, sous, prix) {
   let vue = (sous ? 's' : 'c') + cle
   let change = !sous && klEtat.classe && klEtat.changement_ouvert
   if (change && (cle == klEtat.classe || !klEtat.changement_possible || klEtat.combat || klEtat.solde - prix < klEtat.reserve || prix != klEtat.prix)) return
-  if ((prix || klRegles && klRegles.unique) && klPayer != vue) { klPayer = vue; klPayerDepuis = Date.now(); return }
-  if (change && Date.now() - klPayerDepuis < 400) return
   let demande = { classe: cle, sous: sous, prix: prix, confirme: !!(klRegles && klRegles.unique) }
+  if ((prix || klRegles && klRegles.unique) && klPayer != vue) {
+    klPayer = vue; klPayerDepuis = Date.now()
+    if (change) { klEcranRetour = Client.screen; Client.player.sendData('creux_classe_choisir', demande) }
+    return
+  }
+  if (change && Date.now() - klPayerDepuis < 400) return
   if (change) demande.confirme_retour_niveau_1 = true
-  klPayer = ''; Client.player.sendData('creux_classe_choisir', demande)
+  klPayer = ''; klEcranRetour = null; Client.player.sendData('creux_classe_choisir', demande)
 }
+ClientEvents.tick(() => { if (klEcranRetour && Client.screen != klEcranRetour) klAnnulerRetour() })
 // Une liste Java ne donne pas le rang à forEach.
 function klLignes(p, corps, texte, large, max, faire) { let l = p.lignes(0, corps, texte, large, max); for (let j = 0; j < l.size(); j++) faire(String(l.get(j)), j) }
 /** « {key.use} » devient la touche de ce joueur. */
@@ -166,7 +176,7 @@ function klPage(a, p, sous) {
   let h = (a.h - (cles.length - 1) * trou) / cles.length
   cles.forEach((c, i) => {
     let non = sous ? klNon(c) : '', note = non || (c == e[cle] ? sous ? 'Votre sous-classe' : 'Votre classe' : '')
-    let choisir = () => { if (!non) { klChoix[cle] = c; klPayer = '' } }
+    let choisir = () => { if (!non) { klChoix[cle] = c; klAnnulerRetour() } }
     if (compact) {
       let w = (a.l - (cles.length - 1) * 4) / cles.length
       a.bouton('kl' + c, a.x + i * (w + 4), a.y, w, 23, KL[c].nom,
@@ -192,7 +202,18 @@ function klPage(a, p, sous) {
   }
   p.aplat(x, piedTitre, l, 0.7, A.FILET)
   let debut = piedTitre + 6, visible = Math.max(12, bas - 45 - debut)
-  let corps = (p, y) => klCorps(p,A,F,e,q,sous,ici,mien,paire,x,y,l)
+  let corps = (p, y) => {
+    if (!sous && !mien && e.changement_possible) {
+      let coeurs = e.changement_coeurs, pertes = []
+      if (coeurs > 0) pertes.push(String(coeurs).replace('.', ',') + (coeurs < 2 ? ' cœur' : ' cœurs'))
+      if (e.changement_paliers) pertes.push('vos pouvoirs des niveaux ' + e.changement_paliers.replace(/, ([^,]+)$/, ' et $1'))
+      y = klTexte(p, 1, 10, 'Vous repartez du niveau 1', x, y + 10, l, A.BRUN_FONCE)
+      y = klTexte(p, 0, 9, 'Vous perdez votre expérience de classe, vos réserves et gestes de classe en cours' +
+        (pertes.length ? ', ' + pertes.join(' et ') : '') + '. L’expérience en attente des Grands travaux est soldée.', x, y + 3, l, A.ENCRE)
+      y = klTexte(p, 0, 9, 'Vous gardez équipement, armes, munitions, tenues, Empreintes, bourse après paiement, métiers, quêtes et recettes, pratiques, chevaux, chiens, récompenses de Mon profil, boss vaincus, terres découvertes et points des Grands travaux.', x, y + 3, l, A.ENCRE) + 10
+    }
+    return klCorps(p,A,F,e,q,sous,ici,mien,paire,x,y,l)
+  }
   let contenu = Math.max(visible,corps(klMesure(p),0))
   let defile = a.defiler('klfiche' + cle + ici, x, debut, l, visible, contenu)
   try { corps(p,debut-defile) } finally { a.finDefiler() }
@@ -209,14 +230,7 @@ function klPage(a, p, sous) {
         a.bouton('klprendre', bx + B - largeur, by, largeur, 22, titre, A.STYLE_LAITON, null, !court && !e.combat, () => klDemander(ici, false, prix))
         if (e.combat) dit('Pas en plein combat.', true)
         else if (court) dit('La bourse doit garder ' + e.reserve + ' méreaux.', true)
-        else {
-          let coeurs = e.changement_coeurs, pertes = []
-          if (coeurs > 0) pertes.push(String(coeurs).replace('.', ',') + (coeurs > 1 ? ' cœurs' : ' cœur'))
-          if (e.changement_paliers) pertes.push('vos pouvoirs ' + (e.changement_paliers.indexOf(',') < 0 ? 'du niveau ' : 'des niveaux ') + e.changement_paliers.replace(/, ([^,]+)$/, ' et $1'))
-          let texte = 'Vous repartez du niveau 1. ' + (pertes.length ? 'Vous perdez ' + pertes.join(' et ') + '. ' : '') +
-            'Vous gardez équipement, bourse, métiers, quêtes et recettes.'
-          klLignes(p, 8.2, texte, l - largeur - 12, 3, (ligne, j) => p.ecrire(0, 8.2, ligne, x, by + 5 + j * 9, A.ENCRE))
-        }
+        else if (confirme) a.bouton('klannuler', x, by, 56, 22, 'Annuler', A.STYLE_LAITON, null, true, klAnnulerRetour)
       }
     } else if (e.classe) {
       p.centrer(1, 9.7, mien ? 'Votre classe' : 'Choix verrouillé', bx + B / 2, by + 12, A.BRUN_FONCE)
@@ -269,7 +283,7 @@ NetworkEvents.dataReceived('creux_classe_etat', event => {
   klProfilInventaire()
   klRanger()
 })
-ClientEvents.loggedOut(() => { klEtat = { ouvert: false }; klRegles = null; klChoix = { classe: '', sous: '' }; klPayer = ''; klErreur = false; klRanger() })
+ClientEvents.loggedOut(() => { klEtat = { ouvert: false }; klRegles = null; klChoix = { classe: '', sous: '' }; klPayer = ''; klEcranRetour = null; klErreur = false; klRanger() })
 
 // L'infobulle d'une arme que ce joueur ne maîtrise pas. Mêmes familles que creux_265_armes.js.
 const KL_FAMILLES = { masse: ['guerrier'], hache: ['guerrier'], epee: ['tank', 'guerrier'], tir: ['archer'], bouclier: ['tank'] }

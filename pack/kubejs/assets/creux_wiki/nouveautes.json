@@ -1,6 +1,40 @@
 [
   {
     "date": "2027-01-01",
+    "titre": "Changer de classe",
+    "points": [
+      "Appuyez sur K, puis ouvrez « Ma classe » : la fiche de chaque classe dit ce que vous perdez et ce que vous gardez.",
+      "Changer de classe : au niveau 50, pour 10 méreaux de la bourse de la ville. Vous repartez du niveau 1 dans la nouvelle classe."
+    ],
+    "numero": 49,
+    "accroche": "Au niveau 50, vous pouvez repartir avec une autre classe.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Appuyez sur K, puis ouvrez « Ma classe » : la fiche de chaque classe dit ce que vous perdez et ce que vous gardez."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Changer de classe : au niveau 50, pour 10 méreaux de la bourse de la ville. Vous repartez du niveau 1 dans la nouvelle classe."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Vous gardez votre équipement, vos métiers, vos quêtes, vos chevaux et vos chiens.",
+          "Vous perdez l'expérience de classe, les cœurs gagnés par les niveaux et les pouvoirs des niveaux 10, 15 et 25.",
+          "Le jeu demande deux confirmations. La ville garde toujours 20 méreaux en réserve.",
+          "Fermez le jeu, puis relancez-le avant de revenir."
+        ]
+      }
+    ],
+    "fin": "Le guerrier qui se met à l'arc a demandé où se trouvait la poignée."
+  },
+  {
+    "date": "2027-01-01",
     "titre": "Une garde qui vous suit",
     "points": [
       "Chez Gaspard, à la taverne : engagez une recrue à demeure. Elle coûte 30 méreaux à la bourse de la ville.",
