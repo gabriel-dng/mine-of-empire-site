@@ -1,0 +1,8 @@
+name = "creux_rangement-0.1.0.jar"
+filename = "creux_rangement-0.1.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gabriel-dng/mine-of-empire-site/releases/download/creux_rangement-0.1.0/creux_rangement-0.1.0.jar"
+hash-format = "sha512"
+hash = "55822376ca13f349cc2dbd150ee6c88457757842f922dbbe2d4a54196882f52e5d4c04239afa39d63425048ac0e80a1e60ade90f63a49182036352d362d665af"

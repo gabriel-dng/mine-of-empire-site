@@ -646,6 +646,11 @@ hash = "b962fd7de38273f0b496211213acd2074e869f45c14bf9a46679da0ae46fd414"
 metafile = true
 
 [[files]]
+file = "mods/creux-rangement-0-1-0.pw.toml"
+hash = "4c3b1cbc901b4571ec31e2017f48a6f72658600cdeb4a1f8f1c8209c997f96a4"
+metafile = true
+
+[[files]]
 file = "mods/creux-veilleurs-0-5-0.pw.toml"
 hash = "e3f6ed32450a130ca5d79513921c9fee95417254e2231405d819b3ef2dd7c26b"
 metafile = true
@@ -7442,7 +7447,7 @@ hash = "13cbf3cab74cff0c22a4473c39e9688bfaa03033a7c65ba97698459483fbda3a"
 
 [[files]]
 file = "kubejs/assets/creux_wiki/nouveautes.json"
-hash = "5f0288770a455c4d3a06cbf7b3fc1cd06091a80db6047543b1615bb9afd4c1a9"
+hash = "c431e198fa5a89c4cf8aad0f4cbc0c1509c50cd2cb7a32406375f65b4ae83902"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -7484,7 +7489,7 @@ preserve = true
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "e91290eb20f6ff932a531e4cc798ab85793b718a39f62e3287d3361f020056ff"
+hash = "2702cbf536494671b754d469e354a7fbbb7fecf5f81a12d22b07302649670861"
 
 [[files]]
 file = "config/dynamiccrosshair.json5"
@@ -7771,7 +7776,7 @@ hash = "62b7bc8cd21966431a0500d6277cef51aa72dab108f3e9c4a40c472e4c95823b"
 
 [[files]]
 file = "options.txt"
-hash = "396c367aa68de89ed9f172ffead3300d20e3655256e79bd2f9bbd5c01f4f665a"
+hash = "d5438c7fbe098d327f71165ba42387ef61082546d9cff1e7d1d554d33e73ea59"
 preserve = true
 
 [[files]]
@@ -7786,8 +7791,8 @@ preserve = true
 
 [[files]]
 file = "config/fancymenu/assets/version.txt"
-hash = "8ab3f19c3c9a9c503ca3f3a898d5f6656732a80bcf9278c9f247619d7f8ae83d"
+hash = "3429382de369b2ae8df9326ec35a3ff523c625a2f04edc47a98b1e2e43c246e9"
 
 [[files]]
 file = "config/fancymenu/assets/nouveautes.txt"
-hash = "46f2a804695de526126c1d9226ac61ecb7156353fda98915c2805398812f6865"
+hash = "0bfb4245e61d995bf5346bb54f0ea79598004660e6f52f6f2ec2eede69098dba"

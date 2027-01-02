@@ -44,3 +44,5 @@ key_key.journeymap.toggle_entity_names:key.keyboard.unknown
 key_key.craftpresence.config_keycode.name:key.keyboard.unknown
 darkMojangStudiosBackground:true
 key_key.itemcollector.open:key.keyboard.keypad.6
+key_key.creux_rangement.ranger:key.keyboard.r:CONTROL
+key_key.creux_rangement.chercher:key.keyboard.u:CONTROL

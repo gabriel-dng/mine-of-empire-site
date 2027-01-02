@@ -1,5 +1,40 @@
 [
   {
+    "date": "2027-01-02",
+    "titre": "Ranger et retrouver",
+    "points": [
+      "Ctrl + R (Cmd + R sur Mac) : ouvrez un coffre une fois, refermez-le, puis appuyez. Votre sac se vide dans les coffres proches qui contiennent déjà les mêmes objets.",
+      "Trouver un coffre, Ctrl + U (Cmd + U sur Mac) : tenez un objet, ou survolez-le dans votre sac ou dans la liste des objets. Les coffres proches qui en contiennent s'entourent d'un trait vert, même derrière un mur.",
+      "Vos réserves restent à vous : la barre du bas, l'armure, les sacs à dos et les cases verrouillées ne bougent jamais."
+    ],
+    "numero": 52,
+    "accroche": "Rangez votre sac en une touche, et retrouvez le coffre où dort votre fer.",
+    "rubriques": [
+      {
+        "titre": "À essayer en premier",
+        "points": [
+          "Ctrl + R (Cmd + R sur Mac) : ouvrez un coffre une fois, refermez-le, puis appuyez. Votre sac se vide dans les coffres proches qui contiennent déjà les mêmes objets."
+        ]
+      },
+      {
+        "titre": "Nouveautés",
+        "points": [
+          "Trouver un coffre, Ctrl + U (Cmd + U sur Mac) : tenez un objet, ou survolez-le dans votre sac ou dans la liste des objets. Les coffres proches qui en contiennent s'entourent d'un trait vert, même derrière un mur.",
+          "Vos réserves restent à vous : la barre du bas, l'armure, les sacs à dos et les cases verrouillées ne bougent jamais."
+        ]
+      },
+      {
+        "titre": "À savoir",
+        "points": [
+          "Seuls les coffres que vous avez ouverts depuis cette mise à jour sont reconnus. Faites un tour de vos réserves.",
+          "Les rangements de la colonie et les coffres à butin ne sont pas concernés.",
+          "Fermez le jeu, puis relancez-le avant de revenir. Sans la mise à jour, la connexion est refusée."
+        ]
+      }
+    ],
+    "fin": "Le coffre « divers » n'a plus d'excuse."
+  },
+  {
     "date": "2027-01-01",
     "titre": "La collection",
     "points": [
